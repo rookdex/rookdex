@@ -48,6 +48,10 @@ The README art lives in `docs/readme/`. To refresh the screenshot after a UI cha
 
 </details>
 
+## <img src="docs/readme/thanks.svg" width="22" height="22" alt=""> Thanks
+
+Thanks to [@CozREV](https://github.com/CozREV), who sent screenshots of the game's 100% Completion checklist and achievements. The category model behind the tracker is checked against them.
+
 ## <img src="docs/readme/license.svg" width="22" height="22" alt=""> License
 
 Code is MIT (see `LICENSE`; the brand files listed there are excluded). Guide text under `src/content/` is CC BY-SA 4.0.
