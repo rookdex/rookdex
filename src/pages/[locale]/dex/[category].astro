@@ -144,4 +144,11 @@ const more = categoryIds(live)
 	.item-set > .dex-grid {
 		margin-block-end: var(--space-3);
 	}
+
+	/* The listed note keeps a gap above the cards, under a group heading and inside a set. The
+	   tracker's own .item-listed spacing stays as it is. */
+	.dex-group > .item-listed,
+	.item-set > .item-listed {
+		margin-block-end: 12px;
+	}
 </style>
