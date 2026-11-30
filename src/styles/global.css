@@ -2058,7 +2058,7 @@ html:has(.search-row) {
 	display: none;
 }
 
-.item-set > summary > h4 {
+.item-set > summary > :is(h3, h4) {
 	margin: 0;
 	min-width: 0;
 	font-size: 0.875rem;

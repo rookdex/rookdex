@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { translator } from "../i18n"
 import { dexCategory } from "../model/dex"
-import { categoryIds, seedItems } from "../model/seed"
+import { categoryIds, seedGroups, seedItems } from "../model/seed"
 import { isGameSource } from "../model/tiers"
 import Page from "../pages/[locale]/dex/[category].astro"
 import { renderDoc } from "./render"
@@ -120,6 +120,19 @@ describe("Dex category page (category pages spec §5)", () => {
 				.filter((c) => c !== "animals")
 				.map((c) => `/en/dex/${c}/`),
 		])
+	})
+
+	it("says how many are listed under the first short group's heading", async () => {
+		const short = categoryIds(live)
+			.flatMap((c) => dexCategory(live, c).groups.map((g) => ({ category: c, group: g })))
+			.find(({ group }) => group.total !== undefined && group.listed < group.total)
+		if (!short) return
+		const doc = await page("en", short.category)
+		const section = doc.getElementById(`group-${short.group.id}`)?.closest("section")
+		expect(text(section?.querySelector(":scope > .item-listed"))).toBe(
+			`Listed ${short.group.listed} of ${short.group.total}`
+		)
+		expect(seedGroups.some((g) => g.id === short.group.id)).toBe(true)
 	})
 
 	it("refuses a category the seed does not have", async () => {

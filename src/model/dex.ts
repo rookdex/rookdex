@@ -11,12 +11,27 @@ import {
 import type { SeedItem } from "./schema"
 import { normalize, type SearchTerms, searchFields } from "./search"
 import { ITEM_TERMS, SEARCH_TERMS } from "./searchTerms"
-import { categoryIds, groupItems } from "./seed"
+import { categoryIds, groupItems, seedGroups } from "./seed"
+import type { SeedGroup } from "./seedBuild"
+import { type SetSection, setSections } from "./sets"
+
+/** A set (or the run outside any set) with the number of its countable items. */
+export interface DexSection extends SetSection<SeedItem> {
+	listed: number
+}
 
 export interface DexGroup {
 	id: string
 	items: SeedItem[]
+	/** The game's count for the group, when settled. */
+	total?: number
+	/** Countable items in the group: `items` minus the uncounted ones (spec §8.5). */
+	listed: number
+	/** Items outside a set, then each set (spec §3). */
+	sections: DexSection[]
 }
+
+const listedIn = (items: SeedItem[]): number => items.filter((item) => !item.uncounted).length
 
 export interface DexCategory {
 	id: string
@@ -33,7 +48,11 @@ function assertLive(items: SeedItem[]): void {
 	if (retired) throw new Error(`${retired.id} is retired; filter retired items out first`)
 }
 
-export function dexCategory(items: SeedItem[], category: string): DexCategory {
+export function dexCategory(
+	items: SeedItem[],
+	category: string,
+	groups: readonly SeedGroup[] = seedGroups
+): DexCategory {
 	assertLive(items)
 	const own = items.filter((item) => item.category === category)
 	if (own.length === 0) throw new Error(`No live items in category "${category}"`)
@@ -43,7 +62,19 @@ export function dexCategory(items: SeedItem[], category: string): DexCategory {
 		total: own.length,
 		confirmed,
 		expected: own.length - confirmed,
-		groups: [...groupItems(own)].map(([id, list]) => ({ id, items: list })),
+		groups: [...groupItems(own)].map(([id, list]) => {
+			const meta = groups.find((g) => g.category === category && g.id === id)
+			return {
+				id,
+				items: list,
+				total: meta?.total,
+				listed: listedIn(list),
+				sections: setSections(list, meta?.sets ?? []).map((section) => ({
+					...section,
+					listed: listedIn(section.items),
+				})),
+			}
+		}),
 	}
 }
 
