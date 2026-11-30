@@ -80,8 +80,8 @@ describe("Sets in the tracker (spec §3)", () => {
 		expect((flamingos.querySelector(".set-fill") as HTMLElement).style.inlineSize).toBe("50%")
 	})
 
-	it("marks a set complete only when it is not short and every listed item is ticked", async () => {
-		// The set count and bar carry completion: gators lists 1 of 1 with no game total.
+	it("counts a set's ticks and keeps the listed note when every listed item is ticked", async () => {
+		// There is no completion marker: the count and bar carry it. Gators lists 1 of 1 with no game total.
 		await renderReady(<Tracker locale="en" />, "Card 1")
 		const gators = set("gators") as HTMLDetailsElement
 		expect(gators.querySelector(".set-count")?.textContent).toBe("0 of 1")
@@ -137,15 +137,13 @@ describe("Opening a closed set for a jump (spec §3)", () => {
 		fireEvent.click(jump)
 		expect(set("gators")?.open).toBe(true)
 		expect(document.activeElement?.id).toBe("item-collections/card-3")
-		// jsdom does not fire toggle on a property write; a browser does, so send it as one would.
+		// Fired by hand so the test does not depend on when jsdom queues its own toggle event.
 		fireEvent(gators, new Event("toggle"))
 		await tick("card-4")
 		await waitFor(() => expect(document.querySelector(".group-count")?.textContent).toBe("2 of 4"))
 		expect(set("gators")?.open).toBe(true)
 	})
 
-	// A pin, not a red test: sets start open, so this passes before the change. It holds that
-	// the arrival still focuses a checkbox inside a set.
 	it("marks seed text as English on nb and links the book to the Dex card", async () => {
 		await renderReady(<Tracker locale="nb" />, "Card 1")
 		const box = document.getElementById("item-collections/card-1") as HTMLInputElement
@@ -161,6 +159,8 @@ describe("Opening a closed set for a jump (spec §3)", () => {
 		expect(document.querySelector(".find-name")?.getAttribute("lang")).toBe("en")
 	})
 
+	// A pin, not a red test: sets start open, so this passes before the change. It holds that
+	// the arrival still focuses a checkbox inside a set.
 	it("keeps focusing an item inside a set on arrival from a #item- hash", async () => {
 		window.history.replaceState(null, "", "/en/tracker/#item-collections/card-1")
 		await renderReady(<Tracker locale="en" />, "Card 1")

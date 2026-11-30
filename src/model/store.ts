@@ -52,7 +52,8 @@ export function openStore(factory: IDBFactory, name = DB_NAME): Promise<Store> {
  * Opens the database only as it already is, for pages that read but must never create it
  * (Settings). Any upgrade is aborted, so a device without the database keeps having none, even
  * when another tab deleted it a moment ago, and an older one is never migrated from here. An
- * aborted open rejects.
+ * aborted open rejects. It opens at DB_VERSION, so after a future version bump a Settings visit
+ * fires versionchange on older tracker tabs before it aborts (revisit at the next bump).
  */
 export function openExistingStore(
 	factory: IDBFactory,
