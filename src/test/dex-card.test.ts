@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import DexCard from "../components/dex/DexCard.astro"
 import type { SeedItem } from "../model/schema"
@@ -160,6 +161,14 @@ describe("DexCard extras (spec §8.8)", () => {
 		expect(doc.querySelector(".card-locations .area")?.getAttribute("lang")).toBe("en")
 		expect(doc.querySelector(".card-specs dd")?.getAttribute("lang")).toBe("en")
 		expect(doc.querySelector(".card-locations .kind")?.textContent).toContain("Dukker opp")
+	})
+
+	// jsdom has no layout, so the rule itself is checked. Measured at 320 px, 200 % text, nb: with
+	// max-content the label track never shrank and the values ended at 378 px, off the screen.
+	it("lets the spec label column shrink so a long label wraps instead of pushing values off screen", () => {
+		const css = readFileSync(new URL("../components/dex/SpecList.astro", import.meta.url), "utf8")
+		expect(css).toMatch(/grid-template-columns:\s*fit-content\(/)
+		expect(css).not.toMatch(/grid-template-columns:\s*max-content/)
 	})
 
 	it("passes axe with every extra", async () => {

@@ -60,10 +60,10 @@ const rows = Object.keys(kinds).filter(
 </dl>
 
 <style>
-	/* One grid on the dl: labels line up across rows, and a long label wraps at 200 % text. */
+	/* One grid on the dl: labels line up across rows. fit-content(60%) lets a long label wrap at 200 % text instead of pushing the values off the screen (max-content never shrinks). */
 	.spec-list {
 		display: grid;
-		grid-template-columns: max-content 1fr;
+		grid-template-columns: fit-content(60%) 1fr;
 		gap: var(--space-1) var(--space-2);
 		margin: 0;
 		padding-bottom: var(--space-2);
