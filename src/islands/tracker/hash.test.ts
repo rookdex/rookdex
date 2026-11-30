@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest"
-import { hashItemId, hashTarget } from "./hash"
+import { hashItemId, hashTarget, openAncestors } from "./hash"
 
 beforeEach(() => {
 	document.body.innerHTML = `<input type="checkbox" id="item-wildlife/pelican"><p id="item-note"></p>`
@@ -35,5 +35,19 @@ describe("hashItemId", () => {
 		expect(hashItemId("#item-%")).toBeNull()
 		expect(hashItemId("#top")).toBeNull()
 		expect(hashItemId("")).toBeNull()
+	})
+})
+
+describe("openAncestors (spec §3)", () => {
+	it("opens every ancestor details and leaves others alone", () => {
+		document.body.innerHTML = `
+			<details id="outer"><summary>o</summary>
+				<details id="inner"><summary>i</summary><input id="item-a/b" type="checkbox"></details>
+			</details>
+			<details id="other"><summary>x</summary></details>`
+		openAncestors(document.getElementById("item-a/b") as Element)
+		expect((document.getElementById("outer") as HTMLDetailsElement).open).toBe(true)
+		expect((document.getElementById("inner") as HTMLDetailsElement).open).toBe(true)
+		expect((document.getElementById("other") as HTMLDetailsElement).open).toBe(false)
 	})
 })

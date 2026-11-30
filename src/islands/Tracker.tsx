@@ -26,7 +26,7 @@ import {
 import { CategoryNav } from "./tracker/CategoryNav"
 import { DeleteDialog } from "./tracker/DeleteDialog"
 import { DeletedDialog } from "./tracker/DeletedDialog"
-import { hashItemId, hashTarget } from "./tracker/hash"
+import { hashItemId, hashTarget, openAncestors } from "./tracker/hash"
 import { ImportDialog } from "./tracker/ImportDialog"
 import { ItemList } from "./tracker/ItemList"
 import { jumpable, LastFound } from "./tracker/LastFound"
@@ -225,6 +225,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		try {
 			const box = hashTarget(window.location.hash, document)
 			if (!box) return
+			openAncestors(box)
 			markCard(box)
 			box.focus({ preventScroll: true, focusVisible: true })
 			box.scrollIntoView({ block: "center" })
@@ -239,6 +240,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	function jumpTo(id: string) {
 		const box = document.getElementById(`item-${id}`)
 		if (!(box instanceof HTMLInputElement)) return
+		openAncestors(box)
 		markCard(box)
 		box.focus({ preventScroll: true, focusVisible: true })
 		box.closest(".item")?.scrollIntoView({ block: "start", behavior: "instant" })

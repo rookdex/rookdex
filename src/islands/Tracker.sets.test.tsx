@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { SeedItem } from "../model/schema"
 import { installSeed, renderReady, resetBrowser } from "../test/tracker-fixtures"
 import { Tracker } from "./Tracker"
@@ -117,5 +117,39 @@ describe("Sets in the tracker (spec §3)", () => {
 		await tick("card-4")
 		await waitFor(() => expect(document.querySelector(".group-count")?.textContent).toBe("1 of 4"))
 		expect(set("gators")?.open).toBe(false)
+	})
+})
+
+describe("Opening a closed set for a jump (spec §3)", () => {
+	beforeEach(() => {
+		Element.prototype.scrollIntoView = vi.fn()
+		window.history.replaceState(null, "", "/en/tracker/")
+	})
+
+	it("opens a closed set for a Last found jump, focuses the checkbox and keeps the set open", async () => {
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		fireEvent.click(document.getElementById("item-collections/card-3") as HTMLInputElement)
+		const jump = await screen.findByRole("button", { name: /^Last found Card 3/ })
+		const gators = set("gators") as HTMLDetailsElement
+		gators.open = false
+		fireEvent(gators, new Event("toggle"))
+		await waitFor(() => expect(set("gators")?.open).toBe(false))
+		fireEvent.click(jump)
+		expect(set("gators")?.open).toBe(true)
+		expect(document.activeElement?.id).toBe("item-collections/card-3")
+		// jsdom does not fire toggle on a property write; a browser does, so send it as one would.
+		fireEvent(gators, new Event("toggle"))
+		await tick("card-4")
+		await waitFor(() => expect(document.querySelector(".group-count")?.textContent).toBe("2 of 4"))
+		expect(set("gators")?.open).toBe(true)
+	})
+
+	// A pin, not a red test: sets start open, so this passes before the change. It holds that
+	// the arrival still focuses a checkbox inside a set.
+	it("keeps focusing an item inside a set on arrival from a #item- hash", async () => {
+		window.history.replaceState(null, "", "/en/tracker/#item-collections/card-1")
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		await waitFor(() => expect(document.activeElement?.id).toBe("item-collections/card-1"))
+		expect(set("flamingos")?.open).toBe(true)
 	})
 })

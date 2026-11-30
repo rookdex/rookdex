@@ -20,3 +20,12 @@ export function hashTarget(hash: string, doc: Document): HTMLInputElement | null
 	const el = doc.getElementById(`item-${id}`)
 	return el?.tagName === "INPUT" ? (el as HTMLInputElement) : null
 }
+
+/** Opens every `details` around `el`, so a target inside a closed set can take focus and scroll
+ *  (spec §3: nothing hides inside a closed set). Each set's toggle event then updates the list's
+ *  open state. */
+export function openAncestors(el: Element): void {
+	for (let node = el.parentElement; node; node = node.parentElement) {
+		if (node instanceof HTMLDetailsElement && !node.open) node.open = true
+	}
+}
