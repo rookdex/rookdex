@@ -146,6 +146,21 @@ describe("Opening a closed set for a jump (spec §3)", () => {
 
 	// A pin, not a red test: sets start open, so this passes before the change. It holds that
 	// the arrival still focuses a checkbox inside a set.
+	it("marks seed text as English on nb and links the book to the Dex card", async () => {
+		await renderReady(<Tracker locale="nb" />, "Card 1")
+		const box = document.getElementById("item-collections/card-1") as HTMLInputElement
+		const row = box.closest("li") as HTMLElement
+		expect(row.querySelector("label")?.getAttribute("lang")).toBe("en")
+		const book = row.querySelector("a.item-book")
+		expect(book?.getAttribute("href")).toBe("/nb/dex/collections/#collections/card-1")
+		expect(book?.querySelector(".visually-hidden [lang='en']")?.textContent).toBe("Card 1")
+		await tick("card-1")
+		await waitFor(() =>
+			expect(document.querySelector(".last-found-name")?.getAttribute("lang")).toBe("en")
+		)
+		expect(document.querySelector(".find-name")?.getAttribute("lang")).toBe("en")
+	})
+
 	it("keeps focusing an item inside a set on arrival from a #item- hash", async () => {
 		window.history.replaceState(null, "", "/en/tracker/#item-collections/card-1")
 		await renderReady(<Tracker locale="en" />, "Card 1")

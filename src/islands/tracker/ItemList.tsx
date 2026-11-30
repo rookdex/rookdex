@@ -36,8 +36,10 @@ interface Props {
 	/** Pressed chips as `groupKey`s. */
 	groups: string[]
 	onToggleGroup: (key: string) => void
-	/** The Sources page; each book link adds "#<item id>". */
-	sourcesHref: string
+	/** The Dex; each book link adds "<category>/#<item id>". */
+	dexHref: string
+	/** "en" on a page that is not English: seed text stays English. */
+	itemLang?: "en"
 	t: Translate
 }
 
@@ -59,7 +61,8 @@ export function ItemList({
 	chips,
 	groups,
 	onToggleGroup,
-	sourcesHref,
+	dexHref,
+	itemLang,
 	t,
 }: Props) {
 	const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set())
@@ -147,7 +150,8 @@ export function ItemList({
 																	disabled={disabled}
 																	groupName={groupLabel(group)}
 																	onToggle={onToggle}
-																	sourcesHref={sourcesHref}
+																	dexHref={dexHref}
+																	itemLang={itemLang}
 																	t={t}
 																/>
 															))}
@@ -198,7 +202,8 @@ interface RowProps {
 	disabled: boolean
 	groupName: string
 	onToggle: (id: string, done: boolean) => void
-	sourcesHref: string
+	dexHref: string
+	itemLang?: "en"
 	t: Translate
 }
 
@@ -207,7 +212,7 @@ interface RowProps {
  * anywhere toggles the one real checkbox; the footer icons sit above that layer. When the clamp
  * cuts the description, a chevron in the footer opens the full text in a panel over the card.
  */
-function ItemRow({ item, done, disabled, groupName, onToggle, sourcesHref, t }: RowProps) {
+function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang, t }: RowProps) {
 	const cardRef = useRef<HTMLLIElement>(null)
 	const descRef = useRef<HTMLParagraphElement>(null)
 	const panelRef = useRef<HTMLDivElement>(null)
@@ -238,7 +243,9 @@ function ItemRow({ item, done, disabled, groupName, onToggle, sourcesHref, t }: 
 					<Icon />
 				</span>
 				<div className="item-text">
-					<label htmlFor={inputId}>{item.name}</label>
+					<label htmlFor={inputId} lang={itemLang}>
+						{item.name}
+					</label>
 					<span className="item-meta">
 						<span className="item-dot" data-status={item.status} />
 						<span className="item-tier">{tier}</span> · {groupName}
@@ -246,7 +253,7 @@ function ItemRow({ item, done, disabled, groupName, onToggle, sourcesHref, t }: 
 				</div>
 			</div>
 			{item.description && (
-				<p ref={descRef} className="item-desc">
+				<p ref={descRef} className="item-desc" lang={itemLang}>
 					{item.description}
 				</p>
 			)}
@@ -262,13 +269,16 @@ function ItemRow({ item, done, disabled, groupName, onToggle, sourcesHref, t }: 
 						</span>
 					</button>
 				)}
-				<a className="item-icon item-book has-tip tip-end" href={`${sourcesHref}#${item.id}`}>
+				<a
+					className="item-icon item-book has-tip tip-end"
+					href={`${dexHref}${item.category}/#${item.id}`}
+				>
 					<BookIcon />
 					<span className="visually-hidden">
-						{t("tracker.sources")}: {item.name}
+						{t("tracker.inDex")}: <span lang={itemLang}>{item.name}</span>
 					</span>
 					<span className="tip" aria-hidden="true">
-						{t("tracker.sources")}
+						{t("tracker.inDex")}
 					</span>
 				</a>
 				<a
@@ -290,8 +300,12 @@ function ItemRow({ item, done, disabled, groupName, onToggle, sourcesHref, t }: 
 			    usePanel reads that as focus leaving. */}
 			{shown && (
 				<div ref={panelRef} id={panelId} className="item-panel" popover="auto" tabIndex={-1}>
-					<p className="item-panel-name">{item.name}</p>
-					<p className="item-panel-desc">{item.description}</p>
+					<p className="item-panel-name" lang={itemLang}>
+						{item.name}
+					</p>
+					<p className="item-panel-desc" lang={itemLang}>
+						{item.description}
+					</p>
 					<div className="item-panel-foot">
 						<button
 							type="button"

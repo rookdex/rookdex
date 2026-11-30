@@ -152,7 +152,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const listReady = state.status === "ready" && chunkView.settled
 	useShowParam(state.selected)
 	useGroupParam(state.groups)
-	// The item a Sources back link points at stays visible on arrival, even if found (Task 4).
+	// The item a Dex or Sources back link points at stays visible on arrival, even if found (Task 4).
 	const [arrival] = useState(() => hashItemId(window.location.hash) ?? undefined)
 	const search = useSearch(state, arrival, startView.query)
 	useRememberView(state.selected, state.groups, search.query)
@@ -486,7 +486,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const nameError = state.error === "name" ? error : ""
 	const pageError = state.error === "name" ? "" : error
 
-	const sourcesHref = `/${locale}/tracker/sources/`
+	const dexHref = `/${locale}/dex/`
+	// Seed names and descriptions are English only, so a non-English page marks them as such.
+	const itemLang = locale === "en" ? undefined : "en"
 	const { view } = search
 	const chips = chipGroups(state.items, state.selected)
 	// Ruling 9 and I4: only categories the model revealed show cards or chips, in list order, so a
@@ -587,6 +589,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					canJump={jumpable(recent[0], shownCards, listReady)}
 					onJump={jumpTo}
 					locale={locale}
+					itemLang={itemLang}
 					t={t}
 				/>
 				<div
@@ -626,7 +629,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							chips={shownChips}
 							groups={state.groups}
 							onToggleGroup={toggleGroup}
-							sourcesHref={sourcesHref}
+							dexHref={dexHref}
+							itemLang={itemLang}
 							t={t}
 						/>
 					)}
@@ -640,7 +644,14 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 						</p>
 					)}
 				</div>
-				<StatsRail overall={overall} recent={recent} hubHref={hubHref} locale={locale} t={t} />
+				<StatsRail
+					overall={overall}
+					recent={recent}
+					hubHref={hubHref}
+					locale={locale}
+					itemLang={itemLang}
+					t={t}
+				/>
 			</div>
 			<p className="visually-hidden" role="status" aria-live="polite">
 				{live.message}

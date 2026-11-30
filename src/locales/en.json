@@ -149,7 +149,7 @@
 	"tracker.empty": "Nothing here yet.",
 	"tracker.confirmed": "Confirmed",
 	"tracker.expectedFrom": "Expected, as in {precedent}",
-	"tracker.sources": "Sources",
+	"tracker.inDex": "In the Dex",
 	"tracker.report": "Report",
 	"tracker.more": "Full text",
 	"tracker.moreLabel": "Full text: {name}",
