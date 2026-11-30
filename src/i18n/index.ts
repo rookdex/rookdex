@@ -44,7 +44,7 @@ export function hasKey(key: string): key is Key {
 
 /** A seed category or group label. Seed ids are runtime strings, so an id without a key shows
  *  itself; seed.test.ts keeps every id keyed in both bundles. */
-export function seedLabel(t: Translate, kind: "category" | "group", id: string): string {
+export function seedLabel(t: Translate, kind: "category" | "group" | "set", id: string): string {
 	const key = `${kind}.${id}`
 	return hasKey(key) ? t(key) : id
 }
