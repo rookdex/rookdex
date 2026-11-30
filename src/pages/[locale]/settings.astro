@@ -6,7 +6,9 @@ import ExternalLink from "../../components/ExternalLink.astro"
 import LanguageList from "../../components/LanguageList.astro"
 import { isLocale, type Locale, locales, translator } from "../../i18n"
 import Base from "../../layouts/Base.astro"
-import { SITE } from "../../model/seo"
+import { retiredItems } from "../../model/removed"
+import { seedItems } from "../../model/seed"
+import { jsonLd, SITE } from "../../model/seo"
 import { appVersion, commitUrl } from "../../model/version"
 
 export function getStaticPaths() {
@@ -20,6 +22,8 @@ if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
 const { t, displayName } = translator(locale as Locale)
 // Read at render, so tests can stub it. A local build has no sha and shows "dev".
 const sha = process.env.GITHUB_SHA
+// Spec §6: the script tells the active profile about ticks on these. Empty while nothing is retired.
+const retired = retiredItems(seedItems)
 ---
 
 <Base locale={locale} title={t("seo.titles.settings")} description={t("settings.description")} path="settings">
@@ -114,6 +118,21 @@ const sha = process.env.GITHUB_SHA
 					/>
 				</dd>
 			</div>
+			{/* The label names the active profile, so the script fills it. Seed names are English. */}
+			<div
+				class="row row-long row-removed"
+				data-removed-row
+				data-label={t("settings.removedLabel")}
+				data-one={t("settings.removed.one")}
+				data-other={t("settings.removed.other")}
+				hidden
+			>
+				<dt data-removed-label></dt>
+				<dd>
+					<p data-removed-text></p>
+					<ul lang={locale === "en" ? undefined : "en"}></ul>
+				</dd>
+			</div>
 			<div class="row row-linked">
 				<dt>{t("settings.transfer")}</dt>
 				<dd><a href={getRelativeLocaleUrl(locale, "tracker")}>{t("settings.transferLink")}<Chevron /></a></dd>
@@ -123,6 +142,8 @@ const sha = process.env.GITHUB_SHA
 				<dd><a href={getRelativeLocaleUrl(locale, "privacy")}>{t("settings.privacyLink")}<Chevron /></a></dd>
 			</div>
 		</dl>
+		{/* Data, never run, so it needs no CSP hash. jsonLd escapes "<". */}
+		<script type="application/json" id="retired-items" is:inline set:html={jsonLd(retired)}></script>
 	</section>
 
 	<section id="about" class="settings-group" aria-labelledby="settings-about">
@@ -254,14 +275,15 @@ const sha = process.env.GITHUB_SHA
 </Base>
 
 <script>
-	import { readBackupLog, recordBackup } from "../../islands/seenFlag"
-	import { openStore } from "../../model/store"
+	import { activeProfileStorage, readBackupLog, recordBackup } from "../../islands/seenFlag"
+	import { openExistingStore, openStore } from "../../model/store"
 	import { deleteAllData } from "../../scripts/delete-all"
 	import { downloadJson } from "../../scripts/download"
 	import {
 		wireBackupRows,
 		wireDeleteDialog,
 		wireInstallRow,
+		wireRemovedRow,
 		wireShareRow,
 		wireStorageRow,
 		wireUsageRow,
@@ -294,6 +316,20 @@ const sha = process.env.GITHUB_SHA
 			now: () => new Date(),
 			download: downloadJson,
 			log: { read: readBackupLog, record: recordBackup },
+			locale,
+		})
+	}
+
+	// Never creates the database: databases() skips a device without it where the browser has the
+	// call, and openExistingStore aborts the open otherwise. wireRemovedRow catches every failure.
+	const removedRow = document.querySelector<HTMLElement>("[data-removed-row]")
+	const retiredText = document.getElementById("retired-items")?.textContent
+	if (removedRow && retiredText && idb) {
+		void wireRemovedRow(removedRow, {
+			retiredText,
+			databases: typeof idb.databases === "function" ? () => idb.databases() : undefined,
+			openExisting: () => openExistingStore(idb),
+			activeId: () => activeProfileStorage.read(),
 			locale,
 		})
 	}
@@ -493,6 +529,31 @@ const sha = process.env.GITHUB_SHA
 			order: 0;
 			flex-basis: auto;
 		}
+	}
+
+	/* Removed items: a message and a list under a label that holds a profile name. It stays stacked
+	   at every width, since beside a long message the label's column would shrink to its
+	   narrowest, and a long unbroken profile name breaks instead of widening the page. */
+	dl .row-removed {
+		grid-template-columns: 1fr;
+		padding-block: var(--space-3);
+	}
+
+	.row-removed dt {
+		overflow-wrap: anywhere;
+	}
+
+	.row-removed dd {
+		text-align: left;
+	}
+
+	.row-removed p {
+		margin: 0;
+	}
+
+	.row-removed ul {
+		margin: var(--space-1) 0 0;
+		padding-left: var(--space-4);
 	}
 
 	.row-status:empty {

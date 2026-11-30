@@ -2,14 +2,18 @@
 import { IDBFactory } from "fake-indexeddb"
 import { describe, expect, it, vi } from "vitest"
 import type { BackupLog } from "../islands/seenFlag"
-import { openStore } from "../model/store"
+import { createProfile, softDeleteProfile } from "../model/profiles"
+import { setDone } from "../model/progress"
+import { DB_NAME, openExistingStore, openStore, type Store } from "../model/store"
 import type { DeleteResult } from "./delete-all"
 import {
 	type BackupDeps,
 	type InstallWindow,
+	type RemovedDeps,
 	wireBackupRows,
 	wireDeleteDialog,
 	wireInstallRow,
+	wireRemovedRow,
 	wireShareRow,
 	wireStorageRow,
 	wireUsageRow,
@@ -600,5 +604,180 @@ describe("wireBackupRows", () => {
 		await page.ready
 		page.pick(contents)
 		await vi.waitFor(() => expect(page.status()).toBe(reason))
+	})
+})
+
+describe("wireRemovedRow (spec §6)", () => {
+	const retired = [
+		{ id: "vehicles/rideout-customs", name: "Rideout Customs" },
+		{ id: "places/ptt-raid", name: "PTT raid" },
+	]
+	const now = new Date(2026, 10, 30, 9, 0)
+
+	function removedRow(): HTMLElement {
+		document.body.innerHTML = `
+			<dl>
+				<div
+					data-removed-row
+					data-label="Removed items in {profile}"
+					data-one="{count} item you ticked was removed from the list. Your tick is kept."
+					data-other="{count} items you ticked were removed from the list. Your ticks are kept."
+					hidden
+				>
+					<dt data-removed-label></dt>
+					<dd><p data-removed-text></p><ul></ul></dd>
+				</div>
+			</dl>`
+		return document.querySelector("[data-removed-row]") as HTMLElement
+	}
+
+	const deps = (over: Partial<RemovedDeps> = {}): RemovedDeps => ({
+		retiredText: JSON.stringify(retired),
+		databases: async () => [{ name: DB_NAME }],
+		openExisting: vi.fn(() => Promise.reject(new Error("no database"))),
+		activeId: () => null,
+		locale: "en",
+		...over,
+	})
+
+	/** "Main" (made first) ticked Rideout Customs; "Second" ticked PTT raid. */
+	async function seeded(more?: (store: Store) => Promise<void>): Promise<IDBFactory> {
+		const factory = new IDBFactory()
+		const store = await openStore(factory)
+		await createProfile(store, "Main", now, () => "main")
+		await createProfile(store, "Second", new Date(2026, 10, 30, 10, 0), () => "second")
+		await setDone(store, "main", "vehicles/rideout-customs", true, now)
+		await setDone(store, "second", "places/ptt-raid", true, now)
+		await more?.(store)
+		store.close()
+		return factory
+	}
+
+	const label = (row: HTMLElement) => row.querySelector("[data-removed-label]")?.textContent
+	const text = (row: HTMLElement) => row.querySelector("[data-removed-text]")?.textContent
+	const names = (row: HTMLElement) => [...row.querySelectorAll("li")].map((li) => li.textContent)
+
+	it("never opens the database when nothing was retired", async () => {
+		const openExisting = vi.fn()
+		const databases = vi.fn(async () => [{ name: DB_NAME }])
+		const row = removedRow()
+		await wireRemovedRow(row, deps({ retiredText: "[]", databases, openExisting }))
+		expect(databases).not.toHaveBeenCalled()
+		expect(openExisting).not.toHaveBeenCalled()
+		expect(row.hidden).toBe(true)
+	})
+
+	it("never opens the database on a device without one", async () => {
+		const openExisting = vi.fn()
+		const row = removedRow()
+		await wireRemovedRow(row, deps({ databases: async () => [{ name: "other" }], openExisting }))
+		expect(openExisting).not.toHaveBeenCalled()
+		expect(row.hidden).toBe(true)
+	})
+
+	it("throws nothing and stays hidden on a broken data block", async () => {
+		const openExisting = vi.fn()
+		const row = removedRow()
+		await expect(wireRemovedRow(row, deps({ retiredText: "{", openExisting }))).resolves.toBe(
+			undefined
+		)
+		expect(openExisting).not.toHaveBeenCalled()
+		expect(row.hidden).toBe(true)
+	})
+
+	it("shows the active profile's removed ticks, named, leaves other profiles out and closes", async () => {
+		const factory = await seeded()
+		let opened: Store | undefined
+		const row = removedRow()
+		await wireRemovedRow(
+			row,
+			deps({
+				openExisting: async () => {
+					opened = await openExistingStore(factory)
+					vi.spyOn(opened, "close")
+					return opened
+				},
+				activeId: () => "main",
+			})
+		)
+		expect(row.hidden).toBe(false)
+		expect(label(row)).toBe("Removed items in Main")
+		expect(text(row)).toBe("1 item you ticked was removed from the list. Your tick is kept.")
+		expect(names(row)).toEqual(["Rideout Customs"])
+		expect(opened?.close).toHaveBeenCalledOnce()
+	})
+
+	it("uses the other form for two items, in seed order", async () => {
+		const factory = await seeded((store) =>
+			setDone(store, "main", "places/ptt-raid", true, now).then(() => undefined)
+		)
+		const row = removedRow()
+		await wireRemovedRow(
+			row,
+			deps({ openExisting: () => openExistingStore(factory), activeId: () => "main" })
+		)
+		expect(text(row)).toBe("2 items you ticked were removed from the list. Your ticks are kept.")
+		expect(names(row)).toEqual(["Rideout Customs", "PTT raid"])
+	})
+
+	it("stays hidden when the active profile ticked none of them", async () => {
+		// Same seeding, active = "Second", which unticked its one retired item.
+		const factory = await seeded((store) =>
+			setDone(store, "second", "places/ptt-raid", false, now).then(() => undefined)
+		)
+		const row = removedRow()
+		await wireRemovedRow(
+			row,
+			deps({ openExisting: () => openExistingStore(factory), activeId: () => "second" })
+		)
+		expect(row.hidden).toBe(true)
+		expect(names(row)).toEqual([])
+	})
+
+	it.each([
+		["nothing is remembered", null],
+		["the remembered profile is deleted", "second"],
+		["the remembered profile is gone", "gone"],
+	])("names the first active profile when %s", async (_case, saved) => {
+		const factory = await seeded((store) => softDeleteProfile(store, "second", now))
+		const row = removedRow()
+		await wireRemovedRow(
+			row,
+			deps({ openExisting: () => openExistingStore(factory), activeId: () => saved })
+		)
+		expect(label(row)).toBe("Removed items in Main")
+		expect(names(row)).toEqual(["Rideout Customs"])
+	})
+
+	it("still gets the row in a browser without databases()", async () => {
+		const factory = await seeded()
+		const row = removedRow()
+		await wireRemovedRow(
+			row,
+			deps({
+				databases: undefined,
+				openExisting: () => openExistingStore(factory),
+				activeId: () => "main",
+			})
+		)
+		expect(row.hidden).toBe(false)
+		expect(label(row)).toBe("Removed items in Main")
+	})
+
+	it("creates no database in a browser without databases() on a fresh device", async () => {
+		const factory = new IDBFactory()
+		const row = removedRow()
+		await wireRemovedRow(
+			row,
+			deps({ databases: undefined, openExisting: () => openExistingStore(factory) })
+		)
+		expect(row.hidden).toBe(true)
+		expect(await factory.databases()).toEqual([])
+	})
+
+	it("stays hidden when the database will not open", async () => {
+		const row = removedRow()
+		await wireRemovedRow(row, deps())
+		expect(row.hidden).toBe(true)
 	})
 })

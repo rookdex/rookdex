@@ -3,7 +3,11 @@
 
 import type { BackupLog } from "../islands/seenFlag"
 import { dottedDate } from "../model/days"
-import type { Store } from "../model/store"
+import { activeProfiles, listProfiles } from "../model/profiles"
+import { listRecords } from "../model/progress"
+import { parseRetired, type RemovedItem, removedTicks } from "../model/removed"
+import type { Profile } from "../model/schema"
+import { DB_NAME, type Store } from "../model/store"
 import type { ImportError, ImportResult } from "../model/transfer"
 import type { DeleteResult } from "./delete-all"
 import { isStandalone, type StandaloneWindow } from "./standalone"
@@ -221,6 +225,62 @@ export function wireBackupRows(root: HTMLElement, deps: BackupDeps): void {
 			)
 		})
 	})
+}
+
+export interface RemovedDeps {
+	/** The page's `#retired-items` data block, parsed here so a bad block only hides this row. */
+	retiredText: string
+	/** `indexedDB.databases()` where the browser has it: a fast way to skip a device with no data. */
+	databases?: () => Promise<{ name?: string }[]>
+	/** `openExistingStore`, which never creates or upgrades the database. */
+	openExisting: () => Promise<Store>
+	/** The profile the tracker last used (`activeProfileStorage.read`). */
+	activeId: () => string | null
+	locale: string
+}
+
+/**
+ * Spec §6: the retired items the active profile ticked. Ticks are per profile, so the message
+ * counts that profile only and the label names it. The database opens only when the seed retired
+ * something, read-only as it is, and closes right after. Any failure leaves the row hidden.
+ */
+export async function wireRemovedRow(row: HTMLElement, deps: RemovedDeps): Promise<void> {
+	try {
+		const retired = parseRetired(deps.retiredText)
+		if (retired.length === 0) return
+		if (deps.databases && !(await deps.databases()).some((db) => db.name === DB_NAME)) return
+		const store = await deps.openExisting()
+		let profile: Profile | undefined
+		let removed: RemovedItem[] = []
+		try {
+			// tracker.ts pickProfile without its create step: the remembered profile while it is still
+			// active, else the first active one, which is what the tracker opens.
+			const profiles = activeProfiles(await listProfiles(store))
+			const saved = deps.activeId()
+			profile = profiles.find((p) => p.id === saved) ?? profiles[0]
+			if (profile) removed = removedTicks(await listRecords(store, profile.id), retired)
+		} finally {
+			store.close()
+		}
+		const label = row.querySelector<HTMLElement>("[data-removed-label]")
+		const text = row.querySelector<HTMLElement>("[data-removed-text]")
+		const list = row.querySelector<HTMLUListElement>("ul")
+		if (!profile || removed.length === 0 || !label || !text || !list) return
+		const form =
+			new Intl.PluralRules(deps.locale).select(removed.length) === "one" ? "one" : "other"
+		label.textContent = fill(row.dataset.label ?? "", { profile: profile.name })
+		text.textContent = fill(row.dataset[form] ?? "", { count: removed.length })
+		list.replaceChildren(
+			...removed.map((item) => {
+				const li = document.createElement("li")
+				li.textContent = item.name
+				return li
+			})
+		)
+		row.hidden = false
+	} catch {
+		// Settings must load even when storage is blocked or the block is broken; the row stays hidden.
+	}
 }
 
 /** The slice of `window` the install row reads. `window` satisfies it; the tests pass a fake. */

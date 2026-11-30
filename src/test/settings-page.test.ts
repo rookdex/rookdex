@@ -68,12 +68,48 @@ describe("Settings page (spec §7)", () => {
 		expect(doc.querySelector("[data-usage-row]")?.hasAttribute("hidden")).toBe(true)
 		expect(doc.querySelector("[data-backup-date]")?.hasAttribute("hidden")).toBe(true)
 		expect(doc.querySelector("[data-backup-row]")?.hasAttribute("hidden")).toBe(true)
+		expect(doc.querySelector("[data-removed-row]")?.hasAttribute("hidden")).toBe(true)
 	})
 
+	// The removed-items row's label names a profile, so the script writes it; it starts empty.
 	const dataTerms = (doc: Document) =>
-		[...doc.querySelectorAll('section[aria-labelledby="settings-data"] dl > .row > dt')].map((dt) =>
-			dt.textContent?.trim()
+		[
+			...doc.querySelectorAll(
+				'section[aria-labelledby="settings-data"] dl > .row:not([data-removed-row]) > dt'
+			),
+		].map((dt) => dt.textContent?.trim())
+
+	it.each(["en", "nb"] as const)(
+		"ships the removed-items row in %s hidden after the backup rows, with the seed's retired items",
+		async (locale) => {
+			const doc = await settings(locale)
+			const block = doc.getElementById("retired-items")
+			expect(block?.getAttribute("type")).toBe("application/json")
+			// The shipped seed retires nothing yet; retiredItems() is tested with one in removed.test.ts.
+			expect(JSON.parse(block?.textContent ?? "")).toEqual([])
+			const row = doc.querySelector<HTMLElement>("[data-removed-row]")
+			expect(doc.querySelector("[data-backup-row]")?.nextElementSibling).toBe(row)
+			expect(row?.hasAttribute("hidden")).toBe(true)
+			expect(row?.classList.contains("row-long")).toBe(true)
+			expect(row?.querySelector("dt[data-removed-label]")?.textContent).toBe("")
+			expect(row?.querySelector("dd > p[data-removed-text]")?.textContent).toBe("")
+			// Seed names are English; profile names are the player's own text.
+			expect(row?.querySelector("dd > ul")?.getAttribute("lang")).toBe(
+				locale === "en" ? null : "en"
+			)
+		}
+	)
+
+	it("ships every removed-items message in nb", async () => {
+		const row = (await settings("nb")).querySelector<HTMLElement>("[data-removed-row]")
+		expect(row?.dataset.label).toBe("Fjernede elementer i {profile}")
+		expect(row?.dataset.one).toBe(
+			"{count} element du har krysset av, er fjernet fra lista. Avkrysningen din er tatt vare på."
 		)
+		expect(row?.dataset.other).toBe(
+			"{count} elementer du har krysset av, er fjernet fra lista. Avkrysningene dine er tatt vare på."
+		)
+	})
 
 	it("lists the backup rows before the one-profile link", async () => {
 		expect(dataTerms(await settings("en"))).toEqual([
