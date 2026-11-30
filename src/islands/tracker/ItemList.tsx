@@ -141,7 +141,7 @@ export function ItemList({
 												</div>
 												{setSections(groupList, meta?.sets ?? []).map((section) => {
 													const rows = (
-														<ul>
+														<ul key={section.set ? undefined : "loose"}>
 															{section.items.map((item) => (
 																<ItemRow
 																	key={item.id}
@@ -157,7 +157,7 @@ export function ItemList({
 															))}
 														</ul>
 													)
-													if (!section.set) return <div key="loose">{rows}</div>
+													if (!section.set) return rows
 													const key = setKey(category, group, section.set.id)
 													const count = setCounts[key] ?? none
 													const share =
@@ -275,7 +275,7 @@ function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang,
 				>
 					<BookIcon />
 					<span className="visually-hidden">
-						{t("tracker.inDex")}: <span lang={itemLang}>{item.name}</span>
+						{t("tracker.inDex")}: {itemLang ? <span lang={itemLang}>{item.name}</span> : item.name}
 					</span>
 					<span className="tip" aria-hidden="true">
 						{t("tracker.inDex")}
