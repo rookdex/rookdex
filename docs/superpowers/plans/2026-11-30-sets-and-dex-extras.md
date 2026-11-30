@@ -29,7 +29,7 @@
 - **Copy:** US spelling, no em dashes, times with a colon, dates with periods. In Norwegian the person is «bruker». Every new key exists in `src/locales/en.json` and `src/locales/nb.json` (`copy.test.ts` checks it). New nb copy is listed in the PR body for her yes.
 - **Seed text is English.** On `/nb/` it carries `lang="en"`: names, descriptions, tip text, location areas, source and link titles, spec text values.
 - **Sets fold** as a native `details`, open by default, `summary` holding the set name as an `h4` in the tracker (`h3` on the Dex, under the group's `h2`), the count, and in the tracker a bar marked `aria-hidden="true"` (spec §3).
-- **Bars on the Dex card** are `aria-hidden` and have a visually hidden text with the same precision: "Speed: about 7 of 10" (spec §8.7).
+- **Bars on the Dex card** are `aria-hidden` and have a visually hidden text with the same precision: the bar `dd` reads "about 7 of 10" and the `dt` names the spec (spec §8.7).
 - **Controls and tap areas:** every summary row is at least `var(--tap)` (44 px) tall.
 - **Work in `../rookdex-lf`** on branch `feat/sets-and-extras`, cut from `main` after #159 merges. `npm run lint` is `biome ci .` and must run there.
 - **Commits:** stage named paths only, never `git commit -a`. No `Co-Authored-By` or AI lines.

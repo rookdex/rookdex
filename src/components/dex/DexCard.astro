@@ -1,10 +1,12 @@
 ---
-import { type Locale, translator } from "../../i18n"
+import { type Key, type Locale, translator } from "../../i18n"
 import { BookIcon } from "../../islands/tracker/icons"
 import { dexStatus } from "../../model/dex"
 import type { SeedItem } from "../../model/schema"
+import ExternalLink from "../ExternalLink.astro"
 import SourceList from "../SourceList.astro"
 import CardRow from "./CardRow.astro"
+import SpecList from "./SpecList.astro"
 
 interface Props {
 	item: SeedItem
@@ -17,6 +19,15 @@ const { item, locale, level, trackerHref } = Astro.props
 const { t } = translator(locale)
 // Seed text is English; nb pages say so (spec §10).
 const itemLang = locale === "en" ? undefined : "en"
+const LOCATION_KINDS = {
+	find: "location.find",
+	spawn: "location.spawn",
+	buy: "location.buy",
+	unlock: "location.unlock",
+} as const satisfies Record<string, Key>
+// Gate tips are numbered only when there is more than one, so each summary names its own tip.
+const gateCount = item.tips?.filter((tip) => tip.spoiler === "gate").length ?? 0
+let gateNo = 0
 ---
 
 <article id={item.id} class="dex-card">
@@ -30,6 +41,61 @@ const itemLang = locale === "en" ? undefined : "en"
 			<p class="desc" lang={itemLang}>
 				{item.description}
 			</p>
+		)
+	}
+	{
+		item.tips && (
+			<CardRow class="card-tips" label={t("dex.tips", { count: item.tips.length })}>
+				<ul class="extra-list">
+					{item.tips.map((tip) => {
+						const gate = tip.spoiler === "gate"
+						if (gate) gateNo += 1
+						return (
+							<li>
+								{gate ? (
+									<details class="tip-gate">
+										<summary>
+											{gateCount > 1 ? t("dex.gateTipNumbered", { n: gateNo }) : t("dex.gateTip")}
+										</summary>
+										<div data-nosnippet lang={itemLang}>
+											{tip.text}
+										</div>
+									</details>
+								) : (
+									<p lang={itemLang}>{tip.text}</p>
+								)}
+								<SourceList sources={tip.sources} locale={locale} lang={itemLang} />
+							</li>
+						)
+					})}
+				</ul>
+			</CardRow>
+		)
+	}
+	{
+		item.locations && (
+			<CardRow class="card-locations" label={t("dex.locations", { count: item.locations.length })}>
+				<ul class="extra-list">
+					{item.locations.map((place) => (
+						<li>
+							<span class="kind">{t(LOCATION_KINDS[place.kind])}:</span>{" "}
+							<span class="area" lang={itemLang}>{place.area}</span>
+							{place.link && (
+								<ExternalLink href={place.link.url} locale={locale} class="go-link">
+									{itemLang ? <span lang={itemLang}>{place.link.title}</span> : place.link.title}
+								</ExternalLink>
+							)}
+						</li>
+					))}
+				</ul>
+			</CardRow>
+		)
+	}
+	{
+		item.specs && (
+			<CardRow class="card-specs" label={t("dex.specs")}>
+				<SpecList category={item.category} group={item.group} specs={item.specs} locale={locale} lang={itemLang} />
+			</CardRow>
 		)
 	}
 	<div class="card-foot">
@@ -120,6 +186,33 @@ const itemLang = locale === "en" ? undefined : "en"
 
 	.tick {
 		color: var(--text-muted);
+	}
+
+	.extra-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0 0 var(--space-2);
+		list-style: none;
+	}
+
+	.extra-list p,
+	.extra-list div[data-nosnippet] {
+		margin: 0;
+	}
+
+	.kind {
+		color: var(--text-muted);
+		font-weight: 600;
+	}
+
+	.tip-gate > summary {
+		display: flex;
+		align-items: center;
+		min-height: var(--tap);
+		color: var(--link);
+		cursor: pointer;
 	}
 
 	/* Wide enough for both labels with a 16 px gap: the tick link shares the summary row, open or

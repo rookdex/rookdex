@@ -1,34 +1,12 @@
-import { readFileSync } from "node:fs"
-import { createRequire } from "node:module"
-import { JSDOM, VirtualConsole } from "jsdom"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import pkg from "../../package.json"
 import Settings from "../pages/[locale]/settings.astro"
+import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
 const settings = (locale: "en" | "nb") => renderDoc(Settings, { params: { locale } })
 
 afterEach(() => vi.unstubAllEnvs())
-
-// As on the privacy page: axe-core in its own JSDOM window, colour contrast left to Lighthouse.
-// Resolved through Node, so a worktree without its own node_modules finds the shared one.
-type Axe = { run(context: Document, options?: object): Promise<{ violations: { id: string }[] }> }
-const axeSource = readFileSync(
-	createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
-	"utf8"
-)
-async function axeViolations(html: string): Promise<string[]> {
-	const { window } = new JSDOM(html, {
-		runScripts: "outside-only",
-		virtualConsole: new VirtualConsole(),
-	})
-	window.eval(axeSource)
-	const axe = (window as unknown as { axe: Axe }).axe
-	const results = await axe.run(window.document, {
-		rules: { "color-contrast": { enabled: false } },
-	})
-	return results.violations.map((v) => v.id)
-}
 
 describe("Settings page (spec §7)", () => {
 	it("is the Settings tab, with three groups", async () => {

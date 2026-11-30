@@ -223,8 +223,6 @@ function extrasErrors(category: string, group: string, input: ItemInput): string
 			errors.push(
 				`${id} tip ${index + 1}: story spoilers wait for the Hide spoilers switch (spec §8.4)`
 			)
-		if (tip.spoiler === "gate")
-			errors.push(`${id} tip ${index + 1}: gate spoilers wait for their disclosure (spec §8.4)`)
 	})
 	const limited = input.platforms !== undefined && new Set(input.platforms).size < PLATFORMS.length
 	if (input.mode === "online" || limited)

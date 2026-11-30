@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import DexCard from "../components/dex/DexCard.astro"
 import type { SeedItem } from "../model/schema"
+import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
 const src = {
@@ -46,5 +47,123 @@ describe("DexCard", () => {
 		const own = attr(doc.querySelector("article.dex-card"))
 		expect(own).toBeDefined()
 		expect(attr(doc.querySelector("details.card-row"))).toBe(own)
+	})
+})
+
+const press = {
+	url: "https://www.ign.com/articles/gta-6-cheetah",
+	title: "Where to find the Cheetah",
+	tier: "press" as const,
+}
+const full: SeedItem = {
+	...base,
+	tips: [
+		{ text: "Parked behind the Vice City marina most mornings.", sources: [press] },
+		{ text: "Unlocks after the first heist.", spoiler: "gate", sources: [press] },
+	],
+	locations: [{ area: "Vice City marina, north lot", kind: "spawn", link: press }],
+	specs: { style: "Supercar", era: "Modern", modShop: "Yes" },
+}
+const standout: SeedItem = {
+	...base,
+	id: "vehicles/standout-cheetah",
+	group: "standout",
+	specs: { rating: "S", speed: 7, acceleration: 8 },
+}
+const flat = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
+// The card is a fragment: axe needs a page around it (language, title, a landmark).
+const page = (doc: Document) =>
+	`<!doctype html><html lang="en"><title>Card</title><main>${doc.body.innerHTML}</main></html>`
+
+describe("DexCard extras (spec §8.8)", () => {
+	it("folds tips, locations and specs in rows after the description", async () => {
+		const doc = await card(full)
+		const rows = [...doc.querySelectorAll("article details.card-row")].map((d) =>
+			[...d.classList].find((c) => c !== "card-row")
+		)
+		expect(rows).toEqual(["card-tips", "card-locations", "card-specs", "card-sources"])
+		for (const row of doc.querySelectorAll("details.card-row"))
+			expect((row as HTMLDetailsElement).open).toBe(false)
+		expect(doc.querySelector(".card-tips summary")?.textContent).toContain("Tips (2)")
+	})
+
+	it("keeps a gate tip behind its own disclosure, out of search snippets", async () => {
+		const doc = await card(full)
+		const gate = doc.querySelector(".card-tips details.tip-gate") as HTMLDetailsElement
+		expect(gate.open).toBe(false)
+		expect(flat(gate.querySelector("summary"))).toBe("Show the tip (it tells how this unlocks)")
+		expect(flat(gate.querySelector("div[data-nosnippet]"))).toBe("Unlocks after the first heist.")
+		expect(doc.querySelectorAll(".card-tips [data-nosnippet]")).toHaveLength(1)
+		expect(flat(doc.querySelector(".card-tips li p"))).toContain("Parked behind")
+	})
+
+	it("numbers the gate tips when there is more than one", async () => {
+		const two: SeedItem = {
+			...base,
+			tips: [
+				{ text: "First.", spoiler: "gate", sources: [press] },
+				{ text: "Open.", sources: [press] },
+				{ text: "Second.", spoiler: "gate", sources: [press] },
+			],
+		}
+		const nb = await card(two, "nb")
+		expect([...nb.querySelectorAll("details.tip-gate summary")].map(flat)).toEqual([
+			"Vis tips 1 (det forteller hvordan dette låses opp)",
+			"Vis tips 2 (det forteller hvordan dette låses opp)",
+		])
+	})
+
+	it("shows a location as kind and area, with its guide link", async () => {
+		const doc = await card(full)
+		const li = doc.querySelector(".card-locations li")
+		expect(flat(li)).toContain("Spawns: Vice City marina, north lot")
+		expect(li?.querySelector("a")?.getAttribute("href")).toBe(press.url)
+	})
+
+	it("shows text specs as text and bars as bars with a hidden equal text", async () => {
+		const doc = await card(standout)
+		const rating = doc.querySelector('.card-specs [data-spec="rating"]')
+		expect(flat(rating?.querySelector("dt"))).toBe("Rating")
+		expect(flat(rating?.querySelector("dd"))).toBe("S")
+		const speed = doc.querySelector('.card-specs [data-spec="speed"]')
+		expect(flat(speed?.querySelector("dt"))).toBe("Speed")
+		expect(speed?.querySelector(".spec-bar")?.getAttribute("aria-hidden")).toBe("true")
+		expect(speed?.querySelector(".spec-bar")?.getAttribute("data-value")).toBe("7")
+		expect(flat(speed?.querySelector(".visually-hidden"))).toBe("about 7 of 10")
+		expect(flat(speed?.querySelector("dd"))).toBe("about 7 of 10")
+	})
+
+	it("lists specs in the group's key order, whatever order the seed has", async () => {
+		const doc = await card({ ...base, specs: { modShop: "Yes", style: "Supercar" } })
+		const keys = [...doc.querySelectorAll(".card-specs [data-spec]")].map((e) =>
+			e.getAttribute("data-spec")
+		)
+		expect(keys).toEqual(["style", "modShop"])
+	})
+
+	it("has no style attribute anywhere, so the CSP style-src 'self' holds", async () => {
+		for (const item of [full, standout]) {
+			const doc = await card(item)
+			expect(doc.querySelectorAll("[style]")).toHaveLength(0)
+		}
+	})
+
+	it("shows nothing extra for an item without extras", async () => {
+		const doc = await card(base)
+		expect(doc.querySelectorAll("details.card-row")).toHaveLength(1)
+	})
+
+	it("marks extras text as English on nb", async () => {
+		const doc = await card(full, "nb")
+		expect(doc.querySelector(".card-tips p")?.getAttribute("lang")).toBe("en")
+		expect(doc.querySelector(".card-tips div[data-nosnippet]")?.getAttribute("lang")).toBe("en")
+		expect(doc.querySelector(".card-locations .area")?.getAttribute("lang")).toBe("en")
+		expect(doc.querySelector(".card-specs dd")?.getAttribute("lang")).toBe("en")
+		expect(doc.querySelector(".card-locations .kind")?.textContent).toContain("Dukker opp")
+	})
+
+	it("passes axe with every extra", async () => {
+		expect(await axeViolations(page(await card(full)))).toEqual([])
+		expect(await axeViolations(page(await card(standout)))).toEqual([])
 	})
 })

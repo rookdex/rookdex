@@ -269,12 +269,6 @@ describe("buildSeed rejects", () => {
 			/animals\/pelican tip 1: story spoilers wait for the Hide spoilers switch/,
 		],
 		[
-			"a gate spoiler tip",
-			(i: FixtureInput) =>
-				(pelican(i).tips = [{ text: "Look up.", spoiler: "gate", sources: [ign, radar] }]),
-			/animals\/pelican tip 1: gate spoilers wait for their disclosure/,
-		],
-		[
 			"replaces naming an id that is not a retired item in the category",
 			(i: FixtureInput) => (cars(i).items[0].replaces = ["vehicles/hoop-99"]),
 			/vehicles\/zeta: replaces vehicles\/hoop-99, which is not a retired item in vehicles/,
@@ -388,6 +382,13 @@ describe("buildSeed accepts", () => {
 			errorsAfter((i) => {
 				pelican(i).platforms = ["ps5", "xbox", "pc"]
 				pelican(i).mode = "story"
+			})
+		).toBe("")
+	})
+	it("a gate spoiler tip, which waits behind its own disclosure on the card", () => {
+		expect(
+			errorsAfter((i) => {
+				pelican(i).tips = [{ text: "Look up.", spoiler: "gate", sources: [ign, radar] }]
 			})
 		).toBe("")
 	})
