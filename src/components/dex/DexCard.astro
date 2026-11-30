@@ -3,6 +3,7 @@ import { type Key, type Locale, translator } from "../../i18n"
 import { BookIcon } from "../../islands/tracker/icons"
 import { dexStatus } from "../../model/dex"
 import type { SeedItem } from "../../model/schema"
+import Chevron from "../Chevron.astro"
 import ExternalLink from "../ExternalLink.astro"
 import SourceList from "../SourceList.astro"
 import CardRow from "./CardRow.astro"
@@ -56,15 +57,19 @@ let gateNo = 0
 									<details class="tip-gate">
 										<summary>
 											{gateCount > 1 ? t("dex.gateTipNumbered", { n: gateNo }) : t("dex.gateTip")}
+											<Chevron down />
 										</summary>
 										<div data-nosnippet lang={itemLang}>
 											{tip.text}
+											<SourceList sources={tip.sources} locale={locale} lang={itemLang} />
 										</div>
 									</details>
 								) : (
-									<p lang={itemLang}>{tip.text}</p>
+									<>
+										<p lang={itemLang}>{tip.text}</p>
+										<SourceList sources={tip.sources} locale={locale} lang={itemLang} />
+									</>
 								)}
-								<SourceList sources={tip.sources} locale={locale} lang={itemLang} />
 							</li>
 						)
 					})}
@@ -195,6 +200,7 @@ let gateNo = 0
 		margin: 0;
 		padding: 0 0 var(--space-2);
 		list-style: none;
+		font-size: 0.8125rem;
 	}
 
 	.extra-list p,
@@ -211,8 +217,25 @@ let gateNo = 0
 		display: flex;
 		align-items: center;
 		min-height: var(--tap);
+		gap: var(--space-2);
 		color: var(--link);
 		cursor: pointer;
+	}
+
+	.tip-gate > summary :global(.row-chevron) {
+		flex: none;
+		width: 16px;
+		height: 16px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.tip-gate > summary :global(.row-chevron) {
+			transition: rotate 150ms;
+		}
+	}
+
+	.tip-gate[open] > summary > :global(svg) {
+		rotate: 180deg;
 	}
 
 	/* Wide enough for both labels with a 16 px gap: the tick link shares the summary row, open or

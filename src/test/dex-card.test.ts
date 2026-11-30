@@ -93,9 +93,20 @@ describe("DexCard extras (spec §8.8)", () => {
 		const gate = doc.querySelector(".card-tips details.tip-gate") as HTMLDetailsElement
 		expect(gate.open).toBe(false)
 		expect(flat(gate.querySelector("summary"))).toBe("Show the tip (it tells how this unlocks)")
-		expect(flat(gate.querySelector("div[data-nosnippet]"))).toBe("Unlocks after the first heist.")
+		expect(flat(gate.querySelector("div[data-nosnippet]"))).toContain(
+			"Unlocks after the first heist."
+		)
 		expect(doc.querySelectorAll(".card-tips [data-nosnippet]")).toHaveLength(1)
 		expect(flat(doc.querySelector(".card-tips li p"))).toContain("Parked behind")
+		// The gate tip's sources fold with its text (spec §8.2); a plain tip's stay visible.
+		const items = [...doc.querySelectorAll(".card-tips .extra-list > li")]
+		const gateLink = items[1].querySelector("a")
+		expect(gateLink).not.toBeNull()
+		expect(gateLink?.closest("details.tip-gate")).toBe(gate)
+		expect(gateLink?.closest("[data-nosnippet]")).not.toBeNull()
+		const plainLink = items[0].querySelector("a")
+		expect(plainLink).not.toBeNull()
+		expect(plainLink?.closest("details.tip-gate")).toBeNull()
 	})
 
 	it("numbers the gate tips when there is more than one", async () => {
