@@ -1,0 +1,121 @@
+// @vitest-environment jsdom
+import { fireEvent, screen, waitFor, within } from "@testing-library/react"
+import { beforeEach, describe, expect, it } from "vitest"
+import type { SeedItem } from "../model/schema"
+import { installSeed, renderReady, resetBrowser } from "../test/tracker-fixtures"
+import { Tracker } from "./Tracker"
+
+const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
+const card = (n: number, set?: string): SeedItem => ({
+	id: `collections/card-${n}`,
+	category: "collections",
+	group: "collectible-cards",
+	name: `Card ${n}`,
+	status: "confirmed",
+	sources: [src],
+	...(set ? { set } : {}),
+})
+const items = [card(1, "flamingos"), card(2, "flamingos"), card(3, "gators"), card(4)]
+const meta = {
+	"collections/collectible-cards": {
+		sets: [{ id: "flamingos", total: 24 }, { id: "gators" }],
+		total: 480,
+	},
+}
+
+beforeEach(() => {
+	resetBrowser()
+	installSeed(items, meta)
+})
+
+const set = (id: string) =>
+	document.getElementById(`set-collections/collectible-cards/${id}`) as HTMLDetailsElement | null
+const type = (value: string) =>
+	fireEvent.change(screen.getByRole("searchbox"), { target: { value } })
+const tick = async (id: string) => {
+	const box = document.getElementById(`item-collections/${id}`) as HTMLInputElement
+	fireEvent.click(box)
+	await waitFor(() => expect(box).toBeChecked())
+}
+
+describe("Sets in the tracker (spec §3)", () => {
+	it("folds each set in a details, open by default, after the loose items", async () => {
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		const flamingos = set("flamingos")
+		expect(flamingos?.tagName).toBe("DETAILS")
+		expect(flamingos?.open).toBe(true)
+		const summary = flamingos?.querySelector("summary") as HTMLElement
+		expect(within(summary).getByRole("heading", { level: 4 }).textContent).toBe("flamingos")
+		expect(summary.querySelector(":scope > h4")).not.toBeNull()
+		expect(summary.querySelector(".set-count")?.textContent).toBe("0 of 2")
+		expect(summary.querySelector(".set-bar")?.getAttribute("aria-hidden")).toBe("true")
+		const order = [...document.querySelectorAll(".item-check")].map((box) => box.id)
+		expect(order).toEqual([
+			"item-collections/card-4",
+			"item-collections/card-1",
+			"item-collections/card-2",
+			"item-collections/card-3",
+		])
+	})
+
+	it("says how many are listed when a set or group is short", async () => {
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		const note = set("flamingos")?.querySelector(".item-listed")
+		expect(note?.textContent).toBe("Listed 2 of 24")
+		// The note is the first line of the set body, outside the summary's name.
+		expect(note?.closest("summary")).toBeNull()
+		expect(set("flamingos")?.children[1]).toBe(note)
+		expect(set("gators")?.querySelector(".item-listed")).toBeNull()
+		const group = document.getElementById("group-collections/collectible-cards")?.closest("section")
+		expect(group?.querySelector(":scope > .group-head .item-listed")?.textContent).toBe(
+			"Listed 4 of 480"
+		)
+	})
+
+	it("counts ticks in the set's summary and fills its bar", async () => {
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		await tick("card-1")
+		const flamingos = set("flamingos") as HTMLDetailsElement
+		await waitFor(() => expect(flamingos.querySelector(".set-count")?.textContent).toBe("1 of 2"))
+		expect((flamingos.querySelector(".set-fill") as HTMLElement).style.inlineSize).toBe("50%")
+	})
+
+	it("marks a set complete only when it is not short and every listed item is ticked", async () => {
+		// The set count and bar carry completion: gators lists 1 of 1 with no game total.
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		const gators = set("gators") as HTMLDetailsElement
+		expect(gators.querySelector(".set-count")?.textContent).toBe("0 of 1")
+		await tick("card-3")
+		await waitFor(() => expect(gators.querySelector(".set-count")?.textContent).toBe("1 of 1"))
+		expect((gators.querySelector(".set-fill") as HTMLElement).style.inlineSize).toBe("100%")
+		// Flamingos is short (2 of 24 listed): ticking both listed items fills the listed count
+		// but the set still says it is short, so it is not complete.
+		await tick("card-1")
+		await tick("card-2")
+		const flamingos = set("flamingos") as HTMLDetailsElement
+		await waitFor(() => expect(flamingos.querySelector(".set-count")?.textContent).toBe("2 of 2"))
+		expect(flamingos.querySelector(".item-listed")?.textContent).toBe("Listed 2 of 24")
+	})
+
+	it("shows only the sets with a match while searching, and opens a set the reader closed", async () => {
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		const flamingos = set("flamingos") as HTMLDetailsElement
+		flamingos.open = false
+		fireEvent(flamingos, new Event("toggle"))
+		await waitFor(() => expect(set("flamingos")?.open).toBe(false))
+		type("card 2")
+		await waitFor(() => expect(set("flamingos")?.open).toBe(true))
+		expect(set("gators")).toBeNull()
+	})
+
+	it("keeps a set closed when the list re-renders (the closed state survives a tick)", async () => {
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		const gators = set("gators") as HTMLDetailsElement
+		gators.open = false
+		fireEvent(gators, new Event("toggle"))
+		await waitFor(() => expect(set("gators")?.open).toBe(false))
+		await tick("card-4")
+		await waitFor(() => expect(document.querySelector(".group-count")?.textContent).toBe("1 of 4"))
+		expect(set("gators")?.open).toBe(false)
+	})
+})

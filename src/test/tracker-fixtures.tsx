@@ -15,6 +15,7 @@ import {
 	type SeedFile,
 } from "../model/seedDelivery"
 import { jsonLd } from "../model/seo"
+import type { SetMeta } from "../model/sets"
 import { categoryIds } from "../model/trackItems"
 
 const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
@@ -74,14 +75,31 @@ function stubFetch(handler: Serve): void {
  * fetch serves the index file and each category's chunk (404 for any other URL). Groups keep their
  * first-seen order, as the fixtures are already in display order.
  */
-export function installSeed(items: SeedItem[] = fixtures) {
+export function installSeed(
+	items: SeedItem[] = fixtures,
+	meta: Record<string, { sets?: SetMeta[]; total?: number }> = {}
+) {
 	const chunks = buildChunks(items)
 	const groups = [
 		...new Map(
-			items.map((i, n) => [
-				`${i.category}/${i.group}`,
-				{ category: i.category, id: i.group, order: n + 1, sets: [], counts: true },
-			])
+			items.map((i, n) => {
+				const key = `${i.category}/${i.group}`
+				const own = items.filter((x) => x.category === i.category && x.group === i.group)
+				const sets =
+					meta[key]?.sets ??
+					[...new Set(own.flatMap((x) => (x.set ? [x.set] : [])))].map((id) => ({ id }))
+				return [
+					key,
+					{
+						category: i.category,
+						id: i.group,
+						order: n + 1,
+						sets,
+						counts: true,
+						total: meta[key]?.total,
+					},
+				]
+			})
 		).values(),
 	]
 	const index = buildIndex(
@@ -170,9 +188,9 @@ export function resetBrowser(): void {
 }
 
 /** Renders the island and waits until the store has loaded and the list is interactive. */
-export async function renderReady(ui: ReactElement) {
+export async function renderReady(ui: ReactElement, name = "American alligator") {
 	const view = render(ui)
-	const box = await screen.findByRole("checkbox", { name: "American alligator" })
+	const box = await screen.findByRole("checkbox", { name })
 	await waitFor(() => expect(box).toBeEnabled())
 	return view
 }

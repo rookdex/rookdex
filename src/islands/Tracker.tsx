@@ -4,7 +4,8 @@ import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
 import { openingView } from "../model/savedView"
 import { type EmptyState, emptyState, type SearchView } from "../model/search"
-import { countItems, perCategory, perGroup, recentFinds, shown } from "../model/stats"
+import { perSet } from "../model/sets"
+import { countItems, groupKey, perCategory, perGroup, recentFinds, shown } from "../model/stats"
 import { chipGroups, listChunks, parseGroups, parseShow } from "../model/tracker"
 import { categoryIds, indexItems, type SeedIndex } from "../model/trackItems"
 import type { ImportResult } from "../model/transfer"
@@ -137,6 +138,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			chunks: true,
 		})
 	})
+	// The index never changes within a view, so the sets and totals are read once.
+	const [groupMeta] = useState(
+		() =>
+			new Map(
+				index.groups.map((g) => [groupKey(g.category, g.id), { sets: g.sets, total: g.total }])
+			)
+	)
 	const state = useTrackerState(tracker)
 	// Cards render once their text is in, so no card grows under the reader (data delivery plan).
 	// Everything that needs every needed card in the DOM waits for listReady, not for the store.
@@ -607,6 +615,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							groupLabel={(id) => seedLabel(t, "group", id)}
 							categoryCounts={categoryCounts}
 							groupCounts={perGroup(state.items, state.records)}
+							groupMeta={groupMeta}
+							setCounts={perSet(state.items, state.records)}
+							query={search.query}
+							setLabel={(id) => seedLabel(t, "set", id)}
 							onToggle={toggleItem}
 							order={categories.map((c) => c.id)}
 							chips={shownChips}

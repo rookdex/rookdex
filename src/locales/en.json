@@ -139,6 +139,7 @@
 	"tracker.categories": "Categories",
 	"tracker.groupChips": "Groups: {category}",
 	"tracker.count": "{done} of {total}",
+	"tracker.listed": "Listed {listed} of {total}",
 	"tracker.announce": "{category}: {done} of {total}",
 	"tracker.progress": "Progress",
 	"tracker.overall": "Overall",

@@ -1,6 +1,7 @@
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import type { Translate } from "../../i18n"
 import { itemReportUrl } from "../../model/report"
+import { listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
 import { categoryIds, groupItems, type TrackItem } from "../../model/trackItems"
 import { GroupChips } from "./GroupChips"
@@ -20,6 +21,13 @@ interface Props {
 	categoryCounts: Record<string, Count>
 	/** Keyed by `groupKey`, also over every item. */
 	groupCounts: Record<string, Count>
+	/** Each group's sets and the game's total, keyed by `groupKey`. */
+	groupMeta: ReadonlyMap<string, { sets: SetMeta[]; total?: number }>
+	/** Per set, keyed by `setKey`, over every countable item. */
+	setCounts: Record<string, Count>
+	/** The search text; a new one opens every set again. */
+	query: string
+	setLabel: (id: string) => string
 	onToggle: (id: string, done: boolean) => void
 	/** Every category id in seed order, so a category with no card left keeps its place. */
 	order: string[]
@@ -42,6 +50,10 @@ export function ItemList({
 	groupLabel,
 	categoryCounts,
 	groupCounts,
+	groupMeta,
+	setCounts,
+	query,
+	setLabel,
 	onToggle,
 	order,
 	chips,
@@ -50,6 +62,24 @@ export function ItemList({
 	sourcesHref,
 	t,
 }: Props) {
+	const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set())
+	const [closedFor, setClosedFor] = useState(query)
+	if (closedFor !== query) {
+		// A new search opens every set again, so a match never sits in a set the reader closed.
+		setClosedFor(query)
+		setClosed(new Set())
+	}
+	const onSetToggle = (key: string, open: boolean) =>
+		setClosed((prev) => {
+			if (open === !prev.has(key)) return prev
+			const next = new Set(prev)
+			if (open) next.delete(key)
+			else next.add(key)
+			return next
+		})
+	const listedText = (note: { listed: number; total: number } | null) =>
+		note && <p className="item-listed">{t("tracker.listed", note)}</p>
+
 	const live = items.filter((item) => !item.retired)
 	const withCards = new Set(categoryIds(live))
 	// A category with a chip row keeps its title and chips when no card is left (R17), so a chip
@@ -91,35 +121,67 @@ export function ItemList({
 						{withCards.has(category) && (
 							<div className="item-groups">
 								{[...groupItems(live.filter((item) => item.category === category))].map(
-									([group, groupList]) => (
-										<section
-											key={group}
-											className="item-group"
-											aria-labelledby={`group-${category}/${group}`}
-										>
-											<div className="group-head">
-												{/* A slash is valid in an HTML id and cannot appear in a slug, so no two ids collide. */}
-												<h3 id={`group-${category}/${group}`}>{groupLabel(group)}</h3>
-												<span className="group-count">
-													{countText(groupCounts[groupKey(category, group)])}
-												</span>
-											</div>
-											<ul>
-												{groupList.map((item) => (
-													<ItemRow
-														key={item.id}
-														item={item}
-														done={records[item.id]?.done ?? false}
-														disabled={disabled}
-														groupName={groupLabel(group)}
-														onToggle={onToggle}
-														sourcesHref={sourcesHref}
-														t={t}
-													/>
-												))}
-											</ul>
-										</section>
-									)
+									([group, groupList]) => {
+										const meta = groupMeta.get(groupKey(category, group))
+										const groupCount = groupCounts[groupKey(category, group)]
+										return (
+											<section
+												key={group}
+												className="item-group"
+												aria-labelledby={`group-${category}/${group}`}
+											>
+												<div className="group-head">
+													{/* A slash is valid in an HTML id and cannot appear in a slug, so no two ids collide. */}
+													<h3 id={`group-${category}/${group}`}>{groupLabel(group)}</h3>
+													<span className="group-count">{countText(groupCount)}</span>
+													{listedText(listedNote(groupCount?.total ?? 0, meta?.total))}
+												</div>
+												{setSections(groupList, meta?.sets ?? []).map((section) => {
+													const rows = (
+														<ul>
+															{section.items.map((item) => (
+																<ItemRow
+																	key={item.id}
+																	item={item}
+																	done={records[item.id]?.done ?? false}
+																	disabled={disabled}
+																	groupName={groupLabel(group)}
+																	onToggle={onToggle}
+																	sourcesHref={sourcesHref}
+																	t={t}
+																/>
+															))}
+														</ul>
+													)
+													if (!section.set) return <div key="loose">{rows}</div>
+													const key = setKey(category, group, section.set.id)
+													const count = setCounts[key] ?? none
+													const share =
+														count.total === 0 ? 0 : Math.round((count.done / count.total) * 100)
+													return (
+														<details
+															key={key}
+															id={`set-${key}`}
+															className="item-set"
+															open={!closed.has(key)}
+															onToggle={(event) => onSetToggle(key, event.currentTarget.open)}
+														>
+															<summary>
+																<h4 id={`set-head-${key}`}>{setLabel(section.set.id)}</h4>
+																<span className="set-count">{countText(count)}</span>
+																<span className="set-bar" aria-hidden="true">
+																	<span className="set-fill" style={{ inlineSize: `${share}%` }} />
+																</span>
+																<ChevronIcon />
+															</summary>
+															{listedText(listedNote(count.total, section.set.total))}
+															{rows}
+														</details>
+													)
+												})}
+											</section>
+										)
+									}
 								)}
 							</div>
 						)}
