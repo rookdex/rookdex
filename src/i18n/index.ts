@@ -42,6 +42,11 @@ export function hasKey(key: string): key is Key {
 	return Object.hasOwn(en, key)
 }
 
+/** Seed names and text are English only, so a non-English page marks them `lang="en"`. */
+export function seedLang(locale: Locale): "en" | undefined {
+	return locale === "en" ? undefined : "en"
+}
+
 /** A seed category or group label. Seed ids are runtime strings, so an id without a key shows
  *  itself; seed.test.ts keeps every id keyed in both bundles. */
 export function seedLabel(t: Translate, kind: "category" | "group" | "set", id: string): string {

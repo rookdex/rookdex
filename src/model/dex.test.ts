@@ -238,7 +238,7 @@ describe("dexCategory sections (spec §3)", () => {
 		])
 	})
 
-	it("counts only countable items as listed, in the group and in each set", () => {
+	it("counts only countable items in the Listed note, in the group and in each set", () => {
 		const dex = dexCategory(
 			[
 				card(1, { set: "flamingos" }),
@@ -250,10 +250,10 @@ describe("dexCategory sections (spec §3)", () => {
 		)
 		const group = dex.groups[0]
 		expect(group.items).toHaveLength(3)
-		expect(group.listed).toBe(1)
-		expect(group.sections.map((s) => [s.set?.id, s.items.length, s.listed])).toEqual([
-			[undefined, 1, 0],
-			["flamingos", 2, 1],
+		expect(group.note).toEqual({ listed: 1, total: 480 })
+		expect(group.sections.map((s) => [s.set?.id, s.items.length, s.note])).toEqual([
+			[undefined, 1, null],
+			["flamingos", 2, { listed: 1, total: 24 }],
 		])
 	})
 })

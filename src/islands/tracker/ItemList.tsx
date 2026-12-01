@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import type { Translate } from "../../i18n"
 import { itemReportUrl } from "../../model/report"
-import { listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
+import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
 import { categoryIds, groupItems, type TrackItem } from "../../model/trackItems"
 import { GroupChips } from "./GroupChips"
@@ -80,7 +80,7 @@ export function ItemList({
 			else next.add(key)
 			return next
 		})
-	const listedText = (note: { listed: number; total: number } | null) =>
+	const listedText = (note: Listed | null) =>
 		note && <p className="item-listed">{t("tracker.listed", note)}</p>
 
 	const live = items.filter((item) => !item.retired)
@@ -173,7 +173,7 @@ export function ItemList({
 															onToggle={(event) => onSetToggle(key, event.currentTarget.open)}
 														>
 															<summary>
-																<h4 id={`set-head-${key}`}>{setLabel(section.set.id)}</h4>
+																<h4>{setLabel(section.set.id)}</h4>
 																{/* A set of uncounted items only (editions) has nothing to count. */}
 																{count.total > 0 && (
 																	<>
@@ -285,7 +285,7 @@ function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang,
 				>
 					<BookIcon />
 					<span className="visually-hidden">
-						{t("tracker.inDex")}: {itemLang ? <span lang={itemLang}>{item.name}</span> : item.name}
+						{t("tracker.inDex")}: <span lang={itemLang}>{item.name}</span>
 					</span>
 					<span className="tip" aria-hidden="true">
 						{t("tracker.inDex")}

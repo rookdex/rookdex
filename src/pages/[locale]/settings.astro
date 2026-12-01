@@ -4,7 +4,7 @@ import pkg from "../../../package.json"
 import Chevron from "../../components/Chevron.astro"
 import ExternalLink from "../../components/ExternalLink.astro"
 import LanguageList from "../../components/LanguageList.astro"
-import { isLocale, type Locale, locales, translator } from "../../i18n"
+import { isLocale, type Locale, locales, seedLang, translator } from "../../i18n"
 import Base from "../../layouts/Base.astro"
 import { retiredItems } from "../../model/removed"
 import { seedItems } from "../../model/seed"
@@ -130,7 +130,7 @@ const retired = retiredItems(seedItems)
 				<dt data-removed-label></dt>
 				<dd>
 					<p data-removed-text></p>
-					<ul lang={locale === "en" ? undefined : "en"}></ul>
+					<ul lang={seedLang(locale)}></ul>
 				</dd>
 			</div>
 			<div class="row row-linked">

@@ -13,11 +13,12 @@ import { normalize, type SearchTerms, searchFields } from "./search"
 import { ITEM_TERMS, SEARCH_TERMS } from "./searchTerms"
 import { categoryIds, groupItems, seedGroups } from "./seed"
 import type { SeedGroup } from "./seedBuild"
-import { type SetSection, setSections } from "./sets"
+import { type Listed, listedNote, type SetSection, setSections } from "./sets"
+import { countable } from "./stats"
 
-/** A set (or the run outside any set) with the number of its countable items. */
+/** A set (or the run outside any set) with its "Listed n of m" note. */
 export interface DexSection extends SetSection<SeedItem> {
-	listed: number
+	note: Listed | null
 }
 
 export interface DexGroup {
@@ -25,13 +26,13 @@ export interface DexGroup {
 	items: SeedItem[]
 	/** The game's count for the group, when settled. */
 	total?: number
-	/** Countable items in the group: `items` minus the uncounted ones (spec §8.5). */
-	listed: number
+	/** "Listed n of m" over the countable items (spec §8.5); null when it would not show. */
+	note: Listed | null
 	/** Items outside a set, then each set (spec §3). */
 	sections: DexSection[]
 }
 
-const listedIn = (items: SeedItem[]): number => items.filter((item) => !item.uncounted).length
+const listedIn = (items: SeedItem[]): number => countable(items).length
 
 export interface DexCategory {
 	id: string
@@ -68,10 +69,10 @@ export function dexCategory(
 				id,
 				items: list,
 				total: meta?.total,
-				listed: listedIn(list),
+				note: listedNote(listedIn(list), meta?.total),
 				sections: setSections(list, meta?.sets ?? []).map((section) => ({
 					...section,
-					listed: listedIn(section.items),
+					note: listedNote(listedIn(section.items), section.set?.total),
 				})),
 			}
 		}),

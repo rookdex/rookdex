@@ -1,5 +1,5 @@
 ---
-import { type Key, type Locale, translator } from "../../i18n"
+import { hasKey, type Locale, translator } from "../../i18n"
 import { SPEC_KEYS } from "../../model/seedBuild"
 
 interface Props {
@@ -15,36 +15,23 @@ interface Props {
 // The fill width comes from data-value and one CSS rule per value, never a style attribute (the
 // CSP is style-src 'self'). Build-only import: this is a server component, so seedBuild never
 // reaches the browser.
-const SPEC_LABELS: Readonly<Record<string, Key>> = {
-	style: "spec.style",
-	era: "spec.era",
-	modShop: "spec.modShop",
-	rating: "spec.rating",
-	speed: "spec.speed",
-	acceleration: "spec.acceleration",
-	asphaltHandling: "spec.asphaltHandling",
-	offRoadHandling: "spec.offRoadHandling",
-	strength: "spec.strength",
-	damage: "spec.damage",
-	accuracy: "spec.accuracy",
-	handling: "spec.handling",
-	range: "spec.range",
-}
 const { category, group, specs, locale, lang } = Astro.props
 const { t } = translator(locale)
 const kinds = SPEC_KEYS[category]?.[group] ?? {}
-const rows = Object.keys(kinds).filter(
-	(key) => Object.hasOwn(specs, key) && Object.hasOwn(SPEC_LABELS, key)
-)
+// The label key is `spec.<id>`; a spec without one is left out.
+const rows = Object.keys(kinds).flatMap((key) => {
+	const label = `spec.${key}`
+	return Object.hasOwn(specs, key) && hasKey(label) ? [{ key, label }] : []
+})
 ---
 
 <dl class="spec-list">
 	{
-		rows.map((key) => {
+		rows.map(({ key, label }) => {
 			const value = specs[key]
 			return (
 				<div data-spec={key}>
-					<dt>{t(SPEC_LABELS[key])}</dt>
+					<dt>{t(label)}</dt>
 					{typeof value === "number" ? (
 						<dd>
 							<span class="spec-bar" data-value={value} aria-hidden="true" />

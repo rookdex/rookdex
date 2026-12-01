@@ -16,6 +16,7 @@ import {
 } from "../model/seedDelivery"
 import { jsonLd } from "../model/seo"
 import type { SetMeta } from "../model/sets"
+import { groupKey } from "../model/stats"
 import { categoryIds } from "../model/trackItems"
 
 const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
@@ -83,7 +84,7 @@ export function installSeed(
 	const groups = [
 		...new Map(
 			items.map((i, n) => {
-				const key = `${i.category}/${i.group}`
+				const key = groupKey(i.category, i.group)
 				const own = items.filter((x) => x.category === i.category && x.group === i.group)
 				const sets =
 					meta[key]?.sets ??

@@ -1,5 +1,5 @@
 import { type ChangeEvent, type RefObject, useEffect, useRef, useState } from "react"
-import { type Locale, seedLabel, translator } from "../i18n"
+import { type Locale, seedLabel, seedLang, translator } from "../i18n"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
 import { openingView } from "../model/savedView"
@@ -488,7 +488,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 
 	const dexHref = `/${locale}/dex/`
 	// Seed names and descriptions are English only, so a non-English page marks them as such.
-	const itemLang = locale === "en" ? undefined : "en"
+	const itemLang = seedLang(locale)
 	const { view } = search
 	const chips = chipGroups(state.items, state.selected)
 	// Ruling 9 and I4: only categories the model revealed show cards or chips, in list order, so a

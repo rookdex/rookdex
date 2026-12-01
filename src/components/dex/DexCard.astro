@@ -1,5 +1,5 @@
 ---
-import { type Key, type Locale, translator } from "../../i18n"
+import { type Locale, seedLang, translator } from "../../i18n"
 import { BookIcon } from "../../islands/tracker/icons"
 import { dexStatus } from "../../model/dex"
 import type { SeedItem } from "../../model/schema"
@@ -19,13 +19,7 @@ interface Props {
 const { item, locale, level, trackerHref } = Astro.props
 const { t } = translator(locale)
 // Seed text is English; nb pages say so (spec §10).
-const itemLang = locale === "en" ? undefined : "en"
-const LOCATION_KINDS = {
-	find: "location.find",
-	spawn: "location.spawn",
-	buy: "location.buy",
-	unlock: "location.unlock",
-} as const satisfies Record<string, Key>
+const itemLang = seedLang(locale)
 // Gate tips are numbered only when there is more than one, so each summary names its own tip.
 const gateCount = item.tips?.filter((tip) => tip.spoiler === "gate").length ?? 0
 let gateNo = 0
@@ -83,11 +77,11 @@ let gateNo = 0
 				<ul class="extra-list">
 					{item.locations.map((place) => (
 						<li>
-							<span class="kind">{t(LOCATION_KINDS[place.kind])}:</span>{" "}
+							<span class="kind">{t(`location.${place.kind}`)}:</span>{" "}
 							<span class="area" lang={itemLang}>{place.area}</span>
 							{place.link && (
 								<ExternalLink href={place.link.url} locale={locale} class="go-link">
-									{itemLang ? <span lang={itemLang}>{place.link.title}</span> : place.link.title}
+									<span lang={itemLang}>{place.link.title}</span>
 								</ExternalLink>
 							)}
 						</li>
@@ -203,8 +197,7 @@ let gateNo = 0
 		font-size: 0.8125rem;
 	}
 
-	.extra-list p,
-	.extra-list div[data-nosnippet] {
+	.extra-list p {
 		margin: 0;
 	}
 

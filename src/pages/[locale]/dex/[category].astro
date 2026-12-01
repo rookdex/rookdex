@@ -7,7 +7,7 @@ import { isLocale, type Locale, locales, seedLabel, translator } from "../../../
 import Base from "../../../layouts/Base.astro"
 import { dexCategory, dexCopy } from "../../../model/dex"
 import { categoryIds, seedItems } from "../../../model/seed"
-import { listedNote, setKey } from "../../../model/sets"
+import { setKey } from "../../../model/sets"
 
 export function getStaticPaths() {
 	const ids = categoryIds(seedItems.filter((item) => !item.retired))
@@ -52,10 +52,7 @@ const more = categoryIds(live)
 				<h2 id={`group-${group.id}`}>
 					{seedLabel(t, "group", group.id)} <span class="count">{group.items.length}</span>
 				</h2>
-				{(() => {
-					const note = listedNote(group.listed, group.total)
-					return note && <p class="item-listed">{t("tracker.listed", note)}</p>
-				})()}
+				{group.note && <p class="item-listed">{t("tracker.listed", group.note)}</p>}
 				{group.sections.map((section) =>
 					section.set ? (
 						<details class="item-set" id={`set-${setKey(dex.id, group.id, section.set.id)}`} open>
@@ -64,10 +61,7 @@ const more = categoryIds(live)
 								<span class="set-count">{section.items.length}</span>
 								<Chevron down />
 							</summary>
-							{(() => {
-								const note = listedNote(section.listed, section.set?.total)
-								return note && <p class="item-listed">{t("tracker.listed", note)}</p>
-							})()}
+							{section.note && <p class="item-listed">{t("tracker.listed", section.note)}</p>}
 							<div class="dex-grid">
 								{section.items.map((item) => (
 									<DexCard item={item} locale={locale as Locale} level={4} trackerHref={tracker} />

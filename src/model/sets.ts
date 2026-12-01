@@ -1,5 +1,5 @@
 // Sets inside a group (spec §3). Pure and Zod-free: the tracker island imports it.
-import { type Count, countable, type Records } from "./stats"
+import { type Count, type Records, tally } from "./stats"
 import type { TrackItem } from "./trackItems"
 
 export interface SetMeta {
@@ -34,18 +34,11 @@ export function setKey(category: string, group: string, set: string): string {
 	return `${category}/${group}/${set}`
 }
 
-/** Per set, keyed by `setKey`, over every countable item (never a filtered view). */
+/** Per set, keyed by `setKey`. Items outside a set are skipped. */
 export function perSet(items: TrackItem[], records: Records): Record<string, Count> {
-	const counts: Record<string, Count> = {}
-	for (const item of countable(items)) {
-		if (item.set === undefined) continue
-		const key = setKey(item.category, item.group, item.set)
-		const count = counts[key] ?? { done: 0, total: 0 }
-		count.total += 1
-		if (records[item.id]?.done) count.done += 1
-		counts[key] = count
-	}
-	return counts
+	return tally(items, records, (item) =>
+		item.set === undefined ? undefined : setKey(item.category, item.group, item.set)
+	)
 }
 
 /** A type alias, not an interface: an interface has no implicit index signature, so it is not

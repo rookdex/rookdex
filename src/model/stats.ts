@@ -48,17 +48,28 @@ export function groupKey(category: string, group: string): string {
 	return `${category}/${group}`
 }
 
-/** Per group, keyed by `groupKey`. Always over every countable item, never a filtered view. */
-export function perGroup(items: TrackItem[], records: Records): Record<string, Count> {
+/** Counts every countable item under `keyOf(item)`; an undefined key skips the item. Always
+ *  over every countable item, never a filtered view. */
+export function tally(
+	items: TrackItem[],
+	records: Records,
+	keyOf: (item: TrackItem) => string | undefined
+): Record<string, Count> {
 	const counts: Record<string, Count> = {}
 	for (const item of countable(items)) {
-		const key = groupKey(item.category, item.group)
+		const key = keyOf(item)
+		if (key === undefined) continue
 		const count = counts[key] ?? { done: 0, total: 0 }
 		count.total += 1
 		if (records[item.id]?.done) count.done += 1
 		counts[key] = count
 	}
 	return counts
+}
+
+/** Per group, keyed by `groupKey`. */
+export function perGroup(items: TrackItem[], records: Records): Record<string, Count> {
+	return tally(items, records, (item) => groupKey(item.category, item.group))
 }
 
 /** Finds are activity, not totals: every shown item counts, uncounted ones too. */
