@@ -22,6 +22,8 @@ interface Props {
 	disabled: boolean
 	/** Resolves true when the tick was saved. */
 	onTick: (id: string) => Promise<boolean>
+	/** `"en"` on a non-English page (seedLang): seed names are English only. */
+	itemLang?: "en"
 	t: Translate
 	/** The section; the Undo toast inside it pauses while focus is in here. */
 	zoneRef: RefObject<HTMLElement | null>
@@ -33,7 +35,16 @@ interface Props {
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-export function WhatsNext({ groups, disabled, onTick, t, zoneRef, headingRef, children }: Props) {
+export function WhatsNext({
+	groups,
+	disabled,
+	onTick,
+	itemLang,
+	t,
+	zoneRef,
+	headingRef,
+	children,
+}: Props) {
 	// While a tick is saving and sliding out, the groups on screen stay as they were.
 	const [held, setHeld] = useState<ShownGroup[] | null>(null)
 	const [pending, setPending] = useState<string | null>(null)
@@ -127,7 +138,9 @@ export function WhatsNext({ groups, disabled, onTick, t, zoneRef, headingRef, ch
 												disabled={disabled}
 												onChange={() => tick(item.id, offset + index)}
 											/>
-											<label htmlFor={nextBoxId(item.id)}>{item.name}</label>
+											<label htmlFor={nextBoxId(item.id)} lang={itemLang}>
+												{item.name}
+											</label>
 										</li>
 									))}
 								</ul>

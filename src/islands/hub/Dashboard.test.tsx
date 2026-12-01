@@ -261,6 +261,24 @@ describe("ticking on the hub (dashboard spec §6.1, §7)", () => {
 		expect(screen.queryByRole("button", { name: "Undo" })).toBeNull()
 	})
 
+	it("marks seed names English on nb: What's next, the toast and Recent finds", async () => {
+		await seed(["Player 1"], { "vehicles/bike": NOV_19 })
+		render(<Dashboard {...props()} locale="nb" />)
+		const pelican = await screen.findByRole("checkbox", { name: "Pelican" })
+		expect(document.querySelector(`label[for="${pelican.id}"]`)?.getAttribute("lang")).toBe("en")
+		const recent = document.querySelector(".recent-name")
+		expect(recent?.textContent).toBe("Bike")
+		expect(recent?.getAttribute("lang")).toBe("en")
+		fireEvent.click(pelican)
+		await screen.findByRole("button", { name: "Angre" })
+		const text = document.querySelector(".undo-toast p") as HTMLElement
+		expect(text.textContent).toBe("Pelican er merket som funnet.")
+		const marked = text.querySelectorAll("[lang]")
+		expect(marked).toHaveLength(1)
+		expect(marked[0].getAttribute("lang")).toBe("en")
+		expect(marked[0].textContent).toBe("Pelican")
+	})
+
 	it("moves on when the closest category is done, and Undo brings it back", async () => {
 		await seed(["Player 1"], { "wildlife/pelican": NOV_20 })
 		await ready()
