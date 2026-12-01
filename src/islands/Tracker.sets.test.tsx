@@ -176,6 +176,9 @@ describe("Opening a closed set for a jump (spec §3)", () => {
 		const book = row.querySelector("a.item-book")
 		expect(book?.getAttribute("href")).toBe("/nb/dex/collections/#collections/card-1")
 		expect(book?.querySelector(".visually-hidden [lang='en']")?.textContent).toBe("Card 1")
+		const report = row.querySelector("a[target='_blank'] .visually-hidden")
+		expect(report?.textContent).toBe("Meld fra om feil i Card 1 på GitHub (åpnes i ny fane)")
+		expect(report?.querySelector("[lang='en']")?.textContent).toBe("Card 1")
 		await tick("card-1")
 		await waitFor(() =>
 			expect(document.querySelector(".last-found-name")?.getAttribute("lang")).toBe("en")

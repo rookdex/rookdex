@@ -4,6 +4,7 @@ import { itemReportUrl } from "../../model/report"
 import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
 import { categoryIds, groupItems, type TrackItem } from "../../model/trackItems"
+import { NAME_SLOT, Named } from "../Named"
 import { GroupChips } from "./GroupChips"
 import { BookIcon, ChevronIcon, categoryIcon, FlagIcon } from "./icons"
 import { useCut } from "./useCut"
@@ -273,7 +274,13 @@ function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang,
 				{shown && (
 					<button type="button" className="item-icon has-tip tip-end" popoverTarget={panelId}>
 						<ChevronIcon />
-						<span className="visually-hidden">{t("tracker.moreLabel", { name: item.name })}</span>
+						<span className="visually-hidden">
+							<Named
+								text={t("tracker.moreLabel", { name: NAME_SLOT })}
+								name={item.name}
+								lang={itemLang}
+							/>
+						</span>
 						<span className="tip" aria-hidden="true">
 							{t("tracker.more")}
 						</span>
@@ -298,7 +305,13 @@ function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang,
 					rel="noopener noreferrer"
 				>
 					<FlagIcon />
-					<span className="visually-hidden">{t("tracker.reportLabel", { name: item.name })}</span>
+					<span className="visually-hidden">
+						<Named
+							text={t("tracker.reportLabel", { name: NAME_SLOT })}
+							name={item.name}
+							lang={itemLang}
+						/>
+					</span>
 					<span className="tip" aria-hidden="true">
 						{t("tracker.report")}
 					</span>
@@ -324,7 +337,13 @@ function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang,
 							popoverTargetAction="hide"
 						>
 							<ChevronIcon up />
-							<span className="visually-hidden">{t("tracker.lessLabel", { name: item.name })}</span>
+							<span className="visually-hidden">
+								<Named
+									text={t("tracker.lessLabel", { name: NAME_SLOT })}
+									name={item.name}
+									lang={itemLang}
+								/>
+							</span>
 						</button>
 					</div>
 				</div>

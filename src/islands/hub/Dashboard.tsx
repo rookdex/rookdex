@@ -1,5 +1,5 @@
 import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { type Locale, seedLabel, translator } from "../../i18n"
+import { type Locale, seedLabel, seedLang, translator } from "../../i18n"
 import {
 	categoryRows,
 	closestCategory,
@@ -234,6 +234,7 @@ function DashboardView({
 				groups={groups}
 				disabled={state.error === "closed"}
 				onTick={tick}
+				itemLang={seedLang(locale)}
 				t={t}
 				zoneRef={zone}
 				headingRef={nextHeading}
@@ -247,6 +248,7 @@ function DashboardView({
 						onClose={closeToast}
 						zoneRef={zone}
 						onEscapeFocus={focusInNext}
+						itemLang={seedLang(locale)}
 						t={t}
 					/>
 				)}
