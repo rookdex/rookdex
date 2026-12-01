@@ -223,6 +223,11 @@ describe("buildSeed rejects", () => {
 			/vehicles\/alpha: unknown spec key paint for vehicles\/cars/,
 		],
 		[
+			"empty specs, which would show an empty Specs row",
+			(i: FixtureInput) => (cars(i).items[1].specs = {}),
+			/vehicles\/alpha: specs is empty/,
+		],
+		[
 			"specs on a group that takes none",
 			(i: FixtureInput) => (pelican(i).specs = { speed: 5 }),
 			/animals\/pelican: animals\/birds takes no specs/,
