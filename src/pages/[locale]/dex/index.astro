@@ -129,8 +129,11 @@ const itemLang = seedLang(locale)
 		line-height: 1.5;
 	}
 
+	/* minmax(0, 1fr): an auto column grows to the longest word, which pushed the tiles past a
+	   320 px screen at 200 % text. */
 	.dex-index {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 		margin: 0 0 var(--space-4);
 		padding: 0;
@@ -247,6 +250,7 @@ const itemLang = seedLang(locale)
 		color: var(--text);
 		text-decoration: none;
 		transition: background-color 120ms, border-color 120ms;
+		container-type: inline-size;
 	}
 
 	@media (hover: hover) {
@@ -273,11 +277,15 @@ const itemLang = seedLang(locale)
 		background: var(--bg-hover);
 	}
 
+	/* At 200 % text «COLLECTIONS» (4.2 em wide) is wider than a 320 px tile, so the name shrinks
+	   to fit its tile instead of widening the page: at 22cqi the tile holds 4.5 em of the name. The
+	   1.5rem floor keeps the name growing with the text size; past it, a longer name breaks. */
 	.name {
 		font-family: var(--font-display);
-		font-size: 2rem;
+		font-size: max(1.5rem, min(2rem, 22cqi));
 		line-height: 1;
 		letter-spacing: 0.02em;
+		overflow-wrap: anywhere;
 	}
 
 	.counts {
