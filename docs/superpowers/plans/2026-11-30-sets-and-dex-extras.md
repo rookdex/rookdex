@@ -1533,4 +1533,4 @@ These override the task text above. Each implementer reads the amendments for th
 **Task 8**
 - Add Settings (with a seeded removed tick) to the measured pages. Measure spec `dt` edges across rows and `scrollWidth <= clientWidth` at 320 px and 200 % text in nb.
 
-> Stress-tested 2026-11-30 (skill 264e9f0): 14 applied, 1 adapted, 0 decided by me.
+> Stress-tested 30.11.2026 (skill 264e9f0): 14 applied, 1 adapted, 0 decided by me.

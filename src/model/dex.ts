@@ -99,8 +99,9 @@ export interface DexSearchRow {
 	search: string
 }
 
-/** Every live item as a search row, in the order the Dex pages list them. `urlFor` builds a
- *  category page URL, so this module stays free of astro:i18n. */
+/** Every live item as a search row, category by category and group by group in seed order. A
+ *  set's items keep their seed place here; the page lists them after the loose ones. `urlFor`
+ *  builds a category page URL, so this module stays free of astro:i18n. */
 export function dexSearchRows(
 	t: Translate,
 	urlFor: (category: string) => string,

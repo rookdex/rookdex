@@ -49,7 +49,7 @@ export function perSet(items: TrackItem[], records: Records): Record<string, Cou
 }
 
 /** A type alias, not an interface: an interface has no implicit index signature, so it is not
- *  assignable to the i18n `Vars` type (`t("dex.listed", note)`). */
+ *  assignable to the i18n `Vars` type (`t("tracker.listed", note)`). */
 export type Listed = { listed: number; total: number }
 
 /** "Listed 86 of 157" when fewer items are listed than the game counts; null otherwise. Callers

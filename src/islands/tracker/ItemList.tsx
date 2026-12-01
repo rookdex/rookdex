@@ -160,9 +160,10 @@ export function ItemList({
 													if (!section.set) return rows
 													const key = setKey(category, group, section.set.id)
 													const count = setCounts[key] ?? none
-													// Floored like the stats rail: the bar is never full before every item is.
+													// Floored, so the bar is never full before every item is. Multiplied first:
+													// (29 / 100) * 100 is 28.999… in floating point and would floor to 28.
 													const share =
-														count.total === 0 ? 0 : Math.floor((count.done / count.total) * 100)
+														count.total === 0 ? 0 : Math.floor((count.done * 100) / count.total)
 													return (
 														<details
 															key={key}
