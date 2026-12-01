@@ -12,7 +12,7 @@
 
 ## Decisions
 
-- **Her rulings (30.11):**
+- **My rulings (30.11):**
   1. The tracker card's book icon opens the item's Dex card (`/<locale>/dex/<category>/#<id>`), not the Sources page. Tooltip "In the Dex" / «I Dex-en». The Dex card shows the sources and links back to the tracker with `#item-<id>`, so the round trip still lands on the checkbox.
   2. The removed-items message in Settings counts the active profile's ticks only, and its row label names the profile. Ticks belong to a profile, and a profile becomes an account later.
 - **"n of N" stays done of listed.** Nine shipped groups already have a game total above their listed count (cars: 86 listed of 157). Their counts, the tiles and the hub keep counting what is listed, and a gray "Listed 86 of 157" line goes under the count. Sets follow the same rule. A set or group is complete only when it is not short and every listed item is ticked (spec §3).
@@ -26,7 +26,7 @@
 - **No user data is affected.** No IndexedDB version bump, no export version change, no shipped id changes (spec §1, §6).
 - **Settings never creates the database on a visit.** It opens IndexedDB only when the seed has retired items and `indexedDB.databases()` lists `rookdex`, and closes it right after (the rule in `wireBackupRows`'s doc comment).
 - **No new dependencies.**
-- **Copy:** US spelling, no em dashes, times with a colon, dates with periods. In Norwegian the person is «bruker». Every new key exists in `src/locales/en.json` and `src/locales/nb.json` (`copy.test.ts` checks it). New nb copy is listed in the PR body for her yes.
+- **Copy:** US spelling, no em dashes, times with a colon, dates with periods. In Norwegian the person is «bruker». Every new key exists in `src/locales/en.json` and `src/locales/nb.json` (`copy.test.ts` checks it). New nb copy is listed in the PR body for my yes.
 - **Seed text is English.** On `/nb/` it carries `lang="en"`: names, descriptions, tip text, location areas, source and link titles, spec text values.
 - **Sets fold** as a native `details`, open by default, `summary` holding the set name as an `h4` in the tracker (`h3` on the Dex, under the group's `h2`), the count, and in the tracker a bar marked `aria-hidden="true"` (spec §3).
 - **Bars on the Dex card** are `aria-hidden` and have a visually hidden text with the same precision: the bar `dd` reads "about 7 of 10" and the `dt` names the spec (spec §8.7).
@@ -34,7 +34,7 @@
 - **Work in `../rookdex-lf`** on branch `feat/sets-and-extras`, cut from `main` after #159 merges. `npm run lint` is `biome ci .` and must run there.
 - **Commits:** stage named paths only, never `git commit -a`. No `Co-Authored-By` or AI lines.
 - **Tests:** `src/test/setup.ts` pins `TZ=Europe/Oslo`. Run one file with `npx vitest run <path>`. `.astro` renders run in node-environment tests through `src/test/render.ts`, never under jsdom.
-- **Merge:** she merges by hand once every check is done (only `ward / gate` and `shipped-ids` are required).
+- **Merge:** I merge by hand once every check is done (only `ward / gate` and `shipped-ids` are required).
 
 ## Review Focus
 
@@ -955,7 +955,7 @@ git commit -m "Move the Dex card into a component and fold sets on the Dex"
   - `location.find` "Find" / «Finn», `location.spawn` "Spawns" / «Dukker opp», `location.buy` "Buy" / «Kjøp», `location.unlock` "Unlock" / «Låses opp»
   - `spec.style` "Style" / «Stil», `spec.era` "Era" / «Epoke», `spec.modShop` "Mod shop" / «Verksted», `spec.rating` "Rating" / «Vurdering», `spec.speed` "Speed" / «Fart», `spec.acceleration` "Acceleration" / «Akselerasjon», `spec.asphaltHandling` "Handling on asphalt" / «Kjøreegenskaper på asfalt», `spec.offRoadHandling` "Handling off road" / «Kjøreegenskaper i terreng», `spec.strength` "Strength" / «Styrke», `spec.damage` "Damage" / «Skade», `spec.accuracy` "Accuracy" / «Treffsikkerhet», `spec.handling` "Handling" / «Håndtering», `spec.range` "Range" / «Rekkevidde»
 
-  The English spec labels should match the game's Progress screens. Check each against her game photos (`game-menu-photos.md` in project memory) before the PR and change any that differ; the nb labels need her yes.
+  The English spec labels should match the game's Progress screens. Check each against my game photos (`game-menu-photos.md` in project memory) before the PR and change any that differ; the nb labels need my yes.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -1371,7 +1371,7 @@ export interface RemovedDeps {
 	locale: string
 }
 
-/** Spec §6 and her ruling of 30.11: removed items the active profile ticked, named by profile.
+/** Spec §6 and my ruling of 30.11: removed items the active profile ticked, named by profile.
  *  Opens the database only when the seed retired something and the database exists. */
 export async function wireRemovedRow(row: HTMLElement, deps: RemovedDeps): Promise<void> {
 	if (deps.retired.length === 0) return
@@ -1466,7 +1466,7 @@ Run `/code-review xhigh` on the branch diff (it touches user data: the Settings 
 
 - [ ] **Step 5: PR**
 
-Title: "Fold sets and show tips, locations and specs on the Dex card". Body (write it to a unique temp file first): what players see today (the "Listed n of N" line on nine groups, the book icon opening the Dex card, nothing else until content lands), what the content PRs can now use (sets, tips including gate tips, locations, specs, retiring with the Settings message), her two rulings, the decisions above, the new nb copy for her yes, and the steps she runs: the NVDA pass with Brave on a tracker set and a Dex set (spec §10; if the `h4` is not reachable with H inside `summary`, the fallback is `h4 > button[aria-expanded]`), and a phone check of a set. `gh pr create` runs from `../rookdex-lf`.
+Title: "Fold sets and show tips, locations and specs on the Dex card". Body (write it to a unique temp file first): what players see today (the "Listed n of N" line on nine groups, the book icon opening the Dex card, nothing else until content lands), what the content PRs can now use (sets, tips including gate tips, locations, specs, retiring with the Settings message), my two rulings, the decisions above, the new nb copy for my yes, and the steps I run: the NVDA pass with Brave on a tracker set and a Dex set (spec §10; if the `h4` is not reachable with H inside `summary`, the fallback is `h4 > button[aria-expanded]`), and a phone check of a set. `gh pr create` runs from `../rookdex-lf`.
 
 ## Out of scope
 
@@ -1481,7 +1481,7 @@ Title: "Fold sets and show tips, locations and specs on the Dex card". Body (wri
 - §3 sets fold as `details`, open by default, `h4` in `summary`, "n of N", `aria-hidden` bar, no set chips: Task 2. Dex sets: Task 4. Nothing hides inside a closed set (hash, Last found, search): Tasks 2, 3; Dex by default-open (Decisions). "Listed n of N": Tasks 1, 2, 4. "What counts as listed": `countable` in Tasks 1, 2.
 - §6 removed-items Settings message, en and nb: Task 7. "Listet n av N": Tasks 2, 4.
 - §8 `lang="en"` on seed text on nb: Tasks 4, 5, 6. §8.2 tips with sources and gate disclosure: Task 5. §8.3 locations as area, kind, link: Task 5. §8.7 specs as bars with hidden text, text values, `game` source already rendered by `SourceList`: Task 5. §8.8 folding rows like Sources, tracker row links to the Dex card: Tasks 4, 5, 6.
-- §10 hash target inside a closed set (Task 3), search match inside a closed set (Task 2), Dex render folds and gate text hidden until opened plus axe (Task 5), every new locale key in en and nb (Tasks 2, 4, 5, 6, 7 through `copy.test.ts`), layout at six widths in en and nb at 200 % (Task 8), NVDA pass (her step, Task 8).
+- §10 hash target inside a closed set (Task 3), search match inside a closed set (Task 2), Dex render folds and gate text hidden until opened plus axe (Task 5), every new locale key in en and nb (Tasks 2, 4, 5, 6, 7 through `copy.test.ts`), layout at six widths in en and nb at 200 % (Task 8), NVDA pass (my step, Task 8).
 
 **Placeholder scan:** the Last found button's name and the Settings test seeding point at existing helpers by role, because those files already define them (Task 3 Step 1, Task 7 Step 1). Two token names are checked against `global.css` in Task 2 Step 6.
 
@@ -1491,7 +1491,7 @@ Title: "Fold sets and show tips, locations and specs on the Dex card". Body (wri
 
 These override the task text above. Each implementer reads the amendments for their task.
 
-**Before Task 2: Task 0, NVDA spike (her, about 15 min).** A static HTML page with two `details` sets (heading as a direct child of `summary`) in Brave with NVDA: does H reach the heading, and is the expanded or collapsed state read? If H fails, the tracker uses the spec's fallback `h4 > button[aria-expanded]`, and the Dex keeps the heading outside `details` with a plain-text summary (zero JS stays). Record the answer here before Task 2 starts.
+**Before Task 2: Task 0, NVDA spike (mine, about 15 min).** A static HTML page with two `details` sets (heading as a direct child of `summary`) in Brave with NVDA: does H reach the heading, and is the expanded or collapsed state read? If H fails, the tracker uses the spec's fallback `h4 > button[aria-expanded]`, and the Dex keeps the heading outside `details` with a plain-text summary (zero JS stays). Record the answer here before Task 2 starts.
 
 **Task 1**
 - `listedNote` callers pass the countable count (stats.ts `countable`), never `items.length`.
