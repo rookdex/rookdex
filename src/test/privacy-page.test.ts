@@ -62,6 +62,23 @@ describe("Privacy page (Android spec §3)", () => {
 		}
 	)
 
+	it.each(["en", "nb"] as const)(
+		"says what the Android app asks Google Play at launch in %s (age signals spec)",
+		async (locale) => {
+			const { t } = translator(locale)
+			const doc = await page(locale)
+			const paragraphs = [
+				...doc.querySelectorAll('section[aria-labelledby="privacy-android"] p'),
+			].map((p) => text(p))
+			expect(paragraphs[1]).toBe(t("privacy.androidAgeCheck"))
+			if (locale === "en") {
+				expect(paragraphs[1]).toBe(
+					"Each time it starts, the Android app asks Google Play whether a law where you live requires an age check. Only where it does, it asks Google Play for an age signal (your age range and related details, such as whether a parent approved a change), and it never stores or sends the answer."
+				)
+			}
+		}
+	)
+
 	it.each(["en", "nb"] as const)("has the nine sections in order in %s", async (locale) => {
 		const { t } = translator(locale)
 		const doc = await page(locale)
