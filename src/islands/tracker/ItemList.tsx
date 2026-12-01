@@ -3,6 +3,7 @@ import type { Translate } from "../../i18n"
 import { itemReportUrl } from "../../model/report"
 import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
+import { dexStatus } from "../../model/status"
 import { categoryIds, groupItems, type TrackItem } from "../../model/trackItems"
 import { NAME_SLOT, Named } from "../Named"
 import { GroupChips } from "./GroupChips"
@@ -234,10 +235,11 @@ function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang,
 	const inputId = `item-${item.id}`
 	const panelId = `more-${item.id}`
 	const Icon = categoryIcon(item.category)
-	const tier =
-		item.status === "confirmed"
-			? t("tracker.confirmed")
-			: t("tracker.expectedFrom", { precedent: item.precedent ?? "" })
+	// Worded as on the Dex card. The precedent is a game title, English like the seed, so it
+	// alone carries lang on nb.
+	const tier = (
+		<Named text={dexStatus(t, item, NAME_SLOT)} name={item.precedent ?? ""} lang={itemLang} />
+	)
 	return (
 		<li ref={cardRef} className={done ? "item found" : "item"}>
 			{/* First in the DOM, so Tab runs checkbox, chevron, book, flag. CSS places it top right. */}

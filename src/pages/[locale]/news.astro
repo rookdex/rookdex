@@ -3,7 +3,7 @@ import { getCollection } from "astro:content"
 import { getRelativeLocaleUrl } from "astro:i18n"
 import AllSources from "../../components/AllSources.astro"
 import ExternalLink from "../../components/ExternalLink.astro"
-import { defaultLocale, isLocale, type Locale, locales, translator } from "../../i18n"
+import { defaultLocale, isLocale, type Locale, locales, seedLang, translator } from "../../i18n"
 import {
 	ArrowDownIcon,
 	AtIcon,
@@ -34,6 +34,8 @@ const { t, plural } = translator(locale as Locale)
 const ordered = latestRumours(rumours, rumours.length)
 const confirmed = newestFacts(facts)
 const lang = locale as Locale
+// Rumors are English only; on nb their name and summary say so.
+const rumorLang = seedLang(lang)
 // Dates are fixed at build time; a date from another year shows its year (News redesign spec §3).
 const buildYear = new Date().getUTCFullYear()
 // Rockstar's own channels, as its site footer links them. Muted icons of my own, no logos.
@@ -152,13 +154,15 @@ const guides = guideSlugs(guideEntries)
 									rumour.sources.find((source) => source.tier === "press") ?? rumour.sources[0]
 								return (
 									<li>
-										<h3>{rumour.name}</h3>
+										<h3 lang={rumorLang}>{rumour.name}</h3>
 										<p class="tier-line">
 											<span class="news-chip is-rumour">{t("hub.chipRumour")}</span>
 											{" "}
 											<time datetime={rumour.added}>{newsDate(rumour.added, lang, buildYear)}</time>
 										</p>
-										<p class="summary">{rumour.summary}</p>
+										<p class="summary" lang={rumorLang}>
+											{rumour.summary}
+										</p>
 										<p class="meta">
 											<ExternalLink href={press.url} locale={locale as Locale}>
 												{t("rumours.reportedBy", { outlet: outletOf(press.url) })}

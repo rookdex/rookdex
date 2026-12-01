@@ -125,6 +125,17 @@ describe("News page (spec §8)", () => {
 		expect(names).toEqual(["Rumour newest", "Rumour tie-a", "Rumour tie-b", "Rumour oldest"])
 	})
 
+	it("marks each rumor's name and summary English on nb, and nothing else in the item", async () => {
+		const nb = await renderDoc(News, { params: { locale: "nb" } })
+		const item = nb.querySelector('[aria-labelledby="rumours"] li')
+		expect(item?.querySelector("h3")?.getAttribute("lang")).toBe("en")
+		expect(item?.querySelector(".summary")?.getAttribute("lang")).toBe("en")
+		expect(item?.querySelector(".tier-line")?.hasAttribute("lang")).toBe(false)
+		expect(nb.querySelector(".fact-list h3")?.hasAttribute("lang")).toBe(false)
+		const en = await renderDoc(News, { params: { locale: "en" } })
+		expect(en.querySelector('[aria-labelledby="rumours"] h3')?.hasAttribute("lang")).toBe(false)
+	})
+
 	it("lists each fact newest first, in the page's language", async () => {
 		const doc = await renderDoc(News, { params: { locale: "nb" } })
 		const names = [...doc.querySelectorAll(".fact-list h3")].map((h) => h.textContent)

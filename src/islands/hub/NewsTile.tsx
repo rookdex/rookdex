@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from "react"
 import type { Locale, Translate } from "../../i18n"
 import { daysAgo } from "../../model/days"
 
-/** A news row as the page hands it to the hub, its name already in the page's language. */
+/** A news row as the page hands it to the hub. A fact's name is in the page's language; a
+ *  rumor's is English only, so on a nb page it comes with `lang: "en"`. */
 export interface NewsItem {
 	id: string
 	kind: "confirmed" | "rumour"
 	name: string
+	lang?: "en"
 	date: string
 }
 
@@ -44,7 +46,10 @@ export function NewsTile({ news, today, locale, newsHref, t }: Props) {
 							{t(entry.kind === "confirmed" ? "facts.title" : "hub.chipRumour")}
 						</span>
 						{/* News has no anchor per item, so a row goes to its section (news.astro ids). */}
-						<a href={`${newsHref}#${entry.kind === "confirmed" ? "confirmed" : "rumours"}`}>
+						<a
+							href={`${newsHref}#${entry.kind === "confirmed" ? "confirmed" : "rumours"}`}
+							lang={entry.lang}
+						>
 							{entry.name}
 						</a>
 						<time dateTime={entry.date}>

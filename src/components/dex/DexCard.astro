@@ -1,8 +1,9 @@
 ---
 import { type Locale, seedLang, translator } from "../../i18n"
+import { NAME_SLOT } from "../../islands/Named"
 import { BookIcon } from "../../islands/tracker/icons"
-import { dexStatus } from "../../model/dex"
 import type { SeedItem } from "../../model/schema"
+import { dexStatus } from "../../model/status"
 import Chevron from "../Chevron.astro"
 import ExternalLink from "../ExternalLink.astro"
 import SourceList from "../SourceList.astro"
@@ -23,13 +24,16 @@ const itemLang = seedLang(locale)
 // Gate tips are numbered only when there is more than one, so each summary names its own tip.
 const gateCount = item.tips?.filter((tip) => tip.spoiler === "gate").length ?? 0
 let gateNo = 0
+// The precedent is a game title, English like the seed, so it alone carries lang on nb. Split
+// here rather than through Named, so the card stays plain Astro.
+const [statusBefore, statusAfter] = dexStatus(t, item, NAME_SLOT).split(NAME_SLOT)
 ---
 
 <article id={item.id} class="dex-card">
 	{level === 4 ? <h4 lang={itemLang}>{item.name}</h4> : <h3 lang={itemLang}>{item.name}</h3>}
 	<p class:list={["status", item.status]}>
 		<span class="dot" aria-hidden="true" />
-		{dexStatus(t, item)}
+		{statusBefore}{statusAfter !== undefined && <span lang={itemLang}>{item.precedent}</span>}{statusAfter}
 	</p>
 	{
 		item.description && (

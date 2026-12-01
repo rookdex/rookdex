@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { translator } from "../i18n"
-import { dexCategory, dexCopy, dexIndex, dexKeys, dexSearchRows, dexStatus } from "./dex"
+import { dexCategory, dexCopy, dexIndex, dexKeys, dexSearchRows } from "./dex"
 import type { SeedItem } from "./schema"
 import { matches } from "./search"
 import { categoryIds, groupItems, seedItems } from "./seed"
 import type { SeedGroup } from "./seedBuild"
+import { dexStatus } from "./status"
 
 const live = seedItems.filter((item) => !item.retired)
 
