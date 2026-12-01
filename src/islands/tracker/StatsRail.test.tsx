@@ -49,6 +49,11 @@ describe("StatsRail (tracker refresh spec §5.2)", () => {
 		expect(bar).toHaveAttribute("aria-valuetext", "214 of 215")
 	})
 
+	it("reads 29 % for 29 of 100, with no float error rounding it down to 28 %", () => {
+		const { container } = renderRail({ done: 29, total: 100 })
+		expect(container.querySelector(".stats-percent")).toHaveTextContent("29%")
+	})
+
 	it("reads 0 % for an empty total and draws one bar, no category bars", () => {
 		const { container } = renderRail({ done: 0, total: 0 })
 		expect(container.querySelector(".stats-percent")).toHaveTextContent("0%")

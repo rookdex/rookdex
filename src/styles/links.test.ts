@@ -40,6 +40,11 @@ describe("link style: cyan, underlined only in running text", () => {
 		expect(press).toMatch(/\.go-link:active[\s\S]*?background: var\(--bg-hover\)/)
 	})
 
+	it("keeps the hover pad at 8 px, inside a Dex card's 12 px padding at any text size", () => {
+		expect(rule(".go-link")).toContain("padding-inline: 8px;")
+		expect(rule(".go-link")).toContain("margin-inline: -8px;")
+	})
+
 	it("ends a link that stays on the site with a chevron; external links keep their ↗", () => {
 		expect(rule(".go-link:not([target])::after")).toContain("mask:")
 	})

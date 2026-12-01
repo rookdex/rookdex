@@ -49,8 +49,9 @@ export function Bar({ id, label, count, countText }: BarProps) {
 /** Desktop only (spec §5.2). Not a live region, so the changing times are never announced. */
 export function StatsRail({ overall, recent, hubHref, locale, itemLang, t }: Props) {
 	const now = useNow()
-	// Rounded down, so 214 of 215 reads 99 %, never 100 % before everything is found.
-	const percent = overall.total === 0 ? 0 : Math.floor((overall.done / overall.total) * 100)
+	// Rounded down, so 214 of 215 reads 99 %, never 100 % before everything is found. Multiplied
+	// before dividing, as StatPair's share() does: (29 / 100) * 100 is 28.999…, which floors to 28.
+	const percent = overall.total === 0 ? 0 : Math.floor((overall.done * 100) / overall.total)
 	const countText = t("tracker.count", { done: overall.done, total: overall.total })
 	return (
 		<section className="stats" aria-labelledby="stats-heading">

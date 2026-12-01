@@ -168,7 +168,12 @@ describe("profile button size and the title row (final review E1, E3)", () => {
 		expect(page).toMatch(
 			/#tracker-profile\s*\{[^}]*flex:\s*1 1 0[^}]*min-width:\s*calc\(2 \* var\(--space-2\) \+ var\(--space-3\) \+ 30px\)/
 		)
-		expect(rule("#tracker-profile .profile-menu > button")).toMatch(/max-width:\s*100%/)
+		expect(css).toMatch(/\.profile-menu,\s*\.profile-menu > button\s*\{[^}]*max-width:\s*100%/)
+	})
+
+	it("caps the profile name by its row, not the viewport, so «Player 1» fits at 320 px and 200 % text", () => {
+		expect(rule(".profile-name")).toMatch(/max-width:\s*20rem/)
+		expect(rule(".profile-name")).not.toMatch(/vw/)
 	})
 
 	it("reserves the button's full height before it arrives, also at 200 % text", () => {

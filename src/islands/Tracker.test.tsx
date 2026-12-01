@@ -305,6 +305,23 @@ describe("Item card (tracker refresh spec §5.1)", () => {
 			expect(close).toHaveTextContent("Close full text: American alligator")
 		})
 
+		it("marks only the name English in the chevron and close labels on nb", async () => {
+			cutDescriptions()
+			await ready("nb")
+			const gator = card("American alligator")
+			const labels = [...gator.querySelectorAll("button .visually-hidden")]
+			expect(labels.map((label) => label.textContent)).toEqual([
+				"Hele teksten: American alligator",
+				"Lukk hele teksten: American alligator",
+			])
+			for (const label of labels) {
+				const marked = label.querySelectorAll("[lang]")
+				expect(marked).toHaveLength(1)
+				expect(marked[0].getAttribute("lang")).toBe("en")
+				expect(marked[0].textContent).toBe("American alligator")
+			}
+		})
+
 		it("runs Tab as checkbox, chevron, book, flag, then the panel's close", async () => {
 			cutDescriptions()
 			await ready()

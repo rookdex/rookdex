@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import type { Translate } from "../../i18n"
+import { NAME_SLOT, Named } from "../Named"
 
 /** How long the toast stays once the player has moved on (dashboard spec §4). */
 export const TOAST_MS = 5_000
@@ -14,6 +15,8 @@ interface Props {
 	zoneRef: RefObject<HTMLElement | null>
 	/** Where focus goes when Escape closes the toast from its own Undo button. */
 	onEscapeFocus: () => void
+	/** `"en"` on a non-English page (seedLang): seed names are English only. */
+	itemLang?: "en"
 	t: Translate
 }
 
@@ -22,7 +25,16 @@ interface Props {
  * pointer is off the toast, so a keyboard or screen-reader player always reaches Undo (WCAG
  * 2.2.1). The parent mounts one per tick, keyed, so every toast starts fresh.
  */
-export function UndoToast({ item, error, onUndo, onClose, zoneRef, onEscapeFocus, t }: Props) {
+export function UndoToast({
+	item,
+	error,
+	onUndo,
+	onClose,
+	zoneRef,
+	onEscapeFocus,
+	itemLang,
+	t,
+}: Props) {
 	const box = useRef<HTMLDivElement>(null)
 	const textId = useId()
 	const [focusInside, setFocusInside] = useState(false)
@@ -102,7 +114,9 @@ export function UndoToast({ item, error, onUndo, onClose, zoneRef, onEscapeFocus
 			onPointerEnter={() => setPointerInside(true)}
 			onPointerLeave={() => setPointerInside(false)}
 		>
-			<p id={textId}>{t("hub.markedFound", { item: item.name })}</p>
+			<p id={textId}>
+				<Named text={t("hub.markedFound", { item: NAME_SLOT })} name={item.name} lang={itemLang} />
+			</p>
 			{error && (
 				<p className="tracker-alert" role="alert">
 					{error}
