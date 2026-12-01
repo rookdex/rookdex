@@ -75,7 +75,7 @@ Other changes:
 - Supply chain: `age-signals` 0.0.6 from Google Maven (`google()` is already the first repository). AAR SHA-256, fetched 01.12: `d4cd5e5db6b53f3c51b784bd9ae648b1a2b4eb51b5d9b5dee276809bf0a8e36d`. Dependabot can't see a version inside `patch.mjs`, which is why the runbook checks it per bundle.
 - `docs/android/data-safety.md`: the answer stays "No data collected". Google says the library collects nothing, and Rookdex keeps nothing. The "no SDKs" wording changes to name this one library and why it collects nothing.
 - `docs/android/content-rating.md`: the line saying the wrapper "holds only the icon, the splash screen and the wrapper" gains the age check.
-- Privacy page, English and Norwegian, with the `UPDATED` date moved. The sentence: "Each time it starts, the Android app asks Google Play whether a law where you live requires an age check. Only where it does, it asks Google Play for your age range, and it never stores or sends the answer." The line saying the app "is this website, opened in a browser" is adjusted to match. This web change deploys before bundle 3 is uploaded.
+- Privacy page, English and Norwegian, with the `UPDATED` date moved. The sentence: "Each time it starts, the Android app asks Google Play whether a law where you live requires an age check. Only where it does, it asks Google Play for an age signal (your age range and related details, such as whether a parent approved a change), and it never stores or sends the answer." The line saying the app "is this website, opened in a browser" is adjusted to match. This web change deploys before bundle 3 is uploaded.
 
 ## Testing
 
