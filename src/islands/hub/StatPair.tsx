@@ -1,4 +1,5 @@
 import type { Locale, Translate } from "../../i18n"
+import { percentFound } from "../../model/percent"
 import type { Count } from "../../model/stats"
 
 interface Props {
@@ -9,9 +10,9 @@ interface Props {
 	t: Translate
 }
 
-/** Whole percent rounded down, so a tile never says 100 % before the last find. */
+/** percentFound as a fraction, for Intl's percent style. */
 export function share(count: Count): number {
-	return count.total === 0 ? 0 : Math.floor((count.done * 100) / count.total) / 100
+	return percentFound(count) / 100
 }
 
 /** The big pair: Overall and Closest, each number with its label in text (spec §4, §9). */
