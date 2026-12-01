@@ -84,11 +84,15 @@ describe("age signals patch (age signals spec, Files)", () => {
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.onResume();\n")
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.onPause();\n")
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.cancel();\n")
+		// Only a real leave (Home, Recents) finishes: not the screen turning off or an incoming call.
 		expect(java).toContain(
-			"        super.onStop();\n" +
-				"        if (ageSignalsCheck != null && !isChangingConfigurations() && ageSignalsCheck.onStop()) {\n" +
-				"            finish();\n"
+			"    protected void onUserLeaveHint() {\n" +
+				"        super.onUserLeaveHint();\n" +
+				"        if (ageSignalsCheck != null && ageSignalsCheck.onUserLeave()) finish();\n"
 		)
+		expect(java).not.toContain("onStop")
+		// A link opened while the web app runs starts the launcher on top: no splash over the web app.
+		expect(java).toContain("            if (isTaskRoot()) showAgeCheckSplash();\n")
 		expect(java).toContain(
 			"import com.google.androidbrowserhelper.trusted.LauncherActivityMetadata; // rookdex:age-signals\n"
 		)

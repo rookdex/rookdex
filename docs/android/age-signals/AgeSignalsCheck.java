@@ -143,13 +143,13 @@ final class AgeSignalsCheck {
     }
 
     /**
-     * The activity is no longer visible (Home, another app). Before Play has been asked for
-     * access, nothing of Play's can be on top, so the check stops and returns true: the activity
-     * should finish, and the next tap starts fresh. A waiting activity left in the task would
-     * open the web app later, from under a shortcut or a link. Returns false once access has
-     * been requested or the launch is done.
+     * The user left on purpose (Home, Recents), not a call or the screen turning off. Before Play
+     * has been asked for access, nothing of Play's can be on top, so the check stops and returns
+     * true: the activity should finish, and the next tap starts fresh. A waiting activity left in
+     * the task would open the web app later, from under a shortcut or a link. Returns false once
+     * access has been requested or the launch is done.
      */
-    boolean onStop() {
+    boolean onUserLeave() {
         if (done || canceled || accessRequested) return false;
         cancel();
         return true;

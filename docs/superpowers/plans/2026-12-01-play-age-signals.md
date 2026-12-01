@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-01-play-age-signals-design.md` (merged in #163). Read it before any task.
 
+**Shipped code supersedes the code blocks below.** Review fixes after Task 5 changed `AgeSignalsCheck.java`, its tests and the `LauncherActivity` lines in `patch.mjs` (an `onUserLeave()` check behind `onUserLeaveHint` with three tests, the splash only as task root, two more status tests). The files in `docs/android/age-signals/` are the source of truth.
+
 ## Global Constraints
 
 - Request access only when `getApplicableAgeFeatures()` contains `ApplicableAgeFeature.MANDATORY_SHARING`. Never call `requestAgeSignalsAccess()` otherwise (spec Decision 1).
@@ -1451,7 +1453,7 @@ git push -u origin feat/age-signals
 gh pr create --base main --head feat/age-signals --title "Ask Google Play for an age signal at launch in mandatory regions" --body-file .superpowers/pr-age-signals-body.md
 ```
 
-The body (written to `.superpowers/pr-age-signals-body.md` first) holds: what changed and why (spec link, issue #154), the verified numbers from Tasks 1 to 4 (JUnit count, Vitest count, `aapt2` line, merged manifest count), the Norwegian privacy sentence flagged for her approval, `## Review`, and her steps after merge (below). Then `link_pull_request` with the PR URL.
+The body (written to `.superpowers/pr-age-signals-body.md` first) holds: what changed and why (spec link, issue #154), the verified numbers from Tasks 1 to 4 (JUnit count, Vitest count, `aapt2` line, merged manifest count), the Norwegian privacy sentence flagged for my approval, `## Review`, and my steps after merge (below). Then `link_pull_request` with the PR URL.
 
 ---
 

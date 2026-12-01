@@ -297,13 +297,13 @@ public class AgeSignalsCheckTest {
     // from under a shortcut or a link. Once Play's own screen may be on top, it keeps waiting.
 
     @Test
-    public void stopBeforeTheAccessRequestFinishesWithoutLaunching() {
+    public void leaveBeforeTheAccessRequestFinishesWithoutLaunching() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
         check.start();
         check.onResume();
         check.onPause();
-        assertTrue(check.onStop());
+        assertTrue(check.onUserLeave());
         play.features.setResult(features());
         check.onResume();
         clock.advance(5000);
@@ -312,21 +312,21 @@ public class AgeSignalsCheckTest {
     }
 
     @Test
-    public void stopAfterTheAccessRequestKeepsWaiting() {
+    public void leaveAfterTheAccessRequestKeepsWaiting() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
         check.start();
         check.onResume();
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
         check.onPause();
-        assertFalse(check.onStop());
+        assertFalse(check.onUserLeave());
         play.access.setResult(access(AgeSignalsStatus.NOT_SHARED));
         check.onResume();
         assertEquals(1, done);
     }
 
     @Test
-    public void stopAfterTheLaunchDoesNothing() {
+    public void leaveAfterTheLaunchDoesNothing() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
         check.start();
@@ -334,7 +334,7 @@ public class AgeSignalsCheckTest {
         play.features.setResult(features());
         assertEquals(1, done);
         check.onPause();
-        assertFalse(check.onStop());
+        assertFalse(check.onUserLeave());
     }
 
     /** A Play stand-in whose Tasks finish only when the test says so. */
