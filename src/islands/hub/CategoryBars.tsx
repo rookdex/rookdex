@@ -1,6 +1,6 @@
 import { seedLabel, type Translate } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
-import { barWidth } from "../../model/percent"
+import { barFill } from "../../model/percent"
 import { Chev } from "./Chev"
 
 interface Props {
@@ -43,7 +43,7 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 								<span
 									className="ledger-fill"
 									aria-hidden="true"
-									style={row.done > 0 ? { width: barWidth(row) } : undefined}
+									style={row.done > 0 ? barFill(row) : undefined}
 								/>
 								<span className="ledger-name">
 									<h3>

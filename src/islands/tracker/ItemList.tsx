@@ -1,6 +1,6 @@
 import { useRef, useState } from "react"
 import type { Translate } from "../../i18n"
-import { barWidth } from "../../model/percent"
+import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
 import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
@@ -177,10 +177,7 @@ export function ItemList({
 																	<>
 																		<span className="set-count">{countText(count)}</span>
 																		<span className="set-bar" aria-hidden="true">
-																			<span
-																				className="set-fill"
-																				style={{ inlineSize: barWidth(count) }}
-																			/>
+																			<span className="set-fill" style={barFill(count)} />
 																		</span>
 																	</>
 																)}

@@ -77,9 +77,7 @@ describe("Sets in the tracker (spec §3)", () => {
 		await tick("card-1")
 		const flamingos = set("flamingos") as HTMLDetailsElement
 		await waitFor(() => expect(flamingos.querySelector(".set-count")?.textContent).toBe("1 of 2"))
-		expect((flamingos.querySelector(".set-fill") as HTMLElement).style.inlineSize).toBe(
-			"max(2px, 50%)"
-		)
+		expect((flamingos.querySelector(".set-fill") as HTMLElement).style.width).toBe("50%")
 	})
 
 	it("counts a set's ticks and keeps the listed note when every listed item is ticked", async () => {
@@ -89,9 +87,7 @@ describe("Sets in the tracker (spec §3)", () => {
 		expect(gators.querySelector(".set-count")?.textContent).toBe("0 of 1")
 		await tick("card-3")
 		await waitFor(() => expect(gators.querySelector(".set-count")?.textContent).toBe("1 of 1"))
-		expect((gators.querySelector(".set-fill") as HTMLElement).style.inlineSize).toBe(
-			"max(2px, 100%)"
-		)
+		expect((gators.querySelector(".set-fill") as HTMLElement).style.width).toBe("100%")
 		// Flamingos is short (2 of 24 listed): ticking both listed items fills the listed count
 		// but the set still says it is short, so it is not complete.
 		await tick("card-1")
@@ -109,7 +105,7 @@ describe("Sets in the tracker (spec §3)", () => {
 		await tick("card-2")
 		const trio = set("trio") as HTMLDetailsElement
 		await waitFor(() => expect(trio.querySelector(".set-count")?.textContent).toBe("2 of 3"))
-		expect((trio.querySelector(".set-fill") as HTMLElement).style.inlineSize).toBe("max(2px, 66%)")
+		expect((trio.querySelector(".set-fill") as HTMLElement).style.width).toBe("66%")
 	})
 
 	it("leaves out the count and bar of a set with only uncounted items (editions)", async () => {

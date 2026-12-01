@@ -59,20 +59,22 @@ describe("SegmentBar", () => {
 		const parts = container.querySelectorAll<HTMLElement>(".seg-part")
 		expect(parts).toHaveLength(2)
 		expect(parts[1].style.flexGrow).toBe("38")
-		expect(parts[1].querySelector<HTMLElement>(".seg-fill")?.style.width).toBe("max(2px, 39%)")
+		expect(parts[1].querySelector<HTMLElement>(".seg-fill")?.style.width).toBe("39%")
 	})
 
 	it("rounds a share down, like the hero (2 of 3 is 66 %, not 67 %)", () => {
 		const { container } = render(
 			<SegmentBar rows={[{ id: "vehicles", done: 2, total: 3, groups: [] }]} />
 		)
-		expect(container.querySelector<HTMLElement>(".seg-fill")?.style.width).toBe("max(2px, 66%)")
+		expect(container.querySelector<HTMLElement>(".seg-fill")?.style.width).toBe("66%")
 	})
 
 	it("draws a first find in a big category as a 1 % sliver", () => {
 		const { container } = render(
 			<SegmentBar rows={[{ id: "animals", done: 1, total: 150, groups: [] }]} />
 		)
-		expect(container.querySelector<HTMLElement>(".seg-fill")?.style.width).toBe("max(2px, 1%)")
+		const fill = container.querySelector<HTMLElement>(".seg-fill")
+		expect(fill?.style.width).toBe("1%")
+		expect(fill?.style.minWidth).toBe("min(2px, 100%)")
 	})
 })

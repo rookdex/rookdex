@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { barWidth, percentFound } from "./percent"
+import { barFill, percentFound } from "./percent"
 
 describe("percentFound", () => {
 	it("rounds down, so a bar is never full before the last find", () => {
@@ -17,16 +17,18 @@ describe("percentFound", () => {
 	})
 })
 
-describe("barWidth", () => {
+describe("barFill", () => {
+	const floor = "min(2px, 100%)"
+
 	it("draws at least 1 % and 2px once something is found, so a first find always shows", () => {
-		expect(barWidth({ done: 1, total: 150 })).toBe("max(2px, 1%)")
-		expect(barWidth({ done: 1, total: 1000 })).toBe("max(2px, 1%)")
+		expect(barFill({ done: 1, total: 150 })).toEqual({ width: "1%", minWidth: floor })
+		expect(barFill({ done: 1, total: 1000 })).toEqual({ width: "1%", minWidth: floor })
 	})
 
 	it("stays empty with nothing found and follows percentFound above 1 %", () => {
-		expect(barWidth({ done: 0, total: 150 })).toBe("0%")
-		expect(barWidth({ done: 0, total: 0 })).toBe("0%")
-		expect(barWidth({ done: 199, total: 200 })).toBe("max(2px, 99%)")
-		expect(barWidth({ done: 200, total: 200 })).toBe("max(2px, 100%)")
+		expect(barFill({ done: 0, total: 150 })).toEqual({ width: "0%" })
+		expect(barFill({ done: 0, total: 0 })).toEqual({ width: "0%" })
+		expect(barFill({ done: 199, total: 200 })).toEqual({ width: "99%", minWidth: floor })
+		expect(barFill({ done: 200, total: 200 })).toEqual({ width: "100%", minWidth: floor })
 	})
 })

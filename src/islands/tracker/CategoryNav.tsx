@@ -1,6 +1,6 @@
 import type { ReactElement } from "react"
 import type { Translate } from "../../i18n"
-import { barWidth } from "../../model/percent"
+import { barFill } from "../../model/percent"
 import type { Count } from "../../model/stats"
 import { AllIcon, categoryIcon } from "./icons"
 
@@ -52,7 +52,7 @@ function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
 			</span>
 			<span className="tile-bar" aria-hidden="true">
 				{/* React writes this through the CSSOM, which the CSP allows. */}
-				<span className="bar-fill" style={{ width: barWidth(count) }} />
+				<span className="bar-fill" style={barFill(count)} />
 			</span>
 		</button>
 	)
