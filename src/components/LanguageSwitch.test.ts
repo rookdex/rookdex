@@ -3,7 +3,7 @@ import { renderDoc } from "../test/render"
 import LanguageSwitch from "./LanguageSwitch.astro"
 
 describe("language picker markup (locale spec §7.1, standard §6.1)", () => {
-	it("is a labelled nav holding a picker disclosure, with no menu roles", async () => {
+	it("is a labeled nav holding a picker disclosure, with no menu roles", async () => {
 		const doc = await renderDoc(LanguageSwitch, { props: { locale: "nb", path: "tracker" } })
 		expect(
 			doc.querySelector('nav[aria-label="Språk"] > details[data-picker="lang"] > summary')

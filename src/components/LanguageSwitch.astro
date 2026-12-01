@@ -8,7 +8,7 @@ interface Props {
 }
 
 // A disclosure of plain links, not an ARIA menu (spec §6, standard §6.1). The URL is the language.
-// Behaviour comes from the vendored DS picker.js, imported once in Base; the list is LanguageList.
+// Behavior comes from the vendored DS picker.js, imported once in Base; the list is LanguageList.
 const { locale, path } = Astro.props
 const { t, displayName } = translator(locale)
 const name = `${t("picker.language")}: ${displayName(locale)}`

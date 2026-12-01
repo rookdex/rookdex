@@ -161,7 +161,7 @@ export function dexCopy({ t, plural }: Translator, category: DexCategory): DexCo
 	}
 }
 
-/** The word beside an item's status dot. The word carries the status, so colour is never the
+/** The word beside an item's status dot. The word carries the status, so color is never the
  *  only signal. An expected item always has a precedent in the shipped seed (tierErrors); the
  *  plain fallback keeps the line from ending in "as in ". */
 export function dexStatus(t: Translate, item: SeedItem): string {

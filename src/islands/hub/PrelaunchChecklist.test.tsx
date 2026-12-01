@@ -113,7 +113,7 @@ describe("PrelaunchChecklist (desktop dashboard spec §4.8)", () => {
 		expect(localStorage.getItem(CHECKLIST_KEY)).toBeNull()
 	})
 
-	it("has a labelled list, the device note and no axe violations", async () => {
+	it("has a labeled list, the device note and no axe violations", async () => {
 		const { container } = list()
 		expect(screen.getByRole("list", { name: "Before launch" })).toBeInTheDocument()
 		expect(screen.getByText(/Ticks stay on this device/)).toBeInTheDocument()

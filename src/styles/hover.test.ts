@@ -34,7 +34,7 @@ describe("hover and focus rules (feedback spec §3.2)", () => {
 		expect(outside.map(([prelude]) => prelude)).toEqual([])
 	})
 
-	it("uses the --bg-hover token instead of hover colours mixed by hand", () => {
+	it("uses the --bg-hover token instead of hover colors mixed by hand", () => {
 		expect(css).not.toContain("var(--text) 9%")
 		expect(css).toContain("var(--bg-hover)")
 	})

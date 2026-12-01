@@ -31,7 +31,7 @@ function setup(props: { query?: string; hideFound?: boolean; hiddenCount?: numbe
 }
 
 describe("SearchBar (tracker search spec §5)", () => {
-	it("is a search landmark with a labelled field", () => {
+	it("is a search landmark with a labeled field", () => {
 		const { field, inputRef } = setup()
 		expect(screen.getByRole("search")).toContainElement(field)
 		expect(field).toHaveAttribute("placeholder", "Name or type")

@@ -51,7 +51,7 @@ export function GroupChips({
 						aria-label={`${label}, ${t("tracker.count", { done: count.done, total: count.total })}`}
 						onClick={() => onToggle(key)}
 					>
-						{/* Pressed is never told by colour alone. */}
+						{/* Pressed is never told by color alone. */}
 						{on && (
 							<span className="chip-check" aria-hidden="true">
 								✓

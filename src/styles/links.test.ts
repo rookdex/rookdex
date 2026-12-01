@@ -26,7 +26,7 @@ describe("link style: cyan, underlined only in running text", () => {
 		expect(body).toContain("text-decoration: none;")
 	})
 
-	// WCAG 1.4.1: inside a sentence, colour alone does not set a link apart from the words around it.
+	// WCAG 1.4.1: inside a sentence, color alone does not set a link apart from the words around it.
 	it("keeps the underline in News, the privacy page and the guide body, and nowhere else", () => {
 		expect(rule(prose)).toContain("text-decoration: underline;")
 		expect(css.match(/text-decoration: underline;/g)).toHaveLength(1)

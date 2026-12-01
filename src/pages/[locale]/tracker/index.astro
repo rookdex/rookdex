@@ -89,7 +89,7 @@ const browse = categoryIds(seedItems.filter((item) => !item.retired)).map((id) =
 		min-height: max(var(--tap), calc(1.5em + 2px));
 	}
 
-	/* Centred at the tracker's own cap (global.css), so the title shares the search row's left edge.
+	/* Centered at the tracker's own cap (global.css), so the title shares the search row's left edge.
 	   Here rather than a :has(.tracker) rule, which would only match after the island mounts. The
 	   Browse row keeps the same cap. */
 	@media (min-width: 1024px) {

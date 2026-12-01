@@ -3,7 +3,7 @@ import { renderDoc } from "../test/render"
 import Sources from "./Sources.astro"
 
 describe("guide sources (spec §9)", () => {
-	it("is a section labelled by its h2, each outlet link opening in a new tab", async () => {
+	it("is a section labeled by its h2, each outlet link opening in a new tab", async () => {
 		const doc = await renderDoc(Sources, {
 			props: {
 				urls: ["https://www.rockstargames.com/VI", "https://www.ign.com/articles/x"],

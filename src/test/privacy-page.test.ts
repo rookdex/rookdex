@@ -16,7 +16,7 @@ describe("Privacy page (Android spec §3)", () => {
 		expect(lit?.getAttribute("aria-current")).toBe("true")
 	})
 
-	it("is labelled a privacy policy in its heading and search title (Play User Data policy)", async () => {
+	it("is labeled a privacy policy in its heading and search title (Play User Data policy)", async () => {
 		expect((await page("en")).title).toBe(
 			"Privacy policy: your data stays on your device · Rookdex"
 		)

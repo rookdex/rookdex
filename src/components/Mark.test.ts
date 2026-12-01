@@ -5,7 +5,7 @@ import { SHORTCUT_TABS } from "../model/tabs"
 const icon = readFileSync(new URL("../../public/icon.svg", import.meta.url), "utf8")
 const mark = readFileSync(new URL("./Mark.astro", import.meta.url), "utf8")
 
-/** Every path `d` attribute in document order, whitespace-normalised (spec §13.3). */
+/** Every path `d` attribute in document order, whitespace-normalized (spec §13.3). */
 function paths(svg: string): string[] {
 	return [...svg.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1].replace(/\s+/g, " ").trim())
 }

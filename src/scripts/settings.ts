@@ -367,7 +367,7 @@ export function wireShareRow(
  * settles, including while other tabs block it. Success closes the dialog and speaks through the
  * page's status line; anything else keeps the dialog open and says nothing was deleted.
  *
- * Once a delete starts, it can't be cancelled: the underlying `indexedDB.deleteDatabase()` call
+ * Once a delete starts, it can't be canceled: the underlying `indexedDB.deleteDatabase()` call
  * keeps running even if the dialog closes. Escape is blocked while pending (spec §7.2 step 6), but
  * some browsers' close watcher still forces the dialog shut on a second Escape; if that happens the
  * eventual result is spoken through the page's status line instead of the now-hidden dialog.

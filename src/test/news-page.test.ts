@@ -246,7 +246,7 @@ describe("News page (spec §8)", () => {
 		expect(leads[0]?.parentElement?.classList.contains("fact-list")).toBe(true)
 	})
 
-	it("jumps to the two panels from a labelled tile under the heading", async () => {
+	it("jumps to the two panels from a labeled tile under the heading", async () => {
 		for (const [locale, label, guides, channels] of [
 			["en", "On this page", "2 guides", "5 links"],
 			["nb", "På denne siden", "2 guider", "5 lenker"],
