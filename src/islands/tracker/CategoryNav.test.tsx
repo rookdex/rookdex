@@ -49,6 +49,22 @@ describe("CategoryNav tiles (tracker refresh spec §4.1)", () => {
 		expect(vehicles.querySelector('[role="progressbar"]')).toBeNull()
 	})
 
+	it("rounds a tile's bar down, so 199 of 200 is not full", () => {
+		render(
+			<CategoryNav
+				categories={[{ id: "wildlife", label: "Wildlife", done: 199, total: 200 }]}
+				overall={{ done: 199, total: 200 }}
+				selected={[]}
+				onSelect={vi.fn()}
+				allLabel="All"
+				navLabel="Categories"
+				t={translator("en").t}
+			/>
+		)
+		const wildlife = screen.getByRole("button", { name: "Wildlife, 199 of 200" })
+		expect(wildlife.querySelector(".bar-fill")).toHaveStyle({ width: "99%" })
+	})
+
 	it("says the count in the page language", () => {
 		renderNav([], "nb")
 		expect(screen.getByRole("button", { name: "All, 45 av 172" })).toBeInTheDocument()

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react"
 import type { Translate } from "../../i18n"
+import { percentFound } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
 import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
@@ -161,10 +162,7 @@ export function ItemList({
 													if (!section.set) return rows
 													const key = setKey(category, group, section.set.id)
 													const count = setCounts[key] ?? none
-													// Floored, so the bar is never full before every item is. Multiplied first:
-													// (29 / 100) * 100 is 28.999… in floating point and would floor to 28.
-													const share =
-														count.total === 0 ? 0 : Math.floor((count.done * 100) / count.total)
+													const share = percentFound(count)
 													return (
 														<details
 															key={key}

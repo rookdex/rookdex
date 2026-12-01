@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { axe } from "vitest-axe"
 import { translator } from "../../i18n"
 import type { SeedItem } from "../../model/schema"
-import { StatsRail } from "./StatsRail"
+import { Bar, StatsRail } from "./StatsRail"
 
 const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
 const gator: SeedItem = {
@@ -52,6 +52,18 @@ describe("StatsRail (tracker refresh spec §5.2)", () => {
 	it("reads 29 % for 29 of 100, with no float error rounding it down to 28 %", () => {
 		const { container } = renderRail({ done: 29, total: 100 })
 		expect(container.querySelector(".stats-percent")).toHaveTextContent("29%")
+	})
+
+	it("rounds a category bar down, so 199 of 200 is not full", () => {
+		const { container } = render(
+			<Bar
+				id="wildlife"
+				label="Wildlife"
+				count={{ done: 199, total: 200 }}
+				countText="199 of 200"
+			/>
+		)
+		expect(container.querySelector(".bar-fill")).toHaveStyle({ width: "99%" })
 	})
 
 	it("reads 0 % for an empty total and draws one bar, no category bars", () => {

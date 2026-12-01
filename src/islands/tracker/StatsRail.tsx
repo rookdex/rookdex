@@ -1,4 +1,5 @@
 import type { Locale, Translate } from "../../i18n"
+import { percentFound } from "../../model/percent"
 import { relativeTime } from "../../model/relativeTime"
 import type { Count, RecentFind } from "../../model/stats"
 import { categoryIcon } from "./icons"
@@ -23,7 +24,7 @@ interface BarProps {
 }
 
 export function Bar({ id, label, count, countText }: BarProps) {
-	const percent = count.total === 0 ? 0 : Math.round((count.done / count.total) * 100)
+	const percent = percentFound(count)
 	return (
 		<div className="progress">
 			<div className="progress-label">
@@ -49,9 +50,7 @@ export function Bar({ id, label, count, countText }: BarProps) {
 /** Desktop only (spec §5.2). Not a live region, so the changing times are never announced. */
 export function StatsRail({ overall, recent, hubHref, locale, itemLang, t }: Props) {
 	const now = useNow()
-	// Rounded down, so 214 of 215 reads 99 %, never 100 % before everything is found. Multiplied
-	// before dividing, as StatPair's share() does: (29 / 100) * 100 is 28.999…, which floors to 28.
-	const percent = overall.total === 0 ? 0 : Math.floor((overall.done * 100) / overall.total)
+	const percent = percentFound(overall)
 	const countText = t("tracker.count", { done: overall.done, total: overall.total })
 	return (
 		<section className="stats" aria-labelledby="stats-heading">

@@ -1,7 +1,7 @@
 import { seedLabel, type Translate } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
+import { percentFound } from "../../model/percent"
 import { Chev } from "./Chev"
-import { share } from "./StatPair"
 
 interface Props {
 	rows: CategoryRow[]
@@ -37,9 +37,7 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 								? t("hub.allFound")
 								: t("hub.left", { count: left })
 					const tagged = phase === "after" && row.id === closest && left > 0
-					// Same rounding as the hero and the segments (share rounds down), so one category never
-					// reads 67 % in one place and 66 % in another.
-					const percent = Math.round(share(row) * 100)
+					const percent = percentFound(row)
 					return (
 						<li key={row.id}>
 							<a className="ledger-row" href={`${trackerHref}?show=${row.id}`}>
