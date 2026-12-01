@@ -388,6 +388,63 @@ public class AgeSignalsCheckTest {
         assertFalse(check.onResume());
     }
 
+    // Back calls finish() before onPause, so an answer or the timer can land in between. The
+    // base launchTwa() returns early then, so the check must neither count a launch nor ask Play.
+
+    @Test
+    public void answerWhileFinishingNeverLaunchesOrCounts() {
+        FinishingActivity activity = new FinishingActivity();
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck dying =
+                new AgeSignalsCheck(play, activity, Runnable::run, clock, () -> done++);
+        ScriptedManager laterPlay = new ScriptedManager();
+        AgeSignalsCheck later = check(laterPlay);
+        dying.start();
+        dying.onResume();
+        activity.finishing = true;
+        play.features.setResult(features());
+        assertEquals(0, done);
+        assertEquals(0, clock.pending.size());
+        assertFalse(later.onResume());
+    }
+
+    @Test
+    public void timerWhileFinishingNeverLaunches() {
+        FinishingActivity activity = new FinishingActivity();
+        AgeSignalsCheck dying =
+                new AgeSignalsCheck(
+                        new ScriptedManager(), activity, Runnable::run, clock, () -> done++);
+        dying.start();
+        dying.onResume();
+        activity.finishing = true;
+        clock.advance(AgeSignalsCheck.BUDGET_MILLIS);
+        assertEquals(0, done);
+    }
+
+    @Test
+    public void mandatoryAnswerWhileFinishingNeverRequestsAccess() {
+        FinishingActivity activity = new FinishingActivity();
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck dying =
+                new AgeSignalsCheck(play, activity, Runnable::run, clock, () -> done++);
+        dying.start();
+        dying.onResume();
+        activity.finishing = true;
+        play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
+        assertEquals(0, play.accessCalls);
+        assertEquals(0, done);
+    }
+
+    /** An activity the test can mark as finishing (the stub jar's isFinishing() returns false). */
+    private static final class FinishingActivity extends Activity {
+        boolean finishing;
+
+        @Override
+        public boolean isFinishing() {
+            return finishing;
+        }
+    }
+
     /** A Play stand-in whose Tasks finish only when the test says so. */
     private static final class ScriptedManager implements AgeSignalsManager {
         final TaskCompletionSource<ApplicableAgeFeaturesResult> features = new TaskCompletionSource<>();

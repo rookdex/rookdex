@@ -214,7 +214,7 @@ final class AgeSignalsCheck {
 
     /** Runs a step now if the activity is in front, else on the next onResume. */
     private void step(Runnable action) {
-        if (done || canceled) return;
+        if (stopIfFinishing()) return;
         if (resumed) {
             action.run();
         } else {
@@ -222,8 +222,20 @@ final class AgeSignalsCheck {
         }
     }
 
+    /**
+     * True when the check is over or the activity is finishing. Back calls finish() before
+     * onPause, so an answer or the timer can land in between: launchTwa() would return early,
+     * so nothing may be asked of Play and no launch may be counted.
+     */
+    private boolean stopIfFinishing() {
+        if (done || canceled) return true;
+        if (!activity.isFinishing()) return false;
+        cancel();
+        return true;
+    }
+
     private void finish() {
-        if (done || canceled) return;
+        if (stopIfFinishing()) return;
         if (!resumed) {
             pending = this::finish;
             return;

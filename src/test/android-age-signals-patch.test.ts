@@ -94,6 +94,23 @@ describe("age signals patch (age signals spec, Files)", () => {
 				"        if (ageSignalsCheck != null && ageSignalsCheck.onUserLeave()) finish();\n"
 		)
 		expect(java).not.toContain("onStop")
+		// Back during the check closes the app: Android 12-15 call onBackPressed, Android 16 with
+		// target SDK 36 calls only the platform callback. Neither may park the launcher.
+		expect(java).toContain(
+			"    public void onBackPressed() {\n" +
+				"        if (ageSignalsCheck != null) {\n" +
+				"            finish();\n" +
+				"            return;\n"
+		)
+		expect(java).toContain(
+			"            if (Build.VERSION.SDK_INT >= 33) {\n" +
+				"                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(\n" +
+				"                        android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::finish);\n"
+		)
+		// The fallback launch counts too, so a parked launcher can't open a second web app.
+		expect(java).toContain(
+			"            AgeSignalsCheck.recordLaunch();\n            launchTwa();\n"
+		)
 		// A link opened while the web app runs starts the launcher on top: no splash over the web app.
 		expect(java).toContain("            if (isTaskRoot()) showAgeCheckSplash();\n")
 		expect(java).toContain(
