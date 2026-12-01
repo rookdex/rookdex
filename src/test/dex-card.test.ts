@@ -174,6 +174,16 @@ describe("DexCard extras (spec §8.8)", () => {
 		expect(doc.querySelector(".card-locations .kind")?.textContent).toContain("Dukker opp")
 	})
 
+	// jsdom has no layout, so the rule is checked. Measured at 320 px, 200 % text, nb: with the
+	// chevron centered on the whole summary it sat 39 px below the label's first line.
+	it("keeps the gate chevron on the first line of a wrapping label", () => {
+		const css = readFileSync(new URL("../components/dex/DexCard.astro", import.meta.url), "utf8")
+		const summary = css.match(/\.tip-gate > summary \{[^}]*\}/)?.[0] ?? ""
+		expect(summary).toContain("align-items: flex-start")
+		expect(summary).not.toMatch(/min-height\s*:/)
+		expect(css).toMatch(/\.row-chevron\) \{[^}]*margin-block-start: calc\(\(1lh - 16px\) \/ 2\)/)
+	})
+
 	// jsdom has no layout, so the rule itself is checked. Measured at 320 px, 200 % text, nb: with
 	// max-content the label track never shrank and the values ended at 378 px, off the screen.
 	it("lets the spec label column shrink so a long label wraps instead of pushing values off screen", () => {
