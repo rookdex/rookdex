@@ -41,10 +41,11 @@ The wrapper's `LauncherActivity` (android-browser-helper 2.7.4) opens the web ap
 ### Lifecycle
 
 - Everything runs on the main thread. The timer is `new Handler(Looper.getMainLooper()).postDelayed(...)`, and every Task listener is registered with the main-thread executor.
-- A `done` flag makes "done" run once. A `cancelled` flag is read first by every listener and by the timer.
-- `onDestroy` cancels: it removes the timer callback and sets `cancelled`. A rotation, theme switch or fold during the wait destroys the old instance without it ever launching, and the new instance runs its own check. Only one web app opens.
+- A `done` flag makes "done" run once. A `canceled` flag is read first by every listener and by the timer.
+- `onDestroy` cancels: it removes the timer callback and sets `canceled`. A rotation, theme switch or fold during the wait destroys the old instance without it ever launching, and the new instance runs its own check. Only one web app opens.
 - After "done", no step that needs the activity starts. A late `getApplicableAgeFeatures` answer never leads to `requestAgeSignalsAccess`.
 - While the activity is paused before "done" (Play's own UI on top, or the user pressed Home), the timer is suspended. The launch happens on the next `onResume`, or when the answer arrives while the activity is resumed. The web app never opens over Play's UI or from the background.
+- `onStop` before "done" and before `requestAgeSignalsAccess()` (the user pressed Home or switched apps, not a rotation) cancels the check and finishes the activity, so the next tap starts fresh. A waiting `LauncherActivity` left in the task would otherwise open the web app later, from under a shortcut or a link, and Back from that web app would open it again. Once access has been requested, Play's own screen may be on top, so the activity keeps waiting for `onResume`.
 - Process death during the wait: the base class restores through `BROWSER_WAS_LAUNCHED_KEY`, and a fresh check starts.
 
 ### Startup budget

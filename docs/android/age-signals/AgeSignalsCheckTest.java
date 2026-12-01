@@ -1,6 +1,8 @@
 package app.rookdex;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
 
@@ -158,7 +160,7 @@ public class AgeSignalsCheckTest {
     }
 
     @Test
-    public void cancelledTaskLaunchesAtOnce() {
+    public void canceledTaskLaunchesAtOnce() {
         // Tasks.forCanceled(), not a CancellationToken: a token delivers its cancel through
         // the main-thread Handler, which never runs on the plain JVM.
         ScriptedManager play = new ScriptedManager();
@@ -265,6 +267,74 @@ public class AgeSignalsCheckTest {
         assertEquals(1, play.signalCalls);
         play.signals.setResult(null);
         assertEquals(1, done);
+    }
+
+    @Test
+    public void notSharedNeverChecksTheSignal() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start();
+        check.onResume();
+        play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
+        play.access.setResult(access(AgeSignalsStatus.NOT_SHARED));
+        assertEquals(0, play.signalCalls);
+        assertEquals(1, done);
+    }
+
+    @Test
+    public void verificationRequiredNeverChecksTheSignal() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start();
+        check.onResume();
+        play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
+        play.access.setResult(access(AgeSignalsStatus.VERIFICATION_REQUIRED));
+        assertEquals(0, play.signalCalls);
+        assertEquals(1, done);
+    }
+
+    // Home before the launch: the waiting activity finishes, so it can't open the web app later
+    // from under a shortcut or a link. Once Play's own screen may be on top, it keeps waiting.
+
+    @Test
+    public void stopBeforeTheAccessRequestFinishesWithoutLaunching() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start();
+        check.onResume();
+        check.onPause();
+        assertTrue(check.onStop());
+        play.features.setResult(features());
+        check.onResume();
+        clock.advance(5000);
+        assertEquals(0, done);
+        assertEquals(0, clock.pending.size());
+    }
+
+    @Test
+    public void stopAfterTheAccessRequestKeepsWaiting() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start();
+        check.onResume();
+        play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
+        check.onPause();
+        assertFalse(check.onStop());
+        play.access.setResult(access(AgeSignalsStatus.NOT_SHARED));
+        check.onResume();
+        assertEquals(1, done);
+    }
+
+    @Test
+    public void stopAfterTheLaunchDoesNothing() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start();
+        check.onResume();
+        play.features.setResult(features());
+        assertEquals(1, done);
+        check.onPause();
+        assertFalse(check.onStop());
     }
 
     /** A Play stand-in whose Tasks finish only when the test says so. */

@@ -56,7 +56,9 @@ final class AgeSignalsCheck {
     private boolean started;
     private boolean resumed;
     private boolean done;
-    private boolean cancelled;
+    private boolean canceled;
+    /** Set once Play has been asked for access: its own screen may be on top from then on. */
+    private boolean accessRequested;
     private boolean timerPosted;
     private long remainingMillis = BUDGET_MILLIS;
     private long resumedAt;
@@ -116,7 +118,7 @@ final class AgeSignalsCheck {
 
     void onResume() {
         resumed = true;
-        if (done || cancelled) return;
+        if (done || canceled) return;
         resumedAt = scheduler.uptimeMillis();
         scheduler.postDelayed(timeout, remainingMillis);
         timerPosted = true;
@@ -135,9 +137,22 @@ final class AgeSignalsCheck {
 
     /** The activity is going away (rotation, Back, process end): never launch from it. */
     void cancel() {
-        cancelled = true;
+        canceled = true;
         pending = null;
         stopTimer();
+    }
+
+    /**
+     * The activity is no longer visible (Home, another app). Before Play has been asked for
+     * access, nothing of Play's can be on top, so the check stops and returns true: the activity
+     * should finish, and the next tap starts fresh. A waiting activity left in the task would
+     * open the web app later, from under a shortcut or a link. Returns false once access has
+     * been requested or the launch is done.
+     */
+    boolean onStop() {
+        if (done || canceled || accessRequested) return false;
+        cancel();
+        return true;
     }
 
     private void onFeatures(Task<ApplicableAgeFeaturesResult> task) {
@@ -148,6 +163,7 @@ final class AgeSignalsCheck {
             return;
         }
         try {
+            accessRequested = true;
             manager.requestAgeSignalsAccess(
                             AgeSignalsAccessRequest.builder().setActivity(activity).build())
                     .addOnCompleteListener(executor, next -> step(() -> onAccess(next)));
@@ -176,7 +192,7 @@ final class AgeSignalsCheck {
 
     /** Runs a step now if the activity is in front, else on the next onResume. */
     private void step(Runnable action) {
-        if (done || cancelled) return;
+        if (done || canceled) return;
         if (resumed) {
             action.run();
         } else {
@@ -185,7 +201,7 @@ final class AgeSignalsCheck {
     }
 
     private void finish() {
-        if (done || cancelled) return;
+        if (done || canceled) return;
         if (!resumed) {
             pending = this::finish;
             return;

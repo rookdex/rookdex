@@ -85,6 +85,11 @@ describe("age signals patch (age signals spec, Files)", () => {
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.onPause();\n")
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.cancel();\n")
 		expect(java).toContain(
+			"        super.onStop();\n" +
+				"        if (ageSignalsCheck != null && !isChangingConfigurations() && ageSignalsCheck.onStop()) {\n" +
+				"            finish();\n"
+		)
+		expect(java).toContain(
 			"import com.google.androidbrowserhelper.trusted.LauncherActivityMetadata; // rookdex:age-signals\n"
 		)
 
