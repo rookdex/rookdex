@@ -20,6 +20,9 @@ const copies = [
 		from: "AgeSignalsCheckTest.java",
 		to: "app/src/test/java/app/rookdex/AgeSignalsCheckTest.java",
 	},
+	// Gradle dependency verification: every library's SHA-256 is checked before any of its code
+	// runs, the build plugins included. A new or changed library stops the build (runbook step 3).
+	{ from: "verification-metadata.xml", to: "gradle/verification-metadata.xml" },
 ]
 
 // Anchors are exact lines from Bubblewrap 1.27.0's template. Files are processed in this order.
@@ -63,6 +66,7 @@ const edits = [
 				where: "after",
 				lines: [
 					`    // ${MARKER} start: added by docs/android/age-signals/patch.mjs`,
+					'    private static final String AGE_SIGNALS_ACCESS_REQUESTED = "app.rookdex.AGE_SIGNALS_ACCESS_REQUESTED";',
 					"    private AgeSignalsCheck ageSignalsCheck;",
 					"",
 					"    @Override",
@@ -71,12 +75,14 @@ const edits = [
 					"    }",
 					"",
 					"    // Draws the splash at once, then asks Play. Done (or any failure) launches the web app.",
-					"    private void startAgeSignalsCheck() {",
+					"    private void startAgeSignalsCheck(Bundle savedInstanceState) {",
 					"        if (isFinishing()) return;",
 					"        try {",
 					"            if (isTaskRoot()) showAgeCheckSplash();",
 					"            ageSignalsCheck = AgeSignalsCheck.forActivity(this, this::launchTwa);",
-					"            ageSignalsCheck.start();",
+					"            ageSignalsCheck.start(",
+					"                    savedInstanceState != null",
+					"                            && savedInstanceState.getBoolean(AGE_SIGNALS_ACCESS_REQUESTED));",
 					"            if (Build.VERSION.SDK_INT >= 33) {",
 					"                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(",
 					"                        android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::finish);",
@@ -114,11 +120,13 @@ const edits = [
 					"        super.onPause();",
 					"    }",
 					"",
-					"    // Home or Recents before the launch: finish, so a waiting copy can't open the web app later.",
+					"    // A rotation under Play's consent screen recreates this launcher: never ask Play twice.",
 					"    @Override",
-					"    protected void onUserLeaveHint() {",
-					"        super.onUserLeaveHint();",
-					"        if (ageSignalsCheck != null && ageSignalsCheck.onUserLeave()) finish();",
+					"    protected void onSaveInstanceState(Bundle outState) {",
+					"        super.onSaveInstanceState(outState);",
+					"        if (ageSignalsCheck != null && ageSignalsCheck.accessRequested()) {",
+					"            outState.putBoolean(AGE_SIGNALS_ACCESS_REQUESTED, true);",
+					"        }",
 					"    }",
 					"",
 					"    // Back during the check closes the app, as before Android 12. Android 12 and newer would",
@@ -145,7 +153,7 @@ const edits = [
 			{
 				anchor: "        super.onCreate(savedInstanceState);",
 				where: "after",
-				lines: [`        startAgeSignalsCheck(); // ${MARKER}`],
+				lines: [`        startAgeSignalsCheck(savedInstanceState); // ${MARKER}`],
 			},
 		],
 	},

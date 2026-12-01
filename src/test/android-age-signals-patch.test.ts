@@ -22,6 +22,8 @@ const launcher = "app/src/main/java/app/rookdex/LauncherActivity.java"
 const copies = {
 	"AgeSignalsCheck.java": "app/src/main/java/app/rookdex/AgeSignalsCheck.java",
 	"AgeSignalsCheckTest.java": "app/src/test/java/app/rookdex/AgeSignalsCheckTest.java",
+	// Gradle checks every library's SHA-256 against this file before any of its code runs.
+	"verification-metadata.xml": "gradle/verification-metadata.xml",
 }
 
 const made: string[] = []
@@ -54,7 +56,7 @@ function snapshot(dir: string): Record<string, string> {
 }
 
 describe("age signals patch (age signals spec, Files)", () => {
-	it("adds the library, the test setup, the launcher hooks and both classes", () => {
+	it("adds the library, the test setup, the launcher hooks, both classes and the checksums", () => {
 		const dir = project()
 		const result = run(dir)
 		expect(result.status, result.stderr).toBe(0)
@@ -75,7 +77,7 @@ describe("age signals patch (age signals spec, Files)", () => {
 		const java = read(dir, launcher)
 		expect(java).toContain(
 			"        super.onCreate(savedInstanceState);\n" +
-				"        startAgeSignalsCheck(); // rookdex:age-signals\n"
+				"        startAgeSignalsCheck(savedInstanceState); // rookdex:age-signals\n"
 		)
 		expect(java).toContain(
 			"    protected boolean shouldLaunchImmediately() {\n        return false;\n"
@@ -87,13 +89,22 @@ describe("age signals patch (age signals spec, Files)", () => {
 		)
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.onPause();\n")
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.cancel();\n")
-		// Only a real leave (Home, Recents) finishes: not the screen turning off or an incoming call.
-		expect(java).toContain(
-			"    protected void onUserLeaveHint() {\n" +
-				"        super.onUserLeaveHint();\n" +
-				"        if (ageSignalsCheck != null && ageSignalsCheck.onUserLeave()) finish();\n"
-		)
+		// Home keeps the waiting launcher, so a fast re-tap resumes it instead of being closed by the
+		// base class. The launch count covers a link opened meanwhile.
+		expect(java).not.toContain("onUserLeaveHint")
 		expect(java).not.toContain("onStop")
+		// A launcher recreated while Play's consent screen is up must not ask for access again.
+		expect(java).toContain(
+			"    protected void onSaveInstanceState(Bundle outState) {\n" +
+				"        super.onSaveInstanceState(outState);\n" +
+				"        if (ageSignalsCheck != null && ageSignalsCheck.accessRequested()) {\n" +
+				"            outState.putBoolean(AGE_SIGNALS_ACCESS_REQUESTED, true);\n"
+		)
+		expect(java).toContain(
+			"            ageSignalsCheck.start(\n" +
+				"                    savedInstanceState != null\n" +
+				"                            && savedInstanceState.getBoolean(AGE_SIGNALS_ACCESS_REQUESTED));\n"
+		)
 		// Back during the check closes the app: Android 12-15 call onBackPressed, Android 16 with
 		// target SDK 36 calls only the platform callback. Neither may park the launcher.
 		expect(java).toContain(
@@ -178,7 +189,7 @@ describe("age signals patch (age signals spec, Files)", () => {
 		writeFileSync(
 			path,
 			readFileSync(path, "utf8").replace(
-				"        startAgeSignalsCheck(); // rookdex:age-signals\n",
+				"        startAgeSignalsCheck(savedInstanceState); // rookdex:age-signals\n",
 				""
 			)
 		)

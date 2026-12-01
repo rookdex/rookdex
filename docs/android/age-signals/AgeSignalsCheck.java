@@ -28,8 +28,15 @@ import java.util.concurrent.Executor;
  * Copied into the Bubblewrap project by docs/android/age-signals/patch.mjs. Edit it here.
  */
 final class AgeSignalsCheck {
-    /** The most foreground time the launch waits for Play. */
+    /** The most foreground time the launch waits for Play, outside an access request. */
     static final long BUDGET_MILLIS = 1500;
+
+    /**
+     * Asking Play for access stops the budget until Play's consent screen has come and gone, or
+     * Play answers without one. This backup limit, in foreground time, ends a request that does
+     * neither, so a hung Play call can't hold the launch forever.
+     */
+    static final long ACCESS_WAIT_MILLIS = 3000;
 
     /** The launch timer, behind an interface so tests control time. */
     interface Scheduler {
@@ -66,6 +73,8 @@ final class AgeSignalsCheck {
     private boolean canceled;
     /** Set once Play has been asked for access: its own screen may be on top from then on. */
     private boolean accessRequested;
+    /** Access was requested and nothing has paused the activity or answered yet. */
+    private boolean awaitingAccess;
     private boolean timerPosted;
     private long remainingMillis = BUDGET_MILLIS;
     private long resumedAt;
@@ -118,9 +127,19 @@ final class AgeSignalsCheck {
                 onDone);
     }
 
-    void start() {
+    /**
+     * Starts the check. A launcher recreated after it asked Play for access (a rotation under
+     * Play's consent screen) passes true: the answer went to the old instance, so this one asks
+     * nothing again and launches on its first resume.
+     */
+    void start(boolean accessRequestedBefore) {
         if (started) return;
         started = true;
+        if (accessRequestedBefore) {
+            accessRequested = true;
+            finish();
+            return;
+        }
         try {
             manager.getApplicableAgeFeatures(ApplicableAgeFeaturesRequest.builder().build())
                     .addOnCompleteListener(executor, task -> step(() -> onFeatures(task)));
@@ -140,21 +159,23 @@ final class AgeSignalsCheck {
             cancel();
             return true;
         }
-        resumedAt = scheduler.uptimeMillis();
-        scheduler.postDelayed(timeout, remainingMillis);
-        timerPosted = true;
+        startTimer(remainingMillis);
         Runnable next = pending;
         pending = null;
         if (next != null) next.run();
         return false;
     }
 
+    /** Play's screen, Home or anything else on top: the budget resumes on the next onResume. */
     void onPause() {
         resumed = false;
-        if (!timerPosted) return;
-        scheduler.remove(timeout);
-        timerPosted = false;
-        remainingMillis = Math.max(0, remainingMillis - (scheduler.uptimeMillis() - resumedAt));
+        pauseTimer();
+        awaitingAccess = false;
+    }
+
+    /** For onSaveInstanceState: a recreated launcher passes it to start(). */
+    boolean accessRequested() {
+        return accessRequested;
     }
 
     /** The activity is going away (rotation, Back, process end): never launch from it. */
@@ -162,19 +183,6 @@ final class AgeSignalsCheck {
         canceled = true;
         pending = null;
         stopTimer();
-    }
-
-    /**
-     * The user left on purpose (Home, Recents), not a call or the screen turning off. Before Play
-     * has been asked for access, nothing of Play's can be on top, so the check stops and returns
-     * true: the activity should finish, and the next tap starts fresh. A waiting activity left in
-     * the task would open the web app later, from under a shortcut or a link. Returns false once
-     * access has been requested or the launch is done.
-     */
-    boolean onUserLeave() {
-        if (done || canceled || accessRequested) return false;
-        cancel();
-        return true;
     }
 
     private void onFeatures(Task<ApplicableAgeFeaturesResult> task) {
@@ -186,6 +194,9 @@ final class AgeSignalsCheck {
         }
         try {
             accessRequested = true;
+            pauseTimer();
+            awaitingAccess = true;
+            startTimer(ACCESS_WAIT_MILLIS);
             manager.requestAgeSignalsAccess(
                             AgeSignalsAccessRequest.builder().setActivity(activity).build())
                     .addOnCompleteListener(executor, next -> step(() -> onAccess(next)));
@@ -195,6 +206,12 @@ final class AgeSignalsCheck {
     }
 
     private void onAccess(Task<AgeSignalsAccessResult> task) {
+        if (awaitingAccess) {
+            // Play answered without its screen pausing the activity: back to the budget.
+            stopTimer();
+            awaitingAccess = false;
+            startTimer(remainingMillis);
+        }
         Integer status =
                 task.isSuccessful() && task.getResult() != null
                         ? task.getResult().ageSignalsStatus()
@@ -245,6 +262,21 @@ final class AgeSignalsCheck {
         stopTimer();
         launches++;
         onDone.run();
+    }
+
+    private void startTimer(long delayMillis) {
+        resumedAt = scheduler.uptimeMillis();
+        scheduler.postDelayed(timeout, delayMillis);
+        timerPosted = true;
+    }
+
+    /** Stops the timer. Time spent on the budget comes off it; the backup limit is never resumed. */
+    private void pauseTimer() {
+        if (!timerPosted) return;
+        stopTimer();
+        if (!awaitingAccess) {
+            remainingMillis = Math.max(0, remainingMillis - (scheduler.uptimeMillis() - resumedAt));
+        }
     }
 
     private void stopTimer() {

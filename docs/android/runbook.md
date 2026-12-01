@@ -177,30 +177,19 @@ Steps 2 to 7 run in `rookdex-android`, with this repo on an up-to-date `main`: t
    bubblewrap build --manifest=..\rookdex\docs\android\twa-manifest.json --signingKeyPath=C:\path\to\keystore-file --signingKeyAlias=key-alias
    ```
 
-6. Check that the age check is still in place and the library is the one I checked:
+6. Check that the age check and the checksum file are still in place:
 
    ```powershell
    node ..\rookdex\docs\android\age-signals\patch.mjs --check
-   $cache = "$HOME\.gradle\caches\modules-2\files-2.1"
-   "com.google.android.play\age-signals\0.0.6", "com.google.android.gms\play-services-basement\18.9.0", "com.google.android.gms\play-services-tasks\18.2.0", "com.google.android.play\core-common\2.0.4" | ForEach-Object { Get-ChildItem -Recurse "$cache\$_" -Filter *.aar | Get-FileHash }
    ```
 
-   Four hashes must print, and they must match these, checked 01.12.2026. A missing line or any other hash: stop, don't upload.
+   The library hashes need no step of their own. The patch puts `gradle/verification-metadata.xml` in place, and Gradle checks every library against it before any of its code runs, in step 4 and step 5 alike. The file pins `age-signals` 0.0.6 and the three libraries it pulls in (`play-services-basement` 18.9.0, `play-services-tasks` 18.2.0, `core-common` 2.0.4) to the hashes I checked on 01.12.2026.
 
-   | Artifact | SHA-256 |
-   |---|---|
-   | `age-signals-0.0.6.aar` | `D4CD5E5DB6B53F3C51B784BD9AE648B1A2B4EB51B5D9B5DEE276809BF0A8E36D` |
-   | `play-services-basement-18.9.0.aar` | `C6ED7236B1B3CE0296B508A5C0A09108FD52D83559D35CAD2639505CD04AB255` |
-   | `play-services-tasks-18.2.0.aar` | `7F2AAA8F502068EAF54356CA92AEC04271D6E7C416C52C45C0D23440FCBD1654` |
-   | `core-common-2.0.4.aar` | `36400824014FC61D9379B13DD1AB13F6514847FB04347C0FDFE618BACE78F3ED` |
-
-   Then check that the build resolved these same versions, not others that happen to sit in the cache:
+   If Gradle stops with "Dependency verification failed", a library changed or a new one came in. A changed hash for the same version: stop, don't upload. A new version after a Bubblewrap upgrade: read what changed and why, then regenerate the file in `rookdex-android`, copy it to `..\rookdex\docs\android\age-signals\verification-metadata.xml` and commit it on a branch:
 
    ```powershell
-   .\gradlew.bat :app:dependencies --configuration releaseRuntimeClasspath | Select-String "age-signals|play-services-basement|play-services-tasks|play:core-common"
+   .\gradlew.bat --write-verification-metadata sha256 testDebugUnitTest assembleRelease bundleRelease
    ```
-
-   It must show `age-signals:0.0.6`, `play-services-basement:18.9.0`, `play-services-tasks:18.2.0` and `core-common:2.0.4`. An arrow such as `18.4.0 -> 18.9.0` is fine when it ends on the version in the table.
 
 7. Upload `app-release-bundle.aab` from `rookdex-android` to Play.
 

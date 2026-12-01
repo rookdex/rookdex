@@ -59,7 +59,7 @@ public class AgeSignalsCheckTest {
         FakeAgeSignalsManager fake = new FakeAgeSignalsManager();
         fake.setNextApplicableAgeFeaturesResult(features());
         AgeSignalsCheck check = check(fake);
-        check.start();
+        check.start(false);
         check.onResume();
         assertEquals(1, done);
         clock.advance(5000);
@@ -72,7 +72,7 @@ public class AgeSignalsCheckTest {
         fake.setNextApplicableAgeFeaturesResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
         fake.setNextAgeSignalsAccessResult(access(AgeSignalsStatus.SHARED));
         AgeSignalsCheck check = check(fake);
-        check.start();
+        check.start(false);
         check.onResume();
         assertEquals(1, done);
         clock.advance(5000);
@@ -85,7 +85,7 @@ public class AgeSignalsCheckTest {
         fake.setNextApplicableAgeFeaturesResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
         fake.setNextAgeSignalsAccessResult(access(AgeSignalsStatus.NOT_SHARED));
         AgeSignalsCheck check = check(fake);
-        check.start();
+        check.start(false);
         check.onResume();
         assertEquals(1, done);
         clock.advance(5000);
@@ -98,7 +98,7 @@ public class AgeSignalsCheckTest {
         fake.setNextApplicableAgeFeaturesException(
                 new AgeSignalsException(AgeSignalsErrorCode.NETWORK_ERROR));
         AgeSignalsCheck check = check(fake);
-        check.start();
+        check.start(false);
         check.onResume();
         assertEquals(1, done);
         clock.advance(5000);
@@ -111,7 +111,7 @@ public class AgeSignalsCheckTest {
     public void noMandatorySharingNeverRequestsAccess() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         play.features.setResult(features());
         assertEquals(1, done);
@@ -122,7 +122,7 @@ public class AgeSignalsCheckTest {
     public void mandatoryAndSharedChecksOnceThenLaunches() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
         assertEquals(1, play.accessCalls);
@@ -137,7 +137,7 @@ public class AgeSignalsCheckTest {
     public void taskThatNeverFinishesLaunchesAtTheBudget() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         clock.advance(AgeSignalsCheck.BUDGET_MILLIS - 1);
         assertEquals(0, done);
@@ -152,7 +152,7 @@ public class AgeSignalsCheckTest {
         ScriptedManager play = new ScriptedManager();
         play.throwOnFeatures = new IllegalStateException("no Play Store");
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         assertEquals(0, done);
         check.onResume();
         assertEquals(1, done);
@@ -166,7 +166,7 @@ public class AgeSignalsCheckTest {
         ScriptedManager play = new ScriptedManager();
         play.featuresTask = Tasks.forCanceled();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         assertEquals(0, done);
         check.onResume();
         assertEquals(1, done);
@@ -177,7 +177,7 @@ public class AgeSignalsCheckTest {
     public void mandatoryAnswerWhilePausedRequestsAccessOnlyOnResume() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         check.onPause();
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
@@ -190,7 +190,7 @@ public class AgeSignalsCheckTest {
     public void cancelBeforeTheAnswerNeverLaunches() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         check.cancel();
         play.features.setResult(features());
@@ -203,7 +203,7 @@ public class AgeSignalsCheckTest {
     public void pausedTimeDoesNotCountTowardTheBudget() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         clock.advance(1000);
         check.onPause();
@@ -220,7 +220,7 @@ public class AgeSignalsCheckTest {
     public void lateAnswerAfterTheTimerNeverRequestsAccess() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         clock.advance(AgeSignalsCheck.BUDGET_MILLIS);
         assertEquals(1, done);
@@ -233,7 +233,7 @@ public class AgeSignalsCheckTest {
     public void answerWhilePausedLaunchesOnResume() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         check.onPause();
         play.features.setResult(features());
@@ -246,7 +246,7 @@ public class AgeSignalsCheckTest {
     public void answerBeforeTheFirstResumeWaitsForIt() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         play.features.setResult(features());
         assertEquals(0, done);
         check.onResume();
@@ -257,7 +257,7 @@ public class AgeSignalsCheckTest {
     public void accessAnswerWhilePausedWaitsForResume() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
         check.onPause();
@@ -273,7 +273,7 @@ public class AgeSignalsCheckTest {
     public void notSharedNeverChecksTheSignal() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
         play.access.setResult(access(AgeSignalsStatus.NOT_SHARED));
@@ -285,7 +285,7 @@ public class AgeSignalsCheckTest {
     public void verificationRequiredNeverChecksTheSignal() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
         play.access.setResult(access(AgeSignalsStatus.VERIFICATION_REQUIRED));
@@ -293,48 +293,103 @@ public class AgeSignalsCheckTest {
         assertEquals(1, done);
     }
 
-    // Home before the launch: the waiting activity finishes, so it can't open the web app later
-    // from under a shortcut or a link. Once Play's own screen may be on top, it keeps waiting.
+    // Asking Play for access stops the budget: Play's consent screen may take a moment to open,
+    // and the web app must not open over or under it. A backup limit ends a hung request.
 
     @Test
-    public void leaveBeforeTheAccessRequestFinishesWithoutLaunching() {
+    public void accessRequestStopsTheBudgetUntilPlaysScreenHasComeAndGone() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
-        assertTrue(check.onUserLeave());
-        check.onPause();
-        play.features.setResult(features());
-        check.onResume();
-        clock.advance(5000);
+        clock.advance(1000);
+        play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
+        clock.advance(AgeSignalsCheck.BUDGET_MILLIS);
         assertEquals(0, done);
-        assertEquals(0, clock.pending.size());
+        check.onPause();
+        clock.advance(10000);
+        check.onResume();
+        clock.advance(499);
+        assertEquals(0, done);
+        clock.advance(1);
+        assertEquals(1, done);
     }
 
     @Test
-    public void leaveAfterTheAccessRequestKeepsWaiting() {
+    public void accessRequestThatNeverAnswersLaunchesAtTheBackupLimit() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
-        assertFalse(check.onUserLeave());
-        check.onPause();
-        play.access.setResult(access(AgeSignalsStatus.NOT_SHARED));
-        check.onResume();
+        clock.advance(AgeSignalsCheck.ACCESS_WAIT_MILLIS - 1);
+        assertEquals(0, done);
+        clock.advance(1);
+        assertEquals(1, done);
+        clock.advance(5000);
         assertEquals(1, done);
     }
 
     @Test
-    public void leaveAfterTheLaunchDoesNothing() {
+    public void accessAnswerWithoutAScreenRestartsTheBudget() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         check.onResume();
-        play.features.setResult(features());
+        clock.advance(1000);
+        play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
+        clock.advance(2000);
+        play.access.setResult(access(AgeSignalsStatus.SHARED));
+        assertEquals(1, play.signalCalls);
+        clock.advance(499);
+        assertEquals(0, done);
+        clock.advance(1);
         assertEquals(1, done);
-        assertFalse(check.onUserLeave());
+    }
+
+    // A rotation while Play's consent screen is up recreates the launcher. The new one must not
+    // ask a second time: the old answer is lost, so it launches once Play's screen has gone.
+
+    @Test
+    public void accessRequestedIsReportedOnceAsked() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start(false);
+        check.onResume();
+        assertFalse(check.accessRequested());
+        play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
+        assertTrue(check.accessRequested());
+    }
+
+    @Test
+    public void restoredAfterAnAccessRequestLaunchesWithoutAskingAgain() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start(true);
+        assertEquals(0, done);
+        check.onResume();
+        assertEquals(1, done);
+        assertEquals(0, play.featureCalls);
+        assertEquals(0, play.accessCalls);
+        assertTrue(check.accessRequested());
+    }
+
+    // Home keeps the launcher and its check: a fast re-tap resumes it instead of starting a second
+    // launcher, which the base class would close at once. If another launcher opened the web app
+    // meanwhile, the launch count stops this one (tests below).
+
+    @Test
+    public void homeThenReturnCarriesOnWithTheSameCheck() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start(false);
+        check.onResume();
         check.onPause();
+        play.features.setResult(features());
+        assertEquals(0, done);
+        assertFalse(check.onResume());
+        assertEquals(1, done);
+        assertEquals(1, play.featureCalls);
     }
 
     // Back on Android 12+ parks a root launcher instead of finishing it. If a link then opens the
@@ -344,13 +399,13 @@ public class AgeSignalsCheckTest {
     public void resumeAfterAnotherLaunchFinishesWithoutLaunching() {
         ScriptedManager parkedPlay = new ScriptedManager();
         AgeSignalsCheck parked = check(parkedPlay);
-        parked.start();
+        parked.start(false);
         parked.onResume();
         parked.onPause();
 
         ScriptedManager linkPlay = new ScriptedManager();
         AgeSignalsCheck link = check(linkPlay);
-        link.start();
+        link.start(false);
         assertFalse(link.onResume());
         linkPlay.features.setResult(features());
         assertEquals(1, done);
@@ -366,7 +421,7 @@ public class AgeSignalsCheckTest {
     public void resumeAfterAFallbackLaunchFinishesWithoutLaunching() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck parked = check(play);
-        parked.start();
+        parked.start(false);
         parked.onResume();
         parked.onPause();
         AgeSignalsCheck.recordLaunch();
@@ -379,7 +434,7 @@ public class AgeSignalsCheckTest {
     public void resumeWithNoOtherLaunchCarriesOn() {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck check = check(play);
-        check.start();
+        check.start(false);
         assertFalse(check.onResume());
         check.onPause();
         assertFalse(check.onResume());
@@ -399,7 +454,7 @@ public class AgeSignalsCheckTest {
                 new AgeSignalsCheck(play, activity, Runnable::run, clock, () -> done++);
         ScriptedManager laterPlay = new ScriptedManager();
         AgeSignalsCheck later = check(laterPlay);
-        dying.start();
+        dying.start(false);
         dying.onResume();
         activity.finishing = true;
         play.features.setResult(features());
@@ -414,7 +469,7 @@ public class AgeSignalsCheckTest {
         AgeSignalsCheck dying =
                 new AgeSignalsCheck(
                         new ScriptedManager(), activity, Runnable::run, clock, () -> done++);
-        dying.start();
+        dying.start(false);
         dying.onResume();
         activity.finishing = true;
         clock.advance(AgeSignalsCheck.BUDGET_MILLIS);
@@ -427,7 +482,7 @@ public class AgeSignalsCheckTest {
         ScriptedManager play = new ScriptedManager();
         AgeSignalsCheck dying =
                 new AgeSignalsCheck(play, activity, Runnable::run, clock, () -> done++);
-        dying.start();
+        dying.start(false);
         dying.onResume();
         activity.finishing = true;
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
@@ -453,12 +508,14 @@ public class AgeSignalsCheckTest {
         final TaskCompletionSource<AgeSignalsAccessResult> access = new TaskCompletionSource<>();
         final TaskCompletionSource<AgeSignalsResult> signals = new TaskCompletionSource<>();
         RuntimeException throwOnFeatures;
+        int featureCalls;
         int accessCalls;
         int signalCalls;
 
         @Override
         public Task<ApplicableAgeFeaturesResult> getApplicableAgeFeatures(
                 ApplicableAgeFeaturesRequest request) {
+            featureCalls++;
             if (throwOnFeatures != null) throw throwOnFeatures;
             return featuresTask != null ? featuresTask : features.getTask();
         }
