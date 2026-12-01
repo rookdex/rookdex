@@ -161,7 +161,7 @@ const edits = [
 
 class Refusal extends Error {}
 
-/** Line indexes where `line` sits, compared without a trailing carriage return. */
+/** Line indexes where `line` sits. `plan` splits lines without their carriage returns. */
 function find(lines, line) {
 	return lines.flatMap((text, index) => (text === line ? [index] : []))
 }

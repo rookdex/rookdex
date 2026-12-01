@@ -186,8 +186,8 @@ final class AgeSignalsCheck {
     }
 
     private void onFeatures(Task<ApplicableAgeFeaturesResult> task) {
-        Set<Integer> features =
-                task.isSuccessful() && task.getResult() != null ? task.getResult().features() : null;
+        ApplicableAgeFeaturesResult result = result(task);
+        Set<Integer> features = result != null ? result.features() : null;
         if (features == null || !features.contains(ApplicableAgeFeature.MANDATORY_SHARING)) {
             finish();
             return;
@@ -212,10 +212,8 @@ final class AgeSignalsCheck {
             awaitingAccess = false;
             startTimer(remainingMillis);
         }
-        Integer status =
-                task.isSuccessful() && task.getResult() != null
-                        ? task.getResult().ageSignalsStatus()
-                        : null;
+        AgeSignalsAccessResult result = result(task);
+        Integer status = result != null ? result.ageSignalsStatus() : null;
         if (status == null || status != AgeSignalsStatus.SHARED) {
             finish();
             return;
@@ -223,10 +221,15 @@ final class AgeSignalsCheck {
         try {
             // The result is dropped on purpose: Rookdex keeps nothing (spec decision 2).
             manager.checkAgeSignals(AgeSignalsRequest.builder().build())
-                    .addOnCompleteListener(executor, ignored -> step(this::finish));
+                    .addOnCompleteListener(executor, ignored -> finish());
         } catch (RuntimeException e) {
             finish();
         }
+    }
+
+    /** A failed or canceled Task has no result: treated like any other failure. */
+    private static <T> T result(Task<T> task) {
+        return task.isSuccessful() ? task.getResult() : null;
     }
 
     /** Runs a step now if the activity is in front, else on the next onResume. */
@@ -258,7 +261,6 @@ final class AgeSignalsCheck {
             return;
         }
         done = true;
-        pending = null;
         stopTimer();
         launches++;
         onDone.run();
