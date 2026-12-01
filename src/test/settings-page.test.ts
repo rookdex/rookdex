@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import pkg from "../../package.json"
 import Settings from "../pages/[locale]/settings.astro"
