@@ -1,6 +1,6 @@
 import type { ReactElement } from "react"
 import type { Translate } from "../../i18n"
-import { percentFound } from "../../model/percent"
+import { barPercent } from "../../model/percent"
 import type { Count } from "../../model/stats"
 import { AllIcon, categoryIcon } from "./icons"
 
@@ -35,7 +35,7 @@ interface TileProps {
  * presentational, so the role would be lost anyway.
  */
 function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
-	const percent = percentFound(count)
+	const percent = barPercent(count)
 	return (
 		<button
 			type="button"

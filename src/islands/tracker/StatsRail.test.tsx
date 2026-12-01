@@ -66,6 +66,19 @@ describe("StatsRail (tracker refresh spec §5.2)", () => {
 		expect(container.querySelector(".bar-fill")).toHaveStyle({ width: "99%" })
 	})
 
+	it("draws a first find in a big category as a 1 % sliver", () => {
+		const { container } = render(
+			<Bar id="wildlife" label="Wildlife" count={{ done: 1, total: 150 }} countText="1 of 150" />
+		)
+		expect(container.querySelector(".bar-fill")).toHaveStyle({ width: "1%" })
+	})
+
+	it("keeps the big number at 0 % for 1 of 150 but shows the find in the bar", () => {
+		const { container } = renderRail({ done: 1, total: 150 })
+		expect(container.querySelector(".stats-percent")).toHaveTextContent("0%")
+		expect(container.querySelector(".bar-fill")).toHaveStyle({ width: "1%" })
+	})
+
 	it("reads 0 % for an empty total and draws one bar, no category bars", () => {
 		const { container } = renderRail({ done: 0, total: 0 })
 		expect(container.querySelector(".stats-percent")).toHaveTextContent("0%")

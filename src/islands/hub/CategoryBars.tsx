@@ -1,6 +1,6 @@
 import { seedLabel, type Translate } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
-import { percentFound } from "../../model/percent"
+import { barPercent } from "../../model/percent"
 import { Chev } from "./Chev"
 
 interface Props {
@@ -37,7 +37,7 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 								? t("hub.allFound")
 								: t("hub.left", { count: left })
 					const tagged = phase === "after" && row.id === closest && left > 0
-					const percent = percentFound(row)
+					const percent = barPercent(row)
 					return (
 						<li key={row.id}>
 							<a className="ledger-row" href={`${trackerHref}?show=${row.id}`}>

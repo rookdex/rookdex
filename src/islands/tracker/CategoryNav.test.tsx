@@ -65,6 +65,22 @@ describe("CategoryNav tiles (tracker refresh spec §4.1)", () => {
 		expect(wildlife.querySelector(".bar-fill")).toHaveStyle({ width: "99%" })
 	})
 
+	it("draws a tile's first find in a big category as a 1 % sliver", () => {
+		render(
+			<CategoryNav
+				categories={[{ id: "wildlife", label: "Wildlife", done: 1, total: 150 }]}
+				overall={{ done: 1, total: 150 }}
+				selected={[]}
+				onSelect={vi.fn()}
+				allLabel="All"
+				navLabel="Categories"
+				t={translator("en").t}
+			/>
+		)
+		const wildlife = screen.getByRole("button", { name: "Wildlife, 1 of 150" })
+		expect(wildlife.querySelector(".bar-fill")).toHaveStyle({ width: "1%" })
+	})
+
 	it("says the count in the page language", () => {
 		renderNav([], "nb")
 		expect(screen.getByRole("button", { name: "All, 45 av 172" })).toBeInTheDocument()

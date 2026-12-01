@@ -58,6 +58,11 @@ describe("CategoryBars (desktop dashboard spec §4.3)", () => {
 		expect(document.querySelector<HTMLElement>(".ledger-fill")?.style.width).toBe("66%")
 	})
 
+	it("draws a first find in a big category as a 1 % sliver", () => {
+		bars("after", undefined, [{ id: "animals", done: 1, total: 150, groups: [] }])
+		expect(document.querySelector<HTMLElement>(".ledger-fill")?.style.width).toBe("1%")
+	})
+
 	it("says 'N to find' before launch, with no tag and no style attribute on the server", () => {
 		const zero = rows.map((r) => ({ ...r, done: 0 }))
 		bars("before", "animals", zero)

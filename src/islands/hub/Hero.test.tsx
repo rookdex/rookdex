@@ -68,4 +68,11 @@ describe("SegmentBar", () => {
 		)
 		expect(container.querySelector<HTMLElement>(".seg-fill")?.style.width).toBe("66%")
 	})
+
+	it("draws a first find in a big category as a 1 % sliver", () => {
+		const { container } = render(
+			<SegmentBar rows={[{ id: "animals", done: 1, total: 150, groups: [] }]} />
+		)
+		expect(container.querySelector<HTMLElement>(".seg-fill")?.style.width).toBe("1%")
+	})
 })

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react"
 import type { Translate } from "../../i18n"
-import { percentFound } from "../../model/percent"
+import { barPercent } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
 import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
@@ -162,7 +162,7 @@ export function ItemList({
 													if (!section.set) return rows
 													const key = setKey(category, group, section.set.id)
 													const count = setCounts[key] ?? none
-													const share = percentFound(count)
+													const share = barPercent(count)
 													return (
 														<details
 															key={key}
