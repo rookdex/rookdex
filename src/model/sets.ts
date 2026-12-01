@@ -53,7 +53,8 @@ export function perSet(items: TrackItem[], records: Records): Record<string, Cou
 export type Listed = { listed: number; total: number }
 
 /** "Listed 86 of 157" when fewer items are listed than the game counts; null otherwise. Callers
- *  pass the countable count (stats.ts `countable`), never `items.length`. */
+ *  pass the countable count (stats.ts `countable`), never `items.length`. Null at 0 too: a set or
+ *  group of uncounted items (editions) shows cards, and "Listed 0 of 3" above them would be wrong. */
 export function listedNote(listed: number, total?: number): Listed | null {
-	return total !== undefined && listed < total ? { listed, total } : null
+	return total !== undefined && listed > 0 && listed < total ? { listed, total } : null
 }

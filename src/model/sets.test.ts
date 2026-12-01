@@ -74,6 +74,10 @@ describe("listedNote (spec §3)", () => {
 		expect(listedNote(24, 24)).toBeNull()
 	})
 
+	it("is null when nothing countable is listed, so uncounted cards never read as 0 listed", () => {
+		expect(listedNote(0, 3)).toBeNull()
+	})
+
 	it("names listed and total when the list is short", () => {
 		expect(listedNote(86, 157)).toEqual({ listed: 86, total: 157 })
 	})
