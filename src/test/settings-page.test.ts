@@ -100,6 +100,27 @@ describe("Settings page (spec §7)", () => {
 		}
 	)
 
+	// The shipped seed retires nothing, so this one retires its first item; it fails if the page
+	// stops shipping retiredItems(seedItems).
+	it("ships a retired item's id and name in the data block", async () => {
+		const { seedItems } = await import("../model/seed")
+		const first = seedItems[0]
+		vi.resetModules()
+		vi.doMock("../model/seed", async (actual) => {
+			const real = await actual<typeof import("../model/seed")>()
+			return { ...real, seedItems: [{ ...first, retired: true }, ...real.seedItems.slice(1)] }
+		})
+		try {
+			const { default: Page } = await import("../pages/[locale]/settings.astro")
+			const doc = await renderDoc(Page, { params: { locale: "en" } })
+			const block = doc.getElementById("retired-items")
+			expect(JSON.parse(block?.textContent ?? "")).toEqual([{ id: first.id, name: first.name }])
+		} finally {
+			vi.doUnmock("../model/seed")
+			vi.resetModules()
+		}
+	})
+
 	it("ships every removed-items message in nb", async () => {
 		const row = (await settings("nb")).querySelector<HTMLElement>("[data-removed-row]")
 		expect(row?.dataset.label).toBe("Fjernede elementer i {profile}")
