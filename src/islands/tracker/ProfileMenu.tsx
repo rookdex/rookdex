@@ -52,6 +52,11 @@ export function initial(name: string, lang?: string): string {
 /** The room the open menu keeps from each screen edge, in px: the page's own gutter at 320 px. */
 export const MENU_EDGE = 16
 
+/** A trigger in the right half of the screen opens its menu leftwards, toward the middle. */
+function onRightHalf(trigger: { left: number; right: number }, viewport: number) {
+	return (trigger.left + trigger.right) / 2 > viewport / 2
+}
+
 /**
  * Where the open menu's left edge goes, in viewport px. It hangs from the trigger and opens toward
  * the middle of the screen: from the trigger's right edge when the trigger sits in the right half,
@@ -63,30 +68,40 @@ export function menuLeft(
 	width: number,
 	viewport: number
 ) {
-	const onRight = (trigger.left + trigger.right) / 2 > viewport / 2
-	const preferred = onRight ? trigger.right - width : trigger.left
+	const preferred = onRightHalf(trigger, viewport) ? trigger.right - width : trigger.left
 	return Math.max(MENU_EDGE, Math.min(preferred, viewport - MENU_EDGE - width))
 }
 
-/** Keeps the open menu on screen at every width and text size: at most the viewport minus the
- *  edges wide, placed by `menuLeft`. The menu is positioned against `.profile-menu`. The width is
- *  its longest line between those bounds, measured and then fixed, because an absolute box with an
- *  auto width shrinks to its narrow host and changes with its `left`. A name breaks only at the cap. */
+/**
+ * Keeps the open menu on screen at every width and text size: at most the viewport minus the edges
+ * wide, placed by `menuLeft`, against `.profile-menu`. The width is the longest line between those
+ * bounds, measured and then fixed (rounded up, so that line never wraps), because an absolute box
+ * with an auto width shrinks to its narrow host. A name breaks only at the cap. A menu opening
+ * leftwards is held by `right`, so it follows its host's right edge (the tracker's slot, the hub's
+ * corner chip) the way a fixed `right: 0` did.
+ */
 function placeMenu(list: HTMLElement, button: HTMLElement) {
 	const viewport = document.documentElement.clientWidth
 	if (viewport === 0) return
 	const space = viewport - 2 * MENU_EDGE
 	Object.assign(list.style, {
 		left: "0px",
+		right: "auto",
 		width: "max-content",
 		minWidth: `min(14rem, ${space}px)`,
 		maxWidth: `${space}px`,
 	})
-	const width = list.getBoundingClientRect().width
-	const host = list.parentElement?.getBoundingClientRect().left ?? 0
-	const left = menuLeft(button.getBoundingClientRect(), width, viewport)
+	const width = Math.min(Math.ceil(list.getBoundingClientRect().width), space)
+	const host = list.parentElement?.getBoundingClientRect() ?? { left: 0, right: 0 }
+	const trigger = button.getBoundingClientRect()
+	const left = menuLeft(trigger, width, viewport)
 	list.style.width = `${width}px`
-	list.style.left = `${left - host}px`
+	if (onRightHalf(trigger, viewport)) {
+		list.style.left = "auto"
+		list.style.right = `${host.right - (left + width)}px`
+	} else {
+		list.style.left = `${left - host.left}px`
+	}
 }
 
 /** The page's language; the hub renders on the server too, where there is no document. */
@@ -146,8 +161,9 @@ export function ProfileMenu({
 		return () => document.removeEventListener("pointerdown", onPointerDown)
 	}, [open, trigger])
 
-	// Before paint, so the menu never flashes off screen; again when the window resizes or a phone
-	// turns while it is open.
+	// Before paint, so the menu never flashes off screen. Again while it is open whenever the window
+	// resizes or a phone turns, the trigger changes width (a font swap, a text-size change) or the
+	// page does (a scrollbar appears).
 	useLayoutEffect(() => {
 		if (!open) return
 		function place() {
@@ -155,7 +171,13 @@ export function ProfileMenu({
 		}
 		place()
 		window.addEventListener("resize", place)
-		return () => window.removeEventListener("resize", place)
+		const watcher = typeof ResizeObserver === "function" ? new ResizeObserver(place) : undefined
+		if (trigger.current) watcher?.observe(trigger.current)
+		watcher?.observe(document.documentElement)
+		return () => {
+			window.removeEventListener("resize", place)
+			watcher?.disconnect()
+		}
 	}, [open, trigger])
 
 	function onKeyDown(event: KeyboardEvent<HTMLUListElement>) {

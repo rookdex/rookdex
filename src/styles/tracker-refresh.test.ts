@@ -134,8 +134,15 @@ describe("layout without the rail below 1024 px (spec §3, §5.3)", () => {
 describe("profile in the title row (spec §5.5)", () => {
 	it("sets the initial in --text and leaves the menu's side to ProfileMenu", () => {
 		expect(rule(".avatar")).toMatch(/color:\s*var\(--text\)/)
-		// A fixed `right` would fight the left ProfileMenu sets (ProfileMenu.test.tsx, menuLeft).
-		expect(css).not.toMatch(/#tracker-profile \.menu/)
+		// A fixed side would fight the left or right ProfileMenu sets (ProfileMenu.test.tsx, menuLeft),
+		// whether it lives in global.css or in the tracker page's own styles.
+		const page = readFileSync(
+			new URL("../pages/[locale]/tracker/index.astro", import.meta.url),
+			"utf8"
+		)
+		// global.css keeps only the base `left: 0` the placement starts from.
+		expect(css).not.toMatch(/\.menu[^{]*\{[^}]*[\s;{](right|inset[\w-]*):/)
+		expect(page).not.toMatch(/\.menu[^{]*\{[^}]*[\s;{](left|right|inset[\w-]*):/)
 	})
 })
 

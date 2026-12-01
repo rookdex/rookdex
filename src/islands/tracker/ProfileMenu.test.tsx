@@ -180,8 +180,8 @@ describe("menuLeft keeps the open menu on screen", () => {
 	})
 
 	it("shifts back inside the left edge", () => {
-		// Tracker at 320 px and 200 %: opening from the trigger's right edge would start at -144.
-		expect(menuLeft({ left: 94, right: 304 }, 288, 320)).toBe(MENU_EDGE)
+		// The trigger sits right of the middle, so opening from its right edge would start at -38.
+		expect(menuLeft({ left: 130, right: 250 }, 288, 320)).toBe(MENU_EDGE)
 	})
 
 	it("keeps the left edge, where the text starts, when the menu is wider than the room", () => {
@@ -204,15 +204,15 @@ describe("ProfileMenu placement", () => {
 		}
 	}
 
-	it("on open caps the width to the screen and sets left against .profile-menu", () => {
+	it("on open caps the width to the screen and holds a leftwards menu by its right edge", () => {
 		const clientWidth = vi
 			.spyOn(document.documentElement, "clientWidth", "get")
 			.mockReturnValue(320)
 		const boxes = vi
 			.spyOn(HTMLElement.prototype, "getBoundingClientRect")
 			.mockImplementation(function (this: HTMLElement) {
-				if (this.classList.contains("menu")) return rect(0, 288)
-				if (this.classList.contains("profile-menu")) return rect(94, 210)
+				// A fractional width rounds up, so the longest line never wraps by a hair.
+				if (this.classList.contains("menu")) return rect(0, 287.2)
 				return rect(94, 210)
 			})
 		try {
@@ -229,8 +229,10 @@ describe("ProfileMenu placement", () => {
 			expect(menu.style.maxWidth).toBe("288px")
 			expect(menu.style.minWidth).toBe("min(14rem, 288px)")
 			expect(menu.style.width).toBe("288px")
-			// The trigger is in the right half, so the menu would start at 304 - 288 = 16: the edge.
-			expect(menu.style.left).toBe(`${MENU_EDGE - 94}px`)
+			// The trigger (94 to 304) is in the right half: the menu runs 16 to 304, so its right edge
+			// sits on the host's right edge and follows it if the trigger changes width.
+			expect(menu.style.left).toBe("auto")
+			expect(menu.style.right).toBe("0px")
 		} finally {
 			clientWidth.mockRestore()
 			boxes.mockRestore()
@@ -259,11 +261,13 @@ describe("ProfileMenu placement", () => {
 			)
 			fireEvent.click(screen.getByRole("button", { name: "Profile: Player 1" }))
 			const menu = screen.getByRole("menu")
-			expect(menu.style.left).toBe(`${968 - 224 - 848}px`)
+			// Hub chip at 1024 px (848 to 968): the menu opens leftwards, flush with the chip's right.
+			expect(menu.style.right).toBe("0px")
 			width = 2000
 			fireEvent(window, new Event("resize"))
 			// Now the trigger is in the left half, so the menu hangs from its left edge.
 			expect(menu.style.left).toBe("0px")
+			expect(menu.style.right).toBe("auto")
 			expect(menu.style.maxWidth).toBe(`${2000 - 2 * MENU_EDGE}px`)
 		} finally {
 			clientWidth.mockRestore()
