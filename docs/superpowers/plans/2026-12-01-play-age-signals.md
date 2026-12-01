@@ -19,24 +19,24 @@
 - Library line, verbatim: `implementation 'com.google.android.play:age-signals:0.0.6'`. AAR SHA-256: `d4cd5e5db6b53f3c51b784bd9ae648b1a2b4eb51b5d9b5dee276809bf0a8e36d` (re-verified 01.12.2026 from Google Maven).
 - Anchors are exact lines from Bubblewrap 1.27.0's template. The patch finds every anchor before it writes anything.
 - `twa-manifest.json`: `appVersion` `1.2.0`, `appVersionCode` `3`.
-- Privacy sentence, English, verbatim (widened from the spec's "your age range" by Malin's call of 01.12.2026, stress test; Task 4 updates the spec line to match): "Each time it starts, the Android app asks Google Play whether a law where you live requires an age check. Only where it does, it asks Google Play for an age signal (your age range and related details, such as whether a parent approved a change), and it never stores or sends the answer."
+- Privacy sentence, English, verbatim (widened from the spec's "your age range" by my call of 01.12.2026, stress test; Task 4 updates the spec line to match): "Each time it starts, the Android app asks Google Play whether a law where you live requires an age check. Only where it does, it asks Google Play for an age signal (your age range and related details, such as whether a parent approved a change), and it never stores or sends the answer."
 - The US and Brazil stay off the Play country list (decision of 20.11, spec "Out of scope").
 - Work happens in `../rookdex-lf` on branch `feat/age-signals` (already created from `origin/main` at `384667c`). `npm run lint` there is `biome ci .`.
-- Never read, copy or print `signing-key-info.txt`, any `*.keystore` or `*.jks`. Signed builds are Malin's step, in Windows Terminal.
+- Never read, copy or print `signing-key-info.txt`, any `*.keystore` or `*.jks`. Signed builds are my step, in Windows Terminal.
 - US spelling, no em dashes, commits without any AI attribution, staged by explicit path.
 
 ## Plan-level additions to the spec
 
 - **JUnit setup in the patch.** The spec runs the Java tests "in the generated project". That needs `testImplementation 'junit:junit:4.13.2'` and `testOptions { unitTests.returnDefaultValues = true }` (so `new Activity()` works on the plain JVM), and the test file under `app/src/test/`. The patch adds all three. They don't ship in the release build.
 - **"Three Bubblewrap files."** The spec's patch test speaks of three fixture files, but the patch edits two Bubblewrap files (`app/build.gradle`, `LauncherActivity.java`) and copies two of its own. The "missing anchor in the third file" test removes an anchor from `LauncherActivity.java`, the last file processed, and asserts that `app/build.gradle` stays byte-identical and no class is copied.
-- **Every Task callback is `addOnCompleteListener`.** A cancelled Task fires neither success nor failure listeners, so a failure-only listener would leave the launch to the timer. The complete listener covers success, failure and cancellation.
+- **Every Task callback is `addOnCompleteListener`.** A canceled Task fires neither success nor failure listeners, so a failure-only listener would leave the launch to the timer. The complete listener covers success, failure and cancellation.
 - **The next step waits for resume.** A Play answer that arrives while the activity is paused is held and run on the next `onResume`. That covers both cases the spec names: no launch over Play's UI or from the background, and no `requestAgeSignalsAccess()` from the background.
 - **Scratch Android project.** Java is compiled and tested in `.superpowers/age-signals-android/`, a copy of `../rookdex-android` without build output or key material. `../rookdex-android` itself is never written to by this plan.
 
 ## Review Focus
 
 1. **An answer arrives while the activity is paused** (the user pressed Home, or Play's UI is on top): no launch and no next Play call until `onResume`, then exactly one launch. Pinned in Task 1 (`answerWhilePausedLaunchesOnResume`, `mandatoryAnswerWhilePausedRequestsAccessOnlyOnResume`, `accessAnswerWhilePausedWaitsForResume`).
-2. **A Play Task is cancelled instead of failing:** the launch must not hang until the timer. Pinned in Task 1 (`cancelledTaskLaunchesAtOnce`).
+2. **A Play Task is canceled instead of failing:** the launch must not hang until the timer. Pinned in Task 1 (`canceledTaskLaunchesAtOnce`).
 3. **A project with Windows line endings** (a Bubblewrap run on a machine with `core.autocrlf`): the patch keeps CRLF and a second run changes nothing. Pinned in Task 2 (`keeps Windows line endings`).
 4. **A partly patched or hand-edited project** (one hook deleted by hand, or an older patch run): the patch refuses instead of adding a second copy. Pinned in Task 2 (`refuses a partly patched file`).
 5. **A run in another app's Bubblewrap folder:** nothing is written. Pinned in Task 2 (`refuses another app's project`).
@@ -260,7 +260,7 @@ public class AgeSignalsCheckTest {
     }
 
     @Test
-    public void cancelledTaskLaunchesAtOnce() {
+    public void canceledTaskLaunchesAtOnce() {
         // Tasks.forCanceled(), not a CancellationToken: a token delivers its cancel through
         // the main-thread Handler, which never runs on the plain JVM.
         ScriptedManager play = new ScriptedManager();
@@ -514,7 +514,7 @@ final class AgeSignalsCheck {
     private boolean started;
     private boolean resumed;
     private boolean done;
-    private boolean cancelled;
+    private boolean canceled;
     private boolean timerPosted;
     private long remainingMillis = BUDGET_MILLIS;
     private long resumedAt;
@@ -574,7 +574,7 @@ final class AgeSignalsCheck {
 
     void onResume() {
         resumed = true;
-        if (done || cancelled) return;
+        if (done || canceled) return;
         resumedAt = scheduler.uptimeMillis();
         scheduler.postDelayed(timeout, remainingMillis);
         timerPosted = true;
@@ -593,7 +593,7 @@ final class AgeSignalsCheck {
 
     /** The activity is going away (rotation, Back, process end): never launch from it. */
     void cancel() {
-        cancelled = true;
+        canceled = true;
         pending = null;
         stopTimer();
     }
@@ -634,7 +634,7 @@ final class AgeSignalsCheck {
 
     /** Runs a step now if the activity is in front, else on the next onResume. */
     private void step(Runnable action) {
-        if (done || cancelled) return;
+        if (done || canceled) return;
         if (resumed) {
             action.run();
         } else {
@@ -643,7 +643,7 @@ final class AgeSignalsCheck {
     }
 
     private void finish() {
-        if (done || cancelled) return;
+        if (done || canceled) return;
         if (!resumed) {
             pending = this::finish;
             return;
@@ -1212,7 +1212,7 @@ Expected: `BUILD SUCCESSFUL` (R8 runs, since release has `minifyEnabled true`) a
 
 - [ ] **Step 3: Read the package**
 
-This build still has version code 2 (Task 4 raises it in `twa-manifest.json`, which only reaches `app/build.gradle` through `bubblewrap update`, Malin's step). Check the library, not the version:
+This build still has version code 2 (Task 4 raises it in `twa-manifest.json`, which only reaches `app/build.gradle` through `bubblewrap update`, my step). Check the library, not the version:
 
 ```bash
 cd ../rookdex-lf/.superpowers/age-signals-android
@@ -1293,7 +1293,7 @@ Expected: FAIL (`paragraphs[1]` is the Chrome link text, and the key is missing)
 	"privacy.androidAgeCheck": "Hver gang Android-appen starter, spør den Google Play om en lov der du bor krever en alderssjekk. Bare der det gjør det, ber den Google Play om et alderssignal (aldersgruppen din og tilhørende detaljer, for eksempel om en forelder har godkjent en endring), og den verken lagrer eller sender svaret.",
 ```
 
-The Norwegian text is my draft: Malin approves it in the PR (flag it in the body).
+The Norwegian text is a draft: I approve it in the PR (flag it in the body).
 
 `src/pages/[locale]/privacy.astro`, in the `privacy-android` section, between `<p>{t("privacy.androidBody")}</p>` and the link paragraph:
 
@@ -1455,12 +1455,12 @@ The body (written to `.superpowers/pr-age-signals-body.md` first) holds: what ch
 
 ---
 
-## After merge (Malin's steps, in this order)
+## After merge (my steps, in this order)
 
 1. The web deploy lands: rookdex.app/en/privacy/ and rookdex.app/nb/privacy/ show the new paragraph.
 2. In Windows Terminal, from `rookdex-android`: runbook Build a bundle steps 2 to 6. Expected from `aapt2 dump badging` on the signed bundle's APK: `versionCode='3' versionName='1.2.0'`.
 3. Bundle 3 checks and the startup budget from New bundles, with the numbers added to the PR as a comment.
 4. Upload to the closed track with release notes in English and Norwegian.
-5. Then the tester update email (Norwegian, she sends it; I draft it once bundle 3's contents are fixed), then the production reapplication.
+5. Then the tester update email (Norwegian, sent once bundle 3's contents are fixed), then the production reapplication.
 
 > Stress-tested 2026-12-01 (skill 264e9f0): 5 applied, 1 adapted, 1 decided by me. Rejected with cites: the timer racing Play's consent prompt (no prompt in mandatory US states, memory `play-age-signals` 01.12; mandatory regions are off the country list), and the fully qualified `AgeSharingConsentWrapperActivity` grep (read from the 0.0.6 AAR's own manifest on 01.12).
