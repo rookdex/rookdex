@@ -141,8 +141,8 @@ describe("profile in the title row (spec §5.5)", () => {
 			"utf8"
 		)
 		// global.css keeps only the base `left: 0` the placement starts from.
-		expect(css).not.toMatch(/\.menu[^{]*\{[^}]*[\s;{](right|inset[\w-]*):/)
-		expect(page).not.toMatch(/\.menu[^{]*\{[^}]*[\s;{](left|right|inset[\w-]*):/)
+		expect(css).not.toMatch(/\.menu(?![\w-])[^{]*\{[^}]*[\s;{](right|inset[\w-]*):/)
+		expect(page).not.toMatch(/\.menu(?![\w-])[^{]*\{[^}]*[\s;{](left|right|inset[\w-]*):/)
 	})
 })
 

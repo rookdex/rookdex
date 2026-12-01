@@ -2544,8 +2544,9 @@ html:has(.search-row) {
 	max-width: 100%;
 }
 
-/* ProfileMenu sets left, min-width and max-width when it opens, so the menu opens toward the middle
-   of the screen and stays inside its edges at every width and text size. */
+/* ProfileMenu sets the menu's side (left, or right when it opens leftwards), its width and its width
+   bounds when it opens, so it opens toward the middle of the screen and stays inside its edges at
+   every width and text size. Only the starting left: 0 lives here. */
 .menu {
 	position: absolute;
 	top: calc(100% + var(--space-1));

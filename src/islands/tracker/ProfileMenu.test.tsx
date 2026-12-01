@@ -239,6 +239,64 @@ describe("ProfileMenu placement", () => {
 		}
 	})
 
+	it("places the menu again when the trigger or the page changes size while it is open", () => {
+		const observers: { callback: () => void; watched: Element[]; disconnected: boolean }[] = []
+		vi.stubGlobal(
+			"ResizeObserver",
+			class {
+				entry: (typeof observers)[number]
+				constructor(callback: () => void) {
+					this.entry = { callback, watched: [], disconnected: false }
+					observers.push(this.entry)
+				}
+				observe(target: Element) {
+					this.entry.watched.push(target)
+				}
+				unobserve() {}
+				disconnect() {
+					this.entry.disconnected = true
+				}
+			}
+		)
+		let triggerBox = rect(94, 210)
+		const clientWidth = vi
+			.spyOn(document.documentElement, "clientWidth", "get")
+			.mockReturnValue(320)
+		const boxes = vi
+			.spyOn(HTMLElement.prototype, "getBoundingClientRect")
+			.mockImplementation(function (this: HTMLElement) {
+				if (this.classList.contains("menu")) return rect(0, 224)
+				return triggerBox
+			})
+		try {
+			render(
+				<ProfileMenu
+					profiles={profiles}
+					current={profiles[0]}
+					onSwitch={vi.fn()}
+					t={translator("en").t}
+				/>
+			)
+			const trigger = screen.getByRole("button", { name: "Profile: Player 1" })
+			fireEvent.click(trigger)
+			const menu = screen.getByRole("menu")
+			expect(menu.style.right).toBe("0px")
+			const [watcher] = observers
+			expect(watcher?.watched).toEqual([trigger, document.documentElement])
+			// The name shrinks to one letter and the trigger now sits in the left half.
+			triggerBox = rect(33, 72)
+			watcher?.callback()
+			expect(menu.style.left).toBe("0px")
+			expect(menu.style.right).toBe("auto")
+			fireEvent.keyDown(menu, { key: "Escape" })
+			expect(watcher?.disconnected).toBe(true)
+		} finally {
+			vi.unstubAllGlobals()
+			clientWidth.mockRestore()
+			boxes.mockRestore()
+		}
+	})
+
 	it("places the menu again when the window resizes while it is open", () => {
 		let width = 1024
 		const clientWidth = vi
