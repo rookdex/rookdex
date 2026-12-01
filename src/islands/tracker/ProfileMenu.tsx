@@ -82,7 +82,8 @@ export function menuLeft(
  */
 function placeMenu(list: HTMLElement, button: HTMLElement) {
 	const viewport = document.documentElement.clientWidth
-	if (viewport === 0) return
+	const host = list.parentElement
+	if (viewport === 0 || !host) return
 	const space = viewport - 2 * MENU_EDGE
 	Object.assign(list.style, {
 		left: "0px",
@@ -92,15 +93,15 @@ function placeMenu(list: HTMLElement, button: HTMLElement) {
 		maxWidth: `${space}px`,
 	})
 	const width = Math.min(Math.ceil(list.getBoundingClientRect().width), space)
-	const host = list.parentElement?.getBoundingClientRect() ?? { left: 0, right: 0 }
+	const hostBox = host.getBoundingClientRect()
 	const trigger = button.getBoundingClientRect()
 	const left = menuLeft(trigger, width, viewport)
 	list.style.width = `${width}px`
 	if (onRightHalf(trigger, viewport)) {
 		list.style.left = "auto"
-		list.style.right = `${host.right - (left + width)}px`
+		list.style.right = `${hostBox.right - (left + width)}px`
 	} else {
-		list.style.left = `${left - host.left}px`
+		list.style.left = `${left - hostBox.left}px`
 	}
 }
 
@@ -161,23 +162,20 @@ export function ProfileMenu({
 		return () => document.removeEventListener("pointerdown", onPointerDown)
 	}, [open, trigger])
 
-	// Before paint, so the menu never flashes off screen. Again while it is open whenever the window
-	// resizes or a phone turns, the trigger changes width (a font swap, a text-size change) or the
-	// page does (a scrollbar appears).
+	// Before paint, so the menu never flashes off screen. Again while it is open whenever the trigger
+	// changes width (a font swap, a text-size change) or the page does (a resize, a turn, a scrollbar).
 	useLayoutEffect(() => {
 		if (!open) return
 		function place() {
 			if (menu.current && trigger.current) placeMenu(menu.current, trigger.current)
 		}
 		place()
-		window.addEventListener("resize", place)
+		// The root's box follows the viewport width, so this also covers window resizes and turns.
+		// jsdom has no ResizeObserver.
 		const watcher = typeof ResizeObserver === "function" ? new ResizeObserver(place) : undefined
 		if (trigger.current) watcher?.observe(trigger.current)
 		watcher?.observe(document.documentElement)
-		return () => {
-			window.removeEventListener("resize", place)
-			watcher?.disconnect()
-		}
+		return () => watcher?.disconnect()
 	}, [open, trigger])
 
 	function onKeyDown(event: KeyboardEvent<HTMLUListElement>) {

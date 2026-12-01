@@ -252,7 +252,6 @@ describe("ProfileMenu placement", () => {
 				observe(target: Element) {
 					this.entry.watched.push(target)
 				}
-				unobserve() {}
 				disconnect() {
 					this.entry.disconnected = true
 				}
@@ -292,42 +291,6 @@ describe("ProfileMenu placement", () => {
 			expect(watcher?.disconnected).toBe(true)
 		} finally {
 			vi.unstubAllGlobals()
-			clientWidth.mockRestore()
-			boxes.mockRestore()
-		}
-	})
-
-	it("places the menu again when the window resizes while it is open", () => {
-		let width = 1024
-		const clientWidth = vi
-			.spyOn(document.documentElement, "clientWidth", "get")
-			.mockImplementation(() => width)
-		const boxes = vi
-			.spyOn(HTMLElement.prototype, "getBoundingClientRect")
-			.mockImplementation(function (this: HTMLElement) {
-				if (this.classList.contains("menu")) return rect(0, 224)
-				return rect(848, 120)
-			})
-		try {
-			render(
-				<ProfileMenu
-					profiles={profiles}
-					current={profiles[0]}
-					onSwitch={vi.fn()}
-					t={translator("en").t}
-				/>
-			)
-			fireEvent.click(screen.getByRole("button", { name: "Profile: Player 1" }))
-			const menu = screen.getByRole("menu")
-			// Hub chip at 1024 px (848 to 968): the menu opens leftwards, flush with the chip's right.
-			expect(menu.style.right).toBe("0px")
-			width = 2000
-			fireEvent(window, new Event("resize"))
-			// Now the trigger is in the left half, so the menu hangs from its left edge.
-			expect(menu.style.left).toBe("0px")
-			expect(menu.style.right).toBe("auto")
-			expect(menu.style.maxWidth).toBe(`${2000 - 2 * MENU_EDGE}px`)
-		} finally {
 			clientWidth.mockRestore()
 			boxes.mockRestore()
 		}
