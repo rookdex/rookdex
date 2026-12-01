@@ -58,13 +58,13 @@ svg {
 }
 
 /* Cyan, no underline. A link outside running text stands on its own line or row, where its
-   position and colour mark it (Settings redesign). */
+   position and color mark it (Settings redesign). */
 a {
 	color: var(--link);
 	text-decoration: none;
 }
 
-/* Links inside running text keep an underline: there colour alone would not set them apart from
+/* Links inside running text keep an underline: there color alone would not set them apart from
    the words around them (WCAG 1.4.1). :where() keeps this as light as the rule above. */
 :where(.news, .privacy p, .guide > :is(p, ul, ol)) a {
 	text-decoration: underline;
@@ -98,7 +98,7 @@ a {
 		center / contain no-repeat;
 }
 
-/* Forced colours replace backgrounds, which would blank the masked chevron. */
+/* Forced colors replace backgrounds, which would blank the masked chevron. */
 @media (forced-colors: active) {
 	.go-link:not([target])::after {
 		forced-color-adjust: none;
@@ -333,7 +333,7 @@ p {
 	color: var(--accent);
 }
 
-/* Forced colours (standard §6.4): the active row uses the system selection colours. The extra class
+/* Forced colors (standard §6.4): the active row uses the system selection colors. The extra class
    outranks the later :hover and :focus-visible rules, so Highlight wins in every state. */
 @media (forced-colors: active) {
 	.picker-list .picker-row[aria-current] {
@@ -352,7 +352,7 @@ p {
 /* The footer "HUD strip" (feedback spec §6, Android spec §4). Phone: the four icons, the chip and
    the © each take a row, because four icons and the © overflow 320 px by 35 px on one row. The
    English footer is 189 px at 320 (the Norwegian one is 171 px). From 768 px everything sits on one
-   centre line. */
+   center line. */
 .site-footer {
 	padding: var(--space-2) min(var(--space-3), 5vw) 10px;
 	border-top: 1px solid var(--border);
@@ -1800,7 +1800,7 @@ html:has(.search-row) {
 
 /* Pressed: a pink edge and a pink icon tile, as in S3. The label stays in its own ink. Hover
    previews a 50 % pink border, so I add an inset ring: the thicker edge tells pressed from hover,
-   not the colour alone, and an inset shadow shifts no layout on toggle. */
+   not the color alone, and an inset shadow shifts no layout on toggle. */
 .tiles button[aria-pressed="true"] {
 	border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
@@ -1817,7 +1817,7 @@ html:has(.search-row) {
 	border-color: var(--accent);
 }
 
-/* Forced colours drop backgrounds, which would make pressed and unpressed look the same. */
+/* Forced colors drop backgrounds, which would make pressed and unpressed look the same. */
 @media (forced-colors: active) {
 	.tiles button[aria-pressed="true"],
 	.tracker .search-toggle[aria-pressed="true"] {
@@ -1833,7 +1833,7 @@ html:has(.search-row) {
 		outline-color: CanvasText;
 	}
 
-	/* The opt-out above keeps authored colours inside the tile too, so the parts follow the
+	/* The opt-out above keeps authored colors inside the tile too, so the parts follow the
 	   system's pressed ink instead. */
 	.tiles button[aria-pressed="true"] :is(.tile-icon, .tile-count small) {
 		background: transparent;
@@ -1978,7 +1978,7 @@ html:has(.search-row) {
 	color: inherit;
 }
 
-/* As the tiles' forced-colours block, but here: the pink rule above has the same specificity
+/* As the tiles' forced-colors block, but here: the pink rule above has the same specificity
    and would win if this came first. */
 @media (forced-colors: active) {
 	.group-chips button[aria-pressed="true"] {
@@ -2160,7 +2160,7 @@ html:has(.search-row) {
 }
 
 .item-check {
-	/* The centre of a 44 px box 12 px from the top and 6 px from the right (spec §5.1). The hit
+	/* The center of a 44 px box 12 px from the top and 6 px from the right (spec §5.1). The hit
 	   area is the whole card, through the label's ::after. */
 	position: absolute;
 	top: 22px;
@@ -2226,14 +2226,14 @@ html:has(.search-row) {
 	cursor: default;
 }
 
-/* Wraps on narrow phones; never cut off. Tier words stay beside the dot, so colour is never alone. */
+/* Wraps on narrow phones; never cut off. Tier words stay beside the dot, so color is never alone. */
 .item-meta {
 	font-size: 0.75rem;
 	color: var(--text-muted);
 	overflow-wrap: anywhere;
 }
 
-/* Tier colours come from their own tokens so a theme can swap them without touching the accent. */
+/* Tier colors come from their own tokens so a theme can swap them without touching the accent. */
 .item-dot {
 	display: inline-block;
 	width: 7px;
@@ -2357,7 +2357,7 @@ html:has(.search-row) {
 	}
 }
 
-/* Found: a pink edge and a pink icon tile beside the ✓, never colour alone (spec §5.1). */
+/* Found: a pink edge and a pink icon tile beside the ✓, never color alone (spec §5.1). */
 .item.found {
 	border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
@@ -2687,7 +2687,7 @@ html:has(.search-row) {
 	overflow-wrap: anywhere;
 }
 
-/* Source links in grey, not cyan: cyan stays for moving around the site (News redesign spec §3).
+/* Source links in gray, not cyan: cyan stays for moving around the site (News redesign spec §3).
    The underline still marks them as links; hover turns it cyan. */
 .rumour-list .meta a {
 	color: var(--text-muted);
@@ -3382,7 +3382,7 @@ html:has(.search-row) {
 		padding-inline: var(--space-4);
 	}
 
-	/* From 768 px, icons, chip and © share one centre line (spec §6). */
+	/* From 768 px, icons, chip and © share one center line (spec §6). */
 	.site-footer {
 		padding-top: var(--space-3);
 		padding-bottom: var(--space-3);
@@ -3593,7 +3593,7 @@ html:has(.search-row) {
 		display: flex;
 	}
 
-	/* Full text colour: the date sits on the sun, where the muted grey measured 3.9:1. */
+	/* Full text color: the date sits on the sun, where the muted gray measured 3.9:1. */
 	.hero-date {
 		display: block;
 		position: absolute;
@@ -3651,7 +3651,7 @@ html:has(.search-row) {
 		padding: var(--space-3) var(--space-4) 0 0;
 	}
 
-	/* Full text colour for the same reason as .hero-date: from 1200 px the line can sit on the sun. */
+	/* Full text color for the same reason as .hero-date: from 1200 px the line can sit on the sun. */
 	.dash-day {
 		font-size: 0.875rem;
 		color: var(--text);
@@ -3730,7 +3730,7 @@ html:has(.search-row) {
 		color: var(--text);
 	}
 
-	/* Desktop has no bottom tab bar: the toast sits at the bottom centre. @keyframes notice-in
+	/* Desktop has no bottom tab bar: the toast sits at the bottom center. @keyframes notice-in
 	   animates opacity only, so this translateX holds during the animation. */
 	.undo-toast {
 		left: 50%;

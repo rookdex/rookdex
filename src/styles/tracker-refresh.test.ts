@@ -69,7 +69,7 @@ describe("tracker refresh look (spec §3, §4)", () => {
 		expect(uppercased.some((selectors) => selectors.includes(".tile-name"))).toBe(false)
 	})
 
-	it("thickens the pressed tile edge so pressed differs from hover by more than colour", () => {
+	it("thickens the pressed tile edge so pressed differs from hover by more than color", () => {
 		expect(rule('.tiles button[aria-pressed="true"]')).toMatch(
 			/box-shadow:\s*inset 0 0 0 1px color-mix\(in srgb, var\(--accent\) 55%, transparent\)/
 		)
@@ -198,7 +198,7 @@ describe("group chips (spec §14.1)", () => {
 		expect(rule(".group-chips .chip-check")).toMatch(/width:\s*0\.875em/)
 	})
 
-	it("gives a pressed chip the white focus ring and the forced-colours Highlight", () => {
+	it("gives a pressed chip the white focus ring and the forced-colors Highlight", () => {
 		expect(css).toMatch(
 			/\.group-chips button\[aria-pressed="true"\]:focus-visible\s*\{\s*outline-color:\s*var\(--text\)/
 		)
@@ -207,7 +207,7 @@ describe("group chips (spec §14.1)", () => {
 		const forced =
 			/@media \(forced-colors: active\)\s*\{\s*\.group-chips button\[aria-pressed="true"\]\s*\{[^}]*background:\s*Highlight/
 		expect(css).toMatch(forced)
-		// Same specificity, so the forced-colours rule only wins if it comes after the pink one.
+		// Same specificity, so the forced-colors rule only wins if it comes after the pink one.
 		expect(css.search(forced)).toBeGreaterThan(css.search(pressed))
 		expect(css).toMatch(
 			/\.group-chips button\[aria-pressed="true"\]:focus-visible\s*\{\s*outline-color:\s*CanvasText/

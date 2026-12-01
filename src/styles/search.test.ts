@@ -72,8 +72,8 @@ describe("search row CSS (tracker search spec §5)", () => {
 	})
 
 	// forced-color-adjust: none also keeps the authored light outline, which vanishes on a light
-	// high-contrast theme, so the focus ring gets a system colour of its own.
-	it("marks pressed tiles and the toggle in forced colours, focus ring included", () => {
+	// high-contrast theme, so the focus ring gets a system color of its own.
+	it("marks pressed tiles and the toggle in forced colors, focus ring included", () => {
 		const pressed = '.tracker .search-toggle[aria-pressed="true"]'
 		const block = mediaBlocks("(forced-colors: active)").find((b) => b.includes(pressed)) ?? ""
 		expect(block).toMatch(

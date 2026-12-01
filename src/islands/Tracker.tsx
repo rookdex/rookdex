@@ -391,7 +391,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		}
 		const list = results.current
 		if (!list) return
-		// The browser's own focus scroll centres a long list and hides its first cards under the
+		// The browser's own focus scroll centers a long list and hides its first cards under the
 		// sticky row. Scroll its start into view only when it is off screen, so a desktop page
 		// with the list already showing stays put.
 		list.focus({ preventScroll: true })

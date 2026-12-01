@@ -138,7 +138,7 @@ describe("Hub before launch", () => {
 
 	// Vitest runs with import.meta.env.DEV true, so this proves the hub wires the override in;
 	// host gating is covered by useHubPhase.test.ts.
-	it("honours ?phase=after in dev and ignores ?phase=AFTER", async () => {
+	it("honors ?phase=after in dev and ignores ?phase=AFTER", async () => {
 		vi.setSystemTime(new Date(before))
 		window.history.replaceState(null, "", "/en/?phase=after")
 		const { unmount } = hub()

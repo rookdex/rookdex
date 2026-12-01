@@ -64,7 +64,7 @@ describe("useHubPhase", () => {
 		expect(seen.at(-1)).not.toBe(built)
 	})
 
-	it("honours ?phase=after on localhost before launch", () => {
+	it("honors ?phase=after on localhost before launch", () => {
 		vi.setSystemTime(new Date("2026-10-14T10:00:00Z"))
 		window.history.replaceState(null, "", "/en/?phase=after")
 		const { result } = renderHook(() => useHubPhase(built, false))

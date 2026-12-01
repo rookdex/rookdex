@@ -135,7 +135,7 @@ describe("categories", () => {
 		tracker.selectCategories(["vehicles", "nope"])
 		expect(tracker.getState().selected).toEqual(["vehicles"])
 	})
-	it("parseShow keeps known ids in known order; showParam serialises or drops", () => {
+	it("parseShow keeps known ids in known order; showParam serializes or drops", () => {
 		expect(parseShow("?show=vehicles,animals,evil", ["animals", "vehicles"])).toEqual([
 			"animals",
 			"vehicles",
@@ -593,7 +593,7 @@ describe("group chips (tracker refresh spec §14.1)", () => {
 		])
 	})
 
-	it("parseGroups keeps offered keys in list order; groupParam serialises or drops", () => {
+	it("parseGroups keeps offered keys in list order; groupParam serializes or drops", () => {
 		const chips = chipGroups(grouped, ["animals"])
 		// vehicles is not pressed, mammals has only a retired item, evil is not a key at all.
 		expect(

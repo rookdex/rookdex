@@ -20,7 +20,7 @@ function tokenValue(name: string): string {
 	return match[1]
 }
 
-/** WCAG 2.x relative luminance of a #rrggbb colour. */
+/** WCAG 2.x relative luminance of a #rrggbb color. */
 function luminance(hex: string): number {
 	const channel = (offset: number) => {
 		const v = Number.parseInt(hex.slice(offset, offset + 2), 16) / 255
@@ -101,8 +101,8 @@ describe("no raw hex outside tokens.css (spec §13.1)", () => {
 		}
 	})
 
-	// The OG banner and the Play feature graphic are serialised to standalone SVGs before they are
-	// rasterised, so they cannot read the custom properties and have to spell the colours out. Each
+	// The OG banner and the Play feature graphic are serialized to standalone SVGs before they are
+	// rasterized, so they cannot read the custom properties and have to spell the colors out. Each
 	// one must still be a token value.
 	it.each(["og.html", "feature.html"])("keeps docs/brand/%s on token values", (file) => {
 		const html = readFileSync(join(srcDir, "../docs/brand", file), "utf8")

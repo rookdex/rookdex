@@ -84,7 +84,7 @@ describe("main navigation (spec §5, §12)", () => {
 		)
 	})
 
-	it("ships the history buttons hidden and labelled, before the brand (spec §4)", async () => {
+	it("ships the history buttons hidden and labeled, before the brand (spec §4)", async () => {
 		const doc = await page("", { locale: "nb" })
 		const group = doc.querySelector("header [data-history]")
 		const brand = doc.querySelector("header .brand")

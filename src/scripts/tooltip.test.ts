@@ -43,7 +43,7 @@ describe("tooltips (feedback spec §3.3)", () => {
 		const event = key("Escape")
 		document.dispatchEvent(event)
 		expect(el("book").hasAttribute("data-tip-hidden")).toBe(true)
-		// Escape still reaches dialogs: nothing is cancelled.
+		// Escape still reaches dialogs: nothing is canceled.
 		expect(event.defaultPrevented).toBe(false)
 		el("plain").focus()
 		expect(el("book").hasAttribute("data-tip-hidden")).toBe(false)

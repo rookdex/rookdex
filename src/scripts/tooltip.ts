@@ -1,4 +1,4 @@
-// Tooltip behaviour CSS can't do alone (feedback spec §3.3). Escape hides the tooltip that is
+// Tooltip behavior CSS can't do alone (feedback spec §3.3). Escape hides the tooltip that is
 // showing until the pointer leaves or focus moves (WCAG 1.4.13, dismissible), and a tap on an
 // aria-disabled control shows its tooltip for a moment, so a control that does nothing on a phone
 // still explains itself. One set of delegated listeners covers every `.has-tip` on the page,

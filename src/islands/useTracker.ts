@@ -29,7 +29,7 @@ export function useTrackerState(tracker: Tracker): TrackerState {
 	return state
 }
 
-// Always re-serialised from state; the raw parameter is never echoed back. Keyed on the string,
+// Always re-serialized from state; the raw parameter is never echoed back. Keyed on the string,
 // so a new array with the same content writes nothing.
 function useSearchParam(name: string, value: string | null): void {
 	useEffect(() => {
