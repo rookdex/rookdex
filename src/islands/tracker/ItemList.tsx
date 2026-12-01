@@ -160,8 +160,9 @@ export function ItemList({
 													if (!section.set) return rows
 													const key = setKey(category, group, section.set.id)
 													const count = setCounts[key] ?? none
+													// Floored like the stats rail: the bar is never full before every item is.
 													const share =
-														count.total === 0 ? 0 : Math.round((count.done / count.total) * 100)
+														count.total === 0 ? 0 : Math.floor((count.done / count.total) * 100)
 													return (
 														<details
 															key={key}
@@ -172,10 +173,18 @@ export function ItemList({
 														>
 															<summary>
 																<h4 id={`set-head-${key}`}>{setLabel(section.set.id)}</h4>
-																<span className="set-count">{countText(count)}</span>
-																<span className="set-bar" aria-hidden="true">
-																	<span className="set-fill" style={{ inlineSize: `${share}%` }} />
-																</span>
+																{/* A set of uncounted items only (editions) has nothing to count. */}
+																{count.total > 0 && (
+																	<>
+																		<span className="set-count">{countText(count)}</span>
+																		<span className="set-bar" aria-hidden="true">
+																			<span
+																				className="set-fill"
+																				style={{ inlineSize: `${share}%` }}
+																			/>
+																		</span>
+																	</>
+																)}
 																<ChevronIcon />
 															</summary>
 															{listedText(listedNote(count.total, section.set.total))}

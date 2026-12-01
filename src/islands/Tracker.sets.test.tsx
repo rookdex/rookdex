@@ -97,6 +97,30 @@ describe("Sets in the tracker (spec §3)", () => {
 		expect(flamingos.querySelector(".item-listed")?.textContent).toBe("Listed 2 of 24")
 	})
 
+	it("floors the bar like the stats rail, so it is never full before every item is", async () => {
+		resetBrowser()
+		installSeed([card(1, "trio"), card(2, "trio"), card(3, "trio")])
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		await tick("card-1")
+		await tick("card-2")
+		const trio = set("trio") as HTMLDetailsElement
+		await waitFor(() => expect(trio.querySelector(".set-count")?.textContent).toBe("2 of 3"))
+		expect((trio.querySelector(".set-fill") as HTMLElement).style.inlineSize).toBe("66%")
+	})
+
+	it("leaves out the count and bar of a set with only uncounted items (editions)", async () => {
+		resetBrowser()
+		installSeed([
+			{ ...card(1, "bonus"), uncounted: true },
+			{ ...card(2, "bonus"), uncounted: true },
+		])
+		await renderReady(<Tracker locale="en" />, "Card 1")
+		const bonus = set("bonus") as HTMLDetailsElement
+		expect(bonus.querySelectorAll(".item-check")).toHaveLength(2)
+		expect(bonus.querySelector(".set-count")).toBeNull()
+		expect(bonus.querySelector(".set-bar")).toBeNull()
+	})
+
 	it("shows only the sets with a match while searching, and opens a set the reader closed", async () => {
 		await renderReady(<Tracker locale="en" />, "Card 1")
 		const flamingos = set("flamingos") as HTMLDetailsElement

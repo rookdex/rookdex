@@ -2115,6 +2115,12 @@ html:has(.search-row) {
 	flex-basis: 100%;
 }
 
+/* Inside a set the note sits between the summary and the cards; the gap keeps it off the first
+   card, on the tracker and the Dex alike. */
+.item-set > .item-listed {
+	margin-block-end: 12px;
+}
+
 /* Forced colors drop backgrounds; the border keeps the bar. The count text carries the value. */
 @media (forced-colors: active) {
 	.set-bar {
