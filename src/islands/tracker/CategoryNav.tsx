@@ -1,6 +1,6 @@
 import type { ReactElement } from "react"
 import type { Translate } from "../../i18n"
-import { barPercent } from "../../model/percent"
+import { barWidth } from "../../model/percent"
 import type { Count } from "../../model/stats"
 import { AllIcon, categoryIcon } from "./icons"
 
@@ -35,7 +35,6 @@ interface TileProps {
  * presentational, so the role would be lost anyway.
  */
 function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
-	const percent = barPercent(count)
 	return (
 		<button
 			type="button"
@@ -53,7 +52,7 @@ function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
 			</span>
 			<span className="tile-bar" aria-hidden="true">
 				{/* React writes this through the CSSOM, which the CSP allows. */}
-				<span className="bar-fill" style={{ width: `${percent}%` }} />
+				<span className="bar-fill" style={{ width: barWidth(count) }} />
 			</span>
 		</button>
 	)

@@ -55,12 +55,12 @@ describe("CategoryBars (desktop dashboard spec §4.3)", () => {
 
 	it("fills a bar to the same rounded-down percent as the hero (2 of 3 is 66 %)", () => {
 		bars("after", undefined, [{ id: "animals", done: 2, total: 3, groups: [] }])
-		expect(document.querySelector<HTMLElement>(".ledger-fill")?.style.width).toBe("66%")
+		expect(document.querySelector<HTMLElement>(".ledger-fill")?.style.width).toBe("max(2px, 66%)")
 	})
 
 	it("draws a first find in a big category as a 1 % sliver", () => {
 		bars("after", undefined, [{ id: "animals", done: 1, total: 150, groups: [] }])
-		expect(document.querySelector<HTMLElement>(".ledger-fill")?.style.width).toBe("1%")
+		expect(document.querySelector<HTMLElement>(".ledger-fill")?.style.width).toBe("max(2px, 1%)")
 	})
 
 	it("says 'N to find' before launch, with no tag and no style attribute on the server", () => {

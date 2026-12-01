@@ -1,5 +1,5 @@
 import type { Locale, Translate } from "../../i18n"
-import { barPercent, percentFound } from "../../model/percent"
+import { barWidth, percentFound } from "../../model/percent"
 import { relativeTime } from "../../model/relativeTime"
 import type { Count, RecentFind } from "../../model/stats"
 import { categoryIcon } from "./icons"
@@ -24,7 +24,6 @@ interface BarProps {
 }
 
 export function Bar({ id, label, count, countText }: BarProps) {
-	const percent = barPercent(count)
 	return (
 		<div className="progress">
 			<div className="progress-label">
@@ -41,7 +40,7 @@ export function Bar({ id, label, count, countText }: BarProps) {
 				aria-valuetext={countText}
 			>
 				{/* React writes this through the CSSOM, which the CSP allows; no style attribute is emitted server-side. */}
-				<span className="bar-fill" style={{ width: `${percent}%` }} />
+				<span className="bar-fill" style={{ width: barWidth(count) }} />
 			</div>
 		</div>
 	)
@@ -77,7 +76,7 @@ export function StatsRail({ overall, recent, hubHref, locale, itemLang, t }: Pro
 				aria-valuetext={countText}
 			>
 				{/* React writes this through the CSSOM, which the CSP allows. */}
-				<span className="bar-fill" style={{ width: `${barPercent(overall)}%` }} />
+				<span className="bar-fill" style={{ width: barWidth(overall) }} />
 			</div>
 			<h3 id="recent-heading">{t("tracker.recent")}</h3>
 			{recent.length === 0 ? (

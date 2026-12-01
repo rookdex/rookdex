@@ -45,7 +45,7 @@ describe("CategoryNav tiles (tracker refresh spec §4.1)", () => {
 		expect(vehicles.querySelector(".tile-count")).toHaveAttribute("aria-hidden", "true")
 		expect(vehicles.querySelector(".tile-count")).toHaveTextContent("40/148")
 		expect(vehicles.querySelector(".tile-bar")).toHaveAttribute("aria-hidden", "true")
-		expect(vehicles.querySelector(".bar-fill")).toHaveStyle({ width: "27%" })
+		expect(vehicles.querySelector(".bar-fill")).toHaveStyle({ width: "max(2px, 27%)" })
 		expect(vehicles.querySelector('[role="progressbar"]')).toBeNull()
 	})
 
@@ -62,7 +62,7 @@ describe("CategoryNav tiles (tracker refresh spec §4.1)", () => {
 			/>
 		)
 		const wildlife = screen.getByRole("button", { name: "Wildlife, 199 of 200" })
-		expect(wildlife.querySelector(".bar-fill")).toHaveStyle({ width: "99%" })
+		expect(wildlife.querySelector(".bar-fill")).toHaveStyle({ width: "max(2px, 99%)" })
 	})
 
 	it("draws a tile's first find in a big category as a 1 % sliver", () => {
@@ -78,7 +78,7 @@ describe("CategoryNav tiles (tracker refresh spec §4.1)", () => {
 			/>
 		)
 		const wildlife = screen.getByRole("button", { name: "Wildlife, 1 of 150" })
-		expect(wildlife.querySelector(".bar-fill")).toHaveStyle({ width: "1%" })
+		expect(wildlife.querySelector(".bar-fill")).toHaveStyle({ width: "max(2px, 1%)" })
 	})
 
 	it("says the count in the page language", () => {
