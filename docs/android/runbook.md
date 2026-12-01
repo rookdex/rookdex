@@ -139,7 +139,7 @@ At least two new releases on the closed track before I apply again, the first by
 - [x] Rebuild only after that manifest is deployed (done 19 November): `twa-manifest.json` was generated from the live `https://rookdex.app/manifest.webmanifest`. It lists the three `shortcuts` and has the monochrome icon URL, `https://rookdex.app/monochrome-icon-512x512.png`. When the web manifest changes again, `twa-manifest.json` has to follow before the next bundle: see Build a bundle below.
 - [ ] What a tester sees in bundle 2 is the shortcuts (long-press the app icon). The monochrome icon doesn't show yet: Bubblewrap and PWABuilder use it only as the notification icon, and notification delegation is off. Neither builds an Android themed icon from it today, so bundle 3 needs a change of its own.
 - [ ] Bundle 3 (`1.2.0`, version code `3`) carries the wrapper change for the age check (`docs/superpowers/specs/2026-12-01-play-age-signals-design.md`). The privacy page change deploys first: check that rookdex.app/en/privacy/ names the age check before the upload. The version is already set in `twa-manifest.json`, so step 1 of Build a bundle is skipped for bundle 3.
-- [ ] Bundle 3 checks before the upload, on a release build signed with the upload key and sideloaded after uninstalling the Play copy: the app opens with no prompt and without a URL bar, the shortcuts still work, it still opens in flight mode, and after rotating, pressing Home during the launch and opening the app again from its icon, `adb shell dumpsys activity activities` shows one web app and no leftover `LauncherActivity`.
+- [ ] Bundle 3 checks before the upload, on a release build signed with the upload key and sideloaded after uninstalling the Play copy: the app opens with no prompt and without a URL bar, the shortcuts still work, it still opens in flight mode. After each of these, `adb shell dumpsys activity activities` lists no `app.rookdex/.LauncherActivity` and the Rookdex task holds a single web app activity: rotating during the launch; pressing Home during the launch, then opening the app again from its icon; pressing Home during the launch, then tapping the icon again at once; pressing Back during the launch (Android 12 or newer), then opening a rookdex.app link and pressing Back from the web app.
 - [ ] Bundle 3 startup budget: a 60 fps screen recording of 5 cold launches each of bundle 2 and bundle 3, after `adb shell am force-stop com.android.vending` and `adb shell am force-stop app.rookdex`. Frames from the tap to the first frame of the web app go in the PR (the splash shows first in both bundles, so it doesn't count), once with flight mode off and once with it on. The median may grow by 150 ms at most on the slowest tester phone.
 - The US and Brazil stay off the Play country list until I decide in issue #154 what each law asks beyond the request (decision of 20.11.2026).
 - [ ] Closed testing, Create new release: upload the `.aab`, write release notes in English and Norwegian that say which feedback the release answers, send for review.
@@ -181,10 +181,18 @@ Steps 2 to 7 run in `rookdex-android`, with this repo on an up-to-date `main`: t
 
    ```powershell
    node ..\rookdex\docs\android\age-signals\patch.mjs --check
-   Get-ChildItem -Recurse "$HOME\.gradle\caches\modules-2\files-2.1\com.google.android.play\age-signals\0.0.6" -Filter *.aar | Get-FileHash
+   $cache = "$HOME\.gradle\caches\modules-2\files-2.1"
+   "com.google.android.play\age-signals\0.0.6", "com.google.android.gms\play-services-basement\18.9.0", "com.google.android.gms\play-services-tasks\18.2.0", "com.google.android.play\core-common\2.0.4" | ForEach-Object { Get-ChildItem -Recurse "$cache\$_" -Filter *.aar | Get-FileHash }
    ```
 
-   The hash must be `D4CD5E5DB6B53F3C51B784BD9AE648B1A2B4EB51B5D9B5DEE276809BF0A8E36D`. Anything else: stop, don't upload.
+   The library and the three it pulls in must hash to these, checked 01.12.2026. Anything else: stop, don't upload.
+
+   | Artifact | SHA-256 |
+   |---|---|
+   | `age-signals-0.0.6.aar` | `D4CD5E5DB6B53F3C51B784BD9AE648B1A2B4EB51B5D9B5DEE276809BF0A8E36D` |
+   | `play-services-basement-18.9.0.aar` | `C6ED7236B1B3CE0296B508A5C0A09108FD52D83559D35CAD2639505CD04AB255` |
+   | `play-services-tasks-18.2.0.aar` | `7F2AAA8F502068EAF54356CA92AEC04271D6E7C416C52C45C0D23440FCBD1654` |
+   | `core-common-2.0.4.aar` | `36400824014FC61D9379B13DD1AB13F6514847FB04347C0FDFE618BACE78F3ED` |
 
 7. Upload `app-release-bundle.aab` from `rookdex-android` to Play.
 
@@ -195,7 +203,7 @@ Steps 2 to 7 run in `rookdex-android`, with this repo on an up-to-date `main`: t
 - When the web manifest changes (a new shortcut, a new icon): `bubblewrap merge --skipVersionUpgrade`, run in `docs/android`, because `merge` only reads the `twa-manifest.json` in the current folder. It rewrites the file with spaces and adds an `appVersionName` line. I delete that line (Bubblewrap reads `appVersion` only), run `npx biome format --write docs/android/twa-manifest.json` from the repo root and read the diff.
 - Bundle 1 from PWABuilder was API 24+ and target SDK 36 as well (Play Console, 19 November), so `minSdkVersion` `24` drops no devices.
 - Checked on 19 November on the signed build from this manifest: package `app.rookdex`, version `1.1.0`, version code `2`, minimum SDK 24, target SDK 36, three shortcuts. `jarsigner -verify` passes, and the certificate's SHA-256 is the upload key fingerprint in `assetlinks.json`. Play accepted the bundle as 2 (1.1.0), and it went to review on the closed track the same day.
-- [ ] Every bundle: the age signals [release notes](https://developer.android.com/google/play/age-signals/release-notes) show no newer version and no deprecation. Dependabot can't see this version: it lives in `patch.mjs`. License: Android Software Development Kit License (https://developer.android.com/studio/terms.html), checked 01.12.2026.
+- [ ] Every bundle: the age signals [release notes](https://developer.android.com/google/play/age-signals/release-notes) show no newer version and no deprecation. Dependabot can't see this version: it lives in `patch.mjs`. Licenses, read from each POM on 01.12.2026: the Android Software Development Kit License (https://developer.android.com/studio/terms.html) for `age-signals`, `play-services-basement` and `play-services-tasks`, and the Play Core Software Development Kit Terms of Service (https://developer.android.com/guide/playcore/license) for `core-common`.
 
 ### Apply again
 

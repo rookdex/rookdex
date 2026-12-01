@@ -40,6 +40,13 @@ final class AgeSignalsCheck {
         void remove(Runnable task);
     }
 
+    /**
+     * Web app launches from any launcher in this process. Back on Android 12+ parks a root
+     * launcher instead of finishing it, so a link can open the web app through a second one; the
+     * parked one sees the count move and closes instead of launching a second time.
+     */
+    private static int launches;
+
     private final AgeSignalsManager manager;
     private final Activity activity;
     private final Executor executor;
@@ -64,6 +71,7 @@ final class AgeSignalsCheck {
     private long resumedAt;
     /** The next step, held while the activity is paused so nothing runs from the background. */
     private Runnable pending;
+    private final int launchesAtCreate = launches;
 
     AgeSignalsCheck(
             AgeSignalsManager manager,
@@ -76,6 +84,11 @@ final class AgeSignalsCheck {
         this.executor = executor;
         this.scheduler = scheduler;
         this.onDone = onDone;
+    }
+
+    /** Counts a launch that skipped the check (the launcher's fallback when wiring fails). */
+    static void recordLaunch() {
+        launches++;
     }
 
     /** The production wiring: Play's manager, the main thread and its clock. */
@@ -116,15 +129,24 @@ final class AgeSignalsCheck {
         }
     }
 
-    void onResume() {
+    /**
+     * Returns true when another launcher opened the web app since this check was made: the check
+     * stops and the activity should finish without launching.
+     */
+    boolean onResume() {
         resumed = true;
-        if (done || canceled) return;
+        if (done || canceled) return false;
+        if (launches != launchesAtCreate) {
+            cancel();
+            return true;
+        }
         resumedAt = scheduler.uptimeMillis();
         scheduler.postDelayed(timeout, remainingMillis);
         timerPosted = true;
         Runnable next = pending;
         pending = null;
         if (next != null) next.run();
+        return false;
     }
 
     void onPause() {
@@ -209,6 +231,7 @@ final class AgeSignalsCheck {
         done = true;
         pending = null;
         stopTimer();
+        launches++;
         onDone.run();
     }
 

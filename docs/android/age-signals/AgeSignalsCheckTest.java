@@ -302,8 +302,8 @@ public class AgeSignalsCheckTest {
         AgeSignalsCheck check = check(play);
         check.start();
         check.onResume();
-        check.onPause();
         assertTrue(check.onUserLeave());
+        check.onPause();
         play.features.setResult(features());
         check.onResume();
         clock.advance(5000);
@@ -318,8 +318,8 @@ public class AgeSignalsCheckTest {
         check.start();
         check.onResume();
         play.features.setResult(features(ApplicableAgeFeature.MANDATORY_SHARING));
-        check.onPause();
         assertFalse(check.onUserLeave());
+        check.onPause();
         play.access.setResult(access(AgeSignalsStatus.NOT_SHARED));
         check.onResume();
         assertEquals(1, done);
@@ -333,8 +333,59 @@ public class AgeSignalsCheckTest {
         check.onResume();
         play.features.setResult(features());
         assertEquals(1, done);
-        check.onPause();
         assertFalse(check.onUserLeave());
+        check.onPause();
+    }
+
+    // Back on Android 12+ parks a root launcher instead of finishing it. If a link then opens the
+    // web app through a second launcher, the parked one must close on resume, not launch again.
+
+    @Test
+    public void resumeAfterAnotherLaunchFinishesWithoutLaunching() {
+        ScriptedManager parkedPlay = new ScriptedManager();
+        AgeSignalsCheck parked = check(parkedPlay);
+        parked.start();
+        parked.onResume();
+        parked.onPause();
+
+        ScriptedManager linkPlay = new ScriptedManager();
+        AgeSignalsCheck link = check(linkPlay);
+        link.start();
+        assertFalse(link.onResume());
+        linkPlay.features.setResult(features());
+        assertEquals(1, done);
+
+        assertTrue(parked.onResume());
+        parkedPlay.features.setResult(features());
+        clock.advance(5000);
+        assertEquals(1, done);
+        assertEquals(0, clock.pending.size());
+    }
+
+    @Test
+    public void resumeAfterAFallbackLaunchFinishesWithoutLaunching() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck parked = check(play);
+        parked.start();
+        parked.onResume();
+        parked.onPause();
+        AgeSignalsCheck.recordLaunch();
+        assertTrue(parked.onResume());
+        play.features.setResult(features());
+        assertEquals(0, done);
+    }
+
+    @Test
+    public void resumeWithNoOtherLaunchCarriesOn() {
+        ScriptedManager play = new ScriptedManager();
+        AgeSignalsCheck check = check(play);
+        check.start();
+        assertFalse(check.onResume());
+        check.onPause();
+        assertFalse(check.onResume());
+        play.features.setResult(features());
+        assertEquals(1, done);
+        assertFalse(check.onResume());
     }
 
     /** A Play stand-in whose Tasks finish only when the test says so. */

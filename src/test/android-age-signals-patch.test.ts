@@ -81,7 +81,10 @@ describe("age signals patch (age signals spec, Files)", () => {
 			"    protected boolean shouldLaunchImmediately() {\n        return false;\n"
 		)
 		expect(java).toContain("AgeSignalsCheck.forActivity(this, this::launchTwa)")
-		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.onResume();\n")
+		// A launcher parked by Back closes on resume once another one has opened the web app.
+		expect(java).toContain(
+			"        if (ageSignalsCheck != null && ageSignalsCheck.onResume()) finish();\n"
+		)
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.onPause();\n")
 		expect(java).toContain("        if (ageSignalsCheck != null) ageSignalsCheck.cancel();\n")
 		// Only a real leave (Home, Recents) finishes: not the screen turning off or an incoming call.
