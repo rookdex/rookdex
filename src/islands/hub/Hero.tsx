@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import type { Locale, Translate } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
+import { barFill } from "../../model/percent"
 import type { Count } from "../../model/stats"
 import { share } from "./StatPair"
 
@@ -28,7 +29,7 @@ export function SegmentBar({ rows }: { rows: CategoryRow[] }) {
 			{mounted &&
 				rows.map((row) => (
 					<span key={row.id} className="seg-part" style={{ flexGrow: row.total }}>
-						<span className="seg-fill" style={{ width: `${Math.round(share(row) * 100)}%` }} />
+						<span className="seg-fill" style={barFill(row)} />
 					</span>
 				))}
 		</span>
