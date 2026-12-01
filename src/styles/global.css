@@ -75,14 +75,15 @@ a {
 
 /* A link on its own line: a 44 px target that lifts on hover and press. The negative margin keeps
    its text on the line's edge. Links that stay on the site end in a chevron; external links keep
-   their ↗ instead. */
+   their ↗ instead. The pad is 8 px, not a rem step: at 200 % text a rem pad grows to 16 px and
+   reaches past the 12 px padding of a Dex card. */
 .go-link {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--space-1);
 	min-height: var(--tap);
-	padding-inline: var(--space-2);
-	margin-inline: calc(-1 * var(--space-2));
+	padding-inline: 8px;
+	margin-inline: -8px;
 	border-radius: var(--radius);
 }
 
@@ -2431,11 +2432,12 @@ html:has(.search-row) {
 	line-height: 1;
 }
 
-/* Cut on phones so a long name never pushes the title row wider than the screen; the accessible
-   name always has the whole name. */
+/* A long name ellipses at the edge of its row, so it never pushes the row wider than the screen;
+   the accessible name always has the whole name. The cap follows the row, not the viewport: a
+   30vw cap cut "Player 1" to "Play…" at 320 px and 200 % text with room to spare. */
 .profile-name {
 	min-width: 0;
-	max-width: min(8rem, 30vw);
+	max-width: 20rem;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -2447,12 +2449,10 @@ html:has(.search-row) {
 	right: 0;
 }
 
-/* A long name ellipses inside the slot instead of squeezing the title (scoped: the hub is untouched). */
-#tracker-profile .profile-menu {
-	max-width: 100%;
-}
-
-#tracker-profile .profile-menu > button {
+/* The menu and its button stay inside their row (the tracker's slot, the hub's top row), so the
+   name ellipses instead of squeezing the title or widening the page. */
+.profile-menu,
+.profile-menu > button {
 	max-width: 100%;
 }
 
@@ -3185,10 +3185,6 @@ html:has(.search-row) {
 }
 
 @media (min-width: 768px) {
-	.profile-name {
-		max-width: 20rem;
-	}
-
 	.search-toggle-label {
 		position: static;
 		width: auto;

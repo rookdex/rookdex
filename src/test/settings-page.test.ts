@@ -393,3 +393,16 @@ describe("Settings page (spec §7)", () => {
 		}
 	)
 })
+
+// jsdom has no layout, so this reads the page's style source. Measured in Chromium on 01.12.2026:
+// at 320 px and 200 % text the side-by-side rows reached x 350 (en) and x 331 (nb).
+describe("Settings rows at large text", () => {
+	const source = readFileSync(new URL("../pages/[locale]/settings.astro", import.meta.url), "utf8")
+
+	it("stacks label over value by default and puts them side by side only from 18em", () => {
+		expect(source).toMatch(/\n\tdl \.row \{\s*display: grid;\s*grid-template-columns: 1fr;/)
+		const wide = source.slice(source.indexOf("@media (min-width: 18em) {"))
+		expect(wide).toMatch(/^@media \(min-width: 18em\) \{\s*\.row \{\s*flex-direction: row;/)
+		expect(wide).toMatch(/dl \.row \{\s*grid-template-columns: minmax\(min-content, 1fr\) auto;/)
+	})
+})

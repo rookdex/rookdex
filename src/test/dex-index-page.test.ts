@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { dexIndex } from "../model/dex"
 import { seedItems } from "../model/seed"
@@ -92,5 +93,19 @@ describe("Dex index page (category pages spec §6)", () => {
 		const enName = (await page("en")).querySelector("[data-dex-results] .row-name")
 		expect(nbName?.getAttribute("lang")).toBe("en")
 		expect(enName?.hasAttribute("lang")).toBe(false)
+	})
+})
+
+// jsdom has no layout, so this reads the page's style source. Measured in Chromium on 01.12.2026:
+// at 320 px and 200 % text «COLLECTIONS» pushed every tile to x 350.
+describe("Dex index tiles at large text", () => {
+	const source = readFileSync(new URL("../pages/[locale]/dex/index.astro", import.meta.url), "utf8")
+
+	it("keeps the column from growing to the longest word and fits the name to its tile", () => {
+		expect(source).toMatch(
+			/\.dex-index \{\s*display: grid;\s*grid-template-columns: minmax\(0, 1fr\);/
+		)
+		expect(source).toMatch(/\.dex-tile \{[^}]*container-type: inline-size;/)
+		expect(source).toMatch(/\.name \{[^}]*font-size: min\(2rem, 22cqi\);/)
 	})
 })

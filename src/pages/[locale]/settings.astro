@@ -339,14 +339,17 @@ const sha = process.env.GITHUB_SHA
 		overflow: hidden;
 	}
 
-	/* Muted label left, value or action right, the pattern phone settings screens use. */
+	/* The value under its label: the base, for large text on a phone. From 18em up (rows side by
+	   side) the label is muted on the left and the value or action on the right, the pattern phone
+	   settings screens use. */
 	.row {
 		display: flex;
-		align-items: center;
+		flex-direction: column;
+		align-items: flex-start;
 		justify-content: space-between;
-		gap: var(--space-3);
+		gap: var(--space-2) var(--space-3);
 		min-height: 48px;
-		padding: 0 14px;
+		padding: var(--space-3) 14px;
 		font-size: 0.875rem;
 	}
 
@@ -354,12 +357,12 @@ const sha = process.env.GITHUB_SHA
 		border-top: 1px solid var(--border);
 	}
 
-	/* Label and value rows are a grid, so the value keeps its full width while it fits and the
-	   label gives way first; with large text the value breaks instead of widening the page
-	   (issue #28). */
+	/* Label and value rows are a grid. Side by side (from 18em), the value keeps its full width
+	   while it fits and the label gives way first; with large text the value breaks instead of
+	   widening the page (issue #28). */
 	dl .row {
 		display: grid;
-		grid-template-columns: minmax(min-content, 1fr) auto;
+		grid-template-columns: 1fr;
 	}
 
 	.row dt,
@@ -370,7 +373,6 @@ const sha = process.env.GITHUB_SHA
 	.row dd {
 		margin: 0;
 		color: var(--text);
-		text-align: right;
 		overflow-wrap: anywhere;
 	}
 
@@ -402,8 +404,39 @@ const sha = process.env.GITHUB_SHA
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: flex-end;
 		column-gap: var(--space-3);
+	}
+
+	/* Side by side from 18em. In em, so the switch follows the text size: a 320 px phone is 20em
+	   wide at 100 % text and keeps its rows side by side, and 10em at 200 %, where a long label such
+	   as «Tilbakemelding» left the email one letter wide and pushed its link past the screen. A
+	   media query, not a container query: a container on the language card would trap its open
+	   list under the cards below it. */
+	@media (min-width: 18em) {
+		.row {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--space-3);
+			padding-block: 0;
+		}
+
+		dl .row {
+			grid-template-columns: minmax(min-content, 1fr) auto;
+		}
+
+		.row dd,
+		.row-value {
+			text-align: right;
+		}
+
+		.row-actions {
+			justify-content: flex-end;
+		}
+
+		/* With no row padding, the note keeps its own space above the next row. */
+		.row .row-note {
+			margin-bottom: var(--space-3);
+		}
 	}
 
 	/* Even padding, so the button stays centred on the label whether the status wraps or not. */
@@ -426,7 +459,6 @@ const sha = process.env.GITHUB_SHA
 	/* What the Protect button does: a full-width line under the label and the value. */
 	.row .row-note {
 		grid-column: 1 / -1;
-		margin-bottom: var(--space-3);
 		color: var(--text-muted);
 		font-size: 0.8125rem;
 		text-align: left;
@@ -553,7 +585,6 @@ const sha = process.env.GITHUB_SHA
 		align-items: center;
 		gap: var(--space-1);
 		color: var(--link);
-		text-align: right;
 	}
 
 	.row-picker[open] :global(.row-chevron) {
