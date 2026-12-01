@@ -2,7 +2,8 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { axe } from "vitest-axe"
-import { renderReady, resetBrowser } from "../test/tracker-fixtures"
+import type { SeedItem } from "../model/schema"
+import { installSeed, renderReady, resetBrowser } from "../test/tracker-fixtures"
 import { Tracker } from "./Tracker"
 
 beforeEach(resetBrowser)
@@ -303,6 +304,33 @@ describe("Item card (tracker refresh spec §5.1)", () => {
 			expect(close).toHaveAttribute("popovertarget", panel.id)
 			expect(close).toHaveAttribute("popovertargetaction", "hide")
 			expect(close).toHaveTextContent("Close full text: American alligator")
+		})
+
+		it("marks only the precedent game title English in an expected card's tier on nb", async () => {
+			await ready("nb")
+			const tier = card("Pelican").querySelector(".item-tier")
+			expect(tier).toHaveTextContent("Forventet, som i GTA V")
+			const marked = tier?.querySelectorAll("[lang]")
+			expect(marked).toHaveLength(1)
+			expect(marked?.[0].getAttribute("lang")).toBe("en")
+			expect(marked?.[0].textContent).toBe("GTA V")
+		})
+
+		it("says plain Expected, as the Dex does, for an expected item with no precedent", async () => {
+			resetBrowser()
+			const heron: SeedItem = {
+				id: "wildlife/heron",
+				category: "animals",
+				group: "birds",
+				name: "Heron",
+				status: "expected",
+				sources: [{ url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" }],
+			}
+			installSeed([heron])
+			await renderReady(<Tracker locale="nb" />, "Heron")
+			const tier = card("Heron").querySelector(".item-tier")
+			expect(tier?.textContent).toBe("Forventet")
+			expect(tier?.querySelector("[lang]")).toBeNull()
 		})
 
 		it("marks only the name English in the chevron and close labels on nb", async () => {

@@ -1,4 +1,12 @@
-import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import {
+	type ReactNode,
+	type RefObject,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react"
 import { type Locale, seedLabel, seedLang, translator } from "../../i18n"
 import {
 	categoryRows,
@@ -13,6 +21,7 @@ import { type Count, countItems, perCategory, recentFinds, shown } from "../../m
 import type { SeedIndex } from "../../model/trackItems"
 import { buildTracker } from "../buildTracker"
 import { IndexGate } from "../IndexGate"
+import { NAME_SLOT, Named } from "../Named"
 import { ProfileMenu } from "../tracker/ProfileMenu"
 import { Bar } from "../tracker/StatsRail"
 import { useTrackerState } from "../useTracker"
@@ -34,8 +43,9 @@ export interface DashboardProps {
 	guideHref: string
 	trackerHref: string
 	dexHref: string
-	/** Writes one line to the hub's status region. */
-	announce: (message: string) => void
+	/** Writes one line to the hub's status region. Markup, so a seed name can carry its lang. The
+	 *  tracker's useLiveStatus stays string-only: none of its lines names a seed item. */
+	announce: (message: ReactNode) => void
 	/** Categories in the skeleton while the seed index loads: the hub's own count, so the skeleton
 	 *  it showed before the dashboard loaded keeps its height (pre-flight I1). */
 	categoryCount: number
@@ -150,6 +160,8 @@ function DashboardView({
 	const closest = view.categories.find((c) => c.category === view.closest)
 	const error = state.error ? t(`tracker.errors.${state.error}`) : ""
 	const nameOf = (id: string) => items.find((item) => item.id === id)?.name ?? id
+	// Seed names are English; on a nb page they say so, in the list and when announced.
+	const itemLang = seedLang(locale)
 
 	async function tick(id: string): Promise<boolean> {
 		const profileId = tracker.getState().profileId
@@ -164,7 +176,7 @@ function DashboardView({
 		if (landed.profileId !== profileId) return false
 		const name = nameOf(id)
 		setToast((old) => ({ key: (old?.key ?? 0) + 1, id, name, profileId }))
-		announce(t("hub.markedFound", { item: name }))
+		announce(<Named text={t("hub.markedFound", { item: NAME_SLOT })} name={name} lang={itemLang} />)
 		return true
 	}
 
@@ -179,7 +191,7 @@ function DashboardView({
 		// A failed Undo keeps the toast open with the error, and the item stays ticked (spec §7).
 		if (tracker.getState().error) return
 		setToast(null)
-		announce(t("hub.undone", { item: name }))
+		announce(<Named text={t("hub.undone", { item: NAME_SLOT })} name={name} lang={itemLang} />)
 		setFocusId(id)
 	}
 
@@ -234,7 +246,7 @@ function DashboardView({
 				groups={groups}
 				disabled={state.error === "closed"}
 				onTick={tick}
-				itemLang={seedLang(locale)}
+				itemLang={itemLang}
 				t={t}
 				zoneRef={zone}
 				headingRef={nextHeading}
@@ -248,7 +260,7 @@ function DashboardView({
 						onClose={closeToast}
 						zoneRef={zone}
 						onEscapeFocus={focusInNext}
-						itemLang={seedLang(locale)}
+						itemLang={itemLang}
 						t={t}
 					/>
 				)}

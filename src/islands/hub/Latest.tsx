@@ -31,7 +31,10 @@ export function Latest({ news, today, locale, newsHref, t }: Props) {
 				{news.map((entry) => (
 					<li key={entry.id}>
 						{/* News has no anchor per item, so a row goes to its section (news.astro ids). */}
-						<a href={`${newsHref}#${entry.kind === "confirmed" ? "confirmed" : "rumours"}`}>
+						<a
+							href={`${newsHref}#${entry.kind === "confirmed" ? "confirmed" : "rumours"}`}
+							lang={entry.lang}
+						>
 							{entry.name}
 						</a>
 						<span className="latest-meta">

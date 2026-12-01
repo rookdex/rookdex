@@ -1,4 +1,4 @@
-import { type ComponentType, useCallback, useEffect, useRef, useState } from "react"
+import { type ComponentType, type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 import { type Locale, translator } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
 import { dateLocale, localDayKey } from "../../model/days"
@@ -103,9 +103,10 @@ export function Hub({
 		/>
 	)
 
-	const [message, setMessage] = useState("")
+	// Markup, not just a string, so a seed name inside a line keeps its own lang (Named).
+	const [message, setMessage] = useState<ReactNode>("")
 	const gap = useRef<number | undefined>(undefined)
-	const announce = useCallback((text: string) => {
+	const announce = useCallback((text: ReactNode) => {
 		window.clearTimeout(gap.current)
 		setMessage("")
 		gap.current = window.setTimeout(() => setMessage(text), ANNOUNCE_GAP_MS)
