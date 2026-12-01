@@ -1,0 +1,204 @@
+package app.rookdex;
+
+import android.app.Activity;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskExecutors;
+import com.google.android.play.agesignals.AgeSignalsAccessRequest;
+import com.google.android.play.agesignals.AgeSignalsAccessResult;
+import com.google.android.play.agesignals.AgeSignalsManager;
+import com.google.android.play.agesignals.AgeSignalsManagerFactory;
+import com.google.android.play.agesignals.AgeSignalsRequest;
+import com.google.android.play.agesignals.ApplicableAgeFeaturesRequest;
+import com.google.android.play.agesignals.ApplicableAgeFeaturesResult;
+import com.google.android.play.agesignals.model.AgeSignalsStatus;
+import com.google.android.play.agesignals.model.ApplicableAgeFeature;
+
+import java.util.Set;
+import java.util.concurrent.Executor;
+
+/**
+ * Asks Google Play for an age signal at launch, only where a law makes sharing mandatory, and
+ * drops the answer (docs/superpowers/specs/2026-12-01-play-age-signals-design.md). Every path
+ * ends in onDone exactly once, unless cancel() comes first. Main thread only.
+ *
+ * Copied into the Bubblewrap project by docs/android/age-signals/patch.mjs. Edit it here.
+ */
+final class AgeSignalsCheck {
+    /** The most foreground time the launch waits for Play. */
+    static final long BUDGET_MILLIS = 1500;
+
+    /** The launch timer, behind an interface so tests control time. */
+    interface Scheduler {
+        long uptimeMillis();
+
+        void postDelayed(Runnable task, long delayMillis);
+
+        void remove(Runnable task);
+    }
+
+    private final AgeSignalsManager manager;
+    private final Activity activity;
+    private final Executor executor;
+    private final Scheduler scheduler;
+    private final Runnable onDone;
+    private final Runnable timeout = new Runnable() {
+        @Override
+        public void run() {
+            timerPosted = false;
+            finish();
+        }
+    };
+
+    private boolean started;
+    private boolean resumed;
+    private boolean done;
+    private boolean cancelled;
+    private boolean timerPosted;
+    private long remainingMillis = BUDGET_MILLIS;
+    private long resumedAt;
+    /** The next step, held while the activity is paused so nothing runs from the background. */
+    private Runnable pending;
+
+    AgeSignalsCheck(
+            AgeSignalsManager manager,
+            Activity activity,
+            Executor executor,
+            Scheduler scheduler,
+            Runnable onDone) {
+        this.manager = manager;
+        this.activity = activity;
+        this.executor = executor;
+        this.scheduler = scheduler;
+        this.onDone = onDone;
+    }
+
+    /** The production wiring: Play's manager, the main thread and its clock. */
+    static AgeSignalsCheck forActivity(Activity activity, Runnable onDone) {
+        final Handler handler = new Handler(Looper.getMainLooper());
+        Scheduler scheduler = new Scheduler() {
+            @Override
+            public long uptimeMillis() {
+                return SystemClock.uptimeMillis();
+            }
+
+            @Override
+            public void postDelayed(Runnable task, long delayMillis) {
+                handler.postDelayed(task, delayMillis);
+            }
+
+            @Override
+            public void remove(Runnable task) {
+                handler.removeCallbacks(task);
+            }
+        };
+        return new AgeSignalsCheck(
+                AgeSignalsManagerFactory.create(activity),
+                activity,
+                TaskExecutors.MAIN_THREAD,
+                scheduler,
+                onDone);
+    }
+
+    void start() {
+        if (started) return;
+        started = true;
+        try {
+            manager.getApplicableAgeFeatures(ApplicableAgeFeaturesRequest.builder().build())
+                    .addOnCompleteListener(executor, task -> step(() -> onFeatures(task)));
+        } catch (RuntimeException e) {
+            finish();
+        }
+    }
+
+    void onResume() {
+        resumed = true;
+        if (done || cancelled) return;
+        resumedAt = scheduler.uptimeMillis();
+        scheduler.postDelayed(timeout, remainingMillis);
+        timerPosted = true;
+        Runnable next = pending;
+        pending = null;
+        if (next != null) next.run();
+    }
+
+    void onPause() {
+        resumed = false;
+        if (!timerPosted) return;
+        scheduler.remove(timeout);
+        timerPosted = false;
+        remainingMillis = Math.max(0, remainingMillis - (scheduler.uptimeMillis() - resumedAt));
+    }
+
+    /** The activity is going away (rotation, Back, process end): never launch from it. */
+    void cancel() {
+        cancelled = true;
+        pending = null;
+        stopTimer();
+    }
+
+    private void onFeatures(Task<ApplicableAgeFeaturesResult> task) {
+        Set<Integer> features =
+                task.isSuccessful() && task.getResult() != null ? task.getResult().features() : null;
+        if (features == null || !features.contains(ApplicableAgeFeature.MANDATORY_SHARING)) {
+            finish();
+            return;
+        }
+        try {
+            manager.requestAgeSignalsAccess(
+                            AgeSignalsAccessRequest.builder().setActivity(activity).build())
+                    .addOnCompleteListener(executor, next -> step(() -> onAccess(next)));
+        } catch (RuntimeException e) {
+            finish();
+        }
+    }
+
+    private void onAccess(Task<AgeSignalsAccessResult> task) {
+        Integer status =
+                task.isSuccessful() && task.getResult() != null
+                        ? task.getResult().ageSignalsStatus()
+                        : null;
+        if (status == null || status != AgeSignalsStatus.SHARED) {
+            finish();
+            return;
+        }
+        try {
+            // The result is dropped on purpose: Rookdex keeps nothing (spec decision 2).
+            manager.checkAgeSignals(AgeSignalsRequest.builder().build())
+                    .addOnCompleteListener(executor, ignored -> step(this::finish));
+        } catch (RuntimeException e) {
+            finish();
+        }
+    }
+
+    /** Runs a step now if the activity is in front, else on the next onResume. */
+    private void step(Runnable action) {
+        if (done || cancelled) return;
+        if (resumed) {
+            action.run();
+        } else {
+            pending = action;
+        }
+    }
+
+    private void finish() {
+        if (done || cancelled) return;
+        if (!resumed) {
+            pending = this::finish;
+            return;
+        }
+        done = true;
+        pending = null;
+        stopTimer();
+        onDone.run();
+    }
+
+    private void stopTimer() {
+        if (!timerPosted) return;
+        scheduler.remove(timeout);
+        timerPosted = false;
+    }
+}
