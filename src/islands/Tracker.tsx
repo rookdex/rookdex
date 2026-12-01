@@ -152,7 +152,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const listReady = state.status === "ready" && chunkView.settled
 	useShowParam(state.selected)
 	useGroupParam(state.groups)
-	// The item a Dex or Sources back link points at stays visible on arrival, even if found (Task 4).
+	// The item a Dex or Sources back link points at stays visible on arrival, even if found.
 	const [arrival] = useState(() => hashItemId(window.location.hash) ?? undefined)
 	const search = useSearch(state, arrival, startView.query)
 	useRememberView(state.selected, state.groups, search.query)
@@ -210,9 +210,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const current = state.profiles.find((p) => p.id === state.profileId)
 	const currentName = current?.name ?? ""
 
-	// Arriving from a Sources page back link (feedback spec §4): once, when the store is ready and
-	// the checkboxes can take focus. focusVisible is passed because a focus right after a page load
-	// counts as non-keyboard focus, so the ring would not draw. Chromium ignores focusVisible, so
+	// Arriving from a Dex link or a Sources page back link (feedback spec §4): once, when the store
+	// is ready and the checkboxes can take focus. focusVisible is passed because a focus right after
+	// a page load counts as non-keyboard focus, so the ring would not draw. Chromium ignores focusVisible, so
 	// the card is marked and styled while the checkbox keeps that focus. Nothing here may throw
 	// into React: an uncaught error would unmount the whole Tracker, and the hash survives a reload.
 	// A user who has moved since the page opened keeps their place: neither focus nor the page
