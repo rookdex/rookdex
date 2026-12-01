@@ -59,8 +59,8 @@ let gateNo = 0
 											{gateCount > 1 ? t("dex.gateTipNumbered", { n: gateNo }) : t("dex.gateTip")}
 											<Chevron down />
 										</summary>
-										<div data-nosnippet lang={itemLang}>
-											{tip.text}
+										<div data-nosnippet>
+											<p lang={itemLang}>{tip.text}</p>
 											<SourceList sources={tip.sources} locale={locale} lang={itemLang} />
 										</div>
 									</details>

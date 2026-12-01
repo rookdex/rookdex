@@ -168,7 +168,10 @@ describe("DexCard extras (spec §8.8)", () => {
 	it("marks extras text as English on nb", async () => {
 		const doc = await card(full, "nb")
 		expect(doc.querySelector(".card-tips p")?.getAttribute("lang")).toBe("en")
-		expect(doc.querySelector(".card-tips div[data-nosnippet]")?.getAttribute("lang")).toBe("en")
+		// Only the tip text: the gate's sources carry Norwegian (the new-tab note, the game label).
+		const gate = doc.querySelector(".card-tips div[data-nosnippet]")
+		expect(gate?.hasAttribute("lang")).toBe(false)
+		expect(gate?.querySelector(":scope > p")?.getAttribute("lang")).toBe("en")
 		expect(doc.querySelector(".card-locations .area")?.getAttribute("lang")).toBe("en")
 		expect(doc.querySelector(".card-specs dd")?.getAttribute("lang")).toBe("en")
 		expect(doc.querySelector(".card-locations .kind")?.textContent).toContain("Dukker opp")
