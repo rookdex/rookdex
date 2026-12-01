@@ -118,6 +118,8 @@ export interface BackupDeps {
 	download: (filename: string, json: string) => void
 	log: { read(): BackupLog; record(now: Date): void }
 	locale: string
+	/** Runs after a restore wrote to the database, so rows filled on page load can refresh. */
+	onRestored?: () => void
 }
 
 /** `not-json` becomes the `data-error-not-json` attribute's dataset key, `errorNotJson`. */
@@ -220,9 +222,9 @@ export function wireBackupRows(root: HTMLElement, deps: BackupDeps): void {
 			const parsed = transfer.parseImport(contents, file.size)
 			if (!parsed.ok) return text(errorKey(parsed.error))
 			const entries = transfer.backupEntries(parsed.file)
-			return resultText(
-				await withStore((store) => transfer.restoreBackup(store, entries, deps.now()))
-			)
+			const results = await withStore((store) => transfer.restoreBackup(store, entries, deps.now()))
+			deps.onRestored?.()
+			return resultText(results)
 		})
 	})
 }
@@ -242,9 +244,11 @@ export interface RemovedDeps {
 /**
  * Spec §6: the retired items the active profile ticked. Ticks are per profile, so the message
  * counts that profile only and the label names it. The database opens only when the seed retired
- * something, read-only as it is, and closes right after. Any failure leaves the row hidden.
+ * something, read-only as it is, and closes right after. Any failure leaves the row hidden. The
+ * page runs it again after Delete all and Restore, so every run that has nothing to show hides it.
  */
 export async function wireRemovedRow(row: HTMLElement, deps: RemovedDeps): Promise<void> {
+	let shown = false
 	try {
 		const retired = parseRetired(deps.retiredText)
 		if (retired.length === 0) return
@@ -277,9 +281,11 @@ export async function wireRemovedRow(row: HTMLElement, deps: RemovedDeps): Promi
 				return li
 			})
 		)
-		row.hidden = false
+		shown = true
 	} catch {
 		// Settings must load even when storage is blocked or the block is broken; the row stays hidden.
+	} finally {
+		row.hidden = !shown
 	}
 }
 
@@ -365,10 +371,12 @@ export function wireShareRow(
  * keeps running even if the dialog closes. Escape is blocked while pending (spec §7.2 step 6), but
  * some browsers' close watcher still forces the dialog shut on a second Escape; if that happens the
  * eventual result is spoken through the page's status line instead of the now-hidden dialog.
+ * `onDeleted` runs after a delete that worked, so rows filled on page load can refresh.
  */
 export function wireDeleteDialog(
 	root: HTMLElement,
-	run: (onBlocked: () => void) => Promise<DeleteResult>
+	run: (onBlocked: () => void) => Promise<DeleteResult>,
+	onDeleted?: () => void
 ): void {
 	const open = root.querySelector<HTMLButtonElement>("[data-delete-open]")
 	const status = root.querySelector<HTMLElement>("[data-delete-status]")
@@ -423,6 +431,7 @@ export function wireDeleteDialog(
 		if (result === "deleted") {
 			if (dialog.open) dialog.close()
 			status.textContent = dialog.dataset.done ?? ""
+			onDeleted?.()
 		} else if (dialog.open) {
 			alert.textContent = dialog.dataset.failed ?? ""
 			cancel.focus()

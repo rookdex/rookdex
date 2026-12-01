@@ -223,6 +223,28 @@ describe("wireDeleteDialog (spec §7.2)", () => {
 		expect(document.activeElement).toBe(box.open)
 	})
 
+	it("tells the page after a delete, and only then", async () => {
+		const box = dangerBox()
+		const onDeleted = vi.fn()
+		const failed = pendingRun()
+		wireDeleteDialog(box.root, failed.run, onDeleted)
+		box.open.click()
+		box.confirm.click()
+		failed.settle("failed")
+		await vi.waitFor(() => expect(box.confirm.disabled).toBe(false))
+		expect(onDeleted).not.toHaveBeenCalled()
+		box.cancel.click()
+
+		const deleted = pendingRun()
+		const again = dangerBox()
+		wireDeleteDialog(again.root, deleted.run, onDeleted)
+		again.open.click()
+		again.confirm.click()
+		deleted.settle("deleted")
+		await vi.waitFor(() => expect(again.dialog.open).toBe(false))
+		expect(onDeleted).toHaveBeenCalledOnce()
+	})
+
 	it("asks to close other tabs when blocked, stays open, then finishes on success", async () => {
 		const box = dangerBox()
 		const { run, settle, block } = pendingRun()
@@ -477,7 +499,9 @@ describe("wireBackupRows", () => {
 		const factory = new IDBFactory()
 		let log: BackupLog = { at: options.at ?? null, ticks: 7 }
 		const download = vi.fn()
+		const onRestored = vi.fn()
 		const deps: BackupDeps = {
+			onRestored,
 			openStore: options.broken
 				? () => Promise.reject(new Error("blocked"))
 				: () => openStore(factory),
@@ -507,6 +531,7 @@ describe("wireBackupRows", () => {
 			ready,
 			root,
 			download,
+			onRestored,
 			log: () => log,
 			date: () => q("[data-backup-date] [data-value]").textContent,
 			status: () => q("[data-backup-status]").textContent,
@@ -593,6 +618,15 @@ describe("wireBackupRows", () => {
 			})
 		)
 		await vi.waitFor(() => expect(page.status()).toBe("Imported 1 item into Malin."))
+		expect(page.onRestored).toHaveBeenCalledOnce()
+	})
+
+	it("refreshes nothing when a file is refused", async () => {
+		const page = setup({ profiles: true })
+		await page.ready
+		page.pick("{oops")
+		await vi.waitFor(() => expect(page.status()).toBe("Damaged."))
+		expect(page.onRestored).not.toHaveBeenCalled()
 	})
 
 	it.each([
@@ -779,5 +813,29 @@ describe("wireRemovedRow (spec §6)", () => {
 		const row = removedRow()
 		await wireRemovedRow(row, deps())
 		expect(row.hidden).toBe(true)
+	})
+
+	// Delete all and Restore change the data under a row filled on page load; both run this again.
+	it("hides a shown row when it runs again after the data is gone", async () => {
+		const factory = await seeded()
+		const row = removedRow()
+		const open = deps({ openExisting: () => openExistingStore(factory), activeId: () => "main" })
+		await wireRemovedRow(row, open)
+		expect(row.hidden).toBe(false)
+		await wireRemovedRow(row, { ...open, databases: async () => [] })
+		expect(row.hidden).toBe(true)
+	})
+
+	it("shows the new state when it runs again after a restore", async () => {
+		const factory = await seeded()
+		const row = removedRow()
+		const open = deps({ openExisting: () => openExistingStore(factory), activeId: () => "main" })
+		await wireRemovedRow(row, open)
+		const store = await openStore(factory)
+		await setDone(store, "main", "places/ptt-raid", true, now)
+		store.close()
+		await wireRemovedRow(row, open)
+		expect(row.hidden).toBe(false)
+		expect(names(row)).toEqual(["Rideout Customs", "PTT raid"])
 	})
 })

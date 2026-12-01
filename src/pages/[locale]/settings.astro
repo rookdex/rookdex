@@ -306,9 +306,28 @@ const retired = retiredItems(seedItems)
 	const usageRow = document.querySelector<HTMLElement>("[data-usage-row]")
 	if (usageRow) wireUsageRow(usageRow, navigator.storage, locale)
 
+	const idb = database()
+
+	// Never creates the database: databases() skips a device without it where the browser has the
+	// call, and openExistingStore aborts the open otherwise. wireRemovedRow catches every failure.
+	// Restore and Delete all run it again, so the row never shows ticks that are gone.
+	const removedRow = document.querySelector<HTMLElement>("[data-removed-row]")
+	const retiredText = document.getElementById("retired-items")?.textContent
+	const refreshRemoved =
+		removedRow && retiredText && idb
+			? () =>
+					void wireRemovedRow(removedRow, {
+						retiredText,
+						databases: typeof idb.databases === "function" ? () => idb.databases() : undefined,
+						openExisting: () => openExistingStore(idb),
+						activeId: () => activeProfileStorage.read(),
+						locale,
+					})
+			: undefined
+	refreshRemoved?.()
+
 	// Without IndexedDB there is nothing to back up or restore into, so the rows stay hidden.
 	const backup = document.querySelector<HTMLElement>("[data-backup]")
-	const idb = database()
 	if (backup && idb) {
 		wireBackupRows(backup, {
 			openStore: () => openStore(idb),
@@ -317,20 +336,7 @@ const retired = retiredItems(seedItems)
 			download: downloadJson,
 			log: { read: readBackupLog, record: recordBackup },
 			locale,
-		})
-	}
-
-	// Never creates the database: databases() skips a device without it where the browser has the
-	// call, and openExistingStore aborts the open otherwise. wireRemovedRow catches every failure.
-	const removedRow = document.querySelector<HTMLElement>("[data-removed-row]")
-	const retiredText = document.getElementById("retired-items")?.textContent
-	if (removedRow && retiredText && idb) {
-		void wireRemovedRow(removedRow, {
-			retiredText,
-			databases: typeof idb.databases === "function" ? () => idb.databases() : undefined,
-			openExisting: () => openExistingStore(idb),
-			activeId: () => activeProfileStorage.read(),
-			locale,
+			onRestored: refreshRemoved,
 		})
 	}
 
@@ -342,7 +348,7 @@ const retired = retiredItems(seedItems)
 
 	const danger = document.querySelector<HTMLElement>("[data-delete]")
 	if (danger) {
-		wireDeleteDialog(danger, (onBlocked) => deleteAllData(database(), onBlocked))
+		wireDeleteDialog(danger, (onBlocked) => deleteAllData(database(), onBlocked), refreshRemoved)
 	}
 </script>
 
