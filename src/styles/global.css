@@ -2537,12 +2537,6 @@ html:has(.search-row) {
 	white-space: nowrap;
 }
 
-/* The slot sits at the right edge, so the menu opens leftwards and stays on screen. */
-#tracker-profile .menu {
-	left: auto;
-	right: 0;
-}
-
 /* The menu and its button stay inside their row (the tracker's slot, the hub's top row), so the
    name ellipses instead of squeezing the title or widening the page. */
 .profile-menu,
@@ -2550,6 +2544,8 @@ html:has(.search-row) {
 	max-width: 100%;
 }
 
+/* ProfileMenu sets left, min-width and max-width when it opens, so the menu opens toward the middle
+   of the screen and stays inside its edges at every width and text size. */
 .menu {
 	position: absolute;
 	top: calc(100% + var(--space-1));
@@ -2586,6 +2582,9 @@ html:has(.search-row) {
 	color: var(--text);
 	text-align: left;
 	text-decoration: none;
+	/* A profile name can be one 40-character word; it breaks inside the menu instead of running
+	   past it and widening the page on a phone. */
+	overflow-wrap: anywhere;
 }
 
 .menu button[aria-checked="true"] {

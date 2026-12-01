@@ -132,9 +132,10 @@ describe("layout without the rail below 1024 px (spec §3, §5.3)", () => {
 })
 
 describe("profile in the title row (spec §5.5)", () => {
-	it("sets the initial in --text and opens the menu leftwards from the slot", () => {
+	it("sets the initial in --text and leaves the menu's side to ProfileMenu", () => {
 		expect(rule(".avatar")).toMatch(/color:\s*var\(--text\)/)
-		expect(rule("#tracker-profile .menu")).toMatch(/right:\s*0/)
+		// A fixed `right` would fight the left ProfileMenu sets (ProfileMenu.test.tsx, menuLeft).
+		expect(css).not.toMatch(/#tracker-profile \.menu/)
 	})
 })
 
