@@ -106,6 +106,6 @@ describe("Dex index tiles at large text", () => {
 			/\.dex-index \{\s*display: grid;\s*grid-template-columns: minmax\(0, 1fr\);/
 		)
 		expect(source).toMatch(/\.dex-tile \{[^}]*container-type: inline-size;/)
-		expect(source).toMatch(/\.name \{[^}]*font-size: min\(2rem, 22cqi\);/)
+		expect(source).toMatch(/\.name \{[^}]*font-size: max\(1\.5rem, min\(2rem, 22cqi\)\);/)
 	})
 })
