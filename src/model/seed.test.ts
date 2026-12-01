@@ -10,11 +10,12 @@ import {
 	matchesPrefix,
 	resolveTier,
 	rumours,
+	seedGroups,
 	seedItems,
 	validateFacts,
 	validateRumours,
 } from "./seed"
-import { sortKey } from "./seedBuild"
+import { type SeedGroup, sortKey } from "./seedBuild"
 
 const list: Allowlist = {
 	official: ["rockstargames.com", "youtube.com/@RockstarGames/"],
@@ -127,6 +128,30 @@ describe("validateFacts", () => {
 	})
 })
 
+/** The `set.<id>` keys a group's sets need and a bundle lacks, as "<locale> set.<id>". */
+function missingSetLabels(
+	groups: Pick<SeedGroup, "sets">[],
+	bundles: Record<string, Record<string, string>>
+): string[] {
+	return Object.entries(bundles).flatMap(([lang, bundle]) =>
+		groups.flatMap((g) =>
+			g.sets.filter((s) => !Object.hasOwn(bundle, `set.${s.id}`)).map((s) => `${lang} set.${s.id}`)
+		)
+	)
+}
+
+describe("missingSetLabels", () => {
+	it("names every set that has no label in a locale (red fixture)", () => {
+		const groups = [{ sets: [{ id: "flamingos" }, { id: "gators" }] }]
+		expect(
+			missingSetLabels(groups, {
+				en: { "set.flamingos": "Flamingos" },
+				nb: { "set.flamingos": "F" },
+			})
+		).toEqual(["en set.gators", "nb set.gators"])
+	})
+})
+
 describe("shipped seed", () => {
 	it("validates against the shipped allowlist (this is the CI gate)", () => {
 		expect(Array.isArray(seedItems)).toBe(true)
@@ -178,6 +203,9 @@ describe("shipped seed", () => {
 				expect(keys[`group.${item.group}`], `${lang} group ${item.group}`).toBeTruthy()
 			}
 		}
+	})
+	it("has a label for every seed set in both locales", () => {
+		expect(missingSetLabels(seedGroups, { en, nb })).toEqual([])
 	})
 	it("writes every fact in every shipped language", () => {
 		for (const fact of facts) {

@@ -1,0 +1,112 @@
+---
+import { hasKey, type Locale, translator } from "../../i18n"
+import { SPEC_KEYS } from "../../model/seedBuild"
+
+interface Props {
+	category: string
+	group: string
+	specs: Record<string, string | number>
+	locale: Locale
+	/** "en" on nb pages: text values come from the game's English screens. */
+	lang?: string
+}
+// Spec §8.7: in SPEC_KEYS order. A bar is never a bare number: it is aria-hidden and the dd
+// carries a visually hidden text with the same precision ("about 7 of 10"); the dt names the spec.
+// The fill width comes from data-value and one CSS rule per value, never a style attribute (the
+// CSP is style-src 'self'). Build-only import: this is a server component, so seedBuild never
+// reaches the browser.
+const { category, group, specs, locale, lang } = Astro.props
+const { t } = translator(locale)
+const kinds = SPEC_KEYS[category]?.[group] ?? {}
+// The label key is `spec.<id>`; a spec without one is left out.
+const rows = Object.keys(kinds).flatMap((key) => {
+	const label = `spec.${key}`
+	return Object.hasOwn(specs, key) && hasKey(label) ? [{ key, label }] : []
+})
+---
+
+<dl class="spec-list">
+	{
+		rows.map(({ key, label }) => {
+			const value = specs[key]
+			return (
+				<div data-spec={key}>
+					<dt>{t(label)}</dt>
+					{typeof value === "number" ? (
+						<dd>
+							<span class="spec-bar" data-value={value} aria-hidden="true" />
+							<span class="visually-hidden">{t("dex.specBar", { value })}</span>
+						</dd>
+					) : (
+						<dd lang={lang}>{value}</dd>
+					)}
+				</div>
+			)
+		})
+	}
+</dl>
+
+<style>
+	/* One grid on the dl: labels line up across rows. fit-content(60%) lets a long label wrap at 200 % text instead of pushing the values off the screen (max-content never shrinks). */
+	.spec-list {
+		display: grid;
+		grid-template-columns: fit-content(60%) 1fr;
+		gap: var(--space-1) var(--space-2);
+		margin: 0;
+		padding-bottom: var(--space-2);
+		font-size: 0.8125rem;
+	}
+
+	.spec-list > div {
+		display: contents;
+	}
+
+	.spec-list dt {
+		color: var(--text-muted);
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	.spec-list dd {
+		margin: 0;
+		min-width: 0;
+		align-self: center;
+	}
+
+	.spec-bar {
+		display: block;
+		block-size: 6px;
+		border-radius: 3px;
+		background: var(--border);
+	}
+
+	.spec-bar::before {
+		content: "";
+		display: block;
+		block-size: 100%;
+		border-radius: inherit;
+		background: var(--accent);
+	}
+
+	.spec-bar[data-value="1"]::before { inline-size: 10%; }
+	.spec-bar[data-value="2"]::before { inline-size: 20%; }
+	.spec-bar[data-value="3"]::before { inline-size: 30%; }
+	.spec-bar[data-value="4"]::before { inline-size: 40%; }
+	.spec-bar[data-value="5"]::before { inline-size: 50%; }
+	.spec-bar[data-value="6"]::before { inline-size: 60%; }
+	.spec-bar[data-value="7"]::before { inline-size: 70%; }
+	.spec-bar[data-value="8"]::before { inline-size: 80%; }
+	.spec-bar[data-value="9"]::before { inline-size: 90%; }
+	.spec-bar[data-value="10"]::before { inline-size: 100%; }
+
+	/* Forced colors drop backgrounds: the border keeps the track, the fill takes the text color. */
+	@media (forced-colors: active) {
+		.spec-bar {
+			border: 1px solid CanvasText;
+		}
+
+		.spec-bar::before {
+			background: CanvasText;
+		}
+	}
+</style>

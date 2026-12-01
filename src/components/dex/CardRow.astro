@@ -1,0 +1,80 @@
+---
+import type { HTMLAttributes } from "astro/types"
+import Chevron from "../Chevron.astro"
+
+interface Props extends Omit<HTMLAttributes<"details">, "class"> {
+	/** The summary text, count included ("Sources (2)"). */
+	label: string
+	class?: string
+}
+// A folding row on the Dex card (spec §8.8): sources, tips, locations and specs share it. The
+// summary keeps its native display and disclosure role; the flex row sits on the inner span. The
+// rest of the props are spread, so the parent's scoped-style attribute reaches the details.
+const { label, class: className, ...rest } = Astro.props
+---
+
+<details class:list={["card-row", className]} {...rest}>
+	<summary>
+		<span class="summary-row">
+			<slot name="icon" />
+			{label}
+			<Chevron down />
+		</span>
+	</summary>
+	<slot />
+</details>
+
+<style>
+	/* The summary keeps its native display (list-item) and disclosure role; the flex row sits on the
+	   inner span. fit-content keeps its hit area to its own label. */
+	.card-row summary {
+		width: fit-content;
+		list-style: none;
+		cursor: pointer;
+		color: var(--text-muted);
+		font-size: 0.8125rem;
+		border-radius: var(--radius);
+	}
+
+	.card-row summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.summary-row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--tap);
+	}
+
+	.summary-row :global(svg) {
+		flex: none;
+		width: 18px;
+		height: 18px;
+	}
+
+	.summary-row :global(.row-chevron) {
+		width: 16px;
+		height: 16px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.summary-row :global(.row-chevron) {
+			transition: rotate 150ms;
+		}
+	}
+
+	.card-row[open] .summary-row :global(.row-chevron) {
+		rotate: 180deg;
+	}
+
+	@media (hover: hover) {
+		.card-row summary:hover {
+			color: var(--text);
+		}
+	}
+
+	.card-row :global(.source-list) {
+		padding-bottom: var(--space-2);
+	}
+</style>

@@ -1,4 +1,12 @@
-import { type ReactNode, type RefObject, useCallback, useEffect, useRef, useState } from "react"
+import {
+	type ReactNode,
+	type RefObject,
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react"
 import type { Translate } from "../i18n"
 import { type ChunkFailure, loadSeedIndex, readSeedIndexUrl } from "../model/chunks"
 import type { SeedIndex } from "../model/trackItems"
@@ -81,14 +89,19 @@ export function IndexGate({ fallback, t, say, focusTarget, children }: Props) {
 	// Only an offline failure can mend when the connection comes back. A stale index is gone from
 	// the server, so retrying it would only mark Reload busy and say the same notice again.
 	const offline = state.status === "failed" && state.reason === "offline"
-	useEffect(() => {
+	// A layout effect, so the listener is in place in the same commit that shows the notice. A
+	// passive effect can run later, and an online event in that gap was lost.
+	useLayoutEffect(() => {
 		if (!offline) return
 		window.addEventListener("online", retry)
 		return () => window.removeEventListener("online", retry)
 	}, [offline, retry])
 
+	// A layout effect, so it runs in the commit it belongs to. A passive effect from the commit that
+	// showed the notice could still be pending when Try again was pressed. The press flushed it, and
+	// that stale run spent the retry's focus flag on the button, so focus never reached the list.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `focusTarget` is a ref, read when the status changes
-	useEffect(() => {
+	useLayoutEffect(() => {
 		if (state.status === "loading" || !focusRetry.current) return
 		focusRetry.current = false
 		if (state.status === "failed") noticeButton.current?.focus()

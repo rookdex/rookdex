@@ -27,11 +27,11 @@ describe("Tracker list", () => {
 		expect(document.querySelectorAll("li.item")).toHaveLength(3)
 		expect(screen.queryByRole("link", { name: "Site" })).toBeNull()
 
-		const book = screen.getByRole("link", { name: "Sources: Pelican" })
-		expect(book).toHaveAttribute("href", "/en/tracker/sources/#wildlife/pelican")
+		const book = screen.getByRole("link", { name: "In the Dex: Pelican" })
+		expect(book).toHaveAttribute("href", "/en/dex/animals/#wildlife/pelican")
 		expect(book).not.toHaveAttribute("aria-label")
 		expect(book.querySelector(".tip")).toHaveAttribute("aria-hidden", "true")
-		expect(book.querySelector(".tip")).toHaveTextContent("Sources")
+		expect(book.querySelector(".tip")).toHaveTextContent("In the Dex")
 
 		const flag = screen.getByRole("link", {
 			name: "Report a problem with Pelican on GitHub (opens in a new tab)",
@@ -47,7 +47,7 @@ describe("Tracker list", () => {
 
 	it("toggles an item from its label, and a flag tap doesn't toggle it", async () => {
 		await ready()
-		fireEvent.click(screen.getByText("Pelican"))
+		fireEvent.click(screen.getByText("Pelican", { selector: "label" }))
 		// The tick goes through IndexedDB before the controlled checkbox re-renders.
 		await waitFor(() => expect(screen.getByRole("checkbox", { name: "Pelican" })).toBeChecked())
 
@@ -265,7 +265,7 @@ describe("Item card (tracker refresh spec §5.1)", () => {
 	it("marks a found card", async () => {
 		await ready()
 		expect(card("Pelican")).not.toHaveClass("found")
-		fireEvent.click(screen.getByText("Pelican"))
+		fireEvent.click(screen.getByText("Pelican", { selector: "label" }))
 		await waitFor(() => expect(card("Pelican")).toHaveClass("found"))
 	})
 

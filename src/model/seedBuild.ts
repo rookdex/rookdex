@@ -151,6 +151,8 @@ function specErrors(
 	const byGroup = Object.hasOwn(SPEC_KEYS, category) ? SPEC_KEYS[category] : undefined
 	const allowed = byGroup && Object.hasOwn(byGroup, group) ? byGroup[group] : undefined
 	if (!allowed) return [`${id}: ${category}/${group} takes no specs`]
+	// The card shows a Specs row whenever the field exists, so {} would open to nothing.
+	if (Object.keys(specs).length === 0) return [`${id}: specs is empty`]
 	return Object.entries(specs).flatMap(([key, value]) => {
 		if (!Object.hasOwn(allowed, key))
 			return [`${id}: unknown spec key ${key} for ${category}/${group}`]
@@ -223,8 +225,6 @@ function extrasErrors(category: string, group: string, input: ItemInput): string
 			errors.push(
 				`${id} tip ${index + 1}: story spoilers wait for the Hide spoilers switch (spec §8.4)`
 			)
-		if (tip.spoiler === "gate")
-			errors.push(`${id} tip ${index + 1}: gate spoilers wait for their disclosure (spec §8.4)`)
 	})
 	const limited = input.platforms !== undefined && new Set(input.platforms).size < PLATFORMS.length
 	if (input.mode === "online" || limited)

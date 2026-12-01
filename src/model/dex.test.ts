@@ -4,6 +4,7 @@ import { dexCategory, dexCopy, dexIndex, dexKeys, dexSearchRows, dexStatus } fro
 import type { SeedItem } from "./schema"
 import { matches } from "./search"
 import { categoryIds, groupItems, seedItems } from "./seed"
+import type { SeedGroup } from "./seedBuild"
 
 const live = seedItems.filter((item) => !item.retired)
 
@@ -59,7 +60,9 @@ describe("dexCategory (category pages spec §4)", () => {
 		const expected = [...groupItems(live.filter((i) => i.category === category))].map(
 			([id, items]) => ({ id, items })
 		)
-		expect(dexCategory(live, category).groups).toEqual(expected)
+		expect(dexCategory(live, category).groups.map(({ id, items }) => ({ id, items }))).toEqual(
+			expected
+		)
 	})
 
 	it("throws on a retired item, naming it", () => {
@@ -201,5 +204,56 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 	it("throws on a retired item", () => {
 		const retired = item("dodo", "birds", "confirmed", { retired: true })
 		expect(() => dexSearchRows(t, urlFor, [retired])).toThrow(/retired/)
+	})
+})
+
+describe("dexCategory sections (spec §3)", () => {
+	const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
+	const card = (n: number, extra: Partial<SeedItem> = {}): SeedItem => ({
+		id: `collections/card-${n}`,
+		category: "collections",
+		group: "collectible-cards",
+		name: `Card ${n}`,
+		status: "confirmed",
+		sources: [src],
+		...extra,
+	})
+	const groups: SeedGroup[] = [
+		{
+			category: "collections",
+			id: "collectible-cards",
+			order: 1,
+			total: 480,
+			counts: true,
+			sets: [{ id: "flamingos", total: 24 }],
+		},
+	]
+
+	it("splits each group into sets and carries the group's game total", () => {
+		const dex = dexCategory([card(1, { set: "flamingos" }), card(2)], "collections", groups)
+		expect(dex.groups[0].total).toBe(480)
+		expect(dex.groups[0].sections.map((s) => [s.set?.id, s.items.length])).toEqual([
+			[undefined, 1],
+			["flamingos", 1],
+		])
+	})
+
+	it("counts only countable items in the Listed note, in the group and in each set", () => {
+		const dex = dexCategory(
+			[
+				card(1, { set: "flamingos" }),
+				card(2, { set: "flamingos", uncounted: true }),
+				card(3, { uncounted: true }),
+			],
+			"collections",
+			groups
+		)
+		const group = dex.groups[0]
+		expect(group.items).toHaveLength(3)
+		expect(group.note).toEqual({ listed: 1, total: 480 })
+		expect(group.sections.map((s) => [s.set?.id, s.items.length, s.note])).toEqual([
+			[undefined, 1, null],
+			["flamingos", 2, { listed: 1, total: 24 }],
+		])
 	})
 })

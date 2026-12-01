@@ -10,6 +10,8 @@ interface Props {
 	/** From launch on, Overall links to the hub (dashboard spec §4). */
 	hubHref?: string
 	locale: Locale
+	/** "en" on a page that is not English: the seed names stay English. */
+	itemLang?: "en"
 	t: Translate
 }
 
@@ -45,7 +47,7 @@ export function Bar({ id, label, count, countText }: BarProps) {
 }
 
 /** Desktop only (spec §5.2). Not a live region, so the changing times are never announced. */
-export function StatsRail({ overall, recent, hubHref, locale, t }: Props) {
+export function StatsRail({ overall, recent, hubHref, locale, itemLang, t }: Props) {
 	const now = useNow()
 	// Rounded down, so 214 of 215 reads 99 %, never 100 % before everything is found.
 	const percent = overall.total === 0 ? 0 : Math.floor((overall.done / overall.total) * 100)
@@ -90,7 +92,9 @@ export function StatsRail({ overall, recent, hubHref, locale, t }: Props) {
 									<Icon />
 								</span>
 								<span className="find-text">
-									<span className="find-name">{find.item.name}</span>{" "}
+									<span className="find-name" lang={itemLang}>
+										{find.item.name}
+									</span>{" "}
 									<time className="find-when" dateTime={find.updated_at}>
 										{relativeTime(find.updated_at, now, locale)}
 									</time>
