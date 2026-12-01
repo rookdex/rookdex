@@ -46,4 +46,14 @@ describe("Named", () => {
 		)
 		expect(container.innerHTML).toBe("<p>Hele teksten</p>")
 	})
+
+	it("fills every slot, so no private-use character reaches the page", () => {
+		const { container } = render(
+			<p>
+				<Named text={`Meld fra om ${NAME_SLOT} (${NAME_SLOT})`} name="Pelican" lang="en" />
+			</p>
+		)
+		expect(container.textContent).toBe("Meld fra om Pelican (Pelican)")
+		expect(container.querySelectorAll("[lang='en']")).toHaveLength(2)
+	})
 })
