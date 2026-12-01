@@ -1,0 +1,253 @@
+---
+import { type Locale, seedLang, translator } from "../../i18n"
+import { BookIcon } from "../../islands/tracker/icons"
+import { dexStatus } from "../../model/dex"
+import type { SeedItem } from "../../model/schema"
+import Chevron from "../Chevron.astro"
+import ExternalLink from "../ExternalLink.astro"
+import SourceList from "../SourceList.astro"
+import CardRow from "./CardRow.astro"
+import SpecList from "./SpecList.astro"
+
+interface Props {
+	item: SeedItem
+	locale: Locale
+	/** 3 on a group, 4 inside a set. */
+	level: 3 | 4
+	trackerHref: string
+}
+const { item, locale, level, trackerHref } = Astro.props
+const { t } = translator(locale)
+// Seed text is English; nb pages say so (spec §10).
+const itemLang = seedLang(locale)
+// Gate tips are numbered only when there is more than one, so each summary names its own tip.
+const gateCount = item.tips?.filter((tip) => tip.spoiler === "gate").length ?? 0
+let gateNo = 0
+---
+
+<article id={item.id} class="dex-card">
+	{level === 4 ? <h4 lang={itemLang}>{item.name}</h4> : <h3 lang={itemLang}>{item.name}</h3>}
+	<p class:list={["status", item.status]}>
+		<span class="dot" aria-hidden="true" />
+		{dexStatus(t, item)}
+	</p>
+	{
+		item.description && (
+			<p class="desc" lang={itemLang}>
+				{item.description}
+			</p>
+		)
+	}
+	{
+		item.tips && (
+			<CardRow class="card-tips" label={t("dex.tips", { count: item.tips.length })}>
+				<ul class="extra-list">
+					{item.tips.map((tip) => {
+						const gate = tip.spoiler === "gate"
+						if (gate) gateNo += 1
+						return (
+							<li>
+								{gate ? (
+									<details class="tip-gate">
+										<summary>
+											{gateCount > 1 ? t("dex.gateTipNumbered", { n: gateNo }) : t("dex.gateTip")}
+											<Chevron down />
+										</summary>
+										<div data-nosnippet>
+											<p lang={itemLang}>{tip.text}</p>
+											<SourceList sources={tip.sources} locale={locale} lang={itemLang} />
+										</div>
+									</details>
+								) : (
+									<>
+										<p lang={itemLang}>{tip.text}</p>
+										<SourceList sources={tip.sources} locale={locale} lang={itemLang} />
+									</>
+								)}
+							</li>
+						)
+					})}
+				</ul>
+			</CardRow>
+		)
+	}
+	{
+		item.locations && (
+			<CardRow class="card-locations" label={t("dex.locations", { count: item.locations.length })}>
+				<ul class="extra-list">
+					{item.locations.map((place) => (
+						<li>
+							<span class="kind">{t(`location.${place.kind}`)}:</span>{" "}
+							<span class="area" lang={itemLang}>{place.area}</span>
+							{place.link && (
+								<ExternalLink href={place.link.url} locale={locale} class="go-link">
+									<span lang={itemLang}>{place.link.title}</span>
+								</ExternalLink>
+							)}
+						</li>
+					))}
+				</ul>
+			</CardRow>
+		)
+	}
+	{
+		item.specs && (
+			<CardRow class="card-specs" label={t("dex.specs")}>
+				<SpecList category={item.category} group={item.group} specs={item.specs} locale={locale} lang={itemLang} />
+			</CardRow>
+		)
+	}
+	<div class="card-foot">
+		<CardRow class="card-sources" label={t("dex.sources", { count: item.sources.length })}>
+			<BookIcon slot="icon" />
+			<SourceList sources={item.sources} locale={locale} lang={itemLang} />
+		</CardRow>
+		{/* One line on purpose: Astro keeps the whitespace between lines, and the name
+		    would read "tracker : Crane". */}
+		<a class="tick go-link" href={`${trackerHref}#item-${item.id}`}>
+			{t("dex.tick")}<span class="visually-hidden">: <span lang={itemLang}>{item.name}</span></span>
+		</a>
+	</div>
+</article>
+
+<style>
+	.dex-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		padding: 12px 12px 0 16px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--bg-raised);
+		min-width: 0;
+	}
+
+	/* The card a link pointed at, as on the Sources page. */
+	.dex-card:target {
+		border-color: var(--link);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.dex-card:target {
+			box-shadow: 0 0 16px color-mix(in srgb, var(--link) 20%, transparent);
+		}
+	}
+
+	.dex-card :is(h3, h4) {
+		margin: 0;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	.status {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 0.8125rem;
+	}
+
+	.dot {
+		flex: none;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+	}
+
+	.confirmed .dot {
+		background: var(--tier-confirmed);
+	}
+
+	.expected .dot {
+		background: var(--tier-expected);
+	}
+
+	/* Forced colours drop backgrounds; the border keeps the dot, and the word carries the status. */
+	@media (forced-colors: active) {
+		.dot {
+			border: 1px solid CanvasText;
+		}
+	}
+
+	.desc {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	/* The footer is the size container for the tick link's placement (spec §5.2). */
+	.card-foot {
+		position: relative;
+		container-type: inline-size;
+		font-size: 0.8125rem;
+	}
+
+	.tick {
+		color: var(--text-muted);
+	}
+
+	.extra-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0 0 var(--space-2);
+		list-style: none;
+		font-size: 0.8125rem;
+	}
+
+	.extra-list p {
+		margin: 0;
+	}
+
+	.kind {
+		color: var(--text-muted);
+		font-weight: 600;
+	}
+
+	.tip-gate > summary {
+		display: flex;
+		align-items: flex-start;
+		/* Padding instead of a minimum height, so a label that wraps keeps the chevron on its first line. */
+		padding-block: calc((var(--tap) - 1lh) / 2);
+		gap: var(--space-2);
+		color: var(--link);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	/* Safari before 18.4 draws its marker here instead; the chevron replaces it. */
+	.tip-gate > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.tip-gate > summary :global(.row-chevron) {
+		flex: none;
+		width: 16px;
+		height: 16px;
+		margin-block-start: calc((1lh - 16px) / 2);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.tip-gate > summary :global(.row-chevron) {
+			transition: rotate 150ms;
+		}
+	}
+
+	.tip-gate[open] > summary > :global(svg) {
+		rotate: 180deg;
+	}
+
+	/* Wide enough for both labels with a 16 px gap: the tick link shares the summary row, open or
+	   closed. In em, so at 200 % text the threshold grows with the labels. Measured 03.11.2026:
+	   the labels need 24.32 em in English and 21.60 em in Norwegian, so 24.5 em, which still turns
+	   the row on for a 3-column desktop card (24.97 em at 1280 px). */
+	@container (min-width: 24.5em) {
+		.tick {
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-end: var(--space-2);
+		}
+	}
+</style>

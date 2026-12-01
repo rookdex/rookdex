@@ -20,12 +20,14 @@ interface Props {
 	canJump: boolean
 	onJump: (id: string) => void
 	locale: Locale
+	/** "en" on a page that is not English: the seed name stays English. */
+	itemLang?: "en"
 	t: Translate
 }
 
 /** The phone and tablet stand-in for the rail: the latest find, and a jump to its card. Not a live
  *  region, so the changing time is never announced. */
-export function LastFound({ find, canJump, onJump, locale, t }: Props) {
+export function LastFound({ find, canJump, onJump, locale, itemLang, t }: Props) {
 	// Before the early return: hooks run in the same order on every render.
 	const now = useNow()
 	if (!find) return null
@@ -37,7 +39,9 @@ export function LastFound({ find, canJump, onJump, locale, t }: Props) {
 			</span>
 			<span className="last-found-text">
 				<span className="last-found-label">{t("tracker.lastFound")}</span>{" "}
-				<span className="last-found-name">{find.item.name}</span>
+				<span className="last-found-name" lang={itemLang}>
+					{find.item.name}
+				</span>
 			</span>{" "}
 			<time dateTime={find.updated_at}>{relativeTime(find.updated_at, now, locale)}</time>
 		</>

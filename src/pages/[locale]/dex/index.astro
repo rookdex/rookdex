@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n"
-import { isLocale, type Locale, locales, seedLabel, translator } from "../../../i18n"
+import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
 import { CloseIcon } from "../../../islands/tracker/icons"
 import Base from "../../../layouts/Base.astro"
 import { dexIndex, dexSearchRows } from "../../../model/dex"
@@ -24,7 +24,7 @@ const rows = dexSearchRows(
 	live
 )
 // Seed text is English; nb pages say so (category pages spec §10).
-const itemLang = locale === "en" ? undefined : "en"
+const itemLang = seedLang(locale)
 ---
 
 <Base locale={locale} title={t("seo.titles.dexIndex")} description={t("dex.indexDescription")} path="dex">

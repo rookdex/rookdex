@@ -1,33 +1,11 @@
-import { readFileSync } from "node:fs"
-import { JSDOM, VirtualConsole } from "jsdom"
 import { describe, expect, it } from "vitest"
 import { translator } from "../i18n"
 import Privacy from "../pages/[locale]/privacy.astro"
+import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
 const page = (locale: "en" | "nb") => renderDoc(Privacy, { params: { locale } })
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
-
-// axe-core runs inside its own JSDOM window: renderDoc's tests run in the node environment, where
-// vitest-axe has no global document. Colour contrast needs layout, which jsdom lacks; Lighthouse CI
-// checks it on the built page instead.
-type Axe = { run(context: Document, options?: object): Promise<{ violations: { id: string }[] }> }
-const axeSource = readFileSync(
-	new URL("../../node_modules/axe-core/axe.min.js", import.meta.url),
-	"utf8"
-)
-async function axeViolations(html: string): Promise<string[]> {
-	const { window } = new JSDOM(html, {
-		runScripts: "outside-only",
-		virtualConsole: new VirtualConsole(),
-	})
-	window.eval(axeSource)
-	const axe = (window as unknown as { axe: Axe }).axe
-	const results = await axe.run(window.document, {
-		rules: { "color-contrast": { enabled: false } },
-	})
-	return results.violations.map((v) => v.id)
-}
 
 describe("Privacy page (Android spec §3)", () => {
 	it("is a sub-page of Settings, so the Settings tab stays lit", async () => {

@@ -3,7 +3,11 @@
 
 import type { BackupLog } from "../islands/seenFlag"
 import { dottedDate } from "../model/days"
-import type { Store } from "../model/store"
+import { activeProfiles, listProfiles } from "../model/profiles"
+import { listRecords } from "../model/progress"
+import { parseRetired, type RemovedItem, removedTicks } from "../model/removed"
+import type { Profile } from "../model/schema"
+import { DB_NAME, type Store } from "../model/store"
 import type { ImportError, ImportResult } from "../model/transfer"
 import type { DeleteResult } from "./delete-all"
 import { isStandalone, type StandaloneWindow } from "./standalone"
@@ -114,6 +118,8 @@ export interface BackupDeps {
 	download: (filename: string, json: string) => void
 	log: { read(): BackupLog; record(now: Date): void }
 	locale: string
+	/** Runs after a restore wrote to the database, so rows filled on page load can refresh. */
+	onRestored?: () => void
 }
 
 /** `not-json` becomes the `data-error-not-json` attribute's dataset key, `errorNotJson`. */
@@ -216,11 +222,71 @@ export function wireBackupRows(root: HTMLElement, deps: BackupDeps): void {
 			const parsed = transfer.parseImport(contents, file.size)
 			if (!parsed.ok) return text(errorKey(parsed.error))
 			const entries = transfer.backupEntries(parsed.file)
-			return resultText(
-				await withStore((store) => transfer.restoreBackup(store, entries, deps.now()))
-			)
+			const results = await withStore((store) => transfer.restoreBackup(store, entries, deps.now()))
+			deps.onRestored?.()
+			return resultText(results)
 		})
 	})
+}
+
+export interface RemovedDeps {
+	/** The page's `#retired-items` data block, parsed here so a bad block only hides this row. */
+	retiredText: string
+	/** `indexedDB.databases()` where the browser has it: a fast way to skip a device with no data. */
+	databases?: () => Promise<{ name?: string }[]>
+	/** `openExistingStore`, which never creates or upgrades the database. */
+	openExisting: () => Promise<Store>
+	/** The profile the tracker last used (`activeProfileStorage.read`). */
+	activeId: () => string | null
+	locale: string
+}
+
+/**
+ * Spec §6: the retired items the active profile ticked. Ticks are per profile, so the message
+ * counts that profile only and the label names it. The database opens only when the seed retired
+ * something, read-only as it is, and closes right after. Any failure leaves the row hidden. The
+ * page runs it again after Delete all and Restore, so every run that has nothing to show hides it.
+ */
+export async function wireRemovedRow(row: HTMLElement, deps: RemovedDeps): Promise<void> {
+	let shown = false
+	try {
+		const retired = parseRetired(deps.retiredText)
+		if (retired.length === 0) return
+		if (deps.databases && !(await deps.databases()).some((db) => db.name === DB_NAME)) return
+		const store = await deps.openExisting()
+		let profile: Profile | undefined
+		let removed: RemovedItem[] = []
+		try {
+			// tracker.ts pickProfile without its create step: the remembered profile while it is still
+			// active, else the first active one, which is what the tracker opens.
+			const profiles = activeProfiles(await listProfiles(store))
+			const saved = deps.activeId()
+			profile = profiles.find((p) => p.id === saved) ?? profiles[0]
+			if (profile) removed = removedTicks(await listRecords(store, profile.id), retired)
+		} finally {
+			store.close()
+		}
+		const label = row.querySelector<HTMLElement>("[data-removed-label]")
+		const text = row.querySelector<HTMLElement>("[data-removed-text]")
+		const list = row.querySelector<HTMLUListElement>("ul")
+		if (!profile || removed.length === 0 || !label || !text || !list) return
+		const form =
+			new Intl.PluralRules(deps.locale).select(removed.length) === "one" ? "one" : "other"
+		label.textContent = fill(row.dataset.label ?? "", { profile: profile.name })
+		text.textContent = fill(row.dataset[form] ?? "", { count: removed.length })
+		list.replaceChildren(
+			...removed.map((item) => {
+				const li = document.createElement("li")
+				li.textContent = item.name
+				return li
+			})
+		)
+		shown = true
+	} catch {
+		// Settings must load even when storage is blocked or the block is broken; the row stays hidden.
+	} finally {
+		row.hidden = !shown
+	}
 }
 
 /** The slice of `window` the install row reads. `window` satisfies it; the tests pass a fake. */
@@ -305,10 +371,12 @@ export function wireShareRow(
  * keeps running even if the dialog closes. Escape is blocked while pending (spec §7.2 step 6), but
  * some browsers' close watcher still forces the dialog shut on a second Escape; if that happens the
  * eventual result is spoken through the page's status line instead of the now-hidden dialog.
+ * `onDeleted` runs after a delete that worked, so rows filled on page load can refresh.
  */
 export function wireDeleteDialog(
 	root: HTMLElement,
-	run: (onBlocked: () => void) => Promise<DeleteResult>
+	run: (onBlocked: () => void) => Promise<DeleteResult>,
+	onDeleted?: () => void
 ): void {
 	const open = root.querySelector<HTMLButtonElement>("[data-delete-open]")
 	const status = root.querySelector<HTMLElement>("[data-delete-status]")
@@ -363,6 +431,7 @@ export function wireDeleteDialog(
 		if (result === "deleted") {
 			if (dialog.open) dialog.close()
 			status.textContent = dialog.dataset.done ?? ""
+			onDeleted?.()
 		} else if (dialog.open) {
 			alert.textContent = dialog.dataset.failed ?? ""
 			cancel.focus()

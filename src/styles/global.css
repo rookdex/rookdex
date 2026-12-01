@@ -2038,6 +2038,100 @@ html:has(.search-row) {
 	list-style: none;
 }
 
+/* A set folds like a Dex sources row (spec §3). The summary is the flex row, so the heading is its
+   direct child and screen readers reach it. Shared with the Dex sets. */
+.item-set {
+	margin-block-start: var(--space-3);
+}
+
+.item-set > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: var(--tap);
+	list-style: none;
+	cursor: pointer;
+	border-radius: var(--radius);
+}
+
+.item-set > summary::-webkit-details-marker {
+	display: none;
+}
+
+.item-set > summary > :is(h3, h4) {
+	margin: 0;
+	min-width: 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.set-count {
+	color: var(--text-muted);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+}
+
+.set-bar {
+	flex: 1 1 4rem;
+	max-inline-size: 8rem;
+	block-size: 4px;
+	border-radius: 2px;
+	background: var(--border);
+	overflow: hidden;
+}
+
+.set-fill {
+	display: block;
+	block-size: 100%;
+	background: var(--accent);
+}
+
+.item-set > summary > svg {
+	flex: none;
+	inline-size: 16px;
+	block-size: 16px;
+	margin-inline-start: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.item-set > summary > svg {
+		transition: rotate 150ms;
+	}
+}
+
+.item-set[open] > summary > svg {
+	rotate: 180deg;
+}
+
+/* Gray meta, as under a group head: a fact about the list, not a control. */
+.item-listed {
+	margin: 0;
+	color: var(--text-muted);
+	font-size: 0.8125rem;
+}
+
+.group-head .item-listed {
+	flex-basis: 100%;
+}
+
+/* Inside a set the note sits between the summary and the cards; the gap keeps it off the first
+   card, on the tracker and the Dex alike. */
+.item-set > .item-listed {
+	margin-block-end: 12px;
+}
+
+/* Forced colors drop backgrounds; the border keeps the bar. The count text carries the value. */
+@media (forced-colors: active) {
+	.set-bar {
+		border: 1px solid CanvasText;
+	}
+	.set-fill {
+		background: CanvasText;
+	}
+}
+
 /* One card per item; rows stretch, so cards in a row share one height and bottom edge. */
 .item {
 	position: relative;

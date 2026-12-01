@@ -37,7 +37,7 @@ const NONE: ReadonlySet<string> = new Set()
  * View state for tracker search (tracker search spec §3.4). The query starts as `initialQuery`, the
  * one the tracker saved for the session (spec §8); the hook itself stores nothing. Hide found
  * hides what was found at the last snapshot, so an item ticked now stays where the finger is.
- * `arrival` is the seed id a Sources back link points at (`#item-<id>`): the first snapshot spares
+ * `arrival` is the seed id a Dex or Sources back link points at (`#item-<id>`): the first snapshot spares
  * it so the arrival effect can focus it.
  */
 export function useSearch(source: SearchSource, arrival?: string, initialQuery = ""): Search {
@@ -67,7 +67,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 	const [snap, setSnap] = useState(() => ({ key, ready, hidden: snapshot(hideFound, arrival) }))
 	let hidden = snap.hidden
 	if (snap.key !== key) {
-		// The item a Sources back link points at survives the snapshot taken as the tracker becomes
+		// The item a Dex or Sources back link points at survives the snapshot taken as the tracker becomes
 		// ready, so the arrival can focus it. Any later change hides it as usual.
 		hidden = snapshot(hideFound, snap.ready ? undefined : arrival)
 		// Set while rendering, React's pattern for state that follows props: no effect, so no frame

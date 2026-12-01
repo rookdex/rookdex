@@ -1,34 +1,12 @@
-import { readFileSync } from "node:fs"
-import { createRequire } from "node:module"
-import { JSDOM, VirtualConsole } from "jsdom"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import pkg from "../../package.json"
 import Settings from "../pages/[locale]/settings.astro"
+import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
 const settings = (locale: "en" | "nb") => renderDoc(Settings, { params: { locale } })
 
 afterEach(() => vi.unstubAllEnvs())
-
-// As on the privacy page: axe-core in its own JSDOM window, colour contrast left to Lighthouse.
-// Resolved through Node, so a worktree without its own node_modules finds the shared one.
-type Axe = { run(context: Document, options?: object): Promise<{ violations: { id: string }[] }> }
-const axeSource = readFileSync(
-	createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
-	"utf8"
-)
-async function axeViolations(html: string): Promise<string[]> {
-	const { window } = new JSDOM(html, {
-		runScripts: "outside-only",
-		virtualConsole: new VirtualConsole(),
-	})
-	window.eval(axeSource)
-	const axe = (window as unknown as { axe: Axe }).axe
-	const results = await axe.run(window.document, {
-		rules: { "color-contrast": { enabled: false } },
-	})
-	return results.violations.map((v) => v.id)
-}
 
 describe("Settings page (spec §7)", () => {
 	it("is the Settings tab, with three groups", async () => {
@@ -90,12 +68,69 @@ describe("Settings page (spec §7)", () => {
 		expect(doc.querySelector("[data-usage-row]")?.hasAttribute("hidden")).toBe(true)
 		expect(doc.querySelector("[data-backup-date]")?.hasAttribute("hidden")).toBe(true)
 		expect(doc.querySelector("[data-backup-row]")?.hasAttribute("hidden")).toBe(true)
+		expect(doc.querySelector("[data-removed-row]")?.hasAttribute("hidden")).toBe(true)
 	})
 
+	// The removed-items row's label names a profile, so the script writes it; it starts empty.
 	const dataTerms = (doc: Document) =>
-		[...doc.querySelectorAll('section[aria-labelledby="settings-data"] dl > .row > dt')].map((dt) =>
-			dt.textContent?.trim()
+		[
+			...doc.querySelectorAll(
+				'section[aria-labelledby="settings-data"] dl > .row:not([data-removed-row]) > dt'
+			),
+		].map((dt) => dt.textContent?.trim())
+
+	it.each(["en", "nb"] as const)(
+		"ships the removed-items row in %s hidden after the backup rows, with the seed's retired items",
+		async (locale) => {
+			const doc = await settings(locale)
+			const block = doc.getElementById("retired-items")
+			expect(block?.getAttribute("type")).toBe("application/json")
+			// The shipped seed retires nothing yet; retiredItems() is tested with one in removed.test.ts.
+			expect(JSON.parse(block?.textContent ?? "")).toEqual([])
+			const row = doc.querySelector<HTMLElement>("[data-removed-row]")
+			expect(doc.querySelector("[data-backup-row]")?.nextElementSibling).toBe(row)
+			expect(row?.hasAttribute("hidden")).toBe(true)
+			expect(row?.classList.contains("row-long")).toBe(true)
+			expect(row?.querySelector("dt[data-removed-label]")?.textContent).toBe("")
+			expect(row?.querySelector("dd > p[data-removed-text]")?.textContent).toBe("")
+			// Seed names are English; profile names are the player's own text.
+			expect(row?.querySelector("dd > ul")?.getAttribute("lang")).toBe(
+				locale === "en" ? null : "en"
+			)
+		}
+	)
+
+	// The shipped seed retires nothing, so this one retires its first item; it fails if the page
+	// stops shipping retiredItems(seedItems).
+	it("ships a retired item's id and name in the data block", async () => {
+		const { seedItems } = await import("../model/seed")
+		const first = seedItems[0]
+		vi.resetModules()
+		vi.doMock("../model/seed", async (actual) => {
+			const real = await actual<typeof import("../model/seed")>()
+			return { ...real, seedItems: [{ ...first, retired: true }, ...real.seedItems.slice(1)] }
+		})
+		try {
+			const { default: Page } = await import("../pages/[locale]/settings.astro")
+			const doc = await renderDoc(Page, { params: { locale: "en" } })
+			const block = doc.getElementById("retired-items")
+			expect(JSON.parse(block?.textContent ?? "")).toEqual([{ id: first.id, name: first.name }])
+		} finally {
+			vi.doUnmock("../model/seed")
+			vi.resetModules()
+		}
+	})
+
+	it("ships every removed-items message in nb", async () => {
+		const row = (await settings("nb")).querySelector<HTMLElement>("[data-removed-row]")
+		expect(row?.dataset.label).toBe("Fjernede elementer i {profile}")
+		expect(row?.dataset.one).toBe(
+			"{count} element du har krysset av, er fjernet fra lista. Avkrysningen din er tatt vare på."
 		)
+		expect(row?.dataset.other).toBe(
+			"{count} elementer du har krysset av, er fjernet fra lista. Avkrysningene dine er tatt vare på."
+		)
+	})
 
 	it("lists the backup rows before the one-profile link", async () => {
 		expect(dataTerms(await settings("en"))).toEqual([

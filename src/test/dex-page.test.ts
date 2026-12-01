@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { translator } from "../i18n"
 import { dexCategory } from "../model/dex"
-import { categoryIds, seedItems } from "../model/seed"
+import { categoryIds, seedGroups, seedItems } from "../model/seed"
 import { isGameSource } from "../model/tiers"
 import Page from "../pages/[locale]/dex/[category].astro"
 import { renderDoc } from "./render"
@@ -120,6 +120,50 @@ describe("Dex category page (category pages spec §5)", () => {
 				.filter((c) => c !== "animals")
 				.map((c) => `/en/dex/${c}/`),
 		])
+	})
+
+	// The shipped seed has no sets and may run out of short groups, so this seed is made here: the
+	// birds group counts 99 in the game, and its first two items form the set "coastal" of 50.
+	it("folds a set under a short group, with both listed notes and the card levels", async () => {
+		const birds = seedItems.filter((item) => item.category === "animals" && item.group === "birds")
+		const inSet = new Set(birds.slice(0, 2).map((item) => item.id))
+		vi.resetModules()
+		vi.doMock("../model/seed", async (actual) => {
+			const real = await actual<typeof import("../model/seed")>()
+			return {
+				...real,
+				seedGroups: seedGroups.map((g) =>
+					g.category === "animals" && g.id === "birds"
+						? { ...g, total: 99, sets: [{ id: "coastal", total: 50 }] }
+						: g
+				),
+				seedItems: seedItems.map((item) =>
+					inSet.has(item.id) ? { ...item, set: "coastal" } : item
+				),
+			}
+		})
+		try {
+			const { default: Mocked } = await import("../pages/[locale]/dex/[category].astro")
+			const doc = await renderDoc(Mocked, { params: { locale: "en", category: "animals" } })
+			const section = doc.getElementById("group-birds")?.closest("section")
+			expect(text(section?.querySelector(":scope > .item-listed"))).toBe(
+				`Listed ${birds.length} of 99`
+			)
+			const set = doc.getElementById("set-animals/birds/coastal")
+			expect(set?.tagName).toBe("DETAILS")
+			expect(set?.hasAttribute("open")).toBe(true)
+			expect(text(set?.querySelector(":scope > summary > h3"))).toBe("coastal")
+			expect(text(set?.querySelector(":scope > summary > .set-count"))).toBe("2")
+			expect(text(set?.querySelector(":scope > .item-listed"))).toBe("Listed 2 of 50")
+			// Cards sit one level under their heading: h4 inside a set, h3 loose under the group.
+			expect(set?.querySelectorAll(".dex-card h4")).toHaveLength(2)
+			expect(set?.querySelector(".dex-card h3")).toBeNull()
+			const loose = section?.querySelector(":scope > .dex-grid")
+			expect(loose?.querySelectorAll(".dex-card h3")).toHaveLength(birds.length - 2)
+		} finally {
+			vi.doUnmock("../model/seed")
+			vi.resetModules()
+		}
 	})
 
 	it("refuses a category the seed does not have", async () => {

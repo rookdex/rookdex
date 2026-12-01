@@ -2,7 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n"
 import ChipNav from "../../../components/ChipNav.astro"
 import SourceList from "../../../components/SourceList.astro"
-import { isLocale, type Locale, locales, seedLabel, translator } from "../../../i18n"
+import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
 import Base from "../../../layouts/Base.astro"
 import { categoryIds, groupItems, seedItems } from "../../../model/seed"
 
@@ -23,7 +23,7 @@ const sections = categoryIds(live).map((category) => ({
 }))
 const tracker = getRelativeLocaleUrl(locale as Locale, "tracker")
 // Seed text is English; nb pages say so (category pages spec §10).
-const itemLang = locale === "en" ? undefined : "en"
+const itemLang = seedLang(locale)
 ---
 
 <Base locale={locale} title={t("seo.titles.sources")} description={t("sources.description")} path="tracker/sources">

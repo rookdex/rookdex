@@ -1,10 +1,11 @@
 import { type ChangeEvent, type RefObject, useEffect, useRef, useState } from "react"
-import { type Locale, seedLabel, translator } from "../i18n"
+import { type Locale, seedLabel, seedLang, translator } from "../i18n"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
 import { openingView } from "../model/savedView"
 import { type EmptyState, emptyState, type SearchView } from "../model/search"
-import { countItems, perCategory, perGroup, recentFinds, shown } from "../model/stats"
+import { perSet } from "../model/sets"
+import { countItems, groupKey, perCategory, perGroup, recentFinds, shown } from "../model/stats"
 import { chipGroups, listChunks, parseGroups, parseShow } from "../model/tracker"
 import { categoryIds, indexItems, type SeedIndex } from "../model/trackItems"
 import type { ImportResult } from "../model/transfer"
@@ -25,7 +26,7 @@ import {
 import { CategoryNav } from "./tracker/CategoryNav"
 import { DeleteDialog } from "./tracker/DeleteDialog"
 import { DeletedDialog } from "./tracker/DeletedDialog"
-import { hashItemId, hashTarget } from "./tracker/hash"
+import { hashItemId, hashTarget, openAncestors } from "./tracker/hash"
 import { ImportDialog } from "./tracker/ImportDialog"
 import { ItemList } from "./tracker/ItemList"
 import { jumpable, LastFound } from "./tracker/LastFound"
@@ -137,6 +138,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			chunks: true,
 		})
 	})
+	// The index never changes within a view, so the sets and totals are read once.
+	const [groupMeta] = useState(
+		() =>
+			new Map(
+				index.groups.map((g) => [groupKey(g.category, g.id), { sets: g.sets, total: g.total }])
+			)
+	)
 	const state = useTrackerState(tracker)
 	// Cards render once their text is in, so no card grows under the reader (data delivery plan).
 	// Everything that needs every needed card in the DOM waits for listReady, not for the store.
@@ -144,7 +152,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const listReady = state.status === "ready" && chunkView.settled
 	useShowParam(state.selected)
 	useGroupParam(state.groups)
-	// The item a Sources back link points at stays visible on arrival, even if found (Task 4).
+	// The item a Dex or Sources back link points at stays visible on arrival, even if found.
 	const [arrival] = useState(() => hashItemId(window.location.hash) ?? undefined)
 	const search = useSearch(state, arrival, startView.query)
 	useRememberView(state.selected, state.groups, search.query)
@@ -202,9 +210,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const current = state.profiles.find((p) => p.id === state.profileId)
 	const currentName = current?.name ?? ""
 
-	// Arriving from a Sources page back link (feedback spec §4): once, when the store is ready and
-	// the checkboxes can take focus. focusVisible is passed because a focus right after a page load
-	// counts as non-keyboard focus, so the ring would not draw. Chromium ignores focusVisible, so
+	// Arriving from a Dex link or a Sources page back link (feedback spec §4): once, when the store
+	// is ready and the checkboxes can take focus. focusVisible is passed because a focus right after
+	// a page load counts as non-keyboard focus, so the ring would not draw. Chromium ignores focusVisible, so
 	// the card is marked and styled while the checkbox keeps that focus. Nothing here may throw
 	// into React: an uncaught error would unmount the whole Tracker, and the hash survives a reload.
 	// A user who has moved since the page opened keeps their place: neither focus nor the page
@@ -217,6 +225,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		try {
 			const box = hashTarget(window.location.hash, document)
 			if (!box) return
+			openAncestors(box)
 			markCard(box)
 			box.focus({ preventScroll: true, focusVisible: true })
 			box.scrollIntoView({ block: "center" })
@@ -231,6 +240,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	function jumpTo(id: string) {
 		const box = document.getElementById(`item-${id}`)
 		if (!(box instanceof HTMLInputElement)) return
+		openAncestors(box)
 		markCard(box)
 		box.focus({ preventScroll: true, focusVisible: true })
 		box.closest(".item")?.scrollIntoView({ block: "start", behavior: "instant" })
@@ -476,7 +486,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const nameError = state.error === "name" ? error : ""
 	const pageError = state.error === "name" ? "" : error
 
-	const sourcesHref = `/${locale}/tracker/sources/`
+	const dexHref = `/${locale}/dex/`
+	// Seed names and descriptions are English only, so a non-English page marks them as such.
+	const itemLang = seedLang(locale)
 	const { view } = search
 	const chips = chipGroups(state.items, state.selected)
 	// Ruling 9 and I4: only categories the model revealed show cards or chips, in list order, so a
@@ -577,6 +589,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					canJump={jumpable(recent[0], shownCards, listReady)}
 					onJump={jumpTo}
 					locale={locale}
+					itemLang={itemLang}
 					t={t}
 				/>
 				<div
@@ -607,12 +620,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							groupLabel={(id) => seedLabel(t, "group", id)}
 							categoryCounts={categoryCounts}
 							groupCounts={perGroup(state.items, state.records)}
+							groupMeta={groupMeta}
+							setCounts={perSet(state.items, state.records)}
+							query={search.query}
+							setLabel={(id) => seedLabel(t, "set", id)}
 							onToggle={toggleItem}
 							order={categories.map((c) => c.id)}
 							chips={shownChips}
 							groups={state.groups}
 							onToggleGroup={toggleGroup}
-							sourcesHref={sourcesHref}
+							dexHref={dexHref}
+							itemLang={itemLang}
 							t={t}
 						/>
 					)}
@@ -626,7 +644,14 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 						</p>
 					)}
 				</div>
-				<StatsRail overall={overall} recent={recent} hubHref={hubHref} locale={locale} t={t} />
+				<StatsRail
+					overall={overall}
+					recent={recent}
+					hubHref={hubHref}
+					locale={locale}
+					itemLang={itemLang}
+					t={t}
+				/>
 			</div>
 			<p className="visually-hidden" role="status" aria-live="polite">
 				{live.message}

@@ -1,6 +1,6 @@
 import { IDBFactory } from "fake-indexeddb"
 import { describe, expect, it, vi } from "vitest"
-import { DB_NAME, DB_VERSION, openStore, request, type Store } from "./store"
+import { DB_NAME, DB_VERSION, openExistingStore, openStore, request, type Store } from "./store"
 
 function fresh(): Promise<Store> {
 	return openStore(new IDBFactory())
@@ -53,6 +53,40 @@ describe("openStore", () => {
 			factory.deleteDatabase(DB_NAME).onsuccess = resolve
 		})
 		expect(onClosed).toHaveBeenCalledOnce()
+	})
+})
+
+describe("openExistingStore", () => {
+	it("refuses to create the database, and leaves no database behind", async () => {
+		const factory = new IDBFactory()
+		await expect(openExistingStore(factory)).rejects.toBeDefined()
+		expect(await factory.databases()).toEqual([])
+	})
+
+	it("opens the database a player already has and reads it", async () => {
+		const factory = new IDBFactory()
+		const first = await openStore(factory)
+		await first.put("profiles", { id: "p1", name: "Malin", created_at: "2026-09-16T10:00:00.000Z" })
+		first.close()
+		const store = await openExistingStore(factory)
+		expect(await store.get("profiles", "p1")).toMatchObject({ name: "Malin" })
+		store.close()
+		expect(await factory.databases()).toEqual([{ name: DB_NAME, version: DB_VERSION }])
+	})
+
+	it("aborts any upgrade, so it never migrates an older database either", async () => {
+		const factory = new IDBFactory()
+		await new Promise((resolve, reject) => {
+			const open = factory.open(DB_NAME, 1)
+			open.onupgradeneeded = () => open.result.createObjectStore("profiles", { keyPath: "id" })
+			open.onsuccess = () => {
+				open.result.close()
+				resolve(undefined)
+			}
+			open.onerror = () => reject(open.error)
+		})
+		await expect(openExistingStore(factory, DB_NAME, 2)).rejects.toBeDefined()
+		expect(await factory.databases()).toEqual([{ name: DB_NAME, version: 1 }])
 	})
 })
 
