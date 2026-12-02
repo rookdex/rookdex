@@ -1,11 +1,13 @@
 // Dev-only helper for the Play listing (Android spec §5). Screenshots a production build on a
 // 360 × 640 phone at device scale 3 (1080 × 1920) in English and Norwegian, with a fresh browser
-// profile and a few demo ticks, never real profiles. Run it against `npm run preview` after
-// `GITHUB_SHA=$(git rev-parse HEAD) npm run build` (so Settings shows a commit, as production
-// does, instead of "dev"), or pass another origin as the first argument. Never deployed.
+// profile and a few demo ticks, never real profiles. One command from the repo root:
+// `node docs/android/screenshots.mjs` builds the current checkout with its commit (so Settings
+// shows a commit, as production does, instead of "dev"), serves it with Wrangler on port 8797
+// (SCREENSHOT_PORT to change it), takes the ten shots and stops the server. Pass an origin as the
+// first argument to shoot a build that is already running instead. Never deployed.
 // The harness started as a copy of docs/readme/capture.mjs on purpose: both are dev-only scripts.
 // This one waits on page state instead of fixed delays and fails loudly when a shot is wrong.
-import { spawn } from "node:child_process"
+import { spawn, spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -13,7 +15,9 @@ import { fileURLToPath } from "node:url"
 
 const browserPath =
 	process.env.BROWSER_PATH ?? "C:/Program Files/BraveSoftware/Brave-Origin/Application/brave.exe"
-const base = process.argv[2] ?? "http://localhost:8787"
+const port = process.env.SCREENSHOT_PORT ?? "8797"
+const base = process.argv[2] ?? `http://127.0.0.1:${port}`
+const root = fileURLToPath(new URL("../../", import.meta.url))
 const out = fileURLToPath(new URL("./screenshots/", import.meta.url))
 const tickIndexes = [0, 1, 3, 4, 6, 8, 10, 12, 15]
 // Where each shot should sit, tried in order: "top" is the top of the page, a start selector puts
@@ -26,7 +30,18 @@ const pages = [
 		"tracker/",
 		[{ start: "top" }, { start: "main h1" }, { start: "button.last-found" }],
 	],
-	["3-dex", "dex/animals/", [{ start: "top" }, { start: "main h1" }, { start: ".dex-card" }]],
+	// Vehicles, not animals: the animal cards sit 12 px apart, too close for the tab bar's edge.
+	[
+		"3-dex",
+		"dex/vehicles/",
+		[
+			{ start: "top" },
+			{ start: "main h1" },
+			{ start: ".dex-card" },
+			{ start: "section.dex-group" },
+			{ end: "section.dex-group" },
+		],
+	],
 	[
 		"4-news",
 		"news/",
@@ -59,12 +74,50 @@ const withTimeout = (promise, ms, what) =>
 		}),
 	])
 
-// Fail before starting a browser if nothing is serving the build.
-try {
-	const response = await fetch(`${base}/en/`)
-	if (!response.ok) throw new Error(`HTTP ${response.status}`)
-} catch (error) {
-	console.error(`No build at ${base} (${error.message}). Run npm run build, then npm run preview.`)
+const serving = async () => {
+	try {
+		return (await fetch(`${base}/en/`)).ok
+	} catch {
+		return false
+	}
+}
+/** Runs a command from the repo root through the shell, so `npm` and `npx` resolve on Windows. */
+const run = (command, options = {}) =>
+	spawn(command, { cwd: root, shell: true, stdio: "inherit", ...options })
+/** Stops a server started by run(), with the child processes Wrangler starts under it. */
+const stop = (child) => {
+	if (child.exitCode !== null) return
+	if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(child.pid), "/t", "/f"])
+	else process.kill(-child.pid)
+}
+
+let server
+if (process.argv[2] === undefined) {
+	if (await serving()) {
+		console.error(`Something already serves ${base}. Stop it, or set SCREENSHOT_PORT.`)
+		process.exit(1)
+	}
+	const sha = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).stdout.trim()
+	const build = run("npm run build", { env: { ...process.env, GITHUB_SHA: sha } })
+	const code = await new Promise((resolve) => build.on("exit", resolve))
+	if (code !== 0) process.exit(code ?? 1)
+	server = run(`npx wrangler dev --port ${port}`, {
+		stdio: "ignore",
+		detached: process.platform !== "win32",
+		env: { ...process.env, WRANGLER_SEND_METRICS: "false" },
+	})
+	const deadline = Date.now() + 60_000
+	while (!(await serving())) {
+		if (server.exitCode !== null || Date.now() > deadline) {
+			console.error(`Wrangler did not serve ${base} within 60 s.`)
+			stop(server)
+			process.exit(1)
+		}
+		await wait(500)
+	}
+} else if (!(await serving())) {
+	// Fail before starting a browser if nothing is serving the build.
+	console.error(`No build at ${base}. Start it, or run this script without an origin.`)
 	process.exit(1)
 }
 
@@ -235,6 +288,7 @@ try {
 		browser.kill()
 		await Promise.race([exited, wait(5000)])
 	}
+	if (server) stop(server)
 	// Windows can hold the profile's files for a moment after the browser exits.
 	rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
 }

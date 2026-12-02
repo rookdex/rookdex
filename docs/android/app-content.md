@@ -2,6 +2,8 @@
 
 Play Console, Policy and programs (the pulse icon), App content. Every form except Data safety (`data-safety.md`) and Content rating (`content-rating.md`).
 
+Checked against the app on 2 December 2026, after launch: no answer changes.
+
 | Form | Answer |
 |---|---|
 | Privacy policy | https://rookdex.app/en/privacy/ |
