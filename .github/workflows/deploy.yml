@@ -5,16 +5,25 @@ on:
     branches: [main]
     paths-ignore: ["docs/**", "README.md"]
   # By hand: gh workflow run deploy.yml -R rookdex/rookdex --ref main
-  # Bad deploy: npx wrangler rollback (or Cloudflare > Workers > rookdex > Deployments)
+  # Bad deploy: npx wrangler rollback (or Cloudflare > Workers > rookdex > Deployments), then
+  # revert on main: the next deploy, the January rebuild below included, puts main back live.
   workflow_dispatch:
+  # The year in News dates and the footer is set at build time, so a rebuild early on 1 January
+  # turns it over. 00:17 UTC (01:17 in Oslo) on 1-3 January: GitHub delays scheduled runs near the
+  # top of the hour and can drop one, and a repeat build of the same commit changes no page.
+  # GitHub turns schedules off after 60 days without a commit, so check the Actions tab on 1 January.
+  schedule:
+    - cron: "17 0 1-3 1 *"
 
 permissions:
   contents: read
 
 # One production deploy at a time, in push order. A running deploy is never cancelled halfway;
 # a newer push replaces any run still waiting, so main's latest commit is what ends up live.
+# A by-hand run on another branch gets its own group: it never deploys, so it must not replace
+# a main run that is waiting.
 concurrency:
-  group: deploy-production
+  group: ${{ github.ref == 'refs/heads/main' && 'deploy-production' || format('deploy-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
