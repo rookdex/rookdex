@@ -1,7 +1,10 @@
+import { readFile } from "node:fs/promises"
 import { test as base, expect, type Page } from "@playwright/test"
+import { DB_NAME } from "../src/model/store"
 
-// Every test fails on an uncaught error or a console error, CSP violations and failed requests
-// included: a build whose scripts load but break shows up here first.
+// Every test fails on an uncaught page error or a console error, CSP violations and failed page
+// requests included: a build whose scripts load but break shows up here first. The service
+// worker's own errors stay invisible to these listeners; its test below checks that it activates.
 const test = base.extend<{ errors: string[] }>({
 	errors: [
 		async ({ page }, use) => {
@@ -22,24 +25,40 @@ async function expectHydrated(page: Page): Promise<void> {
 	await expect(page.locator("astro-island[ssr]")).toHaveCount(0)
 }
 
-/** Polls the tracker's database until the tick is stored, so a reload cannot race the write. */
+/**
+ * Whether the tracker's database holds `itemId` as done, so a reload cannot race the write. It
+ * opens the database only as it is, like Settings does, so it never creates an empty one.
+ */
 async function storedTick(page: Page, itemId: string): Promise<boolean> {
 	return page.evaluate(
-		(id) =>
+		({ name, id }) =>
 			new Promise<boolean>((resolve, reject) => {
-				const open = indexedDB.open("rookdex")
-				open.onerror = () => reject(open.error)
+				const open = indexedDB.open(name)
+				open.onupgradeneeded = () => open.transaction?.abort()
+				open.onerror = () => resolve(false)
 				open.onsuccess = () => {
 					const db = open.result
-					const all = db.transaction("progress").objectStore("progress").getAll()
-					all.onerror = () => reject(all.error)
-					all.onsuccess = () => {
+					try {
+						const all = db.transaction("progress").objectStore("progress").getAll()
+						all.onerror = () => {
+							db.close()
+							reject(all.error)
+						}
+						all.onsuccess = () => {
+							db.close()
+							resolve(
+								all.result.some(
+									(row: { item_id: string; done: boolean }) => row.item_id === id && row.done
+								)
+							)
+						}
+					} catch (error) {
 						db.close()
-						resolve(all.result.some((row: { item_id: string }) => row.item_id === id))
+						reject(error)
 					}
 				}
 			}),
-		itemId
+		{ name: DB_NAME, id: itemId }
 	)
 }
 
@@ -59,6 +78,7 @@ async function tickFirstItem(page: Page): Promise<string> {
 	return itemId
 }
 
+// Pages without an island are checked for errors only; the flows below cover their scripts.
 const pages = [
 	"/en/",
 	"/nb/",
@@ -73,13 +93,24 @@ const pages = [
 ]
 
 for (const path of pages) {
-	test(`${path} loads and hydrates without errors`, async ({ page }) => {
+	test(`${path} loads without errors`, async ({ page }) => {
 		const response = await page.goto(path)
 		expect(response?.status()).toBe(200)
 		await expectHydrated(page)
 		await page.waitForLoadState("networkidle")
 	})
 }
+
+test("the service worker installs and activates", async ({ page }) => {
+	await page.goto("/en/")
+	// Install rejects when any precached file fails to load, so the worker never activates.
+	// `ready` resolves while the worker may still be activating, so wait for the last state.
+	await expect
+		.poll(() =>
+			page.evaluate(async () => (await navigator.serviceWorker.ready).active?.state ?? "none")
+		)
+		.toBe("activated")
+})
 
 test("a tick survives a reload", async ({ page }) => {
 	const itemId = await tickFirstItem(page)
@@ -88,16 +119,21 @@ test("a tick survives a reload", async ({ page }) => {
 	await expect(page.locator(`[id="item-${itemId}"]`)).toBeChecked()
 })
 
-test("Dex search finds an item by name", async ({ page }) => {
+test("Dex search shows the matching item and hides the rest", async ({ page }) => {
 	await page.goto("/en/dex/")
 	await expectHydrated(page)
-	const row = page.locator("[data-dex-results] li").first()
+	const rows = page.locator("[data-dex-results] li")
+	const total = await rows.count()
+	const row = rows.first()
 	const name = (await row.locator(".row-name").textContent())?.trim() ?? ""
 	expect(name).not.toBe("")
 	await page.getByRole("searchbox", { name: "Search the Dex" }).fill(name)
-	await expect(page.locator("[data-dex-results]")).toBeVisible()
 	await expect(row).toBeVisible()
 	await expect(page.locator("[data-dex-count]")).toBeVisible()
+	await expect(page.locator("[data-dex-tiles]")).toBeHidden()
+	const shown = await rows.filter({ visible: true }).count()
+	expect(shown).toBeGreaterThan(0)
+	expect(shown).toBeLessThan(total)
 })
 
 test("Settings backs up the ticks to a file", async ({ page }) => {
@@ -108,10 +144,8 @@ test("Settings backs up the ticks to a file", async ({ page }) => {
 	await page.getByRole("button", { name: "Back up", exact: true }).click()
 	const file = await download
 	expect(file.suggestedFilename()).toMatch(/^rookdex-backup-\d{4}-\d{2}-\d{2}\.json$/)
-	const stream = await file.createReadStream()
-	let text = ""
-	for await (const chunk of stream) text += chunk
-	const backup = JSON.parse(text)
+	const backup = JSON.parse(await readFile(await file.path(), "utf8"))
 	expect(backup).toMatchObject({ version: 2 })
-	expect(text).toContain(itemId)
+	const records = backup.profiles.flatMap((p: { records: unknown[] }) => p.records)
+	expect(records).toContainEqual(expect.objectContaining({ item_id: itemId, done: true }))
 })

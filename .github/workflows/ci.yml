@@ -6,6 +6,10 @@ on:
 permissions:
   contents: read
 
+# Astro sends usage data from every build and preview unless this is set, CI included.
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
 jobs:
   preview:
     # Secrets are not exposed to forks or Dependabot; skip the upload there.
@@ -88,7 +92,8 @@ jobs:
   smoke:
     # Playwright over the built site: pages hydrate without errors, a tick survives a reload, Dex
     # search finds an item, Settings saves a backup. Not a required check yet, so a flaky browser
-    # run cannot block a merge.
+    # run cannot block a merge. To make it required, rename the script to `test:e2e` (Ward's gate
+    # runs that after the build) and delete this job.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

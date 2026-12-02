@@ -32,7 +32,7 @@ Rookdex is an unofficial fan project. It is not affiliated with or endorsed by R
 
 ## <img src="docs/readme/hood.svg" width="22" height="22" alt=""> Under the hood
 
-Astro 7 with React islands · TypeScript · Biome · Vitest · Cloudflare Workers (static assets)
+Astro 7 with React islands · TypeScript · Biome · Vitest · Playwright · Cloudflare Workers (static assets)
 
 ```bash
 npm install

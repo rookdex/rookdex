@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test"
 
 // Smoke tests over the built site: they catch a build whose scripts load but break, which the unit
 // tests cannot see. Run `npm run build` first; `npm run test:smoke` serves dist/ with astro preview.
+// astro preview ignores public/_headers and wrangler.jsonc, so headers and Cloudflare's routing
+// are not covered here.
 const port = 4322
 
 export default defineConfig({
@@ -18,6 +20,8 @@ export default defineConfig({
 		command: `npx astro preview --port ${port}`,
 		env: { ASTRO_TELEMETRY_DISABLED: "1" },
 		url: `http://localhost:${port}/en/`,
-		reuseExistingServer: !process.env.CI,
+		// Never reuse a server: with several worktrees open, it could be another checkout's build.
+		// A busy port fails the run instead.
+		reuseExistingServer: false,
 	},
 })
