@@ -124,10 +124,23 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 	it("rebuilds on 1 January, and a run on another branch can't replace a waiting main deploy", () => {
 		const workflow = read(".github/workflows/deploy.yml").replace(/\r\n/g, "\n")
 		// News dates and the footer read the year at build time (news.astro, Footer.astro).
-		expect(workflow).toContain('\n    - cron: "17 0 1 1 *"\n')
-		expect(workflow).toContain(
-			"\n  group: ${{ github.ref == 'refs/heads/main' && 'deploy-production' || format('deploy-{0}', github.ref) }}\n"
+		const triggers = workflow.slice(workflow.indexOf("\non:\n"), workflow.indexOf("\npermissions:"))
+		expect(triggers).toContain('\n  schedule:\n    - cron: "17 0 1-3 1 *"\n')
+		// Main runs queue behind each other and are never cancelled halfway; other refs queue apart.
+		const group =
+			// biome-ignore lint/suspicious/noTemplateCurlyInString: a literal GitHub Actions expression
+			"${{ github.ref == 'refs/heads/main' && 'deploy-production' || format('deploy-{0}', github.ref) }}"
+		expect(workflow).toContain(`\nconcurrency:\n  group: ${group}\n  cancel-in-progress: false\n`)
+	})
+
+	it("runs Ward, CI and the deploy on one Node major", () => {
+		const majors = ["ward", "ci", "deploy"].flatMap((name) =>
+			[...read(`.github/workflows/${name}.yml`).matchAll(/node-version:\s*"?(\d+)"?/g)].map(
+				(match) => match[1]
+			)
 		)
+		expect(majors.length).toBeGreaterThanOrEqual(6)
+		expect(new Set(majors).size).toBe(1)
 	})
 })
 
