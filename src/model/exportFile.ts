@@ -1,4 +1,4 @@
-// A version 1 export file for one profile. Its own module with type-only imports, so the tracker
+// A version 1 export file for one profile. Its own module with no Zod import, so the tracker
 // exports one profile without loading Zod (data delivery plan, Task 6b). transfer.ts re-exports it.
 import { localDayKey } from "./days"
 import type { ExportFileV1, Profile, ProgressRecord } from "./schema"

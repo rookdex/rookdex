@@ -162,7 +162,7 @@ export function setBackupTicks(held: number): BackupLog {
 	return log
 }
 
-/** Any export that produced a file: stamps the date and starts the tick count again. */
+/** A saved file that holds every active profile: stamps the date and starts the tick count again. */
 export function recordBackup(now: Date): void {
 	writeBackupLog({ at: now.toISOString(), ticks: 0 })
 }

@@ -213,6 +213,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const current = state.profiles.find((p) => p.id === state.profileId)
 	const currentName = current?.name ?? ""
 
+	// A return to the tab shows another profile when the shown one was deleted in another tab. A
+	// dialog open on the old one closes, so Rename, Delete or Import into never lands on the new
+	// one. The player's own switches and creates happen with no such dialog open.
+	const shownProfile = useRef(state.profileId)
+	useEffect(() => {
+		if (shownProfile.current === state.profileId) return
+		shownProfile.current = state.profileId
+		if (dialog === "rename" || dialog === "delete") setDialog(null)
+		if (tracker.getState().pendingImport) tracker.cancelImport()
+	}, [state.profileId, dialog, tracker])
+
 	// Arriving from a Dex link or a Sources page back link (feedback spec §4): once, when the store
 	// is ready and the checkboxes can take focus. focusVisible is passed because a focus right after
 	// a page load counts as non-keyboard focus, so the ring would not draw. Chromium ignores focusVisible, so
@@ -259,8 +270,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		setDialog(null)
 	}
 
-	// Any export that produced a file counts as a backup: it stamps the date Settings shows and
-	// starts the reminder's tick count again.
+	// Saves a file that holds every active profile (a backup): it stamps the date Settings shows
+	// and starts the reminder's tick count again.
 	function save(result: { filename: string; json: string }) {
 		downloadJson(result.filename, result.json)
 		recordBackup(new Date())
@@ -279,14 +290,21 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	/**
 	 * The reminder's log when it is due, recounted from the store, so a purge or a cleared database
 	 * never leaves a reminder about ticks that are gone. The recount reads every record, so it runs
-	 * only while the count says due, or after an import (`recount`), which adds records no tick
-	 * counted.
+	 * only while the count says due, or after an import (`recount`). An imported record counts by
+	 * its own tick time like any other: one from before the last backup or Not now is in the file
+	 * it came from, so only newer ones raise the count.
 	 */
 	async function dueLog(recount = false): Promise<BackupLog | null> {
 		const before = readBackupLog()
 		if (!recount && !backupDue(before)) return null
 		const held = await tracker.countDoneSince(backupStart(before))
-		const log = held === undefined ? readBackupLog() : setBackupTicks(held)
+		// A backup or Not now while the store was read starts the count again: the recount is
+		// about the old start, so it must not overwrite the new one.
+		const latest = readBackupLog()
+		const log =
+			held === undefined || backupStart(latest) !== backupStart(before)
+				? latest
+				: setBackupTicks(held)
 		return backupDue(log) ? log : null
 	}
 
@@ -509,11 +527,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (done && !nudge && backupDue(log)) {
 			setNudge(log)
 			text = `${text}. ${nudgeText(log)}`
-		} else if (done && nudge) {
-			// Shown already: it keeps the count current, so an untick later never makes it rise.
-			setNudge(log)
-		} else if (!done && nudge) {
-			// An untick lowers the count: the reminder shows the new one, or leaves below the line.
+		} else if (nudge) {
+			// Shown already: it keeps the count current, and leaves once the count is below the
+			// line (an untick, or a backup or Not now in another window).
 			showNudge(backupDue(log) ? log : null)
 		}
 		live.say(text)
@@ -526,8 +542,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		const text = importText(results)
 		setImportNote(text)
 		live.say(text)
-		// The import's records are in no backup made here; the reminder is shown, not spoken, so
-		// it does not cut off the import's own line.
+		// The import can bring ticks newer than the last backup; the reminder is shown, not spoken,
+		// so it does not cut off the import's own line.
 		checkNudge.current({ speak: false, recount: true })
 	}
 

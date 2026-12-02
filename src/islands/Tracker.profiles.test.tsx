@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
 import { beforeEach, describe, expect, it } from "vitest"
+import { listProfiles, softDeleteProfile } from "../model/profiles"
+import { openStore } from "../model/store"
 import { downloads, openMenu, renderReady, resetBrowser } from "../test/tracker-fixtures"
 import { Tracker } from "./Tracker"
 
@@ -90,6 +92,21 @@ describe("profiles in the island", () => {
 			).not.toBeInTheDocument()
 		)
 		expect(within(deleted).getByRole("button", { name: "Close" })).toHaveFocus()
+	})
+
+	it("closes a Delete dialog whose profile was deleted in another tab, so it never deletes the next one", async () => {
+		await ready()
+		openMenu()
+		fireEvent.click(screen.getByRole("menuitem", { name: "Delete" }))
+		screen.getByRole("dialog", { name: "Delete Player 1?" })
+		const db = await openStore(indexedDB)
+		const [shown] = await listProfiles(db)
+		await softDeleteProfile(db, shown.id, new Date())
+		db.close()
+		document.dispatchEvent(new Event("visibilitychange"))
+		await waitFor(() =>
+			expect(screen.queryByRole("heading", { name: /^Delete / })).not.toBeInTheDocument()
+		)
 	})
 
 	it("export downloads a file named after the profile", async () => {

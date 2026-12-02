@@ -318,7 +318,65 @@ describe("backup reminder", () => {
 		)
 	})
 
-	it("counts an import's ticks, which no backup made here holds", async () => {
+	it("leaves on the next tick after a backup made in another window", async () => {
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: null, ticks: 30 }))
+		await holdTicks(30)
+		await ready()
+		await screen.findByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
+		// Both windows stay in view, so no return to the page checks the log first.
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: "2026-11-20T10:00:00.000Z", ticks: 0 }))
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		await waitFor(() => expect(JSON.parse(localStorage.getItem(BACKUP_KEY) ?? "").ticks).toBe(1))
+		await waitFor(() =>
+			expect(screen.queryByText(/new ticks since/, { selector: ".backup-nudge > span" })).toBeNull()
+		)
+		expect(
+			screen.queryByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
+		).toBeNull()
+	})
+
+	it("stays hidden when Not now is pressed while a return to the page recounts", async () => {
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: null, ticks: 30 }))
+		await holdTicks(30)
+		await ready()
+		const nudge = (
+			await screen.findByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
+		).closest("p") as HTMLElement
+		// The recount reads the store; Not now lands before that read comes back.
+		document.dispatchEvent(new Event("visibilitychange"))
+		fireEvent.click(within(nudge).getByRole("button", { name: "Not now" }))
+		await new Promise((resolve) => setTimeout(resolve, 50))
+		expect(JSON.parse(localStorage.getItem(BACKUP_KEY) ?? "").ticks).toBe(0)
+		expect(
+			screen.queryByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
+		).toBeNull()
+	})
+
+	it("leaves out imported ticks older than the last backup, which the file still holds", async () => {
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: "2026-11-20T10:00:00.000Z", ticks: 0 }))
+		const { container } = await ready()
+		const records = Array.from({ length: 30 }, (_, i) => ({
+			item_id: `wildlife/imported-${i}`,
+			done: true,
+			updated_at: "2026-09-16T09:00:00.000Z",
+			origin: "manual",
+		}))
+		pickFile(
+			container,
+			JSON.stringify({
+				version: 1,
+				exported_at: "2026-09-16T10:00:00.000Z",
+				profile_name: "Dad",
+				records,
+			})
+		)
+		fireEvent.click(await screen.findByRole("button", { name: /^Import into Player 1/ }))
+		await screen.findByText("Imported 30 items into Player 1.", { selector: ".tracker-note" })
+		await waitFor(() => expect(JSON.parse(localStorage.getItem(BACKUP_KEY) ?? "").ticks).toBe(0))
+		expect(screen.queryByText(/new ticks since/, { selector: ".backup-nudge > span" })).toBeNull()
+	})
+
+	it("counts an import's ticks when this device has never made a backup", async () => {
 		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: null, ticks: 0 }))
 		const { container } = await ready()
 		const records = Array.from({ length: 30 }, (_, i) => ({
