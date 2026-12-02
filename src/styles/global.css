@@ -1238,6 +1238,11 @@ p {
 	border-radius: var(--radius);
 }
 
+/* Inside the hero placeholder the shared fill would vanish against the hero's own. */
+.is-skeleton .hero .skeleton-chip {
+	background: var(--text-muted);
+}
+
 /* PWA */
 
 .offline {
@@ -2867,7 +2872,7 @@ html:has(.search-row) {
 	}
 }
 
-/* 5 rows below 1200 px; the wide step shows all 7 (NEWS_LIMIT), where the row has room. */
+/* 5 rows below the wide step (1200 px and 59em); the wide step shows all 7 (NEWS_LIMIT), where the row has room. */
 .news-tile-list li:nth-child(n + 6) {
 	display: none;
 }
@@ -2919,8 +2924,8 @@ html:has(.search-row) {
 	color: var(--accent-text);
 }
 
-/* Hero (spec §4.2). The label, the count and the segmented bar are three grid items; space-between
-   keeps the bar on the hero's bottom edge whatever the height. */
+/* Hero (spec §4.2). The top row (label, day line, chip), the count and the segmented bar are three
+   grid items; space-between keeps the bar on the hero's bottom edge whatever the height. */
 .hero {
 	align-content: space-between;
 	min-height: 18.75rem;
@@ -3164,7 +3169,6 @@ html:has(.search-row) {
 .hub-prelaunch .cat-bars,
 .hub-prelaunch .news-tile,
 .hub-prelaunch .link-tiles,
-.hub-dashboard .hero,
 .hub-dashboard .cat-bars,
 .hub-dashboard .news-tile,
 .hub-dashboard .link-tiles,
@@ -3177,6 +3181,18 @@ html:has(.search-row) {
 /* The before-launch hero is a plain wrapper on phones: the countdown keeps its own tile. */
 .hero-before {
 	display: contents;
+}
+
+/* So is the after-launch hero, around its top row: phones keep the profile chip from it and
+   nothing else (the stat tiles carry the numbers). */
+.hero-after,
+.hero-top {
+	display: contents;
+}
+
+.hero-top > .tile-label,
+.hero-after .hero-body {
+	display: none;
 }
 
 /* Phones keep names only (phone dashboard spec); the extras show from 1024 px (Task 10). */
@@ -3528,8 +3544,8 @@ html:has(.search-row) {
 	   of covering the hero. The grid is pulled up by one gap, so the empty row costs nothing. Child
 	   combinators keep the Undo toast's own alert out of this. --bottom-row-min is one reserved
 	   minimum height for the blocks of the bottom row, so the chart showing or not shifts nothing.
-	   Recent finds holds it from 1024 px; at 1200 px news and the tiles share the row. The areas are
-	   for 1024 to 1199 px (desktop spec §4.1). */
+	   Recent finds holds it from 1024 px; at the wide step news and the tiles share the row. The areas
+	   are for 1024 px up to the wide step (desktop spec §4.1). */
 	.hub-dashboard {
 		--bottom-row-min: 26rem;
 		margin-block-start: calc(var(--space-3) * -1);
@@ -3606,6 +3622,8 @@ html:has(.search-row) {
 
 	/* .recent-meta is left out: only the Latest highlight shows the category line. */
 	.hero-art,
+	.hero-top > .tile-label,
+	.hero-after .hero-body,
 	.recent-label,
 	.recent-when,
 	.dash-day {
@@ -3663,18 +3681,38 @@ html:has(.search-row) {
 		gap: var(--space-2) var(--space-5);
 	}
 
-	/* The chip sits in the hero's top-right corner, with the day line beside it. */
-	.hub-dashboard .dash-top {
-		grid-area: hero;
+	/* Above the blocks after it, so the profile menu that opens inside the hero is not covered. */
+	.hub-dashboard .hero {
 		z-index: 1;
-		align-self: start;
-		justify-self: end;
-		align-items: center;
-		gap: var(--space-3);
-		padding: var(--space-3) var(--space-4) 0 0;
 	}
 
-	/* Full text color for the same reason as .hero-date: from 1200 px the line can sit on the sun. */
+	/* The label on the left; the day line and the chip in the top-right corner. One row while they
+	   fit; when they don't (200 % text, a long profile name), the corner wraps under the label and
+	   stays on the right instead of covering it. The pull-up keeps the chip var(--space-3) from the
+	   top edge, where it sat when it was laid over the hero. The hero's min-height absorbs the
+	   second line, so the skeleton and the loaded hero stay the same height. */
+	.hero-top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		margin-block-start: calc(var(--space-3) - var(--space-4));
+	}
+
+	.hero-top > .tile-label {
+		margin-inline-end: auto;
+	}
+
+	.hub-dashboard .dash-top {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		max-width: 100%;
+		margin-inline-start: auto;
+	}
+
+	/* Full text color for the same reason as .hero-date: at the wide step the line can sit on the sun. */
 	.dash-day {
 		font-size: 0.875rem;
 		color: var(--text);
@@ -3711,7 +3749,7 @@ html:has(.search-row) {
 	}
 
 	/* Recent finds: the first row is the Latest highlight, then up to 4 rows, or 2 with the chart
-	   below 1200 px.
+	   below the wide step.
 	   The rows under it are one line each: the name, with the relative day pushed to the right. The
 	   day comes first in the DOM and moves with CSS order, so the reading order is unchanged. */
 	.dash-recent .recent li {
@@ -3856,7 +3894,12 @@ html:has(.search-row) {
 	}
 }
 
-@media (min-width: 1200px) {
+/* The wide step: 1200 px and 59em. At 200 % text 59em is 1888 px, so a maximized window on a
+   1920 px screen (about 1903 px) still gets it. Narrower, the three-column bottom row left the
+   link tiles about 8rem wide, and their words broke in the middle ("Rockstars"); large text keeps
+   the 1024 px layout there, where the tiles get half the row. At the default text size 59em is
+   944 px, so 1200 px stays the step. */
+@media (min-width: 1200px) and (min-width: 59em) {
 	.hub-dashboard {
 		grid-template-areas:
 			"alert alert alert alert alert alert alert alert alert alert alert alert"

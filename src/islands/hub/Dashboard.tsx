@@ -206,16 +206,6 @@ function DashboardView({
 
 	return (
 		<div className="dashboard">
-			<div className="dash-top">
-				<span className="dash-day">{daysSinceText(t, daysSince)}</span>
-				<ProfileMenu
-					profiles={activeProfiles(state.profiles)}
-					current={current}
-					onSwitch={switchTo}
-					manageHref={trackerHref}
-					t={t}
-				/>
-			</div>
 			<Hero
 				locale={locale}
 				overall={view.overall}
@@ -223,7 +213,18 @@ function DashboardView({
 				closestLabel={closest && view.overall.done > 0 ? label(closest.category) : undefined}
 				rows={view.rows}
 				t={t}
-			/>
+			>
+				<div className="dash-top">
+					<span className="dash-day">{daysSinceText(t, daysSince)}</span>
+					<ProfileMenu
+						profiles={activeProfiles(state.profiles)}
+						current={current}
+						onSwitch={switchTo}
+						manageHref={trackerHref}
+						t={t}
+					/>
+				</div>
+			</Hero>
 			<StatPair
 				locale={locale}
 				overall={view.overall}
