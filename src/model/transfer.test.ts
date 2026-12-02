@@ -1,7 +1,7 @@
 import { IDBFactory } from "fake-indexeddb"
 import { describe, expect, it } from "vitest"
 import { activeProfiles, listProfiles } from "./profiles"
-import { listRecords, replaceRecords } from "./progress"
+import { clampFuture, listRecords, replaceRecords } from "./progress"
 import {
 	type ExportFile,
 	MAX_BACKUP_PROFILES,
@@ -14,7 +14,6 @@ import {
 	backupEntries,
 	buildBackup,
 	buildExport,
-	clampFuture,
 	collectBackup,
 	importAsNewProfile,
 	importRecords,

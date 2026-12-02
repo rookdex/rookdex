@@ -15,7 +15,7 @@ import {
 	restoreProfile as restoreProfileRecord,
 	softDeleteProfile,
 } from "./profiles"
-import { listRecords, writeDone } from "./progress"
+import { countDoneSince as countDoneRecords, listRecords, writeDone } from "./progress"
 import type { ExportFile, Profile, ProgressRecord } from "./schema"
 import { countItems, groupKey, type Records, shown } from "./stats"
 import type { Store } from "./store"
@@ -376,15 +376,20 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	}
 
 	/** Tries every failed chunk again (refresh(), the online event), or only the offline ones. */
-	function retryFailed(only?: "offline"): void {
+	function retryFailed(offlineOnly = false): void {
 		for (const category of order) {
 			const status = state.chunks[category]
-			if (status === "offline" || (status === "stale" && !only)) start(category)
+			if (status === "offline" || (status === "stale" && !offlineOnly)) start(category)
 		}
 	}
 
 	function fail(error: TrackerError): void {
 		set({ error })
+	}
+
+	/** A booted store that no other tab has closed. */
+	function isOpen(): boolean {
+		return state.status === "ready" && !closed && store !== undefined
 	}
 
 	function ready(): Store {
@@ -437,12 +442,23 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		return Object.fromEntries(list.map((r) => [r.item_id, r]))
 	}
 
-	/** State for showing `profile`: refreshed list, its records, no stale announcement or error. */
-	async function profilePatch(db: Store, profile: Profile): Promise<Partial<TrackerState>> {
+	/**
+	 * State for showing `profile`: refreshed list, its records, no stale announcement or error.
+	 * `profiles` is a list the caller just read, so it is not read twice.
+	 */
+	async function profilePatch(
+		db: Store,
+		profile: Profile,
+		profiles?: Profile[]
+	): Promise<Partial<TrackerState>> {
+		const [list, records] = await Promise.all([
+			profiles ?? listProfiles(db),
+			recordsOf(db, profile.id),
+		])
 		return {
-			profiles: await listProfiles(db),
+			profiles: list,
 			profileId: profile.id,
-			records: await recordsOf(db, profile.id),
+			records,
 			announcement: undefined,
 			error: undefined,
 		}
@@ -530,22 +546,22 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	let refreshing: Promise<void> = Promise.resolve()
 	/** refresh()'s work. Never rejects: guard turns a failed read into the storage error. */
 	async function reread(follow: boolean, retry: boolean | "offline"): Promise<void> {
-		if (retry) retryFailed(retry === "offline" ? "offline" : undefined)
+		if (retry) retryFailed(retry === "offline")
 		await guard(async () => {
 			// A switch, tick or import while a read ran is newer than what it read, so the read
 			// starts again from there. Three tries; a player still busy after that sees the
 			// change on the next return to the page.
 			for (let attempt = 0; attempt < 3; attempt++) {
 				// Only a booted, open store: before init there is nothing on screen to bring up to date.
-				if (state.status !== "ready" || closed || !store) return
+				if (!isOpen()) return
 				const started = changes
 				const shownId = state.profileId
 				const db = ready()
-				const kept = follow
-					? undefined
-					: activeProfiles(await listProfiles(db)).find((p) => p.id === shownId)
+				const profiles = follow ? undefined : await listProfiles(db)
+				const kept = profiles && activeProfiles(profiles).find((p) => p.id === shownId)
 				const { profile, saved } = kept ? { profile: kept, saved: kept.id } : await pickProfile(db)
-				const patch = await profilePatch(db, profile)
+				// pickProfile may have made a profile, so only a kept one reuses the list.
+				const patch = await profilePatch(db, profile, kept ? profiles : undefined)
 				if (changes !== started) continue
 				// A refresh that finds nothing new leaves the state alone, so a return to the tab
 				// re-renders nothing. It keeps any error but a storage one, which this read just
@@ -571,7 +587,8 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			// Idempotent: a second call (StrictMode, a remount) must not create a second default
 			// profile or start a second set of loads.
 			if (!booted) {
-				deps.onOnline?.(retryFailed)
+				// Wrapped: an event listener would pass its Event as the argument.
+				deps.onOnline?.(() => retryFailed())
 				// First, so the chunks travel while the store opens.
 				loadChunks(state.selected)
 			}
@@ -681,11 +698,9 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			}
 		},
 		async countDoneSince(since) {
-			if (state.status !== "ready" || closed || !store) return undefined
-			const after = since ? Date.parse(since) : Number.NEGATIVE_INFINITY
+			if (!isOpen()) return undefined
 			try {
-				const records = await ready().getAll<ProgressRecord>("progress")
-				return records.filter((r) => r.done && Date.parse(r.updated_at) > after).length
+				return await countDoneRecords(ready(), since ? Date.parse(since) : Number.NEGATIVE_INFINITY)
 			} catch {
 				return undefined
 			}

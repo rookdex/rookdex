@@ -6,6 +6,11 @@ export const PURGE_AFTER_MS = 30 * 86_400_000
 
 const defaultId = () => crypto.randomUUID()
 
+/** A new profile, not yet stored. Every place that creates one builds it here. */
+export function newProfile(name: string, now: Date, newId: () => string = defaultId): Profile {
+	return { id: newId(), name: name.trim(), created_at: now.toISOString() }
+}
+
 export function activeProfiles(profiles: Profile[]): Profile[] {
 	return profiles
 		.filter((p) => !p.deleted_at)
@@ -28,7 +33,7 @@ export async function createProfile(
 	now: Date,
 	newId: () => string = defaultId
 ): Promise<Profile> {
-	const profile: Profile = { id: newId(), name: name.trim(), created_at: now.toISOString() }
+	const profile = newProfile(name, now, newId)
 	await store.put("profiles", profile)
 	return profile
 }
@@ -50,11 +55,7 @@ export async function ensureActiveProfile(
 		const os = tx.objectStore("profiles")
 		const first = activeProfiles(await request<Profile[]>(os.getAll()))[0]
 		if (first) return first
-		const profile: Profile = {
-			id: newId(),
-			name: defaultName.trim(),
-			created_at: now.toISOString(),
-		}
+		const profile = newProfile(defaultName, now, newId)
 		await request(os.put(profile))
 		return profile
 	})

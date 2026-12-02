@@ -216,6 +216,28 @@ describe("background loading and retries (amendment 5)", () => {
 		expect(tracker.getState().chunks).toEqual({ vehicles: "ready", animals: "stale" })
 	})
 
+	it("tries stale text again too when the online event fires, as a real listener is called", async () => {
+		const loadChunk = vi
+			.fn<(category: string) => Promise<ChunkOutcome>>()
+			.mockResolvedValueOnce({ ok: false, reason: "offline" })
+			.mockResolvedValueOnce({ ok: false, reason: "stale" })
+			.mockResolvedValue(texts.vehicles)
+		// The browser hands every listener its Event, so the retry must ignore its argument.
+		const target = new EventTarget()
+		const tracker = make(loadChunk, [], {
+			onOnline: (retry) => {
+				target.addEventListener("online", retry)
+				return () => target.removeEventListener("online", retry)
+			},
+		})
+		await tracker.init()
+		await flush()
+		expect(tracker.getState().chunks).toEqual({ vehicles: "offline", animals: "stale" })
+		target.dispatchEvent(new Event("online"))
+		await flush()
+		expect(calls(loadChunk)).toEqual(["vehicles", "animals", "vehicles", "animals"])
+	})
+
 	it("holds the list's screen of height on a first load, never on a retry", async () => {
 		const outcomes: ((outcome: ChunkOutcome) => void)[] = []
 		const loadChunk = vi.fn(() => new Promise<ChunkOutcome>((resolve) => outcomes.push(resolve)))

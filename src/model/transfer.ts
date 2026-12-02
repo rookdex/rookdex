@@ -1,8 +1,8 @@
 // Export file build and import validation. A file carries profile names and records only.
 // Version 1 holds one profile (Tracker's profile menu); version 2 holds every profile (Settings).
-import { exportDay } from "./exportFile"
+import { localDayKey } from "./days"
 import { MAX_IMPORT_BYTES } from "./limits"
-import { activeProfiles, listProfiles } from "./profiles"
+import { activeProfiles, listProfiles, newProfile } from "./profiles"
 import { listRecords, mergeInto } from "./progress"
 import {
 	type BackupFile,
@@ -43,7 +43,8 @@ export function buildBackup(
 	now: Date
 ): { filename: string; file: BackupFile } {
 	const file: BackupFile = { version: 2, exported_at: now.toISOString(), profiles }
-	return { filename: `rookdex-backup-${exportDay(now)}.json`, file }
+	// The day on the player's clock, not in UTC, so a backup made at 00:30 carries the day it was made.
+	return { filename: `rookdex-backup-${localDayKey(now)}.json`, file }
 }
 
 /** Every active profile with its records, oldest first. Undefined when there is none yet. */
@@ -101,20 +102,6 @@ export function parseImport(text: string, bytes = text.length): ParseResult {
 	return parsed.success ? { ok: true, file: parsed.data } : { ok: false, error: "not-export" }
 }
 
-/**
- * A record stamped after `now` comes back stamped `now`. Newest wins every merge, so a file from a
- * device whose clock ran ahead would otherwise beat every tick made here until that date passed.
- * Importing the same file again stamps it again, so it still wins once per import, as any file
- * imported later than a tick does.
- */
-export function clampFuture(records: ProgressRecord[], now: Date): ProgressRecord[] {
-	const limit = now.getTime()
-	const stamp = now.toISOString()
-	return records.map((record) =>
-		Date.parse(record.updated_at) > limit ? { ...record, updated_at: stamp } : record
-	)
-}
-
 /** Merges `records` into the profile's in one transaction, newest wins. */
 export function importRecords(
 	store: Store,
@@ -123,7 +110,7 @@ export function importRecords(
 	now: Date
 ): Promise<{ records: ProgressRecord[]; count: number }> {
 	return store.transaction(["progress"], "readwrite", (tx) =>
-		mergeInto(tx.objectStore("progress"), profileId, clampFuture(records, now))
+		mergeInto(tx.objectStore("progress"), profileId, records, now)
 	)
 }
 
@@ -133,16 +120,12 @@ export async function importAsNewProfile(
 	name: string,
 	records: ProgressRecord[],
 	now: Date,
-	newId: () => string = () => crypto.randomUUID()
+	newId?: () => string
 ): Promise<{ profile: Profile; count: number }> {
-	const profile: Profile = { id: newId(), name: name.trim(), created_at: now.toISOString() }
+	const profile = newProfile(name, now, newId)
 	return store.transaction(["profiles", "progress"], "readwrite", async (tx) => {
 		await request(tx.objectStore("profiles").put(profile))
-		const { count } = await mergeInto(
-			tx.objectStore("progress"),
-			profile.id,
-			clampFuture(records, now)
-		)
+		const { count } = await mergeInto(tx.objectStore("progress"), profile.id, records, now)
 		return { profile, count }
 	})
 }
@@ -159,7 +142,7 @@ export function restoreBackup(
 	store: Store,
 	entries: BackupEntry[],
 	now: Date,
-	newId: () => string = () => crypto.randomUUID()
+	newId?: () => string
 ): Promise<ImportResult[]> {
 	return store.transaction(["profiles", "progress"], "readwrite", async (tx) => {
 		const profiles = tx.objectStore("profiles")
@@ -182,11 +165,10 @@ export function restoreBackup(
 			let profile = partners[i]
 			if (!profile) {
 				// A millisecond apart, so the new profiles sort in the file's order.
-				const created_at = new Date(now.getTime() + created++).toISOString()
-				profile = { id: newId(), name: names[i], created_at }
+				profile = newProfile(names[i], new Date(now.getTime() + created++), newId)
 				await request(profiles.put(profile))
 			}
-			const { count } = await mergeInto(progress, profile.id, clampFuture(entry.records, now))
+			const { count } = await mergeInto(progress, profile.id, entry.records, now)
 			results.push({ profileId: profile.id, name: profile.name, count, created: !partners[i] })
 		}
 		return results
