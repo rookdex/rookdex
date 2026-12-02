@@ -64,7 +64,7 @@ Rookdex er en gratis følgesvenn med åpen kildekode for GTA VI. Den hjelper deg
 
 Dette får du:
 • Et dashbord med fremdriften din, hva du kan finne nå og de siste funnene dine
-• Sjekkliste for kjøretøy, dyr, steder, samlinger og aktiviteter, med søk, Skjul funnet og fremdrift per kategori
+• Oversikten der du krysser av kjøretøy, dyr, steder, samlinger og aktiviteter, med søk, Skjul funnet og fremdrift per kategori
 • En Dex med søk der du kan bla gjennom hver kategori, med kilder til hver oppføring
 • Nyheter som holder det Rockstar har bekreftet adskilt fra rykter i pressen, hver sak med kilde
 • Guider til hva du bør ordne før du begynner og til den første timen

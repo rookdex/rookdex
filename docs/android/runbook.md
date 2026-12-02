@@ -110,7 +110,7 @@ What Play could see in round 1 (my reading, not Google's):
 
 - [x] Send the round 2 message (sent 19 November). Three things to try: tick finds in the tracker and use the search, look something up in the Dex, make a backup in Settings. Two places for feedback: the private feedback field on Rookdex's page in the Play Store, and the report button in the app.
 - [ ] Keep everyone opted in until production access is granted.
-- [ ] Around 26 November: one reminder with one concrete question.
+- Around 26 November: one reminder with one concrete question. Skipped: the tester message before I apply replaces it.
 
 ### Feedback log
 

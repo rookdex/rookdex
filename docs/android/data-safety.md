@@ -1,6 +1,6 @@
 # Data safety
 
-Play Console, Policy, App content, Data safety. The answers rest on the privacy page (`/en/privacy/`, Android spec §3), checked against the code on 2026-10-16, on 2026-10-27 after the Settings redesign, and on 2026-12-02 against the storage keys in `src/islands/seenFlag.ts` and the live response headers.
+Play Console, Policy, App content, Data safety. The answers rest on the privacy page (`/en/privacy/`, Android spec §3), checked against the code on 2026-10-16, on 2026-10-27 after the Settings redesign, and on 2026-12-02 against every storage key in `src/` and the live response headers.
 
 ## Data collection and security
 

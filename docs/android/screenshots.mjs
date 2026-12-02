@@ -74,48 +74,77 @@ const withTimeout = (promise, ms, what) =>
 		}),
 	])
 
-const serving = async () => {
+/** The HTTP status of the build's English home page, or 0 when nothing answers within 2 s. */
+const status = async () => {
 	try {
-		return (await fetch(`${base}/en/`)).ok
+		return (await fetch(`${base}/en/`, { signal: AbortSignal.timeout(2000) })).status
 	} catch {
-		return false
+		return 0
 	}
 }
 /** Runs a command from the repo root through the shell, so `npm` and `npx` resolve on Windows. */
 const run = (command, options = {}) =>
 	spawn(command, { cwd: root, shell: true, stdio: "inherit", ...options })
-/** Stops a server started by run(), with the child processes Wrangler starts under it. */
-const stop = (child) => {
-	if (child.exitCode !== null) return
-	if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(child.pid), "/t", "/f"])
-	else process.kill(-child.pid)
-}
 
 let server
+let serverLog = ""
+/** Stops the server this script started, with the processes Wrangler starts under it. */
+const stopServer = () => {
+	if (!server || server.exitCode !== null) return
+	try {
+		if (process.platform === "win32") {
+			spawnSync("taskkill", ["/pid", String(server.pid), "/t", "/f"])
+		} else {
+			process.kill(-server.pid)
+		}
+	} catch {
+		// The server already exited.
+	}
+}
+// Every way out stops the server: a normal end, process.exit, a crash, Ctrl+C.
+process.on("exit", stopServer)
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(130))
+
 if (process.argv[2] === undefined) {
-	if (await serving()) {
-		console.error(`Something already serves ${base}. Stop it, or set SCREENSHOT_PORT.`)
+	if ((await status()) !== 0) {
+		console.error(`Something already answers on ${base}. Stop it, or set SCREENSHOT_PORT.`)
 		process.exit(1)
 	}
-	const sha = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).stdout.trim()
-	const build = run("npm run build", { env: { ...process.env, GITHUB_SHA: sha } })
+	const git = (...args) => spawnSync("git", args, { cwd: root, encoding: "utf8" }).stdout?.trim()
+	const sha = git("rev-parse", "HEAD")
+	if (!sha) {
+		console.error("Could not read the commit with git rev-parse HEAD.")
+		process.exit(1)
+	}
+	if (git("status", "--porcelain")) {
+		console.warn(`Uncommitted changes: Settings will show ${sha.slice(0, 7)}, which lacks them.`)
+	}
+	const build = run("npm run build", {
+		env: { ...process.env, GITHUB_SHA: sha, ASTRO_TELEMETRY_DISABLED: "1" },
+	})
 	const code = await new Promise((resolve) => build.on("exit", resolve))
 	if (code !== 0) process.exit(code ?? 1)
 	server = run(`npx wrangler dev --port ${port}`, {
-		stdio: "ignore",
+		stdio: ["ignore", "ignore", "pipe"],
 		detached: process.platform !== "win32",
 		env: { ...process.env, WRANGLER_SEND_METRICS: "false" },
 	})
+	server.stderr.on("data", (chunk) => {
+		serverLog += chunk
+	})
 	const deadline = Date.now() + 60_000
-	while (!(await serving())) {
-		if (server.exitCode !== null || Date.now() > deadline) {
-			console.error(`Wrangler did not serve ${base} within 60 s.`)
-			stop(server)
+	while ((await status()) !== 200) {
+		if (server.exitCode !== null) {
+			console.error(`Wrangler exited with code ${server.exitCode}:\n${serverLog}`)
+			process.exit(1)
+		}
+		if (Date.now() > deadline) {
+			console.error(`Wrangler did not serve ${base} within 60 s:\n${serverLog}`)
 			process.exit(1)
 		}
 		await wait(500)
 	}
-} else if (!(await serving())) {
+} else if ((await status()) !== 200) {
 	// Fail before starting a browser if nothing is serving the build.
 	console.error(`No build at ${base}. Start it, or run this script without an origin.`)
 	process.exit(1)
@@ -288,7 +317,9 @@ try {
 		browser.kill()
 		await Promise.race([exited, wait(5000)])
 	}
-	if (server) stop(server)
+	// The pipe on Wrangler's stderr keeps Node alive, so stop the server here, not only on exit.
+	server?.stderr.destroy()
+	stopServer()
 	// Windows can hold the profile's files for a moment after the browser exits.
 	rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
 }
