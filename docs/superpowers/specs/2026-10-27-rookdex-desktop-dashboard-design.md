@@ -28,7 +28,7 @@ Mockups (gitignored, not product code): `.superpowers/mockups/dashboard/`. `d1-b
 | Decision | Choice | Why |
 |---|---|---|
 | Layout | Mockup D1 "Bento": hero and What's next on top, category bars, then Recent finds, news, and a column of link tiles | A mix of A, B and C. Hero, What's next and every category fit above the fold at 1280 |
-| Categories | One row-as-bar per category, the fill behind the text, 2 columns from 1200 px | Scales to any item count and any category count. C's one-cell-per-item grid doesn't |
+| Categories | One row-as-bar per category, the fill behind the text, 2 columns from 1200 px while each is at least 26 rem, else 1 (02.12.2026) | Scales to any item count and any category count. C's one-cell-per-item grid doesn't |
 | Before launch | Option C: countdown in the hero, a tickable checklist beside it, categories at 0 below | Gives visitors a reason to come back during the 3 weeks before launch |
 | Checklist on phones | Yes, under the countdown | Most visitors before launch are on phones |
 | One tree, CSS layout | The same `Dashboard` renders at every width; CSS places blocks and hides the desktop-only ones below 1024 px | No `matchMedia` in JavaScript, so no flash and no layout shift between layouts |
@@ -60,7 +60,7 @@ From 1024 px the hub is a 12-column grid with a 16 px gap (`--space-3`). Areas, 
 
 | Width | After launch | Before launch |
 |---|---|---|
-| 1200 px and up | `hero` 8 + `next` 4 · `bars` 12 (2 columns) · `recent` 4 + `news` 5 + `tiles` 3 | `hero` 7 + `checklist` 5 · `bars` 12 (2 columns) · `news` 8 + `tiles` 4 |
+| 1200 px and up | `hero` 8 + `next` 4 · `bars` 12 (2 columns, 1 below 26 rem each) · `recent` 4 + `news` 5 + `tiles` 3 | `hero` 7 + `checklist` 5 · `bars` 12 (2 columns, 1 below 26 rem each) · `news` 8 + `tiles` 4 |
 | 1024 to 1199 px | `hero` 12 · `next` 6 + `recent` 6 · `bars` 12 (1 column) · `news` 6 + `tiles` 6 | `hero` 12 · `checklist` 12 · `bars` 12 (1 column) · `news` 6 + `tiles` 6 |
 
 The tagline line sits above the grid. An art-deco divider labelled "Categories" sits above `bars`, the only place it is used. Below 1024 px the order is today's phone order, with the checklist straight after the countdown before launch.
