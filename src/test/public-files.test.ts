@@ -133,7 +133,7 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 		expect(workflow).toContain(`\nconcurrency:\n  group: ${group}\n  cancel-in-progress: false\n`)
 	})
 
-	it("runs Ward, CI and the deploy on one Node major", () => {
+	it("runs Ward's CI job, ci.yml and the deploy on one Node major", () => {
 		const majors = ["ward", "ci", "deploy"].flatMap((name) =>
 			[...read(`.github/workflows/${name}.yml`).matchAll(/node-version:\s*"?(\d+)"?/g)].map(
 				(match) => match[1]

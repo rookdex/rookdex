@@ -34,7 +34,7 @@ node ~/.claude/loadout/skills/domain-story/scripts/story-to-egn.mjs rookdex-over
 | 14 | Player reads guides | `src/pages/[locale]/guides/[slug].astro`, `src/model/guides.ts` |
 | 15 | Player browses Dex pages | `src/pages/[locale]/dex/`, `src/model/dex.ts` |
 | 16 | Player checks item sources | `src/pages/[locale]/tracker/sources.astro`, `src/components/Sources.astro` |
-| 17 | GitHub rebuilds the launch build | `.github/workflows/deploy.yml` (one-off cron 18.11 at 23:05 UTC, removed 02.12.2026; a yearly rebuild on 1-3 January at 00:17 UTC took its place), `src/model/launch.ts`, `build-now.ts` |
+| 17 | GitHub rebuilds the launch build | `.github/workflows/deploy.yml` (one-off cron 18.11 at 23:05 UTC, removed 02.12.2026; a yearly rebuild on 1-3 January at 00:17 UTC took its place), `src/model/launch.ts`, `build-now.ts`; the yearly rebuild is for `src/components/Footer.astro` and `src/pages/[locale]/news.astro` |
 | 18 | Hub reads progress | `src/islands/hub/useHubPhase.ts`, `src/model/dashboard.ts` |
 | 19 | Hub shows the dashboard | `src/islands/hub/Dashboard.tsx`, `StatStrip.tsx`, `CategoryBars.tsx`, `FindsByDay.tsx`, `WhatsNext.tsx` |
 | 20 | Player changes settings | `src/pages/[locale]/settings.astro`, `src/scripts/settings.ts`, `delete-all.ts` |
