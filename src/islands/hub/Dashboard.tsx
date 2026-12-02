@@ -26,7 +26,7 @@ import { ProfileMenu } from "../tracker/ProfileMenu"
 import { Bar } from "../tracker/StatsRail"
 import { useTrackerState } from "../useTracker"
 import { CategoryBars } from "./CategoryBars"
-import { DashboardSkeleton } from "./DashboardSkeleton"
+import { DashboardSkeleton, type SkeletonCategory } from "./DashboardSkeleton"
 import { Hero } from "./Hero"
 import { FINDS_DAYS, NEXT_LIMIT, RECENT_LIMIT } from "./limits"
 import { RecentFinds } from "./RecentFinds"
@@ -46,9 +46,9 @@ export interface DashboardProps {
 	/** Writes one line to the hub's status region. Markup, so a seed name can carry its lang. The
 	 *  tracker's useLiveStatus stays string-only: none of its lines names a seed item. */
 	announce: (message: ReactNode) => void
-	/** Categories in the skeleton while the seed index loads: the hub's own count, so the skeleton
+	/** Categories in the skeleton while the seed index loads: the hub's own rows, so the skeleton
 	 *  it showed before the dashboard loaded keeps its height (pre-flight I1). */
-	categoryCount: number
+	categories: SkeletonCategory[]
 	/** Where focus goes when Try again brings the seed index in (the hub's heading). */
 	retryFocus?: RefObject<HTMLElement | null>
 }
@@ -59,7 +59,7 @@ export function Dashboard(props: DashboardProps) {
 	const { t } = translator(props.locale)
 	return (
 		<IndexGate
-			fallback={<DashboardSkeleton categoryCount={props.categoryCount} t={t} />}
+			fallback={<DashboardSkeleton categories={props.categories} t={t} />}
 			t={t}
 			say={props.announce}
 			focusTarget={props.retryFocus}
@@ -151,7 +151,7 @@ function DashboardView({
 		)
 	}
 	if (state.status === "loading") {
-		return <DashboardSkeleton categoryCount={view.categories.length} t={t} />
+		return <DashboardSkeleton categories={view.rows} t={t} />
 	}
 
 	const current = state.profiles.find((p) => p.id === state.profileId)

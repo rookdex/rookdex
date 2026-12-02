@@ -74,8 +74,8 @@ The tagline line sits above the grid. An art-deco divider labelled "Categories" 
 ### 4.3 Category bars
 
 - One link per category to `tracker/?show=<category>`. The whole row is the target.
-- Left: the category name (`h3`), and under it the group names joined by " · " (`seedLabel(t, "group", id)`), one line, cut with an ellipsis only if it would wrap.
-- Right: "N left" (or "N to find" before launch, "All found" at 100 %), the fraction in Bebas, and a chevron in `--link`.
+- Top line: the category name (`h3`) on the left; "N left" (or "N to find" before launch, "All found" at 100 %) and the fraction in Bebas on the right. A chevron in `--link` ends the row.
+- Under it, on a line of its own across the row's width, the group names joined by " · " (`seedLabel(t, "group", id)`). The line wraps, so no name is cut. The loading skeleton holds the same names unseen, so its rows wrap to the same height (changed 02.12.2026; the names sat under the category name and were cut with an ellipsis, which hid up to three of five rows' groups at 200 % text).
 - The fill sits behind the text: the brand gradient at 22 % and 16 % strength, no edge line. The name and fraction over it keep at least 7:1; the muted secondary lines (groups, "N left") keep at least 4.5:1 (WCAG AA). Checked during the build.
 - The closest category gets the "Closest" tag after its name, after launch only. The tag has a 1 px border in its own background colour, so it stays outlined in forced-colours mode.
 - Rows are 72 px tall.
@@ -268,7 +268,7 @@ New keys go into both `src/locales/en.json` and `nb.json`. `nav.home` is renamed
 - **An edge line at the end of each bar's fill.** It ran through the text in the mockup.
 - **Category colours.** Cyan is for links only, and the brand allows one accent.
 - **Live checklist sync between tabs** (`storage` event). The read-before-write keeps ticks from being lost; a second open tab shows the other tab's ticks after a reload, as the tracker does.
-- **A tooltip for cut-off group names.** Only possible at 1200 px and up with long `nb` group lists; the full list is still in the link's accessible name and on the tracker.
+- **A tooltip for cut-off group names.** No name is cut since 02.12.2026 (section 4.3).
 - **Clearing the checklist key at launch.** It holds 5 fixed ids. Delete all removes it, and keeping it costs nothing.
 
 ## 15. After this spec

@@ -61,7 +61,10 @@ function props(today = "2026-11-20"): DashboardProps {
 		trackerHref: "/en/tracker/",
 		dexHref: "/en/dex/",
 		announce,
-		categoryCount: 2,
+		categories: [
+			{ id: "vehicles", groups: [] },
+			{ id: "animals", groups: [] },
+		],
 	}
 }
 

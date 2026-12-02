@@ -3050,8 +3050,13 @@ html:has(.search-row) {
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto auto auto;
+	grid-template-areas:
+		"name left frac chev"
+		"groups groups groups chev";
 	align-items: center;
-	gap: var(--space-3);
+	gap: 0 var(--space-3);
+	/* Fills its list item, so two rows side by side end on one bottom edge when one wraps more. */
+	height: 100%;
 	min-height: 4.5rem;
 	padding: var(--space-2) var(--space-3);
 	border: 1px solid var(--border);
@@ -3075,13 +3080,9 @@ html:has(.search-row) {
 	);
 }
 
-.ledger-name {
-	display: grid;
-	min-width: 0;
-}
-
 /* Wraps so the Closest tag drops under a long name at 200 % text instead of running under "N left". */
-.ledger-name h3 {
+.ledger-name {
+	grid-area: name;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -3091,23 +3092,29 @@ html:has(.search-row) {
 	font-size: 1rem;
 }
 
-/* The one allowed text clip: the full group list is in the link's text for screen readers, and the
-   line has no fixed height. */
+/* The group names get the row's whole width under the name and the numbers, and wrap there, so
+   none is cut (02.12.2026, replacing the ellipsis in desktop dashboard spec §4.3). */
 .ledger-groups {
-	overflow: hidden;
+	grid-area: groups;
+	overflow-wrap: anywhere;
 	font-size: 0.8125rem;
 	color: var(--text-muted);
-	text-overflow: ellipsis;
-	white-space: nowrap;
+}
+
+/* The skeleton's rows hold the real name and group names for their height, unseen. */
+.is-skeleton .ledger-row > * {
+	visibility: hidden;
 }
 
 .ledger-left {
+	grid-area: left;
 	font-size: 0.875rem;
 	color: var(--text-muted);
 	white-space: nowrap;
 }
 
 .ledger-frac {
+	grid-area: frac;
 	font-family: var(--font-display);
 	font-size: 1.75rem;
 	line-height: 1;
@@ -3121,6 +3128,7 @@ html:has(.search-row) {
 }
 
 .ledger-row .row-chevron {
+	grid-area: chev;
 	color: var(--link);
 }
 
