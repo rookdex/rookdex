@@ -3910,8 +3910,25 @@ html:has(.search-row) {
 	}
 }
 
+/* The search field stops at its 1920 px width and sits centered, while "Hide found" keeps the
+   right edge: three columns, the field in the middle one. The Dex centers its own field. */
 @media (min-width: 2560px) {
 	.wrap.cards-wide {
 		max-width: none;
+	}
+
+	.wrap.cards-wide .search-row {
+		display: grid;
+		grid-template-columns: 1fr minmax(0, 120rem) 1fr;
+		align-items: end;
+	}
+
+	.wrap.cards-wide .search-row > .search-field {
+		grid-column: 2;
+	}
+
+	.wrap.cards-wide .search-row > .search-toggle {
+		grid-column: 3;
+		justify-self: end;
 	}
 }

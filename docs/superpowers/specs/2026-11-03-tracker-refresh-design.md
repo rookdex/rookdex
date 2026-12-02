@@ -346,6 +346,7 @@ Two asks after PR 1 merged, settled in the brainstorm of 04.11 with mockups in t
 
 - The prop is now `cardsWide` (class `cards-wide`), and the Dex index, the Dex category pages and All sources use it too.
 - From 2560 px the cap is `none`: the tracker fills the screen and adds a 280 px column for each width step, 9 columns at 3440 px. The Dex category grid adds a 20rem column the same way, and All sources flows into 28rem text columns from 1024 px.
+- From 2560 px the search field stops at 120rem (its width at 1920 px) and sits centered, on the tracker and the Dex. "Hide found" keeps the right edge. With 200 % text the cap is wider than the row, so the row looks as it does at 1920 px.
 - The hub and News stay at 85rem. Guides, privacy and settings stay at the 72rem reading measure.
 
 ### 14.3 Tests and measures added
