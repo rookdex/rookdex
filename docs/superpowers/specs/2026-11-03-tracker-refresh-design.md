@@ -349,6 +349,8 @@ Two asks after PR 1 merged, settled in the brainstorm of 04.11 with mockups in t
 - From 2560 px the search field stops at 120rem (its width at 1920 px) and sits centered, on the tracker and the Dex. "Hide found" keeps the right edge. With 200 % text the cap is wider than the row, so the row looks as it does at 1920 px.
 - The hub and News stay at 85rem. Guides, privacy and settings stay at the 72rem reading measure.
 
+**Amended 02.12.2026 (wide hub, News and Dex PR):** at 3440 px the Dex groups (4 to 8 items) filled only part of a 10-column row and left the right side empty. Only the tracker and All sources fill the screen now: `Base.astro` prop `fillScreen` (class `fill-screen`, set with `cardsWide`) lifts the cap at 2560 px. The Dex index and category pages stop at 120rem and sit centered, 5 columns. The hub and News get the same 120rem step from 1920 px (desktop dashboard spec §3, News spec §4). This replaces the Dex part and the "hub and News stay at 85rem" line above.
+
 ### 14.3 Tests and measures added
 
 **PR 2:** a CSS test (as `tracker-refresh.test.ts` does) checks both wide steps; the PR 2 measure set adds 1600 and 1920 px: card columns 3 and 4, no overflow, h1 still on the search row's left edge, layout shift 0. This includes the nb desktop rail at 200 % text, parked from PR 1.

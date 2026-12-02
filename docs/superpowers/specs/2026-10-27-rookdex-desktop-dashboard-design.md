@@ -50,6 +50,7 @@ Mockups (gitignored, not product code): `.superpowers/mockups/dashboard/`. `d1-b
 - **New model functions** in `src/model/dashboard.ts`: `latestNews(facts, rumours, limit)` and `findsByDay(items, records, today, days)` (section 6.2).
 - **Checklist storage** lives in `src/islands/seenFlag.ts` beside the other keys (section 5).
 - **Wider page.** `Base.astro` gets an optional `wide` prop. The hub passes it; `.wrap.wide` caps at 1360 px from 1600 px. Other pages keep 1152.
+- **Amended 02.12.2026:** from 1920 px `.wrap.wide` steps up to 120rem (1920 px), centered, the card pages' cap, so a 3440 px screen no longer shows a 1360 px strip. The ledger takes a third column there while each column is at least 26rem (two or one at 200 % text). The 12-column areas do not change.
 - **New files** go in `src/islands/hub/`: `Hero.tsx`, `CategoryBars.tsx`, `FindsByDay.tsx`, `NewsTile.tsx`, `LinkTiles.tsx`, `PrelaunchChecklist.tsx`, `ExternalTile.tsx`.
 
 ## 4. Layout and components

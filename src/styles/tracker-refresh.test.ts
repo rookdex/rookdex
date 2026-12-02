@@ -151,7 +151,9 @@ describe("wide steps (spec §14.2)", () => {
 		expect(step(1600)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*max-width:\s*90rem/)
 		expect(step(1600)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*--tracker-max-w:\s*none/)
 		expect(step(1920)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*max-width:\s*120rem/)
-		expect(step(2560)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*max-width:\s*none/)
+		// Only the pages that opt in fill the screen; the Dex stays at 120rem, centered.
+		expect(step(2560)).toMatch(/\.wrap\.fill-screen\s*\{[^}]*max-width:\s*none/)
+		expect(step(2560)).not.toMatch(/\.wrap\.cards-wide\s*\{/)
 		// The search field stops at 120rem in the middle column; "Hide found" keeps the right edge.
 		expect(step(2560)).toMatch(
 			/\.search-row\s*\{[^}]*grid-template-columns:\s*1fr minmax\(0, 120rem\) 1fr/
@@ -160,8 +162,14 @@ describe("wide steps (spec §14.2)", () => {
 		expect(step(2560)).toMatch(
 			/\.search-row > \.search-toggle\s*\{[^}]*grid-column:\s*3;[^}]*justify-self:\s*end/
 		)
-		// The hub keeps its own cap.
+		// The hub and News: 85rem from 1600, then the card pages' 120rem from 1920, never full width.
 		expect(step(1600)).toMatch(/\.wrap\.wide\s*\{[^}]*max-width:\s*85rem/)
+		expect(step(1920)).toMatch(/\.wrap\.wide,\s*\.wrap\.cards-wide\s*\{[^}]*max-width:\s*120rem/)
+		expect(step(2560)).not.toMatch(/\.wrap\.wide/)
+		// The hub's ledger takes a third column at 1920, while each column is at least 26rem.
+		expect(step(1920)).toMatch(
+			/\.ledger\s*\{[^}]*minmax\(max\(min\(100%, 26rem\), calc\(\(100% - 2 \* var\(--space-3\)\) \/ 3 - 1px\)\), 1fr\)/
+		)
 	})
 })
 

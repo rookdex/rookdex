@@ -196,15 +196,6 @@ const itemLang = seedLang(locale)
 		}
 	}
 
-	/* When main fills the screen, the search stops at its 1920 px width and sits centered, with the
-	   result count under it (the tracker's search row does the same in global.css). */
-	@media (min-width: 2560px) {
-		.dex-search {
-			grid-template-columns: minmax(0, 120rem);
-			justify-content: center;
-		}
-	}
-
 	.dex-row {
 		display: grid;
 		align-content: center;

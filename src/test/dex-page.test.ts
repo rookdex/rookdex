@@ -12,6 +12,12 @@ const page = (locale: "en" | "nb", category: string) =>
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
 
 describe("Dex category page (category pages spec §5)", () => {
+	it("takes the card pages' wide steps but stops at 120rem, centered (02.12.2026)", async () => {
+		const main = (await page("en", "animals")).querySelector("main")
+		expect(main?.classList.contains("cards-wide")).toBe(true)
+		expect(main?.classList.contains("fill-screen")).toBe(false)
+	})
+
 	it("is a titled sub page under the Dex tab, with its counts in the lede", async () => {
 		const doc = await page("en", "animals")
 		const dex = dexCategory(live, "animals")

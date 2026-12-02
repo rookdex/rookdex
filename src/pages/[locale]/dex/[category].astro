@@ -135,7 +135,7 @@ const more = categoryIds(live)
 	}
 
 	/* From 1600 px main widens with the card pages (Base cardsWide), and every 20rem adds a column:
-	   4 at 1600, 5 at 1920, about 10 at 3440. rem, so large text gets fewer, wider cards. */
+	   4 at 1600, 5 from 1920, where main stops. rem, so large text gets fewer, wider cards. */
 	@media (min-width: 1600px) {
 		.dex-grid {
 			grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
