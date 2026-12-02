@@ -8,6 +8,8 @@ The 12th tester opted in on the morning of 31 October, so the 14-day clock start
 
 **Status 19 November:** I applied for production access on 16 November at 10:09. Google answered on 18 November at 22:56 with "More testing required": the closed test has to run for 14 more days before I can apply again. The site went live as a PWA at midnight on 19 November as planned. Round 2 is described below.
 
+**Status 2 December:** bundle 2 (`1.1.0`, version code `2`) has been on the closed track since 19 November, and bundle 3 is being built (New bundles below). On 2 December Play Console showed 12 or more of the 17 testers opted in for 13 days without a break, so Apply turns on about 3 December. The store text, the Data safety notes, the feature graphic and the screenshots now describe the released game instead of the countdown. The feedback reminder planned for 26 November never went out: a new tester message replaces it before I apply.
+
 | Day | Steps |
 |---|---|
 | Monday 26 | Testers, 1, 2, 3 |
@@ -102,13 +104,13 @@ What Play could see in round 1 (my reading, not Google's):
 
 - [ ] Test and release, Closed testing: count the releases on the track.
 - [ ] Ratings and reviews, Testing feedback: count the entries.
-- [ ] Dashboard: note the earliest date to apply again (about 2 December).
+- [x] Dashboard: note the earliest date to apply again. On 2 December it showed 13 of the 14 days, so about 3 December.
 
 ### Testers
 
-- [ ] Send the round 2 message. Three things to try: tick finds in the tracker and use the search, look something up in the Dex, make a backup in Settings. Two places for feedback: the private feedback field on Rookdex's page in the Play Store, and the report button in the app.
+- [x] Send the round 2 message (sent 19 November). Three things to try: tick finds in the tracker and use the search, look something up in the Dex, make a backup in Settings. Two places for feedback: the private feedback field on Rookdex's page in the Play Store, and the report button in the app.
 - [ ] Keep everyone opted in until production access is granted.
-- [ ] Around 26 November: one reminder with one concrete question.
+- Around 26 November: one reminder with one concrete question. Skipped: the tester message before I apply replaces it.
 
 ### Feedback log
 
@@ -134,7 +136,7 @@ I build the bundles with Bubblewrap on my own machine, so the keystore and both 
 At least two new releases on the closed track before I apply again, the first by 25 November. Each one carries a real change.
 
 - [x] Decide how to sign before the first rebuild. Decided 19 November: Bubblewrap on my own machine (setup above). PWABuilder's update path (Signing key: Use mine) takes the keystore file, the key alias and both passwords on its site, where the key was generated in October. An unsigned package can't be uploaded to Play.
-- [ ] Rebuild with the existing key, following Build a bundle below. The values from step 2 are in `docs/android/twa-manifest.json`, with App version `1.1.0` and App version code `2` (then `3`). I type the passwords myself, never into a chat or an AI tool.
+- [x] Rebuild with the existing key, following Build a bundle below (bundle 2, 19 November). The values from step 2 are in `docs/android/twa-manifest.json`, with App version `1.1.0` and App version code `2` (then `3`). I type the passwords myself, never into a chat or an AI tool.
 - [x] Changes that live in the wrapper, manifest side (done 19 November): `public/manifest.webmanifest` has app shortcuts to Tracker, Dex and News and a monochrome icon (`/monochrome-icon-512x512.png`, `purpose: "monochrome"`). The shortcut URLs are `/?tab=tracker`, `/?tab=dex` and `/?tab=news`. The root page opens the tab in the reader's language, the same way it resolves `start_url`. Fixes testers ask for ship on the web and are named in the release notes.
 - [x] Rebuild only after that manifest is deployed (done 19 November): `twa-manifest.json` was generated from the live `https://rookdex.app/manifest.webmanifest`. It lists the three `shortcuts` and has the monochrome icon URL, `https://rookdex.app/monochrome-icon-512x512.png`. When the web manifest changes again, `twa-manifest.json` has to follow before the next bundle: see Build a bundle below.
 - [ ] What a tester sees in bundle 2 is the shortcuts (long-press the app icon). The monochrome icon doesn't show yet: Bubblewrap and PWABuilder use it only as the notification icon, and notification delegation is off. Neither builds an Android themed icon from it today, so bundle 3 needs a change of its own.
@@ -210,4 +212,5 @@ Steps 2 to 7 run in `rookdex-android`, with this repo on an up-to-date `main`: t
 ## Later
 
 - [x] Applied for production access on 16 November. Rejected on 18 November: see Round 2.
-- [ ] After launch (19 November): the hub screenshots show the countdown, which is gone by then. Re-run `docs/android/screenshots.mjs` against a local `npm run preview` with the hub path set to `?phase=after` (works on localhost only) and replace the hub shots in Play Console.
+- [x] After launch (19 November): the hub screenshots showed the countdown. Re-shot on 2 December with `node docs/android/screenshots.mjs` from the repo root: it builds the checkout, serves it, takes all ten shots and stops the server. The hub now shows the dashboard on its own, because the launch date has passed.
+- [ ] Before applying: run the same command again on an up-to-date `main` once the content and edition work has merged, so the tracker and the Dex match what reviewers see, then replace all ten shots in Play Console (Store listings, Edit default listing, then the Norwegian translation).

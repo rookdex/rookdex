@@ -24,7 +24,7 @@ Play Console, Policy, App content, Content rating, Start questionnaire.
 | Miscellaneous | Digital purchases | No |
 | Miscellaneous | Cash rewards, gift cards, crypto, NFTs | No |
 | Miscellaneous | Web browser or search engine | No. The app opens rookdex.app only; other links open in the user's browser. |
-| Miscellaneous | Primarily a news or educational product | No. It is a tracker and countdown; news is one tab. |
+| Miscellaneous | Primarily a news or educational product | No. It is a progress tracker; news is one tab. |
 
 Ratings received (29.10.2026): PEGI 3, IARC 3+, Russia 3+, South Korea 3+, Brazil L (violence descriptor), ESRB Everyone 10+ (Diverse Content: Discretion Advised), USK 12 (Contents for Different Age Groups).
 
