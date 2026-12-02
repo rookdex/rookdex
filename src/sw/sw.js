@@ -14,10 +14,12 @@ self.addEventListener("install", (event) => {
 })
 
 /**
- * Fills this version's cache (spec §5). A content-addressed file an older Rookdex cache already
- * holds is copied from there, so a deploy downloads only what changed. Pages, the root, icons and
- * the manifest keep their URL across versions, so they are always fetched. `cache.add` rejects on
- * any failed fetch, which rejects install: a half-filled cache never activates.
+ * Fills this version's cache (spec §5). A content-addressed file a Rookdex cache already holds is
+ * kept or copied from there, so a deploy downloads only what changed, and an install retried after
+ * a failure downloads only what it is still missing. Pages, the root, icons and the manifest keep
+ * their URL across versions, so they are always fetched, past the HTTP cache and checked against
+ * this version (see `fetchOwn`). Any failed fetch rejects install: a half-filled cache never
+ * activates.
  */
 async function precache() {
 	const cache = await caches.open(CACHE)
@@ -25,22 +27,39 @@ async function precache() {
 	const older = await Promise.all(names.map((name) => caches.open(name)))
 	await Promise.all(
 		PRECACHE.map(async (url) => {
-			if (CONTENT_ADDRESSED.test(url)) {
-				for (const previous of older) {
-					try {
-						const copy = await previous.match(url)
-						if (copy?.ok) {
-							await cache.put(url, copy)
-							return
-						}
-					} catch {
-						// A copy that cannot be read or stored is fetched instead of failing the install.
+			if (!CONTENT_ADDRESSED.test(url)) {
+				await cache.put(url, await fetchOwn(url))
+				return
+			}
+			// This version's own cache first: a retried install finds what the failed attempt stored.
+			for (const source of [cache, ...older]) {
+				try {
+					const copy = await source.match(url)
+					if (copy?.ok) {
+						if (source !== cache) await cache.put(url, copy)
+						return
 					}
+				} catch {
+					// A copy that cannot be read or stored is fetched instead of failing the install.
 				}
 			}
 			await cache.add(url)
 		})
 	)
+}
+
+/**
+ * A file whose URL outlives a version, fetched for this one. `cache: "reload"` skips the browser's
+ * HTTP cache, which may still hold the last version's page. Right after a deploy the edge can still
+ * answer from the old build: that page would ask for scripts this version no longer has, so a
+ * response stamped with another version fails the install, and the next update check tries again.
+ * Hashed files are not checked: the same bytes keep their name, whichever build serves them.
+ */
+async function fetchOwn(url) {
+	const response = await fetch(new Request(url, { cache: "reload" }))
+	if (!response.ok) throw new TypeError(`Request failed: ${url}`)
+	if (!sameVersion(response)) throw new TypeError(`Wrong version: ${url}`)
+	return response
 }
 
 self.addEventListener("message", (event) => {
@@ -92,12 +111,19 @@ async function cacheFirst(request) {
 	return response
 }
 
+/** How long a page refresh behind a cached copy may run. It holds the worker busy, and a busy old
+ *  worker keeps a new one from taking over when the visitor presses Reload. */
+const REFRESH_TIMEOUT = 10_000
+
 async function staleWhileRevalidate(event, url) {
 	// The query string is dropped from the key so /en/tracker/?show=wildlife hits the precached page.
 	const key = url.origin + url.pathname
 	const cache = await caches.open(CACHE)
 	const cached = await cache.match(key)
-	const refresh = fetch(event.request)
+	// Only a refresh behind a cached copy is cut off: a page the visitor waits for gets all the time
+	// the network needs. Browsers without AbortSignal.timeout (Safari before 16) refresh uncut.
+	const signal = cached ? AbortSignal.timeout?.(REFRESH_TIMEOUT) : undefined
+	const refresh = fetch(event.request, signal ? { signal } : undefined)
 		.then(async (response) => {
 			if (response.ok && sameVersion(response)) {
 				try {

@@ -17,10 +17,17 @@ type FakeCache = {
  *  caches that an earlier version left behind. */
 function loadWorker(
 	network: (url: string) => Promise<Response>,
-	{ precache = ["/en/"], old = {} as Record<string, Record<string, Response>> } = {}
+	{
+		precache = ["/en/"],
+		old = {} as Record<string, Record<string, Response>>,
+		timeout = true as boolean,
+	} = {}
 ) {
 	const listeners = new Map<string, Listener>()
-	const fetch = vi.fn(network)
+	// The worker hands fetch a URL, a navigation request or a Request it built; the network sees the URL.
+	const fetch = vi.fn((input: string | { url: string }, _init?: unknown) =>
+		network(typeof input === "string" ? input : input.url)
+	)
 	const caches = new Map<string, FakeCache>()
 	const open = (name: string): FakeCache => {
 		const existing = caches.get(name)
@@ -62,17 +69,31 @@ function loadWorker(
 			return undefined
 		}),
 	}
+	// A worker resolves a relative Request against its own origin; this one keeps what the tests read.
+	class Request {
+		constructor(
+			readonly url: string,
+			readonly init: { cache?: string } = {}
+		) {}
+	}
+	const AbortSignal = { timeout: timeout ? vi.fn((ms: number) => ({ ms })) : undefined }
 	vm.runInNewContext(fillWorker(template, "v1", precache), {
 		self,
 		caches: cacheStorage,
 		fetch,
 		URL,
+		Request,
 		Response,
 		Promise,
+		AbortSignal,
 	})
 	const cache = open("rookdex-v1")
-	return { listeners, self, cache, put: cache.put, fetch }
+	return { listeners, self, cache, put: cache.put, fetch, open }
 }
+
+/** The URLs the worker fetched, in order. */
+const fetched = (worker: ReturnType<typeof loadWorker>) =>
+	worker.fetch.mock.calls.map(([input]) => (typeof input === "string" ? input : input.url))
 
 async function install(worker: ReturnType<typeof loadWorker>) {
 	const pending: Promise<unknown>[] = []
@@ -137,6 +158,66 @@ describe("service worker (feedback spec §10.1)", () => {
 	})
 })
 
+describe("a background refresh never holds the worker for long", () => {
+	it("cuts off a refresh behind a cached page after 10 s", async () => {
+		const worker = loadWorker(page({}))
+		await worker.put("https://rookdex.app/en/news/", new Response("cached"))
+		const response = await navigate(worker)
+		expect(await response?.text()).toBe("cached")
+		expect(worker.fetch.mock.calls[0][1]).toEqual({ signal: { ms: 10_000 } })
+	})
+
+	it("still shows the cached page when the refresh is cut off", async () => {
+		const worker = loadWorker(() => Promise.reject(new DOMException("timed out", "TimeoutError")))
+		await worker.put("https://rookdex.app/en/news/", new Response("cached"))
+		const response = await navigate(worker)
+		expect(await response?.text()).toBe("cached")
+		expect(worker.put).toHaveBeenCalledOnce()
+	})
+
+	it("gives a page the visitor waits for all the time the network needs", async () => {
+		const worker = loadWorker(page({}))
+		await navigate(worker)
+		expect(worker.fetch.mock.calls[0][1]).toBeUndefined()
+	})
+
+	it("refreshes uncut where the browser has no AbortSignal.timeout", async () => {
+		const worker = loadWorker(page({}), { timeout: false })
+		await worker.put("https://rookdex.app/en/news/", new Response("cached"))
+		const response = await navigate(worker)
+		expect(await response?.text()).toBe("cached")
+		expect(worker.fetch.mock.calls[0][1]).toBeUndefined()
+	})
+})
+
+describe("install stores only this version's pages", () => {
+	it("fetches a page past the HTTP cache", async () => {
+		const worker = loadWorker(page({}))
+		await install(worker)
+		const [request] = worker.fetch.mock.calls[0] as [{ url: string; init: { cache?: string } }]
+		expect(request.url).toBe("/en/")
+		expect(request.init.cache).toBe("reload")
+	})
+
+	it("stores a page stamped with its own version", async () => {
+		const worker = loadWorker(page({ "X-Rookdex-Version": "v1" }))
+		await install(worker)
+		expect(worker.cache.store.has("/en/")).toBe(true)
+	})
+
+	it("rejects install when the server answers with another build's page", async () => {
+		const worker = loadWorker(page({ "X-Rookdex-Version": "v0" }))
+		await expect(install(worker)).rejects.toThrow("Wrong version: /en/")
+	})
+
+	it("accepts a hashed file from another build, since its name already fixes its bytes", async () => {
+		const script = "/_astro/Tracker.Ab12Cd34.js"
+		const worker = loadWorker(page({ "X-Rookdex-Version": "v0" }), { precache: [script] })
+		await install(worker)
+		expect(worker.cache.store.has(script)).toBe(true)
+	})
+})
+
 describe("install copies unchanged hashed files (spec §5)", () => {
 	const chunk = "/data/vehicles.0123456789.json"
 	const index = "/data/seed-index.0123456789.json"
@@ -155,7 +236,7 @@ describe("install copies unchanged hashed files (spec §5)", () => {
 			},
 		})
 		await install(worker)
-		expect(worker.fetch.mock.calls.map(([url]) => url)).toEqual(["/en/"])
+		expect(fetched(worker)).toEqual(["/en/"])
 		expect(await worker.cache.store.get(chunk)?.text()).toBe("old chunk")
 		expect(await worker.cache.store.get(index)?.text()).toBe("old index")
 		expect(await worker.cache.store.get(script)?.text()).toBe("old js")
@@ -169,6 +250,17 @@ describe("install copies unchanged hashed files (spec §5)", () => {
 		expect(await worker.cache.store.get("/en/")?.text()).toBe("new /en/")
 	})
 
+	it("keeps what a failed install already stored, but fetches its pages again", async () => {
+		const worker = loadWorker(fresh, {
+			precache: [chunk, script, "/en/"],
+			old: { "rookdex-v1": { [chunk]: new Response("kept chunk"), "/en/": new Response("old") } },
+		})
+		await install(worker)
+		expect(fetched(worker).sort()).toEqual([script, "/en/"])
+		expect(await worker.cache.store.get(chunk)?.text()).toBe("kept chunk")
+		expect(await worker.cache.store.get("/en/")?.text()).toBe("new /en/")
+	})
+
 	it("fetches the file when copying it from an old cache fails", async () => {
 		const worker = loadWorker(fresh, {
 			precache: [chunk],
@@ -176,7 +268,7 @@ describe("install copies unchanged hashed files (spec §5)", () => {
 		})
 		worker.cache.put.mockRejectedValueOnce(new Error("quota"))
 		await install(worker)
-		expect(worker.fetch.mock.calls.map(([url]) => url)).toEqual([chunk])
+		expect(fetched(worker)).toEqual([chunk])
 		expect(await worker.cache.store.get(chunk)?.text()).toBe(`new ${chunk}`)
 	})
 

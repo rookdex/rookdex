@@ -127,7 +127,13 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			<LanguageSwitch locale={locale} path={path} />
 		</header>
 		<TabBar locale={locale} current={current} sub={sub} />
-		<div class="update-notice" data-update-notice data-text={t("update.ready")} hidden>
+		<div
+			class="update-notice"
+			data-update-notice
+			data-text={t("update.ready")}
+			data-busy={t("update.updating")}
+			hidden
+		>
 			<p>{t("update.ready")}</p>
 			<div class="actions">
 				<button type="button" class="primary" data-update-reload>{t("update.reload")}</button>

@@ -1,11 +1,16 @@
 // The "new version is ready" notice (feedback spec §10.3). The new service worker waits; this
 // shows the notice, sends SKIP_WAITING on Reload and reloads every open tab once when the new
-// version takes over. It also wires Settings' "Check for updates" row when the page has one.
-// Everything the browser owns comes in through `env`, so it is testable.
+// version takes over. It also wires Settings' "Check for updates" row when the page has one, and
+// asks for a newer worker when a tab comes back after a long time away. Everything the browser
+// owns comes in through `env`, so it is testable.
 
 export const LATER_KEY = "rookdex.update-later"
 /** The card's gap to the tab bar or the screen edge, added to its height for scroll padding. */
 const GAP = 16
+/** How long Reload waits for the new version to take over before it reloads the page anyway. */
+export const RELOAD_FALLBACK = 5000
+/** How long a tab may sit in the background before coming back asks for a newer worker. */
+export const RECHECK_AFTER = 60 * 60 * 1000
 
 export interface WorkerLike extends EventTarget {
 	readonly state: string
@@ -23,6 +28,9 @@ export interface UpdateEnv {
 	storage: () => Pick<Storage, "getItem" | "setItem"> | undefined
 	reload: () => void
 	defer: (task: () => void) => void
+	/** Runs `task` once, `ms` from now. */
+	after: (ms: number, task: () => void) => void
+	now: () => number
 }
 
 export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
@@ -101,11 +109,36 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 		if (!card.hidden) measure()
 	})
 
+	// Taking over can wait on the old worker finishing a page download, so the button says it is
+	// busy at once, and the page reloads anyway if the new version has not taken over in time.
+	// aria-disabled, not disabled: the button keeps focus, and a screen reader hears the new label.
+	let updating = false
 	reloadButton.addEventListener("click", () => {
+		if (updating) return
+		updating = true
+		const busy = card.dataset.busy ?? ""
+		reloadButton.setAttribute("aria-disabled", "true")
+		reloadButton.textContent = busy
+		live.textContent = busy
 		// Read now: a newer deploy may have replaced the worker the notice first saw.
 		const waiting = env.registration.waiting
-		if (waiting) waiting.postMessage({ type: "SKIP_WAITING" })
-		else reloadOnce()
+		if (!waiting) {
+			reloadOnce()
+			return
+		}
+		waiting.postMessage({ type: "SKIP_WAITING" })
+		env.after(RELOAD_FALLBACK, reloadOnce)
+	})
+
+	// An installed app resumed from the background may never navigate, which is when the browser
+	// looks for a new worker on its own.
+	let lastCheck = env.now()
+	doc.addEventListener("visibilitychange", () => {
+		if (doc.visibilityState !== "visible" || env.now() - lastCheck < RECHECK_AFTER) return
+		lastCheck = env.now()
+		env.registration.update().catch(() => {
+			// Offline or a server error: the next return or navigation tries again.
+		})
 	})
 
 	// Hiding the focused Later button would drop focus on <body>. Focus goes back to where it was

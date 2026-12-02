@@ -107,6 +107,7 @@
 	"update.ready": "En ny versjon er klar",
 	"update.reload": "Oppdater",
 	"update.later": "Senere",
+	"update.updating": "Oppdaterer…",
 	"category.vehicles": "Kjøretøy",
 	"category.animals": "Dyr",
 	"category.collections": "Samlinger",

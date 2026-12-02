@@ -12,6 +12,8 @@ if ("serviceWorker" in navigator) {
 					storage: () => window.sessionStorage,
 					reload: () => window.location.reload(),
 					defer: (task) => window.setTimeout(task, 0),
+					after: (ms, task) => window.setTimeout(task, ms),
+					now: () => Date.now(),
 				})
 			},
 			() => {
