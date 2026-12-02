@@ -3089,12 +3089,14 @@ html:has(.search-row) {
 	font-size: 1rem;
 }
 
-/* Wraps rather than clips, so every group name shows at every width and text size. CategoryBars
-   joins the names with a no-break space before each "·", so a line never starts with one. */
+/* The one allowed text clip: the full group list is in the link's text for screen readers, and the
+   line has no fixed height. */
 .ledger-groups {
+	overflow: hidden;
 	font-size: 0.8125rem;
 	color: var(--text-muted);
-	overflow-wrap: anywhere;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .ledger-left {

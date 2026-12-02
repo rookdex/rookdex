@@ -26,7 +26,7 @@ describe("guide sources (spec §9)", () => {
 		])
 	})
 
-	it("lets a long host break only after its dots, with the last part held to the ↗", async () => {
+	it("lets a long host break after its dots, with the last part held to the ↗", async () => {
 		const doc = await renderDoc(Sources, {
 			props: {
 				urls: ["https://support.rockstargames.com/articles/x"],

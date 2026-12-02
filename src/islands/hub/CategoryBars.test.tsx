@@ -42,7 +42,7 @@ describe("CategoryBars (desktop dashboard spec §4.3)", () => {
 		expect(animals).toHaveTextContent("14 left")
 		expect(animals.querySelector(".visually-hidden")).toHaveTextContent("9 of 23 found")
 		expect(animals.querySelector(".ledger-frac")).toHaveAttribute("aria-hidden", "true")
-		expect(animals.querySelector(".ledger-groups")?.textContent).toMatch(/\u00a0· /)
+		expect(animals.querySelector(".ledger-groups")?.textContent).toMatch(/ · /)
 	})
 
 	it("says All found at 100 % and tags only the closest category, after launch", () => {

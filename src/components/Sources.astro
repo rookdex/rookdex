@@ -11,8 +11,8 @@ interface Props {
 
 // A quiet line under the guide: the label and the outlet links flow like one sentence (spec §9).
 // The <h2> stays a real heading, because the section is labeled by it; only its look shrinks.
-// With large text a long host breaks after one of its dots (the <wbr>), never before its last
-// part, so the ↗ that ExternalLink adds stays on the same line as the end of the host.
+// With large text a long host may break after one of its dots (the <wbr>). Its last part and the
+// ↗ that ExternalLink adds after it always stay on one line.
 const { urls, label, locale } = Astro.props
 const hosts = urls.map((url) => outletOf(url).split("."))
 ---
@@ -72,10 +72,11 @@ const hosts = urls.map((url) => outletOf(url).split("."))
 		max-width: 100%;
 	}
 
-	/* The no-break space holds the "·" to the link before it. */
+	/* The no-break space holds the "·" to the link before it; the margins keep it outside the
+	   links' 8 px hover padding. */
 	.sources li:not(:last-child)::after {
 		content: "\00a0·";
-		margin-inline-end: var(--space-2);
+		margin-inline: var(--space-2);
 		color: var(--text-muted);
 	}
 
