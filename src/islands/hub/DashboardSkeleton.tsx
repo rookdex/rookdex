@@ -74,12 +74,12 @@ export function DashboardSkeleton({ categories, t }: Props) {
 				<ul className="ledger">
 					{categories.map((row) => (
 						<li key={row.id}>
-							<span className="ledger-row skeleton">
+							<div className="ledger-row skeleton">
 								<h3 className="ledger-name">{seedLabel(t, "category", row.id)}</h3>
-								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
 								<span className="ledger-frac">&nbsp;</span>
+								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
 								<Chev />
-							</span>
+							</div>
 						</li>
 					))}
 				</ul>

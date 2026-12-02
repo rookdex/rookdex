@@ -78,7 +78,7 @@ The tagline line sits above the grid. An art-deco divider labelled "Categories" 
 - Under it, on a line of its own across the row's width, the group names joined by " · " (`seedLabel(t, "group", id)`). The line wraps, so no name is cut. The loading skeleton holds the same names unseen, so its rows wrap to the same height (changed 02.12.2026; the names sat under the category name and were cut with an ellipsis, which hid up to three of five rows' groups at 200 % text).
 - The fill sits behind the text: the brand gradient at 22 % and 16 % strength, no edge line. The name and fraction over it keep at least 7:1; the muted secondary lines (groups, "N left") keep at least 4.5:1 (WCAG AA). Checked during the build.
 - The closest category gets the "Closest" tag after its name, after launch only. The tag has a 1 px border in its own background colour, so it stays outlined in forced-colours mode.
-- Rows are 72 px tall.
+- Rows are at least 72 px tall and grow when the group names wrap (changed 02.12.2026; they were 72 px).
 
 ### 4.4 What's next
 

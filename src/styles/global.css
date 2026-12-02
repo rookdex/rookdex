@@ -3145,7 +3145,7 @@ html:has(.search-row) {
 }
 
 @media (hover: hover) {
-	.ledger-row:hover {
+	a.ledger-row:hover {
 		background: var(--bg-hover);
 	}
 }
@@ -3892,8 +3892,14 @@ html:has(.search-row) {
 		display: flex;
 	}
 
+	/* Two columns while each is at least 26rem, one below that. A narrower row wraps the Closest tag
+	   under the name at 200 % text, and the skeleton can't know which row gets the tag, so the rows
+	   below moved when the dashboard loaded. The calc caps it at two columns. */
 	.ledger {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(
+				auto-fit,
+				minmax(max(min(100%, 26rem), calc((100% - var(--space-3)) / 2)), 1fr)
+			);
 	}
 }
 

@@ -45,6 +45,12 @@ describe("CategoryBars (desktop dashboard spec §4.3)", () => {
 		expect(animals.querySelector(".ledger-groups")?.textContent).toMatch(/ · /)
 	})
 
+	it("reads the top line before the group names under it, as they show", () => {
+		bars("after", "animals")
+		const text = rowLinks()[1].textContent ?? ""
+		expect(text.indexOf("9 of 23 found")).toBeLessThan(text.indexOf("Birds"))
+	})
+
 	it("says All found at 100 % and tags only the closest category, after launch", () => {
 		bars("after", "animals")
 		const [vehicles, animals] = rowLinks()

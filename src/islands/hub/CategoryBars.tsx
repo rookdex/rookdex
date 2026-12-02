@@ -54,7 +54,6 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 									{seedLabel(t, "category", row.id)}
 									{tagged && <span className="tag">{t("hub.closestLabel")}</span>}
 								</h3>
-								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
 								<span className="ledger-left">{status}</span>
 								<span className="ledger-frac" aria-hidden="true">
 									{row.done}
@@ -63,6 +62,8 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 								<span className="visually-hidden">
 									{t("hub.foundCount", { done: row.done, total: row.total })}
 								</span>
+								{/* After the top line's text, so it reads in the order it shows. */}
+								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
 								<Chev />
 							</a>
 						</li>
