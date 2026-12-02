@@ -120,6 +120,15 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 		expect(ping).not.toContain("--fail")
 		expect(ping).not.toContain("secrets.")
 	})
+
+	it("rebuilds on 1 January, and a run on another branch can't replace a waiting main deploy", () => {
+		const workflow = read(".github/workflows/deploy.yml").replace(/\r\n/g, "\n")
+		// News dates and the footer read the year at build time (news.astro, Footer.astro).
+		expect(workflow).toContain('\n    - cron: "17 0 1 1 *"\n')
+		expect(workflow).toContain(
+			"\n  group: ${{ github.ref == 'refs/heads/main' && 'deploy-production' || format('deploy-{0}', github.ref) }}\n"
+		)
+	})
 })
 
 interface ManifestIcon {

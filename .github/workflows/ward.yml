@@ -19,6 +19,7 @@ jobs:
     uses: malinfossum/ward/.github/workflows/ci.yml@v1
     with:
       node: "."                 # npm project directory, e.g. "." or "web"
+      node-version: "24"        # same Node as ci.yml and deploy.yml
       a11y: "off"              # off | warn | strict
       dotnet: ""               # solution directory or file, e.g. "." or "App.slnx"
       dotnet-os: ubuntu-latest # windows-latest for WPF
