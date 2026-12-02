@@ -1,11 +1,19 @@
 // The "new version is ready" notice (feedback spec §10.3). The new service worker waits; this
 // shows the notice, sends SKIP_WAITING on Reload and reloads every open tab once when the new
-// version takes over. It also wires Settings' "Check for updates" row when the page has one.
-// Everything the browser owns comes in through `env`, so it is testable.
+// version takes over. It also wires Settings' "Check for updates" row when the page has one, and
+// asks for a newer worker when a tab comes back and the last check is an hour old. Everything the browser
+// owns comes in through `env`, so it is testable.
 
 export const LATER_KEY = "rookdex.update-later"
 /** The card's gap to the tab bar or the screen edge, added to its height for scroll padding. */
 const GAP = 16
+/** How long Reload waits for the new version to take over before it reloads the page anyway.
+ *  Longer than the old worker may stay busy with a page refresh (REFRESH_TIMEOUT in sw.js): a
+ *  reload any sooner is served by the old worker, and the take-over can then land before the
+ *  reloaded page listens for it, which would leave that page on the old build. */
+export const RELOAD_FALLBACK = 12_000
+/** How old the last check may be before a tab coming back into view asks for a newer worker. */
+export const RECHECK_AFTER = 60 * 60 * 1000
 
 export interface WorkerLike extends EventTarget {
 	readonly state: string
@@ -14,6 +22,8 @@ export interface WorkerLike extends EventTarget {
 
 export interface UpdateEnv {
 	container: EventTarget & { readonly controller: unknown }
+	/** The worker that controlled the page when its scripts first ran, before register() resolved. */
+	startController: unknown
 	registration: EventTarget & {
 		readonly waiting: WorkerLike | null
 		readonly installing: WorkerLike | null
@@ -23,6 +33,9 @@ export interface UpdateEnv {
 	storage: () => Pick<Storage, "getItem" | "setItem"> | undefined
 	reload: () => void
 	defer: (task: () => void) => void
+	/** Runs `task` once, `ms` from now. */
+	after: (ms: number, task: () => void) => void
+	now: () => number
 }
 
 export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
@@ -50,6 +63,10 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 		}
 		reloadOnce()
 	})
+	// A page that an old worker served can see the new one take over before this listens: Reload's
+	// fallback does that when the old worker is slow to let go. That page runs the old build, whose
+	// files the new version just deleted, so it reloads.
+	if (env.startController && env.container.controller !== env.startController) reloadOnce()
 
 	const laterChosen = () => {
 		try {
@@ -101,11 +118,45 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 		if (!card.hidden) measure()
 	})
 
+	// Taking over can wait on the old worker finishing a page download, so the button says it is
+	// busy at once, and the page reloads anyway if the new version has not taken over in time.
+	// aria-disabled, not disabled: the button keeps focus, and a screen reader hears the new label.
+	let updating = false
 	reloadButton.addEventListener("click", () => {
+		if (updating) return
+		updating = true
+		const busy = card.dataset.busy ?? ""
+		// Later is out too: the new version is already asked to take over, which reloads the page.
+		reloadButton.setAttribute("aria-disabled", "true")
+		laterButton.setAttribute("aria-disabled", "true")
+		reloadButton.textContent = busy
+		live.textContent = busy
+		measure()
 		// Read now: a newer deploy may have replaced the worker the notice first saw.
 		const waiting = env.registration.waiting
-		if (waiting) waiting.postMessage({ type: "SKIP_WAITING" })
-		else reloadOnce()
+		if (!waiting) {
+			reloadOnce()
+			return
+		}
+		waiting.postMessage({ type: "SKIP_WAITING" })
+		env.after(RELOAD_FALLBACK, reloadOnce)
+	})
+
+	// An installed app resumed from the background may never navigate, which is when the browser
+	// looks for a new worker on its own. At most one check an hour.
+	// The wall clock, because it keeps running while a phone sleeps (performance.now() does not on
+	// Android). A clock set back counts as stale.
+	let lastCheck = env.now()
+	doc.addEventListener("visibilitychange", () => {
+		const now = env.now()
+		const elapsed = now - lastCheck
+		if (doc.visibilityState !== "visible" || (elapsed >= 0 && elapsed < RECHECK_AFTER)) return
+		const previous = lastCheck
+		lastCheck = now
+		env.registration.update().catch(() => {
+			// Offline or a server error: the next return tries again.
+			lastCheck = previous
+		})
 	})
 
 	// Hiding the focused Later button would drop focus on <body>. Focus goes back to where it was
@@ -122,11 +173,13 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 		show: () => show(true),
 		setChecking: (value) => {
 			checking = value
+			if (value) lastCheck = env.now()
 		},
 		isChecking: () => checking,
 	})
 
 	laterButton.addEventListener("click", () => {
+		if (updating) return
 		const hadFocus = card.contains(doc.activeElement)
 		hide()
 		if (hadFocus && returnTo?.isConnected) returnTo.focus()
@@ -171,8 +224,12 @@ function wireUpdateCheck(
 		let result: "current" | "ready" | "failed"
 		try {
 			await env.registration.update()
-			await settled(env.registration.installing)
-			result = env.registration.waiting ? "ready" : "current"
+			const installing = env.registration.installing
+			await settled(installing)
+			// A new worker that failed to install (the server still answering from the last build, for
+			// one) means a newer version exists but could not be fetched: not "up to date".
+			if (env.registration.waiting) result = "ready"
+			else result = installing?.state === "redundant" ? "failed" : "current"
 		} catch {
 			result = "failed"
 		}

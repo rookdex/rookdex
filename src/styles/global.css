@@ -149,6 +149,11 @@ p {
 	margin: 0 0 var(--space-3);
 }
 
+/* Lists in running text keep the same reading width as the paragraphs around them. */
+:where(.guide > :is(ul, ol), .privacy ul, .source-list) {
+	max-width: var(--measure);
+}
+
 /* Layout */
 
 .wrap {
@@ -571,6 +576,9 @@ p {
 	position: absolute;
 	left: var(--space-3);
 	top: -100%;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap);
 	padding: var(--space-2) var(--space-3);
 	background: var(--accent);
 	color: var(--accent-text);
@@ -1088,13 +1096,15 @@ p {
 	accent-color: var(--accent);
 }
 
-/* The label fills the row, so the whole 44 px row is the target. */
+/* The label fills the row, so the whole 44 px row is the target. The negative margin reaches over
+   the row's 1px borders, which would otherwise leave 42 px. */
 .next-row label {
 	display: flex;
 	align-items: center;
 	align-self: stretch;
 	flex: 1;
 	min-width: 0;
+	margin-block: -1px;
 	padding: var(--space-1) 0;
 	overflow-wrap: anywhere;
 	cursor: pointer;
@@ -2498,8 +2508,10 @@ html:has(.search-row) {
 	color: var(--text);
 }
 
-/* The index notice's button while its retry runs: still focusable, so focus stays on it. */
-.hint button[aria-disabled="true"] {
+/* The index notice's button while its retry runs, and the update notice's Reload while the new
+   version takes over: still focusable, so focus stays on it. */
+.hint button[aria-disabled="true"],
+.update-notice button[aria-disabled="true"] {
 	cursor: progress;
 }
 
@@ -3878,22 +3890,47 @@ html:has(.search-row) {
 }
 
 /* Wide steps (tracker refresh spec §14.2). Each step adds a whole card column at the 280 px card
-   minimum: 90rem gives the list 880 px (3 cards), 120rem gives 1360 px (4). Lifting
-   --tracker-max-w lets the tracker, its title row and the Browse row fill main together. Above
-   120rem the page stays centered; more than four columns is harder to scan. */
+   minimum: 90rem gives the tracker list 880 px (3 cards), 120rem gives 1360 px (4). Lifting
+   --tracker-max-w lets the tracker, its title row and the Browse row fill main together. The Dex
+   and All sources pages share the steps. From 2560 px the card pages fill the screen with more
+   columns instead of empty sides (02.12.2026, replacing the spec's four-column cap); prose pages
+   keep 72rem and the hub and News their 85rem. */
 @media (min-width: 1600px) {
 	.wrap.wide {
 		max-width: 85rem;
 	}
 
-	.wrap.tracker-wide {
+	.wrap.cards-wide {
 		max-width: 90rem;
 		--tracker-max-w: none;
 	}
 }
 
 @media (min-width: 1920px) {
-	.wrap.tracker-wide {
+	.wrap.cards-wide {
 		max-width: 120rem;
+	}
+}
+
+/* The search field stops at its 1920 px width and sits centered, while "Hide found" keeps the
+   right edge: three columns, the field in the middle one. The Dex centers its own field. */
+@media (min-width: 2560px) {
+	.wrap.cards-wide {
+		max-width: none;
+	}
+
+	.wrap.cards-wide .search-row {
+		display: grid;
+		grid-template-columns: 1fr minmax(0, 120rem) 1fr;
+		align-items: end;
+	}
+
+	.wrap.cards-wide .search-row > .search-field {
+		grid-column: 2;
+	}
+
+	.wrap.cards-wide .search-row > .search-toggle {
+		grid-column: 3;
+		justify-self: end;
 	}
 }

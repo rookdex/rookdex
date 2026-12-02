@@ -3,15 +3,19 @@
 import { wireUpdateNotice } from "./update-notice"
 
 if ("serviceWorker" in navigator) {
+	const startController = navigator.serviceWorker.controller
 	window.addEventListener("load", () => {
 		navigator.serviceWorker.register("/sw.js").then(
 			(registration) => {
 				wireUpdateNotice(document, {
 					container: navigator.serviceWorker,
+					startController,
 					registration,
 					storage: () => window.sessionStorage,
 					reload: () => window.location.reload(),
 					defer: (task) => window.setTimeout(task, 0),
+					after: (ms, task) => window.setTimeout(task, ms),
+					now: () => Date.now(),
 				})
 			},
 			() => {

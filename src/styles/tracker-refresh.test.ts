@@ -145,12 +145,21 @@ describe("profile in the title row (spec §5.5)", () => {
 })
 
 describe("wide steps (spec §14.2)", () => {
-	it("widens the tracker page in two steps that each add a card column", () => {
+	it("widens the card pages in steps that each add a card column, then fills the screen", () => {
 		const step = (px: number) =>
 			css.match(new RegExp(`@media \\(min-width: ${px}px\\) \\{([\\s\\S]*?)\\n\\}`))?.[1] ?? ""
-		expect(step(1600)).toMatch(/\.wrap\.tracker-wide\s*\{[^}]*max-width:\s*90rem/)
-		expect(step(1600)).toMatch(/\.wrap\.tracker-wide\s*\{[^}]*--tracker-max-w:\s*none/)
-		expect(step(1920)).toMatch(/\.wrap\.tracker-wide\s*\{[^}]*max-width:\s*120rem/)
+		expect(step(1600)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*max-width:\s*90rem/)
+		expect(step(1600)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*--tracker-max-w:\s*none/)
+		expect(step(1920)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*max-width:\s*120rem/)
+		expect(step(2560)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*max-width:\s*none/)
+		// The search field stops at 120rem in the middle column; "Hide found" keeps the right edge.
+		expect(step(2560)).toMatch(
+			/\.search-row\s*\{[^}]*grid-template-columns:\s*1fr minmax\(0, 120rem\) 1fr/
+		)
+		expect(step(2560)).toMatch(/\.search-row > \.search-field\s*\{[^}]*grid-column:\s*2/)
+		expect(step(2560)).toMatch(
+			/\.search-row > \.search-toggle\s*\{[^}]*grid-column:\s*3;[^}]*justify-self:\s*end/
+		)
 		// The hub keeps its own cap.
 		expect(step(1600)).toMatch(/\.wrap\.wide\s*\{[^}]*max-width:\s*85rem/)
 	})

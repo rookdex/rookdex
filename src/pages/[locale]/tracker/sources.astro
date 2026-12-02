@@ -26,7 +26,7 @@ const tracker = getRelativeLocaleUrl(locale as Locale, "tracker")
 const itemLang = seedLang(locale)
 ---
 
-<Base locale={locale} title={t("seo.titles.sources")} description={t("sources.description")} path="tracker/sources">
+<Base locale={locale} title={t("seo.titles.sources")} description={t("sources.description")} path="tracker/sources" cardsWide>
 	<h1>{t("sources.title")}</h1>
 	<p class="lede">{t("sources.lede")}</p>
 	<ChipNav
@@ -81,6 +81,28 @@ const itemLang = seedLang(locale)
 	.source-section h2 {
 		margin-bottom: 0;
 		font-size: 1.25rem;
+	}
+
+	/* Each entry's list stops at the reading measure, so from 1024 px entries flow in columns
+	   instead of leaving a wide empty strip: two at 1024, more as main widens with the card pages
+	   (Base cardsWide). Columns, not a grid: entries differ in height, and grid rows left gaps
+	   under the short ones. The A to Z order reads down each column, like an index. */
+	@media (min-width: 1024px) {
+		.source-section {
+			display: block;
+			column-width: 28rem;
+			column-gap: 12px;
+		}
+
+		.source-section h2 {
+			column-span: all;
+			margin-bottom: 12px;
+		}
+
+		.source-entry {
+			break-inside: avoid;
+			margin-bottom: 12px;
+		}
 	}
 
 	.source-entry {

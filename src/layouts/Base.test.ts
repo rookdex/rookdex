@@ -208,6 +208,7 @@ describe("update notice markup (feedback spec §10.3)", () => {
 		const card = doc.querySelector<HTMLElement>("[data-update-notice]")
 		expect(card?.hasAttribute("hidden")).toBe(true)
 		expect(card?.dataset.text).toBe("En ny versjon er klar")
+		expect(card?.dataset.busy).toBe("Oppdaterer…")
 		expect([...(card?.querySelectorAll("button") ?? [])].map((b) => b.textContent?.trim())).toEqual(
 			["Oppdater", "Senere"]
 		)
