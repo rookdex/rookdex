@@ -1,7 +1,7 @@
 // The "new version is ready" notice (feedback spec §10.3). The new service worker waits; this
 // shows the notice, sends SKIP_WAITING on Reload and reloads every open tab once when the new
 // version takes over. It also wires Settings' "Check for updates" row when the page has one, and
-// asks for a newer worker when a tab comes back after a long time away. Everything the browser
+// asks for a newer worker when a tab comes back and the last check is an hour old. Everything the browser
 // owns comes in through `env`, so it is testable.
 
 export const LATER_KEY = "rookdex.update-later"
@@ -9,7 +9,7 @@ export const LATER_KEY = "rookdex.update-later"
 const GAP = 16
 /** How long Reload waits for the new version to take over before it reloads the page anyway. */
 export const RELOAD_FALLBACK = 5000
-/** How long a tab may sit in the background before coming back asks for a newer worker. */
+/** How old the last check may be before a tab coming back into view asks for a newer worker. */
 export const RECHECK_AFTER = 60 * 60 * 1000
 
 export interface WorkerLike extends EventTarget {
@@ -30,6 +30,7 @@ export interface UpdateEnv {
 	defer: (task: () => void) => void
 	/** Runs `task` once, `ms` from now. */
 	after: (ms: number, task: () => void) => void
+	/** Milliseconds on a clock that never runs backwards, unlike the wall clock. */
 	now: () => number
 }
 
@@ -131,7 +132,7 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 	})
 
 	// An installed app resumed from the background may never navigate, which is when the browser
-	// looks for a new worker on its own.
+	// looks for a new worker on its own. At most one check an hour.
 	let lastCheck = env.now()
 	doc.addEventListener("visibilitychange", () => {
 		if (doc.visibilityState !== "visible" || env.now() - lastCheck < RECHECK_AFTER) return

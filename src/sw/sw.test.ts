@@ -20,7 +20,7 @@ function loadWorker(
 	{
 		precache = ["/en/"],
 		old = {} as Record<string, Record<string, Response>>,
-		timeout = true as boolean,
+		waiting = false as boolean,
 	} = {}
 ) {
 	const listeners = new Map<string, Listener>()
@@ -56,6 +56,7 @@ function loadWorker(
 		addEventListener: (type: string, listener: Listener) => listeners.set(type, listener),
 		skipWaiting: vi.fn(async () => {}),
 		clients: { claim: vi.fn(async () => {}) },
+		registration: { waiting: waiting ? {} : null },
 	}
 	const cacheStorage = {
 		open: vi.fn(async (name: string) => open(name)),
@@ -76,7 +77,6 @@ function loadWorker(
 			readonly init: { cache?: string } = {}
 		) {}
 	}
-	const AbortSignal = { timeout: timeout ? vi.fn((ms: number) => ({ ms })) : undefined }
 	vm.runInNewContext(fillWorker(template, "v1", precache), {
 		self,
 		caches: cacheStorage,
@@ -85,7 +85,8 @@ function loadWorker(
 		Request,
 		Response,
 		Promise,
-		AbortSignal,
+		// Read at call time, so a test's fake timers reach the worker.
+		setTimeout: (task: () => void, ms: number) => setTimeout(task, ms),
 	})
 	const cache = open("rookdex-v1")
 	return { listeners, self, cache, put: cache.put, fetch, open }
@@ -159,34 +160,57 @@ describe("service worker (feedback spec §10.1)", () => {
 })
 
 describe("a background refresh never holds the worker for long", () => {
-	it("cuts off a refresh behind a cached page after 10 s", async () => {
-		const worker = loadWorker(page({}))
-		await worker.put("https://rookdex.app/en/news/", new Response("cached"))
-		const response = await navigate(worker)
-		expect(await response?.text()).toBe("cached")
-		expect(worker.fetch.mock.calls[0][1]).toEqual({ signal: { ms: 10_000 } })
+	const key = "https://rookdex.app/en/news/"
+
+	it("lets the worker go after 10 s while a refresh behind a cached page still runs", async () => {
+		vi.useFakeTimers()
+		try {
+			const worker = loadWorker(() => new Promise<Response>(() => {}))
+			await worker.put(key, new Response("cached"))
+			let responded: Promise<Response> | undefined
+			let held: Promise<unknown> | undefined
+			worker.listeners.get("fetch")?.({
+				request: { method: "GET", url: key, mode: "navigate" },
+				respondWith: (p: Promise<Response>) => {
+					responded = p
+				},
+				waitUntil: (p: Promise<unknown>) => {
+					held = p
+				},
+			})
+			expect(await (await responded)?.text()).toBe("cached")
+			let released = false
+			held?.then(() => {
+				released = true
+			})
+			await vi.advanceTimersByTimeAsync(9_999)
+			expect(released).toBe(false)
+			await vi.advanceTimersByTimeAsync(1)
+			expect(released).toBe(true)
+		} finally {
+			vi.useRealTimers()
+		}
 	})
 
-	it("still shows the cached page when the refresh is cut off", async () => {
-		const worker = loadWorker(() => Promise.reject(new DOMException("timed out", "TimeoutError")))
-		await worker.put("https://rookdex.app/en/news/", new Response("cached"))
-		const response = await navigate(worker)
-		expect(await response?.text()).toBe("cached")
-		expect(worker.put).toHaveBeenCalledOnce()
-	})
-
-	it("gives a page the visitor waits for all the time the network needs", async () => {
+	it("sends the navigation request on unchanged, so it keeps its mode", async () => {
 		const worker = loadWorker(page({}))
+		await worker.put(key, new Response("cached"))
 		await navigate(worker)
-		expect(worker.fetch.mock.calls[0][1]).toBeUndefined()
+		expect(worker.fetch.mock.calls[0]).toEqual([{ method: "GET", url: key, mode: "navigate" }])
 	})
 
-	it("refreshes uncut where the browser has no AbortSignal.timeout", async () => {
-		const worker = loadWorker(page({}), { timeout: false })
-		await worker.put("https://rookdex.app/en/news/", new Response("cached"))
+	it("skips the refresh while a new version waits, so Reload is never held back", async () => {
+		const worker = loadWorker(page({}), { waiting: true })
+		await worker.put(key, new Response("cached"))
 		const response = await navigate(worker)
 		expect(await response?.text()).toBe("cached")
-		expect(worker.fetch.mock.calls[0][1]).toBeUndefined()
+		expect(worker.fetch).not.toHaveBeenCalled()
+	})
+
+	it("still fetches a page it has no copy of while a new version waits", async () => {
+		const worker = loadWorker(page({}), { waiting: true })
+		const response = await navigate(worker)
+		expect(await response?.text()).toBe("page")
 	})
 })
 

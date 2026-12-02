@@ -111,8 +111,8 @@ async function cacheFirst(request) {
 	return response
 }
 
-/** How long a page refresh behind a cached copy may run. It holds the worker busy, and a busy old
- *  worker keeps a new one from taking over when the visitor presses Reload. */
+/** How long a page refresh behind a cached copy may keep the worker busy. A busy old worker keeps
+ *  a new one from taking over when the visitor presses Reload. */
 const REFRESH_TIMEOUT = 10_000
 
 async function staleWhileRevalidate(event, url) {
@@ -120,10 +120,10 @@ async function staleWhileRevalidate(event, url) {
 	const key = url.origin + url.pathname
 	const cache = await caches.open(CACHE)
 	const cached = await cache.match(key)
-	// Only a refresh behind a cached copy is cut off: a page the visitor waits for gets all the time
-	// the network needs. Browsers without AbortSignal.timeout (Safari before 16) refresh uncut.
-	const signal = cached ? AbortSignal.timeout?.(REFRESH_TIMEOUT) : undefined
-	const refresh = fetch(event.request, signal ? { signal } : undefined)
+	// A new version waiting to take over brings its own fresh pages, and this cache is deleted when
+	// it does, so a refresh here would only hold the take-over back.
+	if (cached && self.registration?.waiting) return cached
+	const refresh = fetch(event.request)
 		.then(async (response) => {
 			if (response.ok && sameVersion(response)) {
 				try {
@@ -136,7 +136,11 @@ async function staleWhileRevalidate(event, url) {
 		})
 		.catch(() => undefined)
 	if (cached) {
-		event.waitUntil(refresh)
+		// The worker stays busy for the refresh only so long. The request itself is left as it is: a
+		// navigation request rebuilt with an abort signal would lose its mode.
+		event.waitUntil(
+			Promise.race([refresh, new Promise((done) => setTimeout(done, REFRESH_TIMEOUT))])
+		)
 		return cached
 	}
 	const response = await refresh

@@ -269,7 +269,7 @@ describe("update notice (feedback spec §10.3)", () => {
 		expect(reload).toHaveBeenCalledOnce()
 	})
 
-	it("asks for a newer worker when the tab comes back after an hour away, at most hourly", () => {
+	it("asks for a newer worker when the tab comes back and the last check is an hour old", () => {
 		const { registration, advance } = setup({})
 		const visibility = vi.spyOn(document, "visibilityState", "get")
 		const toggle = (state: "visible" | "hidden") => {
