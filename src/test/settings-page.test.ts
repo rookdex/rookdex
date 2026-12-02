@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import pkg from "../../package.json"
 import Settings from "../pages/[locale]/settings.astro"
+import { settingsPrepaintScript } from "../scripts/settings-prepaint"
 import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
@@ -60,15 +61,34 @@ describe("Settings page (spec §7)", () => {
 		expect(current?.[0].querySelector(".lang-check")).not.toBeNull()
 	})
 
-	it("ships the browser-dependent rows hidden until the script decides", async () => {
+	it("ships the rows nearly every browser keeps shown, so About doesn't move on load", async () => {
 		const doc = await settings("en")
-		expect(doc.querySelector("[data-storage-row]")?.hasAttribute("hidden")).toBe(true)
+		for (const selector of [
+			"[data-storage-row]",
+			"[data-usage-row]",
+			"[data-backup-date]",
+			"[data-backup-row]",
+		]) {
+			expect(doc.querySelector(selector)?.hasAttribute("hidden"), selector).toBe(false)
+		}
+		// Shown before the script wires them, so they stay off until it does.
+		for (const selector of [
+			"[data-persist-button]",
+			"[data-backup-button]",
+			"[data-restore-button]",
+		]) {
+			expect(doc.querySelector(selector)?.hasAttribute("disabled"), selector).toBe(true)
+		}
+		// Right after the Data list, so it can take out a row the browser can't back before paint.
+		const prepaint = doc.querySelector('section[aria-labelledby="settings-data"] > dl + script')
+		expect(prepaint?.textContent).toBe(settingsPrepaintScript())
+	})
+
+	it("ships the other browser-dependent rows hidden until the script decides", async () => {
+		const doc = await settings("en")
 		expect(doc.querySelector("[data-install-row]")?.hasAttribute("hidden")).toBe(true)
 		expect(doc.querySelector("[data-update-check]")?.hasAttribute("hidden")).toBe(true)
 		expect(doc.querySelector("[data-share-row]")?.hasAttribute("hidden")).toBe(true)
-		expect(doc.querySelector("[data-usage-row]")?.hasAttribute("hidden")).toBe(true)
-		expect(doc.querySelector("[data-backup-date]")?.hasAttribute("hidden")).toBe(true)
-		expect(doc.querySelector("[data-backup-row]")?.hasAttribute("hidden")).toBe(true)
 		expect(doc.querySelector("[data-removed-row]")?.hasAttribute("hidden")).toBe(true)
 	})
 
@@ -156,15 +176,15 @@ describe("Settings page (spec §7)", () => {
 		])
 	})
 
-	it("ships the Protect button hidden, described by the note that says what it does", async () => {
+	it("ships the Protect button shown, described by the note that says what it does", async () => {
 		const doc = await settings("en")
 		const row = doc.querySelector<HTMLElement>("[data-storage-row]")
 		const button = row?.querySelector("button[data-persist-button]")
 		expect(button?.textContent?.trim()).toBe("Protect")
-		expect(button?.hasAttribute("hidden")).toBe(true)
+		expect(button?.hasAttribute("hidden")).toBe(false)
 		const note = doc.getElementById(button?.getAttribute("aria-describedby") ?? "")
 		expect(note?.closest("[data-storage-row]")).toBe(row)
-		expect(note?.hasAttribute("hidden")).toBe(true)
+		expect(note?.hasAttribute("hidden")).toBe(false)
 		expect(note?.textContent).toBe(
 			"Asks your browser not to clear your progress when the device runs low on space. Installed apps usually get a yes."
 		)
