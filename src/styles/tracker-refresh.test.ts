@@ -6,6 +6,8 @@ const css = readFileSync(new URL("./global.css", import.meta.url), "utf8").repla
 	""
 )
 
+const page = readFileSync(new URL("../pages/[locale]/tracker/index.astro", import.meta.url), "utf8")
+
 /** The body of the first rule whose selector list is exactly `selector`. */
 function rule(selector: string): string {
 	const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
@@ -132,9 +134,13 @@ describe("layout without the rail below 1024 px (spec §3, §5.3)", () => {
 })
 
 describe("profile in the title row (spec §5.5)", () => {
-	it("sets the initial in --text and opens the menu leftwards from the slot", () => {
+	it("sets the initial in --text and leaves the menu's side to ProfileMenu", () => {
 		expect(rule(".avatar")).toMatch(/color:\s*var\(--text\)/)
-		expect(rule("#tracker-profile .menu")).toMatch(/right:\s*0/)
+		// A fixed side would fight the left or right ProfileMenu sets (ProfileMenu.test.tsx, menuLeft),
+		// whether it lives in global.css or in the tracker page's own styles.
+		// global.css keeps only the base `left: 0` the placement starts from.
+		expect(css).not.toMatch(/\.menu(?![\w-])[^{]*\{[^}]*[\s;{](right|inset[\w-]*):/)
+		expect(page).not.toMatch(/\.menu(?![\w-])[^{]*\{[^}]*[\s;{](left|right|inset[\w-]*):/)
 	})
 })
 
@@ -151,11 +157,6 @@ describe("wide steps (spec §14.2)", () => {
 })
 
 describe("profile button size and the title row (final review E1, E3)", () => {
-	const page = readFileSync(
-		new URL("../pages/[locale]/tracker/index.astro", import.meta.url),
-		"utf8"
-	)
-
 	it("holds the profile button at the tap height with no vertical padding", () => {
 		expect(rule(".profile-menu > button")).toMatch(/padding-block:\s*0/)
 	})
