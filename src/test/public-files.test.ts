@@ -110,8 +110,9 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 	it("deploys only from main, and the IndexNow ping can't fail the deploy", () => {
 		const workflow = read(".github/workflows/deploy.yml").replace(/\r\n/g, "\n")
 		const job = workflow.slice(workflow.indexOf("\n  deploy:\n"))
-		// The guard sits on the job, not a step, and the ping runs after the deploy it announces.
-		expect(job.split("\n    steps:")[0]).toContain("\n    if: github.ref == 'refs/heads/main'")
+		// The guard sits on the job, not a step, and is the whole condition: nothing ORed onto it can
+		// reopen production to other branches. The ping runs after the deploy it announces.
+		expect(job.split("\n    steps:")[0]).toContain("\n    if: github.ref == 'refs/heads/main'\n")
 		expect(job.indexOf("- name: Ping IndexNow")).toBeGreaterThan(job.indexOf("- name: Deploy"))
 		const ping = workflow.slice(workflow.indexOf("- name: Ping IndexNow"))
 		expect(ping).toContain("continue-on-error: true")
