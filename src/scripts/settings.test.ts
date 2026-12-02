@@ -22,7 +22,7 @@ import {
 function storageRow(): HTMLElement {
 	document.body.innerHTML = `
 		<dl>
-			<div data-storage-row data-yes="Yes" data-no="No" hidden>
+			<div data-storage-row data-yes="Yes" data-no="No">
 				<dt>Protected from clearing</dt><dd data-value></dd>
 			</div>
 		</dl>`
@@ -359,14 +359,14 @@ describe("wireShareRow", () => {
 function protectRow(): HTMLElement {
 	document.body.innerHTML = `
 		<dl>
-			<div data-storage-row data-yes="Yes" data-no="No" data-granted="Protected." data-refused="Browser said no." hidden>
+			<div data-storage-row data-yes="Yes" data-no="No" data-granted="Protected." data-refused="Browser said no.">
 				<dt>Protected from clearing</dt>
 				<dd>
 					<span role="status" data-persist-status></span>
 					<span data-value></span>
-					<button type="button" data-persist-button hidden>Protect</button>
+					<button type="button" data-persist-button>Protect</button>
 				</dd>
-				<dd data-persist-note hidden>Asks your browser not to clear.</dd>
+				<dd data-persist-note>Asks your browser not to clear.</dd>
 			</div>
 		</dl>`
 	return document.querySelector("[data-storage-row]") as HTMLElement
@@ -384,6 +384,7 @@ describe("wireStorageRow: Protect button", () => {
 		const yes = protectRow()
 		await wireStorageRow(yes, { persisted: async () => true, persist: async () => true })
 		expect(parts(yes).button.hidden).toBe(true)
+		expect(parts(yes).note.hidden).toBe(true)
 		const no = protectRow()
 		await wireStorageRow(no, { persisted: async () => false, persist: async () => true })
 		expect(parts(no).button.hidden).toBe(false)
@@ -394,6 +395,7 @@ describe("wireStorageRow: Protect button", () => {
 		const row = protectRow()
 		await wireStorageRow(row, { persisted: async () => false })
 		expect(parts(row).button.hidden).toBe(true)
+		expect(parts(row).note.hidden).toBe(true)
 		expect(parts(row).value).toBe("No")
 	})
 
@@ -421,7 +423,7 @@ describe("wireStorageRow: Protect button", () => {
 
 function usageRow(): HTMLElement {
 	document.body.innerHTML = `
-		<dl><div data-usage-row hidden><dt>Space used</dt><dd data-value></dd></div></dl>`
+		<dl><div data-usage-row><dt>Space used</dt><dd data-value></dd></div></dl>`
 	return document.querySelector("[data-usage-row]") as HTMLElement
 }
 
@@ -471,8 +473,8 @@ function backupSection(): HTMLElement {
 	document.body.innerHTML = `
 		<section data-backup ${MESSAGES}>
 			<dl>
-				<div data-backup-date hidden><dt>Last backup</dt><dd data-value></dd></div>
-				<div data-backup-row hidden>
+				<div data-backup-date><dt>Last backup</dt><dd data-value></dd></div>
+				<div data-backup-row>
 					<dt>All profiles</dt>
 					<dd>
 						<span role="status" data-backup-status></span>

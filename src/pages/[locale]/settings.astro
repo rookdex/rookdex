@@ -44,7 +44,10 @@ const retired = retiredItems(seedItems)
 		</div>
 	</section>
 
-	{/* Every message the backup script can show ships here, so the script needs no copy bundle. */}
+	{/* Every message the backup script can show ships here, so the script needs no copy bundle.
+	    The storage, usage and backup rows ship shown, because nearly every browser keeps them: the
+	    script fills their values and removes a row the browser can't back. Shown after first paint,
+	    they pushed About down (CLS 0.20 in Lighthouse). */}
 	<section
 		class="settings-group"
 		aria-labelledby="settings-data"
@@ -80,27 +83,26 @@ const retired = retiredItems(seedItems)
 				data-no={t("settings.no")}
 				data-granted={t("settings.persistGranted")}
 				data-refused={t("settings.persistRefused")}
-				hidden
 			>
 				<dt>{t("settings.persisted")}</dt>
 				<dd class="row-actions">
 					<span class="row-status" role="status" data-persist-status></span>
 					<span class="row-answer" data-value></span>
-					<button type="button" class="row-button" data-persist-button aria-describedby="persist-note" hidden>
+					<button type="button" class="row-button" data-persist-button aria-describedby="persist-note">
 						{t("settings.persistButton")}
 					</button>
 				</dd>
-				<dd class="row-note" id="persist-note" data-persist-note hidden>{t("settings.persistNote")}</dd>
+				<dd class="row-note" id="persist-note" data-persist-note>{t("settings.persistNote")}</dd>
 			</div>
-			<div class="row" data-usage-row hidden>
+			<div class="row" data-usage-row>
 				<dt>{t("settings.usage")}</dt>
 				<dd data-value></dd>
 			</div>
-			<div class="row" data-backup-date hidden>
+			<div class="row" data-backup-date>
 				<dt>{t("settings.lastBackup")}</dt>
 				<dd data-value></dd>
 			</div>
-			<div class="row row-long" data-backup-row hidden>
+			<div class="row row-long" data-backup-row>
 				<dt>{t("settings.backup")}</dt>
 				<dd class="row-actions">
 					<span class="row-status" role="status" data-backup-status></span>
@@ -326,9 +328,11 @@ const retired = retiredItems(seedItems)
 			: undefined
 	refreshRemoved?.()
 
-	// Without IndexedDB there is nothing to back up or restore into, so the rows stay hidden.
+	// Without IndexedDB there is nothing to back up or restore into, so the rows go.
 	const backup = document.querySelector<HTMLElement>("[data-backup]")
-	if (backup && idb) {
+	if (backup && !idb) {
+		for (const row of backup.querySelectorAll("[data-backup-date], [data-backup-row]")) row.remove()
+	} else if (backup && idb) {
 		wireBackupRows(backup, {
 			openStore: () => openStore(idb),
 			transfer: () => import("../../model/transfer"),
@@ -488,6 +492,12 @@ const retired = retiredItems(seedItems)
 
 	.row-status {
 		color: var(--text-muted);
+	}
+
+	/* A value the script fills holds its line from first paint, so a row stacked under its label
+	   (200 % text on a phone) doesn't grow when the value lands. */
+	.row [data-value]:empty::before {
+		content: "\a0";
 	}
 
 	/* Back up and Restore keep one row and one height; they wrap together under the status. */

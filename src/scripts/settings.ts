@@ -1,5 +1,7 @@
-// Settings page wiring (spec §7). Every row that depends on the browser ships in the page with
-// `hidden` and all its variants already rendered; these functions only decide what to show.
+// Settings page wiring (spec §7). Every row that depends on the browser ships in the page with all
+// its variants already rendered; these functions only decide what to show. The storage, usage and
+// backup rows ship shown, so nothing moves on load, and are removed when the browser can't back
+// them. The rest ship `hidden`.
 
 import type { BackupLog } from "../islands/seenFlag"
 import { dottedDate } from "../model/days"
@@ -21,9 +23,9 @@ function fill(template: string, vars: Record<string, string | number> = {}): str
 
 /**
  * "Protected from clearing": Yes or No from `navigator.storage.persisted()`. Asking shows no
- * prompt. The row is left out when the API is missing or the call rejects. While the answer is
- * No and the browser can be asked, the Protect button and its note show. One press asks once;
- * the button goes either way, because asking again gets the same answer.
+ * prompt. The row is left out when the API is missing or the call rejects. The Protect button
+ * and its note ship shown and stay while the answer is No and the browser can be asked. One press
+ * asks once; the button goes either way, because asking again gets the same answer.
  */
 export async function wireStorageRow(
 	row: HTMLElement,
@@ -45,18 +47,19 @@ export async function wireStorageRow(
 		value.textContent = (yes ? row.dataset.yes : row.dataset.no) ?? ""
 	}
 	show(persisted)
-	row.hidden = false
 
 	const button = row.querySelector<HTMLButtonElement>("[data-persist-button]")
 	const note = row.querySelector<HTMLElement>("[data-persist-note]")
 	const status = row.querySelector<HTMLElement>("[data-persist-status]")
 	const persist = storage.persist
-	if (persisted || !button || typeof persist !== "function") return
 	const offer = (on: boolean) => {
-		button.hidden = !on
+		if (button) button.hidden = !on
 		if (note) note.hidden = !on
 	}
-	offer(true)
+	if (persisted || !button || typeof persist !== "function") {
+		offer(false)
+		return
+	}
 	button.addEventListener("click", async () => {
 		let granted = false
 		try {
@@ -104,7 +107,6 @@ export async function wireUsageRow(
 			return
 		}
 		value.textContent = formatBytes(usage, locale)
-		row.hidden = false
 	} catch {
 		row.remove()
 	}
@@ -156,8 +158,6 @@ export function wireBackupRows(root: HTMLElement, deps: BackupDeps): void {
 		dateValue.textContent = at ? dottedDate(new Date(at)) : text("never")
 	}
 	showDate()
-	dateRow.hidden = false
-	row.hidden = false
 
 	async function withStore<T>(fn: (store: Store) => Promise<T>): Promise<T> {
 		const store = await deps.openStore()
