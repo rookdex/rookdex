@@ -44,6 +44,10 @@ const srcModules = (paths) =>
 		`^(?!.*[\\\\/]node_modules[\\\\/]).*[\\\\/]src[\\\\/](${paths.map((path) => path.replaceAll("/", "[\\\\/]")).join("|")})\\.[jt]s(\\?|$)`
 	)
 
+/**
+ * Two small files stay on their own: Astro's React renderer is an entry, which Rolldown keeps as a
+ * file, and grouping Vite's preload helper into app measured no faster in Lighthouse.
+ */
 export const chunkGroups = [
 	// React and its DOM renderer, loaded together by every island page.
 	{ name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },

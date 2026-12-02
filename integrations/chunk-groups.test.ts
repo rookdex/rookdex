@@ -47,6 +47,25 @@ describe("chunk groups", () => {
 		}
 	})
 
+	it("puts React and its DOM renderer in the react group, and no package that only starts alike", () => {
+		const test = testOf("react")
+		for (const id of [
+			"/repo/node_modules/react/index.js",
+			"/repo/node_modules/react/jsx-runtime.js",
+			"C:\\repo\\node_modules\\react-dom\\client.js",
+			"/repo/node_modules/scheduler/index.js",
+			"/repo/node_modules/.pnpm/react@19.3.1/node_modules/react/index.js",
+		])
+			expect(test.test(id), id).toBe(true)
+		for (const id of [
+			"/repo/node_modules/react-is/index.js",
+			"/repo/node_modules/react-remove-scroll/dist/index.js",
+			"/repo/node_modules/@astrojs/react/client.js",
+			"/repo/src/islands/react.ts",
+		])
+			expect(test.test(id), id).toBe(false)
+	})
+
 	it("imports at runtime only from the module's own group or an earlier one", () => {
 		// The bundler pulls a grouped module's imports into its group, so a React import would put
 		// React on every content page. Type-only imports leave no code behind.
@@ -60,8 +79,12 @@ describe("chunk groups", () => {
 					/^(?:import|export)\s+(type\s+)?(?:[^"';]*?\s+from\s+)?"([^"]+)"/gm
 				)) {
 					if (typeOnly) continue
-					const target = relative(src, join(file, "..", from)).replaceAll("\\", "/")
-					expect(allowed, `${name}: ${path} imports ${from}`).toContain(target)
+					// "./x", "./x.js" and a folder's "./x" for x/index all name the same module.
+					const target = relative(src, join(file, "..", from))
+						.replaceAll("\\", "/")
+						.replace(/\.[jt]s$/, "")
+					const module = fileOf(target) ? target : `${target}/index`
+					expect(allowed, `${name}: ${path} imports ${from}`).toContain(module)
 				}
 			}
 		}
