@@ -186,6 +186,16 @@ describe("update notice (feedback spec §10.3)", () => {
 		expect(waiting.postMessage).toHaveBeenCalledOnce()
 	})
 
+	it("turns Later off while it updates, since the take-over reloads the page anyway", () => {
+		const { card, click, store } = setup({ waiting: true })
+		click("[data-update-reload]")
+		const later = document.querySelector("[data-update-later]") as HTMLButtonElement
+		expect(later.getAttribute("aria-disabled")).toBe("true")
+		click("[data-update-later]")
+		expect(card.hidden).toBe(false)
+		expect(store.getItem(LATER_KEY)).toBeNull()
+	})
+
 	it("reloads anyway when the new version has not taken over in time", () => {
 		const { click, reload, advance } = setup({ waiting: true })
 		click("[data-update-reload]")
@@ -286,6 +296,24 @@ describe("update notice (feedback spec §10.3)", () => {
 		expect(registration.update).toHaveBeenCalledOnce()
 		toggle("hidden")
 		toggle("visible")
+		expect(registration.update).toHaveBeenCalledOnce()
+	})
+
+	it("checks again when the clock was set back", () => {
+		const { registration, advance } = setup({})
+		advance(-RECHECK_AFTER * 24)
+		vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible")
+		document.dispatchEvent(new Event("visibilitychange"))
+		expect(registration.update).toHaveBeenCalledOnce()
+	})
+
+	it("counts a check from Settings toward the hourly limit", async () => {
+		const { registration, advance, click } = setup({ check: true })
+		advance(RECHECK_AFTER)
+		click("[data-update-check-button]")
+		await vi.waitFor(() => expect(registration.update).toHaveBeenCalledOnce())
+		vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible")
+		document.dispatchEvent(new Event("visibilitychange"))
 		expect(registration.update).toHaveBeenCalledOnce()
 	})
 

@@ -7,8 +7,11 @@
 export const LATER_KEY = "rookdex.update-later"
 /** The card's gap to the tab bar or the screen edge, added to its height for scroll padding. */
 const GAP = 16
-/** How long Reload waits for the new version to take over before it reloads the page anyway. */
-export const RELOAD_FALLBACK = 5000
+/** How long Reload waits for the new version to take over before it reloads the page anyway.
+ *  Longer than the old worker may stay busy with a page refresh (REFRESH_TIMEOUT in sw.js): a
+ *  reload any sooner is served by the old worker, and the take-over can then land before the
+ *  reloaded page listens for it, which would leave that page on the old build. */
+export const RELOAD_FALLBACK = 12_000
 /** How old the last check may be before a tab coming back into view asks for a newer worker. */
 export const RECHECK_AFTER = 60 * 60 * 1000
 
@@ -30,7 +33,6 @@ export interface UpdateEnv {
 	defer: (task: () => void) => void
 	/** Runs `task` once, `ms` from now. */
 	after: (ms: number, task: () => void) => void
-	/** Milliseconds on a clock that never runs backwards, unlike the wall clock. */
 	now: () => number
 }
 
@@ -118,7 +120,9 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 		if (updating) return
 		updating = true
 		const busy = card.dataset.busy ?? ""
+		// Later is out too: the new version is already asked to take over, which reloads the page.
 		reloadButton.setAttribute("aria-disabled", "true")
+		laterButton.setAttribute("aria-disabled", "true")
 		reloadButton.textContent = busy
 		live.textContent = busy
 		// Read now: a newer deploy may have replaced the worker the notice first saw.
@@ -133,9 +137,12 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 
 	// An installed app resumed from the background may never navigate, which is when the browser
 	// looks for a new worker on its own. At most one check an hour.
+	// The wall clock, because it keeps running while a phone sleeps (performance.now() does not on
+	// Android). A clock set back counts as stale.
 	let lastCheck = env.now()
 	doc.addEventListener("visibilitychange", () => {
-		if (doc.visibilityState !== "visible" || env.now() - lastCheck < RECHECK_AFTER) return
+		const elapsed = env.now() - lastCheck
+		if (doc.visibilityState !== "visible" || (elapsed >= 0 && elapsed < RECHECK_AFTER)) return
 		lastCheck = env.now()
 		env.registration.update().catch(() => {
 			// Offline or a server error: the next return or navigation tries again.
@@ -156,11 +163,13 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 		show: () => show(true),
 		setChecking: (value) => {
 			checking = value
+			if (value) lastCheck = env.now()
 		},
 		isChecking: () => checking,
 	})
 
 	laterButton.addEventListener("click", () => {
+		if (updating) return
 		const hadFocus = card.contains(doc.activeElement)
 		hide()
 		if (hadFocus && returnTo?.isConnected) returnTo.focus()

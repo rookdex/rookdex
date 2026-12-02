@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import vm from "node:vm"
 import { describe, expect, it, type Mock, vi } from "vitest"
 import { fillWorker } from "../../integrations/precache.mjs"
+import { RELOAD_FALLBACK } from "../scripts/update-notice"
 
 const template = readFileSync(new URL("./sw.js", import.meta.url), "utf8")
 type Listener = (event: unknown) => void
@@ -190,6 +191,14 @@ describe("a background refresh never holds the worker for long", () => {
 		} finally {
 			vi.useRealTimers()
 		}
+	})
+
+	it("frees the worker before the update notice's Reload gives up and reloads anyway", () => {
+		const refreshTimeout = Number(
+			/const REFRESH_TIMEOUT = ([\d_]+)/.exec(template)?.[1].replaceAll("_", "")
+		)
+		expect(refreshTimeout).toBe(10_000)
+		expect(RELOAD_FALLBACK).toBeGreaterThan(refreshTimeout)
 	})
 
 	it("sends the navigation request on unchanged, so it keeps its mode", async () => {

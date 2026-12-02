@@ -13,7 +13,7 @@ if ("serviceWorker" in navigator) {
 					reload: () => window.location.reload(),
 					defer: (task) => window.setTimeout(task, 0),
 					after: (ms, task) => window.setTimeout(task, ms),
-					now: () => performance.now(),
+					now: () => Date.now(),
 				})
 			},
 			() => {
