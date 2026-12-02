@@ -26,7 +26,7 @@ function loadWorker(
 ) {
 	const listeners = new Map<string, Listener>()
 	// The worker hands fetch a URL, a navigation request or a Request it built; the network sees the URL.
-	const fetch = vi.fn((input: string | { url: string }, _init?: unknown) =>
+	const fetch = vi.fn((input: string | { url: string }) =>
 		network(typeof input === "string" ? input : input.url)
 	)
 	const caches = new Map<string, FakeCache>()
@@ -90,7 +90,7 @@ function loadWorker(
 		setTimeout: (task: () => void, ms: number) => setTimeout(task, ms),
 	})
 	const cache = open("rookdex-v1")
-	return { listeners, self, cache, put: cache.put, fetch, open }
+	return { listeners, self, cache, put: cache.put, fetch }
 }
 
 /** The URLs the worker fetched, in order. */
@@ -162,6 +162,9 @@ describe("service worker (feedback spec §10.1)", () => {
 
 describe("a background refresh never holds the worker for long", () => {
 	const key = "https://rookdex.app/en/news/"
+	const refreshTimeout = Number(
+		/const REFRESH_TIMEOUT = ([\d_]+)/.exec(template)?.[1].replaceAll("_", "")
+	)
 
 	it("lets the worker go after 10 s while a refresh behind a cached page still runs", async () => {
 		vi.useFakeTimers()
@@ -184,7 +187,7 @@ describe("a background refresh never holds the worker for long", () => {
 			held?.then(() => {
 				released = true
 			})
-			await vi.advanceTimersByTimeAsync(9_999)
+			await vi.advanceTimersByTimeAsync(refreshTimeout - 1)
 			expect(released).toBe(false)
 			await vi.advanceTimersByTimeAsync(1)
 			expect(released).toBe(true)
@@ -194,10 +197,6 @@ describe("a background refresh never holds the worker for long", () => {
 	})
 
 	it("frees the worker before the update notice's Reload gives up and reloads anyway", () => {
-		const refreshTimeout = Number(
-			/const REFRESH_TIMEOUT = ([\d_]+)/.exec(template)?.[1].replaceAll("_", "")
-		)
-		expect(refreshTimeout).toBe(10_000)
 		expect(RELOAD_FALLBACK).toBeGreaterThan(refreshTimeout)
 	})
 

@@ -148,10 +148,11 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 	// Android). A clock set back counts as stale.
 	let lastCheck = env.now()
 	doc.addEventListener("visibilitychange", () => {
-		const elapsed = env.now() - lastCheck
+		const now = env.now()
+		const elapsed = now - lastCheck
 		if (doc.visibilityState !== "visible" || (elapsed >= 0 && elapsed < RECHECK_AFTER)) return
 		const previous = lastCheck
-		lastCheck = env.now()
+		lastCheck = now
 		env.registration.update().catch(() => {
 			// Offline or a server error: the next return tries again.
 			lastCheck = previous
