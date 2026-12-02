@@ -73,6 +73,16 @@ describe("precacheUrls", () => {
 		])
 	})
 
+	it("never precaches a .woff, the fallback a browser with a service worker never asks for", () => {
+		expect(
+			precacheUrls([
+				"_astro/bebas-neue-latin-400-normal.Ab-12cd_.woff2",
+				"_astro/bebas-neue-latin-400-normal.Bi-ndsyu.woff",
+				"_astro/bebas-neue-latin-ext-400-normal.HFKRJXnW.woff",
+			])
+		).toEqual(["/_astro/bebas-neue-latin-400-normal.Ab-12cd_.woff2"])
+	})
+
 	it("never precaches the OG banner", () => {
 		expect(precacheUrls(["og.png", "en/index.html"])).toEqual(["/en/"])
 	})

@@ -2508,8 +2508,10 @@ html:has(.search-row) {
 	color: var(--text);
 }
 
-/* The index notice's button while its retry runs: still focusable, so focus stays on it. */
-.hint button[aria-disabled="true"] {
+/* The index notice's button while its retry runs, and the update notice's Reload while the new
+   version takes over: still focusable, so focus stays on it. */
+.hint button[aria-disabled="true"],
+.update-notice button[aria-disabled="true"] {
 	cursor: progress;
 }
 

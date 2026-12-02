@@ -22,8 +22,8 @@ const LATIN_FONT = /^[^.]*-latin-(?!ext-)/
 
 /** Which built files the worker precaches: pages and assets, minus the worker's own files, the
  *  crawler-only files (robots, sitemap, IndexNow key, OG banner, the Digital Asset Links file), the
- *  icons only an installer reads (app shortcuts, the monochrome mark) and every non-latin font
- *  subset (they load on demand online). */
+ *  icons only an installer reads (app shortcuts, the monochrome mark), every non-latin font
+ *  subset (they load on demand online) and the .woff fallbacks. */
 export function shouldPrecache(file) {
 	if (SKIP.has(file)) return false
 	// nb/404.html too: Cloudflare serves it with a 404 status, the worker never needs it.
@@ -31,6 +31,9 @@ export function shouldPrecache(file) {
 	if (/^og\./.test(file)) return false
 	if (/^(shortcut-|monochrome-icon-)/.test(file)) return false
 	if (file.startsWith(".well-known/")) return false
+	// A .woff is the fallback after a .woff2 in each @font-face, so a browser that runs this
+	// worker never asks for it.
+	if (file.startsWith("_astro/") && file.endsWith(".woff")) return false
 	if (file.startsWith("_astro/") && file.endsWith(".woff2")) {
 		return LATIN_FONT.test(file.slice("_astro/".length))
 	}

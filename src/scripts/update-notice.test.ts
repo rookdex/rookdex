@@ -1,6 +1,13 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { LATER_KEY, type UpdateEnv, type WorkerLike, wireUpdateNotice } from "./update-notice"
+import {
+	LATER_KEY,
+	RECHECK_AFTER,
+	RELOAD_FALLBACK,
+	type UpdateEnv,
+	type WorkerLike,
+	wireUpdateNotice,
+} from "./update-notice"
 
 class FakeWorker extends EventTarget implements WorkerLike {
 	state = "installing"
@@ -42,10 +49,12 @@ function setup(options: {
 	check?: boolean
 	/** Runs after the markup exists and before the script wires, for state the page already had. */
 	beforeWire?: () => void
+	/** A worker took over between the page's first script and the wiring. */
+	takenOver?: boolean
 }) {
 	document.body.innerHTML = `
 		<button id="field">field</button>
-		<div data-update-notice data-text="A new version is ready" hidden>
+		<div data-update-notice data-text="A new version is ready" data-busy="Updating…" hidden>
 			<p>A new version is ready</p>
 			<button type="button" data-update-reload>Reload</button>
 			<button type="button" data-update-later>Later</button>
@@ -68,14 +77,21 @@ function setup(options: {
 	if (options.active) registration.active = {}
 	const reload = vi.fn()
 	const deferred: (() => void)[] = []
+	const timers: { at: number; task: () => void }[] = []
+	const clock = { now: 0 }
 	const store = memoryStorage()
 	options.beforeWire?.()
+	const startController = container.controller
+	if (options.takenOver) container.controller = {}
 	wireUpdateNotice(document, {
 		container,
+		startController,
 		registration,
 		storage: options.storage ?? (() => store),
 		reload,
 		defer: (task) => deferred.push(task),
+		after: (ms, task) => timers.push({ at: clock.now + ms, task }),
+		now: () => clock.now,
 	})
 	const card = document.querySelector<HTMLElement>("[data-update-notice]") as HTMLElement
 	const live = document.querySelector<HTMLElement>("[data-update-status]") as HTMLElement
@@ -84,7 +100,15 @@ function setup(options: {
 	}
 	const click = (selector: string) =>
 		(document.querySelector(selector) as HTMLButtonElement).click()
-	return { container, registration, reload, card, live, flush, click, store }
+	/** Moves the clock on and runs every timer that is due. */
+	const advance = (ms: number) => {
+		clock.now += ms
+		for (const timer of timers.filter((t) => t.at <= clock.now)) {
+			timers.splice(timers.indexOf(timer), 1)
+			timer.task()
+		}
+	}
+	return { container, registration, reload, card, live, flush, click, store, advance }
 }
 
 beforeEach(() => {
@@ -144,6 +168,60 @@ describe("update notice (feedback spec §10.3)", () => {
 		registration.waiting = null
 		click("[data-update-reload]")
 		expect(reload).toHaveBeenCalledOnce()
+	})
+
+	it("says it is updating at once, keeps the button focusable and announces it", () => {
+		const { click, live, flush } = setup({ waiting: true })
+		flush()
+		const button = document.querySelector("[data-update-reload]") as HTMLButtonElement
+		button.focus()
+		click("[data-update-reload]")
+		expect(button.getAttribute("aria-disabled")).toBe("true")
+		expect(button.disabled).toBe(false)
+		expect(button.textContent).toBe("Updating…")
+		expect(document.activeElement).toBe(button)
+		expect(live.textContent).toBe("Updating…")
+	})
+
+	it("ignores further clicks while it updates", () => {
+		const { registration, click } = setup({ waiting: true })
+		const waiting = registration.waiting as FakeWorker
+		click("[data-update-reload]")
+		click("[data-update-reload]")
+		expect(waiting.postMessage).toHaveBeenCalledOnce()
+	})
+
+	it("turns Later off while it updates, since the take-over reloads the page anyway", () => {
+		const { card, click, store } = setup({ waiting: true })
+		click("[data-update-reload]")
+		const later = document.querySelector("[data-update-later]") as HTMLButtonElement
+		expect(later.getAttribute("aria-disabled")).toBe("true")
+		click("[data-update-later]")
+		expect(card.hidden).toBe(false)
+		expect(store.getItem(LATER_KEY)).toBeNull()
+	})
+
+	it("reloads anyway when the new version has not taken over in time", () => {
+		const { click, reload, advance } = setup({ waiting: true })
+		click("[data-update-reload]")
+		advance(RELOAD_FALLBACK - 1)
+		expect(reload).not.toHaveBeenCalled()
+		advance(1)
+		expect(reload).toHaveBeenCalledOnce()
+	})
+
+	it("reloads only once when the new version takes over before the fallback", () => {
+		const { container, click, reload, advance } = setup({ waiting: true })
+		click("[data-update-reload]")
+		container.dispatchEvent(new Event("controllerchange"))
+		advance(RELOAD_FALLBACK)
+		expect(reload).toHaveBeenCalledOnce()
+	})
+
+	it("reloads a page an old worker served when the new one took over before it listened", () => {
+		expect(setup({ takenOver: true }).reload).toHaveBeenCalledOnce()
+		expect(setup({}).reload).not.toHaveBeenCalled()
+		expect(setup({ controller: false, takenOver: true }).reload).not.toHaveBeenCalled()
 	})
 
 	it("reloads once when the new version takes over", () => {
@@ -212,6 +290,57 @@ describe("update notice (feedback spec §10.3)", () => {
 		expect(reload).toHaveBeenCalledOnce()
 	})
 
+	it("asks for a newer worker when the tab comes back and the last check is an hour old", () => {
+		const { registration, advance } = setup({})
+		const visibility = vi.spyOn(document, "visibilityState", "get")
+		const toggle = (state: "visible" | "hidden") => {
+			visibility.mockReturnValue(state)
+			document.dispatchEvent(new Event("visibilitychange"))
+		}
+		toggle("hidden")
+		advance(RECHECK_AFTER - 1)
+		toggle("visible")
+		expect(registration.update).not.toHaveBeenCalled()
+		toggle("hidden")
+		advance(1)
+		toggle("visible")
+		expect(registration.update).toHaveBeenCalledOnce()
+		toggle("hidden")
+		toggle("visible")
+		expect(registration.update).toHaveBeenCalledOnce()
+	})
+
+	it("checks again when the clock was set back", () => {
+		const { registration, advance } = setup({})
+		advance(-RECHECK_AFTER * 24)
+		vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible")
+		document.dispatchEvent(new Event("visibilitychange"))
+		expect(registration.update).toHaveBeenCalledOnce()
+	})
+
+	it("counts a check from Settings toward the hourly limit", async () => {
+		const { registration, advance, click } = setup({ check: true })
+		advance(RECHECK_AFTER)
+		click("[data-update-check-button]")
+		await vi.waitFor(() => expect(registration.update).toHaveBeenCalledOnce())
+		vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible")
+		document.dispatchEvent(new Event("visibilitychange"))
+		expect(registration.update).toHaveBeenCalledOnce()
+	})
+
+	it("stays quiet when that check fails, and tries again on the next return", async () => {
+		const { registration, advance } = setup({})
+		registration.update.mockRejectedValueOnce(new TypeError("offline"))
+		advance(RECHECK_AFTER)
+		vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible")
+		document.dispatchEvent(new Event("visibilitychange"))
+		await Promise.resolve()
+		expect(registration.update).toHaveBeenCalledOnce()
+		advance(60_000)
+		document.dispatchEvent(new Event("visibilitychange"))
+		expect(registration.update).toHaveBeenCalledTimes(2)
+	})
+
 	it("sets --notice-h while visible and clears it when hidden (WCAG 2.4.11)", () => {
 		const { click } = setup({ waiting: true })
 		const root = document.documentElement
@@ -278,6 +407,19 @@ describe("Check for updates in Settings", () => {
 		const { registration } = setup({ check: true })
 		registration.update.mockImplementation(() => Promise.reject(new TypeError("offline")))
 		check()
+		await settle()
+		expect(status()).toBe("Couldn't check")
+	})
+
+	it("says it could not check when the new version failed to install", async () => {
+		const { registration } = setup({ check: true })
+		const worker = new FakeWorker()
+		registration.update.mockImplementation(() => {
+			registration.installing = worker
+			return Promise.resolve()
+		})
+		check()
+		worker.become("redundant")
 		await settle()
 		expect(status()).toBe("Couldn't check")
 	})

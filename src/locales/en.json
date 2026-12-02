@@ -107,6 +107,7 @@
 	"update.ready": "A new version is ready",
 	"update.reload": "Reload",
 	"update.later": "Later",
+	"update.updating": "Updating…",
 	"category.vehicles": "Vehicles",
 	"category.animals": "Animals",
 	"category.collections": "Collections",
