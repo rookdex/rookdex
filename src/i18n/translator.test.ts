@@ -21,7 +21,7 @@ describe("translator (locale spec §5.2)", () => {
 
 	it("fills extra vars in a plural", () => {
 		expect(en.plural("dex.lede.animals", 25, { confirmed: 24, expected: 1 })).toBe(
-			"25 animals so far: 24 confirmed, 1 expected."
+			"25 animals: 24 confirmed, 1 expected."
 		)
 	})
 
