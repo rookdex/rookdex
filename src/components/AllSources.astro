@@ -1,5 +1,5 @@
 ---
-import type { Locale } from "../i18n"
+import { type Locale, seedLang } from "../i18n"
 import { outletOf } from "../model/outlet"
 import ExternalLink from "./ExternalLink.astro"
 
@@ -13,6 +13,8 @@ interface Props {
 // quiet. Zero JavaScript: the browser handles open, close, keyboard and the expanded state.
 // Items with a single source render nothing, because their one link is already shown.
 const { sources, label, locale } = Astro.props
+// Source titles are the outlets' own English headlines, so nb marks them as English.
+const titleLang = seedLang(locale)
 ---
 
 {
@@ -23,7 +25,7 @@ const { sources, label, locale } = Astro.props
 				{sources.map((source) => (
 					<li>
 						<ExternalLink href={source.url} locale={locale}>
-							{source.title}
+							<span lang={titleLang}>{source.title}</span>
 						</ExternalLink>
 						<span class="outlet">{outletOf(source.url)}</span>
 					</li>
@@ -74,8 +76,10 @@ const { sources, label, locale } = Astro.props
 
 	/* The title is the link; the outlet sits under it as a muted label. */
 	/* ul > li outranks the News list's `.rumour-list > li` separators and padding. */
+	/* min-width: 0 lets a long title or host wrap inside the box instead of widening it. */
 	.all-sources ul > li {
 		display: grid;
+		min-width: 0;
 		padding: 0;
 		border-bottom: 0;
 	}
@@ -94,5 +98,6 @@ const { sources, label, locale } = Astro.props
 	.outlet {
 		font-size: 0.75rem;
 		color: var(--text-muted);
+		overflow-wrap: anywhere;
 	}
 </style>
