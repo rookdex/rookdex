@@ -18,7 +18,7 @@ describe("SourceList", () => {
 		expect(doc.querySelector("a")).toBeNull()
 	})
 
-	it("keeps the ↗ with the title's last word, so it never wraps alone", async () => {
+	it("keeps the ↗ with the title's last character, so it never wraps alone", async () => {
 		const page = (title: string) =>
 			renderDoc(SourceList, {
 				props: {
@@ -30,13 +30,16 @@ describe("SourceList", () => {
 		const doc = await page("Grand Theft Auto VI Trailer 1 (YouTube)")
 		const title = doc.querySelector(".source-list a > span.title[lang='en']")
 		expect(title?.textContent).toBe("Grand Theft Auto VI Trailer 1 (YouTube)")
-		// Only the words before the last one may wrap; the last one ends the nowrap title span.
-		expect(title?.querySelector(".head")?.textContent).toBe("Grand Theft Auto VI Trailer 1 ")
-		expect(title?.lastChild?.textContent).toBe("(YouTube)")
+		// All but the last character may wrap; the last one ends the nowrap title span.
+		expect(title?.querySelector(".head")?.textContent).toBe(
+			"Grand Theft Auto VI Trailer 1 (YouTube"
+		)
+		expect(title?.lastChild?.textContent).toBe(")")
 		// The ↗ comes right after the title span, with no text node between them to break at.
 		expect(title?.nextSibling?.nodeName.toLowerCase()).toBe("svg")
 		const oneWord = await page("GTABase")
-		expect(oneWord.querySelector(".head")?.textContent).toBe("")
+		// A one-word title can still wrap inside the word when it is too long for the line.
+		expect(oneWord.querySelector(".head")?.textContent).toBe("GTABas")
 		expect(oneWord.querySelector(".title")?.textContent).toBe("GTABase")
 	})
 })

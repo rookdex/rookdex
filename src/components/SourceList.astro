@@ -17,11 +17,12 @@ interface Props {
 const { sources, locale, lang } = Astro.props
 const { t } = translator(locale)
 
-/** A title split before its last word: the words before it may wrap, the last one stays with the
- *  ↗ (see .head below). */
+/** A title split before its last character: everything before it may wrap (at a space, or inside
+ *  a long word when nothing else fits), and the last character stays with the ↗ (see .head below).
+ *  Split by code point, so a character outside the BMP stays whole. */
 function splitTitle(title: string): [string, string] {
-	const cut = title.lastIndexOf(" ") + 1
-	return [title.slice(0, cut), title.slice(cut)]
+	const chars = Array.from(title)
+	return [chars.slice(0, -1).join(""), chars.at(-1) ?? ""]
 }
 ---
 
@@ -77,9 +78,11 @@ function splitTitle(title: string): [string, string] {
 		white-space: nowrap;
 	}
 
-	/* The ↗ is a box, and Chrome may break before it unless the link it sits in is nowrap (above).
-	   Only .head, the words before the last one, may wrap, so the last word and the ↗ stay on one
-	   line. The guide sources (Sources.astro) use the same pattern. */
+	/* The ↗ is a box, and Chrome may break before it unless the text before it is nowrap (above).
+	   Only .head, all but the last character, may wrap: at spaces, or anywhere inside a word too
+	   long for the line (overflow-wrap from .tap-links). A whole last word in .head could leave
+	   the ↗ alone, and a last word outside it could not wrap at all. The guide sources
+	   (Sources.astro) use the same pattern. */
 	.head {
 		white-space: normal;
 	}

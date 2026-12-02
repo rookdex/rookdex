@@ -342,6 +342,12 @@ Two asks after PR 1 merged, settled in the brainstorm of 04.11 with mockups in t
 - Breakpoints read the viewport width, so a 1920 px wide browser window with borders lands just under 1920 and shows three cards. That is fine; the measure set emulates exact widths.
 - Phones, tablet and 1024 to 1599 px do not change.
 
+**Amended 02.12.2026 (wide screens PR):** the card pages keep growing past 1920 px. This replaces the "sides stay empty" line above.
+
+- The prop is now `cardsWide` (class `cards-wide`), and the Dex index, the Dex category pages and All sources use it too.
+- From 2560 px the cap is `none`: the tracker fills the screen and adds a 280 px column for each width step, 9 columns at 3440 px. The Dex category grid adds a 20rem column the same way, and All sources flows into 28rem text columns from 1024 px.
+- The hub and News stay at 85rem. Guides, privacy and settings stay at the 72rem reading measure.
+
 ### 14.3 Tests and measures added
 
 **PR 2:** a CSS test (as `tracker-refresh.test.ts` does) checks both wide steps; the PR 2 measure set adds 1600 and 1920 px: card columns 3 and 4, no overflow, h1 still on the search row's left edge, layout shift 0. This includes the nb desktop rail at 200 % text, parked from PR 1.
