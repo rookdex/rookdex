@@ -2,10 +2,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { appModules, chunkGroups, siteModules } from "./chunk-groups.mjs"
+import { chunkGroups, sourceGroups } from "./chunk-groups.mjs"
 
 const src = fileURLToPath(new URL("../src/", import.meta.url))
-const grouped = [...siteModules, ...appModules]
 const extensions = [".ts", ".js"]
 
 /** The file behind a src/ path without its extension, or undefined. */
@@ -21,47 +20,49 @@ function sourceFiles(dir = src): string[] {
 	})
 }
 
-const group = (name: string) => {
-	const found = chunkGroups.find((candidate) => candidate.name === name)
-	if (!found || !(found.test instanceof RegExp)) throw new Error(`No ${name} group`)
+const testOf = (name: string) => {
+	const found = chunkGroups.find((group) => group.name === name)
+	if (!found) throw new Error(`No ${name} group`)
 	return found.test
 }
 
 describe("chunk groups", () => {
 	it("names only modules that exist, so a rename cannot drop one silently", () => {
-		for (const path of grouped) expect(fileOf(path), path).toBeDefined()
+		for (const { modules } of sourceGroups)
+			for (const path of modules) expect(fileOf(path), path).toBeDefined()
 	})
 
 	it("captures exactly the listed modules, with either path separator", () => {
-		for (const [name, listed] of [
-			["site", siteModules],
-			["app", appModules],
-		] as const) {
-			const test = group(name)
+		for (const { name, modules } of sourceGroups) {
+			const test = testOf(name)
 			const captured = sourceFiles()
 				.filter((file) => test.test(`/repo/src/${file}`))
 				.map((file) => file.replace(/\.\w+$/, ""))
-			expect(captured.sort(), name).toEqual([...listed].sort())
-			for (const path of listed) {
-				const file = fileOf(path)?.slice(src.length - "src/".length)
-				expect(test.test(`C:\\repo\\${file?.replaceAll("/", "\\")}`), path).toBe(true)
+			expect(captured.sort(), name).toEqual([...modules].sort())
+			for (const path of modules) {
+				const file = relative(src, fileOf(path) as string)
+				expect(test.test(`C:\\repo\\src\\${file}`), path).toBe(true)
+				expect(test.test(`/repo/node_modules/pkg/src/${file}`), path).toBe(false)
 			}
 		}
 	})
 
-	it("keeps grouped modules free of packages and of modules outside the groups at runtime", () => {
+	it("imports at runtime only from the module's own group or an earlier one", () => {
 		// The bundler pulls a grouped module's imports into its group, so a React import would put
 		// React on every content page. Type-only imports leave no code behind.
-		for (const path of grouped) {
-			const file = fileOf(path) as string
-			const source = readFileSync(file, "utf8")
-			for (const [, typeOnly, from] of source.matchAll(
-				/^(?:import|export)\s+(type\s+)?(?:[^"';]*?\s+from\s+)?"([^"]+)"/gm
-			)) {
-				if (typeOnly) continue
-				expect(from.startsWith("."), `${path} imports ${from}`).toBe(true)
-				const target = relative(src, join(file, "..", from)).replaceAll("\\", "/")
-				expect(grouped, `${path} imports ${from}`).toContain(target)
+		const allowed: string[] = []
+		for (const { name, modules } of sourceGroups) {
+			allowed.push(...modules)
+			for (const path of modules) {
+				const file = fileOf(path) as string
+				const source = readFileSync(file, "utf8")
+				for (const [, typeOnly, from] of source.matchAll(
+					/^(?:import|export)\s+(type\s+)?(?:[^"';]*?\s+from\s+)?"([^"]+)"/gm
+				)) {
+					if (typeOnly) continue
+					const target = relative(src, join(file, "..", from)).replaceAll("\\", "/")
+					expect(allowed, `${name}: ${path} imports ${from}`).toContain(target)
+				}
 			}
 		}
 	})
