@@ -8,7 +8,7 @@ Mockups (gitignored, not product code): `.superpowers/mockups/dashboard/`. `d1-b
 
 ## 1. What this spec covers
 
-- A 12-column grid layout of the hub from 1024 px, with a wide step at 1200 px and a 1360 px cap from 1600 px.
+- A 12-column grid layout of the hub from 1024 px, with a wide step at 1200 px (and 59 em, so large text keeps the 1024 layout longer; 02.12.2026) and a 1360 px cap from 1600 px.
 - New desktop blocks: a hero with the big found count, category bars, finds by day, a news tile with Confirmed and Rumours, a Rockstar site card, and guide and settings tiles.
 - A tickable "Before launch" checklist, on every screen size, until launch.
 - The Home tab renamed to Dashboard (`nb`: Dashbord).
@@ -32,7 +32,7 @@ Mockups (gitignored, not product code): `.superpowers/mockups/dashboard/`. `d1-b
 | Before launch | Option C: countdown in the hero, a tickable checklist beside it, categories at 0 below | Gives visitors a reason to come back during the 3 weeks before launch |
 | Checklist on phones | Yes, under the countdown | Most visitors before launch are on phones |
 | One tree, CSS layout | The same `Dashboard` renders at every width; CSS places blocks and hides the desktop-only ones below 1024 px | No `matchMedia` in JavaScript, so no flash and no layout shift between layouts |
-| Breakpoints | Grid from 1024, wide step from 1200 (and 60 em, so 1920 px at 200 % text; 02.12.2026), cap 1360 from 1600 | A 1280 window on Windows is about 1265 px wide, so a 1280 step would miss it. At 200 % text below 1920 px the wide step left the link tiles about 8 rem wide and broke words in the middle |
+| Breakpoints | Grid from 1024, wide step from 1200 (and 59 em, so 1888 px at 200 % text; 02.12.2026), cap 1360 from 1600 | A 1280 window on Windows is about 1265 px wide, so a 1280 step would miss it. At 200 % text below 1920 px the wide step left the link tiles about 8 rem wide and broke words in the middle |
 | Title and tagline | `h1` stays in the HTML, visually hidden from 1024 px. The tagline shows as one muted line above the grid | The header already shows the wordmark. Search engines keep both texts |
 | Map card | "Leonida on Rockstar's site ↗", linking to Rockstar's GTA VI site, our own art | Never a copy of Rockstar's map (Norwegian copyright law, § 29, doesn't cover a decorative full map). The URL and wording sit in one config entry, so a real official map can replace them later |
 | Closest tag | `--accent` surface, `--accent-text` letters (5.6:1) | The brand rule for text on pink. The mockup's grey letters failed contrast |
@@ -60,7 +60,7 @@ From 1024 px the hub is a 12-column grid with a 16 px gap (`--space-3`). Areas, 
 
 | Width | After launch | Before launch |
 |---|---|---|
-| 1200 px and up | `hero` 8 + `next` 4 · `bars` 12 (2 columns, 1 below 26 rem each) · `recent` 4 + `news` 5 + `tiles` 3 | `hero` 7 + `checklist` 5 · `bars` 12 (2 columns, 1 below 26 rem each) · `news` 8 + `tiles` 4 |
+| Wide step (1200 px and 59 em) | `hero` 8 + `next` 4 · `bars` 12 (2 columns, 1 below 26 rem each) · `recent` 4 + `news` 5 + `tiles` 3 | `hero` 7 + `checklist` 5 · `bars` 12 (2 columns, 1 below 26 rem each) · `news` 8 + `tiles` 4 |
 | 1024 to 1199 px | `hero` 12 · `next` 6 + `recent` 6 · `bars` 12 (1 column) · `news` 6 + `tiles` 6 | `hero` 12 · `checklist` 12 · `bars` 12 (1 column) · `news` 6 + `tiles` 6 |
 
 The tagline line sits above the grid. An art-deco divider labelled "Categories" sits above `bars`, the only place it is used. Below 1024 px the order is today's phone order, with the checklist straight after the countdown before launch.

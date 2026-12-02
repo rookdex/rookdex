@@ -25,7 +25,9 @@ export function DashboardSkeleton({ categories, t }: Props) {
 		<div className="dashboard is-skeleton">
 			<p className="visually-hidden">{t("tracker.loading")}</p>
 			<div className="tile hero hero-after skeleton" aria-hidden="true">
+				{/* The real label, so the top row wraps where the loaded one does. */}
 				<div className="hero-top">
+					<p className="tile-label">{t("hub.dashboardHeading")}</p>
 					<div className="dash-top">
 						<span className="dash-day">&nbsp;</span>
 						<span className="skeleton skeleton-chip" />
