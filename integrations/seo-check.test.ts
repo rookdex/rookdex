@@ -254,5 +254,13 @@ describe("seoErrors (SEO spec §4.8)", () => {
 		expect(
 			seoErrors({ ...good(), "en/news/index.html": page(`${SITE}/en/news/`, data) }, SITE)
 		).toEqual([])
+		// An end tag with a space before ">" still closes the script, so its body is checked too.
+		const spaced = `<script>${script}</script ><script>alert(1)</script >`
+		expect(
+			seoErrors(
+				{ ...good(), "en/settings/index.html": page(`${SITE}/en/settings/`, csp(hash) + spaced) },
+				SITE
+			)
+		).toHaveLength(1)
 	})
 })

@@ -16,7 +16,7 @@ const ROOT_FILES = ["index.html", "404.html", "sitemap.xml", "robots.txt", "inde
 /** The root 404 and one per language but the default (integrations/locale-404.mjs). */
 const NOT_FOUND = ["404.html", ...LOCALES.slice(1).map((locale) => `${locale}/404.html`)]
 const LD_BLOCK = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g
-const INLINE_SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi
+const INLINE_SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi
 /** Script types the browser runs; every other type is a data block. "" is no type at all. */
 const RUNS = new Set(["", "module", "text/javascript"])
 
