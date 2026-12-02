@@ -49,6 +49,8 @@ function setup(options: {
 	check?: boolean
 	/** Runs after the markup exists and before the script wires, for state the page already had. */
 	beforeWire?: () => void
+	/** A worker took over between the page's first script and the wiring. */
+	takenOver?: boolean
 }) {
 	document.body.innerHTML = `
 		<button id="field">field</button>
@@ -79,8 +81,11 @@ function setup(options: {
 	const clock = { now: 0 }
 	const store = memoryStorage()
 	options.beforeWire?.()
+	const startController = container.controller
+	if (options.takenOver) container.controller = {}
 	wireUpdateNotice(document, {
 		container,
+		startController,
 		registration,
 		storage: options.storage ?? (() => store),
 		reload,
@@ -213,6 +218,12 @@ describe("update notice (feedback spec §10.3)", () => {
 		expect(reload).toHaveBeenCalledOnce()
 	})
 
+	it("reloads a page an old worker served when the new one took over before it listened", () => {
+		expect(setup({ takenOver: true }).reload).toHaveBeenCalledOnce()
+		expect(setup({}).reload).not.toHaveBeenCalled()
+		expect(setup({ controller: false, takenOver: true }).reload).not.toHaveBeenCalled()
+	})
+
 	it("reloads once when the new version takes over", () => {
 		const { container, reload } = setup({ waiting: true })
 		container.dispatchEvent(new Event("controllerchange"))
@@ -317,7 +328,7 @@ describe("update notice (feedback spec §10.3)", () => {
 		expect(registration.update).toHaveBeenCalledOnce()
 	})
 
-	it("stays quiet when that check fails, offline for one", async () => {
+	it("stays quiet when that check fails, and tries again on the next return", async () => {
 		const { registration, advance } = setup({})
 		registration.update.mockRejectedValueOnce(new TypeError("offline"))
 		advance(RECHECK_AFTER)
@@ -325,6 +336,9 @@ describe("update notice (feedback spec §10.3)", () => {
 		document.dispatchEvent(new Event("visibilitychange"))
 		await Promise.resolve()
 		expect(registration.update).toHaveBeenCalledOnce()
+		advance(60_000)
+		document.dispatchEvent(new Event("visibilitychange"))
+		expect(registration.update).toHaveBeenCalledTimes(2)
 	})
 
 	it("sets --notice-h while visible and clears it when hidden (WCAG 2.4.11)", () => {
@@ -393,6 +407,19 @@ describe("Check for updates in Settings", () => {
 		const { registration } = setup({ check: true })
 		registration.update.mockImplementation(() => Promise.reject(new TypeError("offline")))
 		check()
+		await settle()
+		expect(status()).toBe("Couldn't check")
+	})
+
+	it("says it could not check when the new version failed to install", async () => {
+		const { registration } = setup({ check: true })
+		const worker = new FakeWorker()
+		registration.update.mockImplementation(() => {
+			registration.installing = worker
+			return Promise.resolve()
+		})
+		check()
+		worker.become("redundant")
 		await settle()
 		expect(status()).toBe("Couldn't check")
 	})

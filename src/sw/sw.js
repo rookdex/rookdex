@@ -137,7 +137,8 @@ async function staleWhileRevalidate(event, url) {
 		.catch(() => undefined)
 	if (cached) {
 		// The worker stays busy for the refresh only so long. The request itself is left as it is: a
-		// navigation request rebuilt with an abort signal would lose its mode.
+		// navigation request rebuilt with an abort signal would lose its mode. A refresh slower than
+		// this may be stopped with the worker before it is stored; the next load refreshes again.
 		event.waitUntil(
 			Promise.race([refresh, new Promise((done) => setTimeout(done, REFRESH_TIMEOUT))])
 		)

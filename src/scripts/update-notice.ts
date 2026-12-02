@@ -22,6 +22,8 @@ export interface WorkerLike extends EventTarget {
 
 export interface UpdateEnv {
 	container: EventTarget & { readonly controller: unknown }
+	/** The worker that controlled the page when its scripts first ran, before register() resolved. */
+	startController: unknown
 	registration: EventTarget & {
 		readonly waiting: WorkerLike | null
 		readonly installing: WorkerLike | null
@@ -61,6 +63,10 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 		}
 		reloadOnce()
 	})
+	// A page that an old worker served can see the new one take over before this listens: Reload's
+	// fallback does that when the old worker is slow to let go. That page runs the old build, whose
+	// files the new version just deleted, so it reloads.
+	if (env.startController && env.container.controller !== env.startController) reloadOnce()
 
 	const laterChosen = () => {
 		try {
@@ -125,6 +131,7 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 		laterButton.setAttribute("aria-disabled", "true")
 		reloadButton.textContent = busy
 		live.textContent = busy
+		measure()
 		// Read now: a newer deploy may have replaced the worker the notice first saw.
 		const waiting = env.registration.waiting
 		if (!waiting) {
@@ -143,9 +150,11 @@ export function wireUpdateNotice(doc: Document, env: UpdateEnv): void {
 	doc.addEventListener("visibilitychange", () => {
 		const elapsed = env.now() - lastCheck
 		if (doc.visibilityState !== "visible" || (elapsed >= 0 && elapsed < RECHECK_AFTER)) return
+		const previous = lastCheck
 		lastCheck = env.now()
 		env.registration.update().catch(() => {
-			// Offline or a server error: the next return or navigation tries again.
+			// Offline or a server error: the next return tries again.
+			lastCheck = previous
 		})
 	})
 
@@ -214,8 +223,12 @@ function wireUpdateCheck(
 		let result: "current" | "ready" | "failed"
 		try {
 			await env.registration.update()
-			await settled(env.registration.installing)
-			result = env.registration.waiting ? "ready" : "current"
+			const installing = env.registration.installing
+			await settled(installing)
+			// A new worker that failed to install (the server still answering from the last build, for
+			// one) means a newer version exists but could not be fetched: not "up to date".
+			if (env.registration.waiting) result = "ready"
+			else result = installing?.state === "redundant" ? "failed" : "current"
 		} catch {
 			result = "failed"
 		}
