@@ -8,7 +8,7 @@ Mockups (gitignored, not product code): `.superpowers/mockups/dashboard/`. `d1-b
 
 ## 1. What this spec covers
 
-- A 12-column grid layout of the hub from 1024 px, with a wide step at 1200 px and a 1360 px cap from 1600 px.
+- A 12-column grid layout of the hub from 1024 px, with a wide step at 1200 px (and 59 em, so large text keeps the 1024 layout longer; 02.12.2026) and a 1360 px cap from 1600 px.
 - New desktop blocks: a hero with the big found count, category bars, finds by day, a news tile with Confirmed and Rumours, a Rockstar site card, and guide and settings tiles.
 - A tickable "Before launch" checklist, on every screen size, until launch.
 - The Home tab renamed to Dashboard (`nb`: Dashbord).
@@ -32,11 +32,11 @@ Mockups (gitignored, not product code): `.superpowers/mockups/dashboard/`. `d1-b
 | Before launch | Option C: countdown in the hero, a tickable checklist beside it, categories at 0 below | Gives visitors a reason to come back during the 3 weeks before launch |
 | Checklist on phones | Yes, under the countdown | Most visitors before launch are on phones |
 | One tree, CSS layout | The same `Dashboard` renders at every width; CSS places blocks and hides the desktop-only ones below 1024 px | No `matchMedia` in JavaScript, so no flash and no layout shift between layouts |
-| Breakpoints | Grid from 1024, wide step from 1200, cap 1360 from 1600 | A 1280 window on Windows is about 1265 px wide, so a 1280 step would miss it |
+| Breakpoints | Grid from 1024, wide step from 1200 (and 59 em, so 1888 px at 200 % text; 02.12.2026), cap 1360 from 1600 | A 1280 window on Windows is about 1265 px wide, so a 1280 step would miss it. At 200 % text below 1920 px the wide step left the link tiles about 8 rem wide and broke words in the middle |
 | Title and tagline | `h1` stays in the HTML, visually hidden from 1024 px. The tagline shows as one muted line above the grid | The header already shows the wordmark. Search engines keep both texts |
 | Map card | "Leonida on Rockstar's site ↗", linking to Rockstar's GTA VI site, our own art | Never a copy of Rockstar's map (Norwegian copyright law, § 29, doesn't cover a decorative full map). The URL and wording sit in one config entry, so a real official map can replace them later |
 | Closest tag | `--accent` surface, `--accent-text` letters (5.6:1) | The brand rule for text on pink. The mockup's grey letters failed contrast |
-| Profile chip | Top-right of the hero, beside "Day N since launch" | The hub must switch profiles at every width |
+| Profile chip | Top-right of the hero, beside "Day N since launch", in the label's row; both wrap under the label when the row is full (02.12.2026) | The hub must switch profiles at every width. Laid over the hero, they covered the label at 200 % text |
 | News tile | The 5 newest items, Confirmed and Rumours mixed, newest first; 7 from 1200 px (16.11.2026) | Desktop has room. Phones show the first 3 of the same list (changed 16.11.2026; they showed the 3 newest rumours) |
 | Finds by day | The last 7 local days, shown only once 2 of them have finds | A chart with one bar says nothing |
 | Tab name | `home` becomes `dashboard` everywhere, label Dashboard / Dashbord | "Oversikt" already means the tracker in Norwegian |
@@ -61,14 +61,14 @@ From 1024 px the hub is a 12-column grid with a 16 px gap (`--space-3`). Areas, 
 
 | Width | After launch | Before launch |
 |---|---|---|
-| 1200 px and up | `hero` 8 + `next` 4 · `bars` 12 (2 columns, 1 below 26 rem each) · `recent` 4 + `news` 5 + `tiles` 3 | `hero` 7 + `checklist` 5 · `bars` 12 (2 columns, 1 below 26 rem each) · `news` 8 + `tiles` 4 |
+| Wide step (1200 px and 59 em) | `hero` 8 + `next` 4 · `bars` 12 (2 columns, 1 below 26 rem each) · `recent` 4 + `news` 5 + `tiles` 3 | `hero` 7 + `checklist` 5 · `bars` 12 (2 columns, 1 below 26 rem each) · `news` 8 + `tiles` 4 |
 | 1024 to 1199 px | `hero` 12 · `next` 6 + `recent` 6 · `bars` 12 (1 column) · `news` 6 + `tiles` 6 | `hero` 12 · `checklist` 12 · `bars` 12 (1 column) · `news` 6 + `tiles` 6 |
 
 The tagline line sits above the grid. An art-deco divider labelled "Categories" sits above `bars`, the only place it is used. Below 1024 px the order is today's phone order, with the checklist straight after the countdown before launch.
 
 ### 4.2 Hero
 
-- **After launch.** Label "Your progress", then "Day N since launch" (or "Launch day") and the `ProfileMenu` chip on the right. The big found count (`17`, Bebas, glow) with "/ 43 found" beside it, then three label-value pairs: Overall %, Found today, Closest (category name, or "–" with nothing found). A segmented bar at the bottom, one segment per category sized by its total, gradient fill with glow.
+- **After launch.** Label "Your progress", then "Day N since launch" (or "Launch day") and the `ProfileMenu` chip on the right, in the same row (`.hero-top`). When the row is full they wrap under the label and stay on the right; the minimum height absorbs the extra line (02.12.2026). The big found count (`17`, Bebas, glow) with "/ 43 found" beside it, then three label-value pairs: Overall %, Found today, Closest (category name, or "–" with nothing found). A segmented bar at the bottom, one segment per category sized by its total, gradient fill with glow.
 - **Before launch.** Label "Launch countdown" with the date only, no time of day (Rockstar hasn't confirmed the unlock time, #73), today's `CountdownView` numbers inside the tile, and the segmented bar at 0.
 - Our sun and stripes art in the top-right corner, in an `aria-hidden` layer that clips itself. The tile never clips its text. Minimum height 18.75 rem (300 px at the default size).
 

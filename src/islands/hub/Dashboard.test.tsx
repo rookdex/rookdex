@@ -195,6 +195,9 @@ describe("desktop blocks (desktop spec §3)", () => {
 			"/en/tracker/?show=animals"
 		)
 		expect(document.querySelector(".dash-top .dash-day")).toHaveTextContent("Day 1 since launch")
+		// The day line and the chip share the label's row, so they wrap under it instead of covering it.
+		expect(document.querySelector(".hero .hero-top > .dash-top .profile-menu")).not.toBeNull()
+		expect(document.querySelector(".hero .hero-top > .tile-label")).not.toBeNull()
 		expect(screen.getByRole("link", { name: "Every item in the Dex" })).toHaveAttribute(
 			"href",
 			"/en/dex/"
