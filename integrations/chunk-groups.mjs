@@ -38,10 +38,13 @@ export const sourceGroups = [
 	},
 ]
 
+/** A src/ path as a pattern: regex characters escaped, either path separator. */
+const pathPattern = (path) => path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replaceAll("/", "[\\\\/]")
+
 /** Matches the module ids of these src/ paths, with either path separator, outside node_modules. */
 const srcModules = (paths) =>
 	new RegExp(
-		`^(?!.*[\\\\/]node_modules[\\\\/]).*[\\\\/]src[\\\\/](${paths.map((path) => path.replaceAll("/", "[\\\\/]")).join("|")})\\.[jt]s(\\?|$)`
+		`^(?!.*[\\\\/]node_modules[\\\\/]).*[\\\\/]src[\\\\/](${paths.map(pathPattern).join("|")})\\.[jt]s(\\?|$)`
 	)
 
 /**

@@ -75,10 +75,19 @@ describe("chunk groups", () => {
 			for (const path of modules) {
 				const file = fileOf(path) as string
 				const source = readFileSync(file, "utf8")
-				for (const [, typeOnly, from] of source.matchAll(
-					/^(?:import|export)\s+(type\s+)?(?:[^"';]*?\s+from\s+)?"([^"]+)"/gm
-				)) {
-					if (typeOnly) continue
+				// Static imports and re-exports (names, a brace list, or none), then dynamic ones. The
+				// names part stops at any other character, so a "from" inside a body never matches.
+				const imports = [
+					...[
+						...source.matchAll(
+							/^(?:import|export)\s+(type\s+)?(?:[\w$*\s,]*(?:\{[^}]*\})?\s*from\s*)?"([^"]+)"/gm
+						),
+					]
+						.filter(([, typeOnly]) => !typeOnly)
+						.map(([, , from]) => from),
+					...[...source.matchAll(/\bimport\(\s*"([^"]+)"\s*\)/g)].map(([, from]) => from),
+				]
+				for (const from of imports) {
 					// "./x", "./x.js" and a folder's "./x" for x/index all name the same module.
 					const target = relative(src, join(file, "..", from))
 						.replaceAll("\\", "/")
