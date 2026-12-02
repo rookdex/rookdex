@@ -35,7 +35,7 @@ const more = categoryIds(live)
 	}))
 ---
 
-<Base locale={locale} title={copy.title} description={copy.description} path={`dex/${dex.id}`}>
+<Base locale={locale} title={copy.title} description={copy.description} path={`dex/${dex.id}`} cardsWide>
 	<h1>{seedLabel(t, "category", dex.id)}</h1>
 	<p class="lede">{copy.lede}</p>
 	<ChipNav
@@ -131,6 +131,14 @@ const more = categoryIds(live)
 	@media (min-width: 1024px) {
 		.dex-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	/* From 1600 px main widens with the card pages (Base cardsWide), and every 20rem adds a column:
+	   4 at 1600, 5 at 1920, about 10 at 3440. rem, so large text gets fewer, wider cards. */
+	@media (min-width: 1600px) {
+		.dex-grid {
+			grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
 		}
 	}
 

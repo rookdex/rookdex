@@ -27,7 +27,7 @@ const rows = dexSearchRows(
 const itemLang = seedLang(locale)
 ---
 
-<Base locale={locale} title={t("seo.titles.dexIndex")} description={t("dex.indexDescription")} path="dex">
+<Base locale={locale} title={t("seo.titles.dexIndex")} description={t("dex.indexDescription")} path="dex" cardsWide>
 	<h1>{t("dex.title")}</h1>
 	<p class="lede">{t("dex.indexLede")}</p>
 	<div
@@ -178,9 +178,30 @@ const itemLang = seedLang(locale)
 		}
 	}
 
+	/* From 1600 px main widens with the card pages (Base cardsWide): every 20rem adds a result
+	   column, and the five tiles go three across, then all in one row from 1920 px. */
 	@media (min-width: 1600px) {
 		.dex-results {
+			grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+		}
+
+		.dex-index {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 1920px) {
+		.dex-index {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+	}
+
+	/* When main fills the screen, the search stops at its 1920 px width and sits centered, with the
+	   result count under it (the tracker's search row does the same in global.css). */
+	@media (min-width: 2560px) {
+		.dex-search {
+			grid-template-columns: minmax(0, 120rem);
+			justify-content: center;
 		}
 	}
 

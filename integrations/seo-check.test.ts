@@ -34,6 +34,7 @@ function good(): Record<string, string> {
 		"nb/settings/index.html": page(`${SITE}/nb/settings/`),
 		// The body's language links carry hreflang; only the head is checked (rule 3).
 		"404.html": `<html><head><title>Page not found · Rookdex</title></head><body><a href="/en/" hreflang="en">English</a></body></html>`,
+		"nb/404.html": `<html lang="nb"><head><title>Siden finnes ikke · Rookdex</title></head><body><a href="/nb/" hreflang="nb">Norsk</a></body></html>`,
 		"sitemap.xml": sitemap(["en/", "nb/", "en/news/", "nb/news/"]),
 		// CRLF, as a Windows checkout may have it.
 		"robots.txt": "User-agent: *\r\nAllow: /\r\n\r\nSitemap: https://rookdex.app/sitemap.xml\r\n",
@@ -107,9 +108,19 @@ describe("seoErrors (SEO spec §4.8)", () => {
 		'<meta content="https://rookdex.app/en/" property="og:url">',
 		'<script type="application/ld+json">{}</script>',
 	])("rule 3: the 404 head contains %s", (tag) => {
-		const files = good()
-		files["404.html"] = files["404.html"].replace("</head>", `${tag}</head>`)
-		expect(rules(files)).toContain("[seo 3]")
+		for (const file of ["404.html", "nb/404.html"]) {
+			const files = good()
+			files[file] = files[file].replace("</head>", `${tag}</head>`)
+			expect(seoErrors(files, SITE)).toEqual([expect.stringContaining(`[seo 3] ${file} head`)])
+		}
+	})
+
+	it("rule 3: a missing 404, the Norwegian one included", () => {
+		for (const file of ["404.html", "nb/404.html"]) {
+			const files = good()
+			delete files[file]
+			expect(seoErrors(files, SITE)).toEqual([`[seo 3] ${file} is missing`])
+		}
 	})
 
 	it("rule 4: a listed page without og:image, twitter:card or description", () => {

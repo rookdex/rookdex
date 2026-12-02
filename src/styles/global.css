@@ -3888,22 +3888,47 @@ html:has(.search-row) {
 }
 
 /* Wide steps (tracker refresh spec §14.2). Each step adds a whole card column at the 280 px card
-   minimum: 90rem gives the list 880 px (3 cards), 120rem gives 1360 px (4). Lifting
-   --tracker-max-w lets the tracker, its title row and the Browse row fill main together. Above
-   120rem the page stays centered; more than four columns is harder to scan. */
+   minimum: 90rem gives the tracker list 880 px (3 cards), 120rem gives 1360 px (4). Lifting
+   --tracker-max-w lets the tracker, its title row and the Browse row fill main together. The Dex
+   and All sources pages share the steps. From 2560 px the card pages fill the screen with more
+   columns instead of empty sides (02.12.2026, replacing the spec's four-column cap); prose pages
+   keep 72rem and the hub and News their 85rem. */
 @media (min-width: 1600px) {
 	.wrap.wide {
 		max-width: 85rem;
 	}
 
-	.wrap.tracker-wide {
+	.wrap.cards-wide {
 		max-width: 90rem;
 		--tracker-max-w: none;
 	}
 }
 
 @media (min-width: 1920px) {
-	.wrap.tracker-wide {
+	.wrap.cards-wide {
 		max-width: 120rem;
+	}
+}
+
+/* The search field stops at its 1920 px width and sits centered, while "Hide found" keeps the
+   right edge: three columns, the field in the middle one. The Dex centers its own field. */
+@media (min-width: 2560px) {
+	.wrap.cards-wide {
+		max-width: none;
+	}
+
+	.wrap.cards-wide .search-row {
+		display: grid;
+		grid-template-columns: 1fr minmax(0, 120rem) 1fr;
+		align-items: end;
+	}
+
+	.wrap.cards-wide .search-row > .search-field {
+		grid-column: 2;
+	}
+
+	.wrap.cards-wide .search-row > .search-toggle {
+		grid-column: 3;
+		justify-self: end;
 	}
 }
