@@ -26,6 +26,8 @@ const LATIN_FONT = /^[^.]*-latin-(?!ext-)/
  *  subset (they load on demand online). */
 export function shouldPrecache(file) {
 	if (SKIP.has(file)) return false
+	// nb/404.html too: Cloudflare serves it with a 404 status, the worker never needs it.
+	if (file.endsWith("/404.html")) return false
 	if (/^og\./.test(file)) return false
 	if (/^(shortcut-|monochrome-icon-)/.test(file)) return false
 	if (file.startsWith(".well-known/")) return false

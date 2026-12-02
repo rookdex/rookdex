@@ -1,0 +1,17 @@
+---
+import NotFound from "../../components/NotFound.astro"
+import { defaultLocale, type Locale, locales } from "../../i18n"
+
+// The not-found page for each language but the default, whose misses fall through to the root
+// 404.html. Astro builds this at nb/404/index.html; integrations/locale-404.mjs moves it to
+// nb/404.html, the file Cloudflare looks for.
+export function getStaticPaths() {
+	return locales
+		.filter((locale) => locale !== defaultLocale)
+		.map((locale) => ({ params: { locale }, props: {} }))
+}
+
+const { locale } = Astro.params
+---
+
+<NotFound locale={locale as Locale} />

@@ -33,6 +33,7 @@ describe("precacheUrls", () => {
 			"en/index.html",
 			"index.html",
 			"manifest.webmanifest",
+			"nb/404.html",
 			"monochrome-icon-512x512.png",
 			"pwa-192x192.png",
 			"shortcut-news-96x96.png",

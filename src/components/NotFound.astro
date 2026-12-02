@@ -1,0 +1,38 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n"
+import { type Locale, locales, translator } from "../i18n"
+import Base from "../layouts/Base.astro"
+
+interface Props {
+	locale: Locale
+}
+
+// The not-found page in one language: the root 404.html (English, for addresses with no locale)
+// and nb/404.html (Cloudflare serves the nearest 404.html, so every unknown /nb/ address gets it).
+// Both link every language home.
+const { locale } = Astro.props
+const { t, displayName } = translator(locale)
+---
+
+<Base
+	locale={locale}
+	title={t("seo.titles.notFound")}
+	description={t("notFound.body")}
+	path=""
+	tab={null}
+	indexable={false}
+>
+	<h1>{t("notFound.title")}</h1>
+	<p>{t("notFound.body")}</p>
+	<ul class="tap-links">
+		{
+			locales.map((l) => (
+				<li>
+					<a class="go-link" href={getRelativeLocaleUrl(l, "")} hreflang={l} lang={l}>
+						{displayName(l)}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</Base>
