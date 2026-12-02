@@ -16,6 +16,13 @@ interface Props {
 // page and the Dex cards share it. Many items cite two trailers on youtube.com, so the title leads.
 const { sources, locale, lang } = Astro.props
 const { t } = translator(locale)
+
+/** A title split before its last word: the words before it may wrap, the last one stays with the
+ *  ↗ (see .head below). */
+function splitTitle(title: string): [string, string] {
+	const cut = title.lastIndexOf(" ") + 1
+	return [title.slice(0, cut), title.slice(cut)]
+}
 ---
 
 <ul class="tap-links source-list">
@@ -37,7 +44,9 @@ const { t } = translator(locale)
 					{/* No whitespace around the title: a space before the ↗ would let it wrap alone. The lang
 					    span stays inside the link and stops before the Norwegian new-tab note. */}
 					<ExternalLink href={source.url} locale={locale} class="go-link"
-						>{lang ? <span lang={lang}>{source.title}</span> : source.title}</ExternalLink
+						><span class="title" lang={lang}
+							><span class="head">{splitTitle(source.title)[0]}</span>{splitTitle(source.title)[1]}</span
+						></ExternalLink
 					>
 					<span class="outlet">{outletOf(source.url)}</span>
 				</li>
@@ -65,6 +74,14 @@ const { t } = translator(locale)
 	.source-list li :global(a) {
 		display: block;
 		padding-block: calc((var(--tap) - 1lh) / 2);
+		white-space: nowrap;
+	}
+
+	/* The ↗ is a box, and Chrome may break before it unless the link it sits in is nowrap (above).
+	   Only .head, the words before the last one, may wrap, so the last word and the ↗ stay on one
+	   line. The guide sources (Sources.astro) use the same pattern. */
+	.head {
+		white-space: normal;
 	}
 
 	/* The game screen's title line: the same height and ink as a link title above an outlet. */
