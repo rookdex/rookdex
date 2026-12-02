@@ -713,6 +713,12 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 		cursor: default;
 	}
 
+	/* Protect, Back up and Restore ship disabled until the script wires them, a moment on load. No
+	   dimming, so they don't flash on every visit; they only drop the pointer and the hover lift. */
+	.row-button:disabled {
+		cursor: default;
+	}
+
 	.delete-status {
 		margin: var(--space-2) 0 0;
 	}
@@ -727,7 +733,7 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 	}
 
 	@media (hover: hover) {
-		.row-button:hover,
+		.row-button:not(:disabled):hover,
 		.danger-button:not(:disabled):hover,
 		.row-linked:hover,
 		.row-summary:hover {
@@ -736,7 +742,7 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 	}
 
 	@media (hover: none) {
-		.row-button:active,
+		.row-button:not(:disabled):active,
 		.danger-button:not(:disabled):active,
 		.row-linked:active,
 		.row-summary:active {
@@ -744,7 +750,7 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 		}
 	}
 
-	.row-button:focus-visible,
+	.row-button:not(:disabled):focus-visible,
 	.danger-button:not(:disabled):focus-visible {
 		background: var(--bg-hover);
 	}
