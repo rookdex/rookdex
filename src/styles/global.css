@@ -3911,9 +3911,10 @@ html:has(.search-row) {
 /* Wide steps (tracker refresh spec §14.2). Each step adds a whole card column at the 280 px card
    minimum: 90rem gives the tracker list 880 px (3 cards), 120rem gives 1360 px (4). Lifting
    --tracker-max-w lets the tracker, its title row and the Browse row fill main together. The Dex
-   and All sources pages share the steps. From 2560 px the card pages fill the screen with more
-   columns instead of empty sides (02.12.2026, replacing the spec's four-column cap); prose pages
-   keep 72rem and the hub and News their 85rem. */
+   and All sources pages share the steps. From 2560 px the tracker and All sources fill the screen
+   with more columns instead of empty sides (02.12.2026, replacing the spec's four-column cap). The
+   hub, News and the Dex stop at 120rem and sit centered: their rows are short, so a full-width
+   page left the right side empty. Prose pages keep 72rem. */
 @media (min-width: 1600px) {
 	.wrap.wide {
 		max-width: 85rem;
@@ -3926,29 +3927,39 @@ html:has(.search-row) {
 }
 
 @media (min-width: 1920px) {
+	.wrap.wide,
 	.wrap.cards-wide {
 		max-width: 120rem;
+	}
+
+	/* The hub's ledger takes a third column on the 120rem page, so the counts stay near the names,
+	   still only while each column is at least 26rem (two or one at 200 % text). */
+	.ledger {
+		grid-template-columns: repeat(
+				auto-fit,
+				minmax(max(min(100%, 26rem), calc((100% - 2 * var(--space-3)) / 3 - 1px)), 1fr)
+			);
 	}
 }
 
 /* The search field stops at its 1920 px width and sits centered, while "Hide found" keeps the
-   right edge: three columns, the field in the middle one. The Dex centers its own field. */
+   right edge: three columns, the field in the middle one. */
 @media (min-width: 2560px) {
-	.wrap.cards-wide {
+	.wrap.fill-screen {
 		max-width: none;
 	}
 
-	.wrap.cards-wide .search-row {
+	.wrap.fill-screen .search-row {
 		display: grid;
 		grid-template-columns: 1fr minmax(0, 120rem) 1fr;
 		align-items: end;
 	}
 
-	.wrap.cards-wide .search-row > .search-field {
+	.wrap.fill-screen .search-row > .search-field {
 		grid-column: 2;
 	}
 
-	.wrap.cards-wide .search-row > .search-toggle {
+	.wrap.fill-screen .search-row > .search-toggle {
 		grid-column: 3;
 		justify-self: end;
 	}

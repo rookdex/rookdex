@@ -58,6 +58,7 @@ describe("Tracker page", () => {
 		it("gives main the tracker's wide steps, not the hub's", async () => {
 			const main = (await renderPage(Tracker)).querySelector("main")
 			expect(main?.classList.contains("cards-wide")).toBe(true)
+			expect(main?.classList.contains("fill-screen")).toBe(true)
 			expect(main?.classList.contains("wide")).toBe(false)
 		})
 	})
