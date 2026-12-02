@@ -350,6 +350,20 @@ describe("export and import", () => {
 		).toEqual(["wildlife/a"])
 		expect(result?.complete).toBe(false)
 	})
+	it("counts the done items changed after a time, on every profile, for the reminder", async () => {
+		const { tracker } = make({ now: clock() })
+		expect(await tracker.countDoneSince(null)).toBeUndefined()
+		await tracker.init()
+		await tracker.tick("wildlife/a")
+		const first = tracker.getState().records["wildlife/a"].updated_at
+		await tracker.tick("wildlife/b")
+		await tracker.untick("wildlife/b")
+		await tracker.createProfile("Dad")
+		await tracker.tick("vehicles/c")
+		expect(await tracker.countDoneSince(null)).toBe(2)
+		// Changed after, not at: the first tick is the start, so only Dad's counts.
+		expect(await tracker.countDoneSince(first)).toBe(1)
+	})
 	it("is not complete while another active profile is left out of the file", async () => {
 		const { tracker } = make({ now: clock() })
 		await tracker.init()

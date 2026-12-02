@@ -172,7 +172,8 @@ describe("backup reminder", () => {
 	/** Puts `count` ticks on Player 1 before the page opens, so the device holds what the log counts. */
 	async function holdTicks(count: number, profiles = ["Player 1"]) {
 		const db = await openStore(indexedDB)
-		const at = new Date("2026-11-01T09:00:00.000Z")
+		// After every backup date the tests log, so the recount sees them as new.
+		const at = new Date("2026-11-02T09:00:00.000Z")
 		for (const [i, name] of profiles.entries()) {
 			await createProfile(db, name, new Date(at.getTime() + i), () => `p${i + 1}`)
 		}
@@ -315,6 +316,28 @@ describe("backup reminder", () => {
 				screen.queryByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
 			).not.toBeInTheDocument()
 		)
+	})
+
+	it("counts an import's ticks, which no backup made here holds", async () => {
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: null, ticks: 0 }))
+		const { container } = await ready()
+		const records = Array.from({ length: 30 }, (_, i) => ({
+			item_id: `wildlife/imported-${i}`,
+			done: true,
+			updated_at: "2026-09-16T09:00:00.000Z",
+			origin: "manual",
+		}))
+		pickFile(
+			container,
+			JSON.stringify({
+				version: 1,
+				exported_at: "2026-09-16T10:00:00.000Z",
+				profile_name: "Dad",
+				records,
+			})
+		)
+		fireEvent.click(await screen.findByRole("button", { name: /^Import into Player 1/ }))
+		await screen.findByText(/30 ticks and no backup yet/, { selector: ".backup-nudge > span" })
 	})
 
 	it("an untick takes one off the count", async () => {

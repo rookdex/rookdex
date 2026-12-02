@@ -110,9 +110,10 @@ export interface Tracker {
 	 * Re-reads profiles and ticks. `follow` (the default) also follows a profile switch made on
 	 * another page, for a page the browser restored from its back/forward cache. A return to a tab
 	 * passes false: the shown profile stays while it is active, so a dialog open on it keeps its
-	 * target. `retry` (the default) tries failed card text again.
+	 * target. `retry` (the default) tries failed card text again; "offline" tries only text that
+	 * failed for want of a network, since text from an older deploy ("stale") needs a reload.
 	 */
-	refresh(options?: { follow?: boolean; retry?: boolean }): Promise<void>
+	refresh(options?: { follow?: boolean; retry?: boolean | "offline" }): Promise<void>
 	tick(itemId: string): Promise<void>
 	untick(itemId: string): Promise<void>
 	selectCategories(ids: string[]): void
@@ -129,9 +130,13 @@ export interface Tracker {
 	exportProfile(): Promise<{ filename: string; json: string; complete: boolean } | undefined>
 	/** Every active profile in one version 2 file (Settings' Back up, the backup reminder). */
 	exportAll(): Promise<{ filename: string; json: string } | undefined>
-	/** How many items are done on this device, deleted profiles not yet purged included (they can
-	 *  come back), for the backup reminder. Undefined before the store is ready or unreadable. */
-	countDone(): Promise<number | undefined>
+	/**
+	 * How many items are done on this device and changed after `since` (all of them when null):
+	 * the ticks no backup holds, for the backup reminder. Imported records count, and deleted
+	 * profiles not yet purged do too, since they can come back. Undefined before the store is
+	 * ready or when it cannot be read.
+	 */
+	countDoneSince(since: string | null): Promise<number | undefined>
 	readImport(file: ImportFileLike): Promise<void>
 	cancelImport(): void
 	/**
@@ -370,11 +375,11 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		}
 	}
 
-	/** Tries every failed chunk again (refresh(), the online event). */
-	function retryFailed(): void {
+	/** Tries every failed chunk again (refresh(), the online event), or only the offline ones. */
+	function retryFailed(only?: "offline"): void {
 		for (const category of order) {
 			const status = state.chunks[category]
-			if (status === "offline" || status === "stale") start(category)
+			if (status === "offline" || (status === "stale" && !only)) start(category)
 		}
 	}
 
@@ -524,8 +529,8 @@ export function createTracker(deps: TrackerDeps): Tracker {
 
 	let refreshing: Promise<void> = Promise.resolve()
 	/** refresh()'s work. Never rejects: guard turns a failed read into the storage error. */
-	async function reread(follow: boolean, retry: boolean): Promise<void> {
-		if (retry) retryFailed()
+	async function reread(follow: boolean, retry: boolean | "offline"): Promise<void> {
+		if (retry) retryFailed(retry === "offline" ? "offline" : undefined)
 		await guard(async () => {
 			// A switch, tick or import while a read ran is newer than what it read, so the read
 			// starts again from there. Three tries; a player still busy after that sees the
@@ -646,16 +651,19 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			}
 			try {
 				const db = ready()
-				const profiles = activeProfiles(await listProfiles(db))
+				const profiles = await listProfiles(db)
+				// Deleted in another tab still counts: its records stay in the store until the purge.
 				const profile = profiles.find((p) => p.id === profileId)
 				if (profile) {
-					return write(profile, await listRecords(db, profile.id), profiles.length === 1)
+					const active = activeProfiles(profiles)
+					const complete = active.length === 1 && active[0].id === profileId
+					return write(profile, await listRecords(db, profile.id), complete)
 				}
 			} catch {
 				// The store is closed or unreadable: what is on screen is the last copy left.
 			}
-			// Deleted in another tab, or no store: the records on screen still make a file, as long
-			// as the screen still shows the profile this export was asked for.
+			// No store: the records on screen still make a file, as long as the screen still shows
+			// the profile this export was asked for.
 			const shown = state.profiles.find((p) => p.id === profileId)
 			if (!shown || state.profileId !== profileId) return undefined
 			return write(shown, Object.values(state.records), false)
@@ -672,11 +680,12 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				return undefined
 			}
 		},
-		async countDone() {
+		async countDoneSince(since) {
 			if (state.status !== "ready" || closed || !store) return undefined
+			const after = since ? Date.parse(since) : Number.NEGATIVE_INFINITY
 			try {
 				const records = await ready().getAll<ProgressRecord>("progress")
-				return records.filter((r) => r.done).length
+				return records.filter((r) => r.done && Date.parse(r.updated_at) > after).length
 			} catch {
 				return undefined
 			}

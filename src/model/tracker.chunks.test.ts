@@ -200,6 +200,22 @@ describe("background loading and retries (amendment 5)", () => {
 		expect(listChunks(tracker.getState()).failed).toEqual([])
 	})
 
+	it("on a return to the tab, tries offline text again but never text from an older deploy", async () => {
+		const loadChunk = vi
+			.fn<(category: string) => Promise<ChunkOutcome>>()
+			.mockResolvedValueOnce({ ok: false, reason: "offline" })
+			.mockResolvedValueOnce({ ok: false, reason: "stale" })
+			.mockResolvedValue(texts.vehicles)
+		const tracker = make(loadChunk)
+		await tracker.init()
+		await flush()
+		expect(tracker.getState().chunks).toEqual({ vehicles: "offline", animals: "stale" })
+		await tracker.refresh({ follow: false, retry: "offline" })
+		await flush()
+		expect(calls(loadChunk)).toEqual(["vehicles", "animals", "vehicles"])
+		expect(tracker.getState().chunks).toEqual({ vehicles: "ready", animals: "stale" })
+	})
+
 	it("holds the list's screen of height on a first load, never on a retry", async () => {
 		const outcomes: ((outcome: ChunkOutcome) => void)[] = []
 		const loadChunk = vi.fn(() => new Promise<ChunkOutcome>((resolve) => outcomes.push(resolve)))

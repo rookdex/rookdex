@@ -16,11 +16,12 @@ import {
 	BACKUP_REMINDER_TICKS,
 	type BackupLog,
 	backupDue,
-	clampBackupTicks,
+	backupStart,
 	HINT_SEEN_KEY,
 	readBackupLog,
 	readTrackerView,
 	recordBackup,
+	setBackupTicks,
 	snoozeBackupReminder,
 	writeFlag,
 } from "./seenFlag"
@@ -275,28 +276,39 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		else downloadJson(result.filename, result.json)
 	}
 
-	/** The reminder's log when it is due, checked against the ticks the device holds, so a purged
-	 *  profile or a cleared database never leaves a reminder about ticks that are gone. */
-	async function dueLog(): Promise<BackupLog | null> {
-		if (!backupDue(readBackupLog())) return null
-		const held = await tracker.countDone()
-		const log = held === undefined ? readBackupLog() : clampBackupTicks(held)
+	/**
+	 * The reminder's log when it is due, recounted from the store, so a purge or a cleared database
+	 * never leaves a reminder about ticks that are gone. The recount reads every record, so it runs
+	 * only while the count says due, or after an import (`recount`), which adds records no tick
+	 * counted.
+	 */
+	async function dueLog(recount = false): Promise<BackupLog | null> {
+		const before = readBackupLog()
+		if (!recount && !backupDue(before)) return null
+		const held = await tracker.countDoneSince(backupStart(before))
+		const log = held === undefined ? readBackupLog() : setBackupTicks(held)
 		return backupDue(log) ? log : null
 	}
 
-	// Checked once the store is open, and again whenever the page comes back into view: a backup
-	// made in Settings or another tab hides the reminder, and ticks made on the hub can make it due.
-	const checkNudge = useRef(() => {})
-	checkNudge.current = () => {
-		void dueLog().then(showNudge)
+	// Checked once the store is open, again whenever the page comes back into view (a backup made
+	// in Settings or another tab hides the reminder, ticks made on the hub can make it due), and
+	// after an import. Only a reminder that turns up later than the page is spoken: on load it is
+	// already in reading order above the list.
+	const checkNudge = useRef((_options: { speak: boolean; recount: boolean }) => {})
+	checkNudge.current = ({ speak, recount }) => {
+		const shown = nudge !== null
+		void dueLog(recount).then((log) => {
+			showNudge(log)
+			if (log && !shown && speak) live.say(nudgeText(log))
+		})
 	}
 	useEffect(() => {
-		if (state.status === "ready") checkNudge.current()
+		if (state.status === "ready") checkNudge.current({ speak: false, recount: false })
 	}, [state.status])
 	useEffect(() => {
 		const onVisible = () => {
 			if (document.visibilityState === "visible" && tracker.getState().status === "ready") {
-				checkNudge.current()
+				checkNudge.current({ speak: true, recount: false })
 			}
 		}
 		document.addEventListener("visibilitychange", onVisible)
@@ -497,6 +509,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (done && !nudge && backupDue(log)) {
 			setNudge(log)
 			text = `${text}. ${nudgeText(log)}`
+		} else if (done && nudge) {
+			// Shown already: it keeps the count current, so an untick later never makes it rise.
+			setNudge(log)
 		} else if (!done && nudge) {
 			// An untick lowers the count: the reminder shows the new one, or leaves below the line.
 			showNudge(backupDue(log) ? log : null)
@@ -511,6 +526,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		const text = importText(results)
 		setImportNote(text)
 		live.say(text)
+		// The import's records are in no backup made here; the reminder is shown, not spoken, so
+		// it does not cut off the import's own line.
+		checkNudge.current({ speak: false, recount: true })
 	}
 
 	// A restore keeps the current profile, but the list can change under a new snapshot (F16).

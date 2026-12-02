@@ -5,13 +5,14 @@ import {
 	BACKUP_KEY,
 	BACKUP_REMINDER_TICKS,
 	backupDue,
-	clampBackupTicks,
+	backupStart,
 	clearFlag,
 	countBackupTick,
 	HIDE_FOUND_KEY,
 	readBackupLog,
 	readFlag,
 	recordBackup,
+	setBackupTicks,
 	snoozeBackupReminder,
 	writeFlag,
 } from "./seenFlag"
@@ -85,14 +86,22 @@ describe("backup log (last backup date and ticks since)", () => {
 		expect(readBackupLog().ticks).toBe(0)
 	})
 
-	it("lowers the count to the ticks the device holds, never raises it", () => {
+	it("takes a recount from the store, up or down, and keeps the dates", () => {
 		const map = memoryStorage()
 		recordBackup(at)
 		for (let i = 0; i < 30; i++) countBackupTick(1)
-		expect(clampBackupTicks(3)).toEqual({ at: at.toISOString(), ticks: 3 })
+		expect(setBackupTicks(3)).toEqual({ at: at.toISOString(), ticks: 3 })
 		expect(JSON.parse(map.get(BACKUP_KEY) ?? "").ticks).toBe(3)
-		expect(clampBackupTicks(50)).toEqual({ at: at.toISOString(), ticks: 3 })
-		expect(clampBackupTicks(0).ticks).toBe(0)
+		expect(setBackupTicks(50).ticks).toBe(50)
+		expect(setBackupTicks(-1).ticks).toBe(0)
+	})
+
+	it("starts counting at Not now, else at the last backup, else never", () => {
+		expect(backupStart({ at: null, ticks: 0 })).toBeNull()
+		expect(backupStart({ at: at.toISOString(), ticks: 0 })).toBe(at.toISOString())
+		expect(backupStart({ at: at.toISOString(), ticks: 0, since: "2026-11-13T10:00:00.000Z" })).toBe(
+			"2026-11-13T10:00:00.000Z"
+		)
 	})
 
 	it("snoozing starts the count again and keeps the date", () => {
@@ -132,7 +141,7 @@ describe("backup log (last backup date and ticks since)", () => {
 		})
 		expect(readBackupLog()).toEqual({ at: null, ticks: 0 })
 		expect(() => countBackupTick(1)).not.toThrow()
-		expect(() => clampBackupTicks(0)).not.toThrow()
+		expect(() => setBackupTicks(0)).not.toThrow()
 		expect(() => recordBackup(at)).not.toThrow()
 		expect(() => snoozeBackupReminder()).not.toThrow()
 	})

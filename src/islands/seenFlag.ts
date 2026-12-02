@@ -133,29 +133,33 @@ function writeBackupLog(log: BackupLog): void {
 	}
 }
 
+/** When the count last started again: Not now, else the last backup, else never (null). */
+export function backupStart(log: BackupLog): string | null {
+	return log.since ?? log.at
+}
+
 /**
- * +1 when an item became done. -1 when it stopped being done, but only when its tick (`tickedAt`)
- * came after the count last started again: unticking an item the last backup holds, or one
- * counted before Not now, must not cancel a new tick that no backup holds. Never below 0.
- * An imported record was never counted, so its untick can still take one off; the floor bounds it.
+ * The count is the number of done items changed after backupStart: the ticks no backup holds.
+ * This keeps it up to date between recounts. +1 when an item became done. -1 when it stopped
+ * being done, but only when its tick (`tickedAt`) came after the start: unticking an item the
+ * last backup holds, or one counted before Not now, must not cancel a new tick. Never below 0.
  */
 export function countBackupTick(delta: 1 | -1, tickedAt?: string): void {
 	const log = readBackupLog()
-	const start = log.since ?? log.at
+	const start = backupStart(log)
 	if (delta < 0 && start && tickedAt && Date.parse(tickedAt) <= Date.parse(start)) return
 	writeBackupLog({ ...log, ticks: Math.max(0, log.ticks + delta) })
 }
 
 /**
- * The count can never be more than the ticks the device holds: a purged profile or a cleared
- * database takes ticks away without an untick. Lowers the stored count to `held` and returns the log.
+ * Sets the count to a recount from the store, the number countBackupTick keeps up to date. The
+ * recount also sees what ticks cannot: an import adds records no backup holds, and a purge or a
+ * cleared database takes some away. Returns the log.
  */
-export function clampBackupTicks(held: number): BackupLog {
-	const log = readBackupLog()
-	if (log.ticks <= held) return log
-	const clamped = { ...log, ticks: Math.max(0, held) }
-	writeBackupLog(clamped)
-	return clamped
+export function setBackupTicks(held: number): BackupLog {
+	const log = { ...readBackupLog(), ticks: Math.max(0, held) }
+	writeBackupLog(log)
+	return log
 }
 
 /** Any export that produced a file: stamps the date and starts the tick count again. */

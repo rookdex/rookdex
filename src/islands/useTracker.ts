@@ -23,11 +23,12 @@ export function useTrackerState(tracker: Tracker): TrackerState {
 		const onShow = (event: PageTransitionEvent) => {
 			if (event.persisted) tracker.refresh()
 		}
-		// The shown profile stays (a dialog may be open on it), and failed card text waits for the
-		// online event while offline, so a return to the tab does not repeat the failure notice.
+		// The shown profile stays (a dialog may be open on it). Only card text that failed offline
+		// is tried again, and only while online: text from an older deploy needs a reload, so a
+		// return to the tab never fetches it again or repeats its failure notice.
 		const onVisible = () => {
 			if (document.visibilityState === "visible") {
-				tracker.refresh({ follow: false, retry: navigator.onLine })
+				tracker.refresh({ follow: false, retry: navigator.onLine ? "offline" : false })
 			}
 		}
 		window.addEventListener("pageshow", onShow)
