@@ -85,6 +85,35 @@ jobs:
           path: lighthouse-report
           retention-days: 14
 
+  smoke:
+    # Playwright over the built site: pages hydrate without errors, a tick survives a reload, Dex
+    # search finds an item, Settings saves a backup. Not a required check yet, so a flaky browser
+    # run cannot block a merge.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+      - name: Smoke test
+        run: npm run test:smoke
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14
+
   shipped-ids:
     # Category model spec §6: an id on main is never dropped from shipped-ids.txt, and a new id
     # starts with its folder's category. A required check from the PR after the one that adds it.
