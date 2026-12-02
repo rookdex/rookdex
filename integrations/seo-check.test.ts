@@ -233,8 +233,8 @@ describe("seoErrors (SEO spec §4.8)", () => {
 	it("rule 10: an inline script whose hash is not in its page's CSP", () => {
 		const script = "document.currentScript.remove()"
 		const hash = `sha256-${createHash("sha256").update(script).digest("base64")}`
-		const csp = (value: string) =>
-			`<meta http-equiv="content-security-policy" content="script-src 'self' '${value}'">`
+		const csp = (value: string, directive = "script-src") =>
+			`<meta http-equiv="content-security-policy" content="${directive} 'self' '${value}'">`
 		const settings = (head: string) =>
 			page(`${SITE}/en/settings/`, `${head}<script>${script}</script>`)
 		const errors = (head: string) =>
@@ -244,6 +244,11 @@ describe("seoErrors (SEO spec §4.8)", () => {
 			"[seo 10] en/settings/index.html has an inline script whose hash is not in its CSP",
 		])
 		expect(errors("")).toHaveLength(1)
+		// Only script-src counts, or default-src where there is none.
+		expect(errors(csp(hash, "default-src"))).toEqual([])
+		expect(
+			errors(`${csp("sha256-other")}`.replace("'self'", `'self'; style-src '${hash}'`))
+		).toHaveLength(1)
 		// Data blocks and scripts with a src never run inline, so they need no hash.
 		const data = `<script type="application/json" id="x">{}</script><script type="module" src="/_astro/a.js"></script>`
 		expect(

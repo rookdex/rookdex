@@ -17,6 +17,8 @@ const ROOT_FILES = ["index.html", "404.html", "sitemap.xml", "robots.txt", "inde
 const NOT_FOUND = ["404.html", ...LOCALES.slice(1).map((locale) => `${locale}/404.html`)]
 const LD_BLOCK = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g
 const INLINE_SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi
+/** Script types the browser runs; every other type is a data block. "" is no type at all. */
+const RUNS = new Set(["", "module", "text/javascript"])
 
 /** The entities Astro writes in text and attributes, decoded so lengths count characters. */
 function decode(text) {
@@ -221,15 +223,22 @@ export function seoErrors(files, site) {
 	}
 
 	// Rule 10: every inline script that runs has its hash in its page's CSP, so the browser never
-	// blocks one in silence (the hub's and Settings' pre-paint scripts). Data blocks never run.
+	// blocks one in silence (the hub's and Settings' pre-paint scripts). Data blocks never run. The
+	// hash counts only under script-src, or default-src where the page has no script-src.
 	for (const [file, html] of Object.entries(files)) {
 		if (!file.endsWith(".html")) continue
 		const csp = metas(html, "http-equiv", "content-security-policy")[0]
-		const policy = decode(attr(csp ?? "", "content") ?? "")
+		const directives = decode(attr(csp ?? "", "content") ?? "")
+			.split(";")
+			.map((part) => part.trim().split(/\s+/))
+		const sources =
+			directives.find(([name]) => name === "script-src") ??
+			directives.find(([name]) => name === "default-src") ??
+			[]
 		for (const [, attrs, body] of html.matchAll(INLINE_SCRIPT)) {
-			if (/\ssrc=/.test(attrs) || /\stype="application\/(ld\+)?json"/.test(attrs)) continue
+			if (attr(attrs, "src") !== undefined || !RUNS.has(attr(attrs, "type") ?? "")) continue
 			const hash = `'sha256-${createHash("sha256").update(body, "utf8").digest("base64")}'`
-			if (!policy.includes(hash)) {
+			if (!sources.includes(hash)) {
 				errors.push(`[seo 10] ${file} has an inline script whose hash is not in its CSP`)
 			}
 		}
