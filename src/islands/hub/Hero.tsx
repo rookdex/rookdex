@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { type ReactNode, useEffect, useState } from "react"
 import type { Locale, Translate } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
 import { barFill } from "../../model/percent"
@@ -44,18 +44,24 @@ interface Props {
 	closestLabel?: string
 	rows: CategoryRow[]
 	t: Translate
+	/** The day line and the profile chip. They share the label's row and wrap under it when the row
+	    is full, so they never cover it. On phones they are all of the hero that shows. */
+	children?: ReactNode
 }
 
-/** The after-launch hero (desktop dashboard spec §4.2). The profile chip is placed over it by CSS. */
-export function Hero({ locale, overall, foundToday, closestLabel, rows, t }: Props) {
+/** The after-launch hero (desktop dashboard spec §4.2). */
+export function Hero({ locale, overall, foundToday, closestLabel, rows, t, children }: Props) {
 	const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 })
 	return (
 		<div className="tile hero hero-after">
 			<HeroArt />
-			{/* The hidden h2 above says the same, so the visible label stays out of the reading order. */}
-			<p className="tile-label" aria-hidden="true">
-				{t("hub.dashboardHeading")}
-			</p>
+			<div className="hero-top">
+				{/* The hidden h2 above says the same, so the visible label stays out of the reading order. */}
+				<p className="tile-label" aria-hidden="true">
+					{t("hub.dashboardHeading")}
+				</p>
+				{children}
+			</div>
 			<div className="hero-body">
 				<p className="hero-count">
 					<span className="hero-big">{overall.done}</span>{" "}

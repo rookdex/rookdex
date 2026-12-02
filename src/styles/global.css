@@ -3164,7 +3164,6 @@ html:has(.search-row) {
 .hub-prelaunch .cat-bars,
 .hub-prelaunch .news-tile,
 .hub-prelaunch .link-tiles,
-.hub-dashboard .hero,
 .hub-dashboard .cat-bars,
 .hub-dashboard .news-tile,
 .hub-dashboard .link-tiles,
@@ -3177,6 +3176,18 @@ html:has(.search-row) {
 /* The before-launch hero is a plain wrapper on phones: the countdown keeps its own tile. */
 .hero-before {
 	display: contents;
+}
+
+/* So is the after-launch hero, around its top row: phones keep the profile chip from it and
+   nothing else (the stat tiles carry the numbers). */
+.hero-after,
+.hero-top {
+	display: contents;
+}
+
+.hero-top > .tile-label,
+.hero-after .hero-body {
+	display: none;
 }
 
 /* Phones keep names only (phone dashboard spec); the extras show from 1024 px (Task 10). */
@@ -3606,6 +3617,8 @@ html:has(.search-row) {
 
 	/* .recent-meta is left out: only the Latest highlight shows the category line. */
 	.hero-art,
+	.hero-top > .tile-label,
+	.hero-after .hero-body,
 	.recent-label,
 	.recent-when,
 	.dash-day {
@@ -3663,15 +3676,35 @@ html:has(.search-row) {
 		gap: var(--space-2) var(--space-5);
 	}
 
-	/* The chip sits in the hero's top-right corner, with the day line beside it. */
-	.hub-dashboard .dash-top {
-		grid-area: hero;
+	/* Above the blocks after it, so the profile menu that opens inside the hero is not covered. */
+	.hub-dashboard .hero {
 		z-index: 1;
-		align-self: start;
-		justify-self: end;
+	}
+
+	/* The label on the left; the day line and the chip in the top-right corner. One row while they
+	   fit; when they don't (200 % text, a long profile name), the corner wraps under the label and
+	   stays on the right instead of covering it. The pull-up keeps the chip var(--space-3) from the
+	   top edge, where it sat when it was laid over the hero. The hero's min-height absorbs the
+	   second line, so the skeleton and the loaded hero stay the same height. */
+	.hero-top {
+		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-3);
-		padding: var(--space-3) var(--space-4) 0 0;
+		gap: var(--space-2) var(--space-3);
+		margin-block-start: calc(var(--space-3) - var(--space-4));
+	}
+
+	.hero-top > .tile-label {
+		margin-inline-end: auto;
+	}
+
+	.hub-dashboard .dash-top {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		max-width: 100%;
+		margin-inline-start: auto;
 	}
 
 	/* Full text color for the same reason as .hero-date: from 1200 px the line can sit on the sun. */
@@ -3856,7 +3889,11 @@ html:has(.search-row) {
 	}
 }
 
-@media (min-width: 1200px) {
+/* 60em too: at 200 % text that is 1920 px. Below it the three-column bottom row left the link
+   tiles about 8rem wide, and their words broke in the middle ("Rockstars"). Large text keeps the
+   1024 px layout, where the tiles get half the row. At the default text size 60em is 960 px, so
+   1200 px stays the step. */
+@media (min-width: 1200px) and (min-width: 60em) {
 	.hub-dashboard {
 		grid-template-areas:
 			"alert alert alert alert alert alert alert alert alert alert alert alert"
