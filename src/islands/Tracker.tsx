@@ -202,8 +202,12 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// Owned here so dialogs opened from the menu can return focus to its button.
 	const menuButton = useRef<HTMLButtonElement>(null)
 	const fileInput = useRef<HTMLInputElement>(null)
-	// The backup reminder (shown while set) and the last import's result, both in plain view.
-	const [nudge, setNudge] = useState<BackupLog | null>(null)
+	// The backup reminder (shown while set) and the last import's result, both in plain view. The
+	// reminder is read on the first render, so it is in place before the list paints below it.
+	const [nudge, setNudge] = useState<BackupLog | null>(() => {
+		const log = readBackupLog()
+		return backupDue(log) ? log : null
+	})
 	const [importNote, setImportNote] = useState("")
 	const current = state.profiles.find((p) => p.id === state.profileId)
 	const currentName = current?.name ?? ""
@@ -271,7 +275,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		else downloadJson(result.filename, result.json)
 	}
 
-	/** The reminder's log when it is due, checked against the ticks the device holds, so a deleted
+	/** The reminder's log when it is due, checked against the ticks the device holds, so a purged
 	 *  profile or a cleared database never leaves a reminder about ticks that are gone. */
 	async function dueLog(): Promise<BackupLog | null> {
 		if (!backupDue(readBackupLog())) return null
@@ -280,15 +284,24 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		return backupDue(log) ? log : null
 	}
 
-	// Once the store is open: a reminder left due from an earlier visit.
-	const nudgeChecked = useRef(false)
+	// Checked once the store is open, and again whenever the page comes back into view: a backup
+	// made in Settings or another tab hides the reminder, and ticks made on the hub can make it due.
+	const checkNudge = useRef(() => {})
+	checkNudge.current = () => {
+		void dueLog().then(setNudge)
+	}
 	useEffect(() => {
-		if (state.status !== "ready" || nudgeChecked.current) return
-		nudgeChecked.current = true
-		void dueLog().then((log) => {
-			if (log) setNudge((shown) => shown ?? log)
-		})
-	})
+		if (state.status === "ready") checkNudge.current()
+	}, [state.status])
+	useEffect(() => {
+		const onVisible = () => {
+			if (document.visibilityState === "visible" && tracker.getState().status === "ready") {
+				checkNudge.current()
+			}
+		}
+		document.addEventListener("visibilitychange", onVisible)
+		return () => document.removeEventListener("visibilitychange", onVisible)
+	}, [tracker])
 
 	function nudgeText(log: BackupLog): string {
 		return t(log.at ? "tracker.backupNudge" : "tracker.backupNudgeFirst", { count: log.ticks })
@@ -472,8 +485,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			done: after.done,
 			total: after.total,
 		})
-		const log = done && !nudge ? await dueLog() : null
-		if (log) {
+		const log = readBackupLog()
+		if (done && !nudge && backupDue(log)) {
 			setNudge(log)
 			text = `${text}. ${nudgeText(log)}`
 		}

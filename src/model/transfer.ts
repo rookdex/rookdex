@@ -104,6 +104,8 @@ export function parseImport(text: string, bytes = text.length): ParseResult {
 /**
  * A record stamped after `now` comes back stamped `now`. Newest wins every merge, so a file from a
  * device whose clock ran ahead would otherwise beat every tick made here until that date passed.
+ * Importing the same file again stamps it again, so it still wins once per import, as any file
+ * imported later than a tick does.
  */
 export function clampFuture(records: ProgressRecord[], now: Date): ProgressRecord[] {
 	const limit = now.getTime()
@@ -147,9 +149,11 @@ export async function importAsNewProfile(
 
 /**
  * Restores every entry in one transaction, so a failure writes nothing. An entry merges into the
- * active profile with the same name, the exact spelling first and then any capitalization ("dad"
- * finds "Dad"); when names repeat, the n-th entry pairs with the n-th profile (oldest first). An
- * entry without a partner becomes a new profile, in the file's order.
+ * active profile with the same name; when names repeat, the n-th entry pairs with the n-th
+ * profile (oldest first). Every exact spelling pairs first, then the entries left over pair by any
+ * capitalization ("dad" finds "Dad"), so an earlier "dad" never takes the profile a later "Dad"
+ * names. An entry without a partner becomes a new profile, in the file's order. A result carries
+ * the device's spelling of the name.
  */
 export function restoreBackup(
 	store: Store,
@@ -161,25 +165,29 @@ export function restoreBackup(
 		const profiles = tx.objectStore("profiles")
 		const progress = tx.objectStore("progress")
 		const free = activeProfiles(await request<Profile[]>(profiles.getAll()))
+		const names = entries.map((entry) => entry.name.trim())
+		const partners: (Profile | undefined)[] = names.map(() => undefined)
+		const pair = (same: (a: string, b: string) => boolean) => {
+			names.forEach((name, i) => {
+				if (partners[i]) return
+				const index = free.findIndex((p) => same(p.name, name))
+				if (index >= 0) partners[i] = free.splice(index, 1)[0]
+			})
+		}
+		pair((a, b) => a === b)
+		pair((a, b) => a.toLowerCase() === b.toLowerCase())
 		const results: ImportResult[] = []
 		let created = 0
-		for (const entry of entries) {
-			const name = entry.name.trim()
-			const folded = name.toLowerCase()
-			let index = free.findIndex((p) => p.name === name)
-			if (index < 0) index = free.findIndex((p) => p.name.toLowerCase() === folded)
-			let profileId: string
-			if (index >= 0) {
-				profileId = free[index].id
-				free.splice(index, 1)
-			} else {
+		for (const [i, entry] of entries.entries()) {
+			let profile = partners[i]
+			if (!profile) {
 				// A millisecond apart, so the new profiles sort in the file's order.
 				const created_at = new Date(now.getTime() + created++).toISOString()
-				profileId = newId()
-				await request(profiles.put({ id: profileId, name, created_at } satisfies Profile))
+				profile = { id: newId(), name: names[i], created_at }
+				await request(profiles.put(profile))
 			}
-			const { count } = await mergeInto(progress, profileId, clampFuture(entry.records, now))
-			results.push({ profileId, name, count, created: index < 0 })
+			const { count } = await mergeInto(progress, profile.id, clampFuture(entry.records, now))
+			results.push({ profileId: profile.id, name: profile.name, count, created: !partners[i] })
 		}
 		return results
 	})

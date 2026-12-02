@@ -48,6 +48,7 @@ export async function setDone(
 /**
  * setDone that also says whether `done` changed, read in the same transaction as the write, so a
  * tick another tab already made does not count twice (the backup reminder counts changes only).
+ * `before` is the record this write replaced, so an untick can tell when its tick was made.
  */
 export function writeDone(
 	store: Store,
@@ -55,7 +56,7 @@ export function writeDone(
 	itemId: string,
 	done: boolean,
 	now: Date
-): Promise<{ record: ProgressRecord; changed: boolean }> {
+): Promise<{ record: ProgressRecord; changed: boolean; before?: ProgressRecord }> {
 	return store.transaction(["progress"], "readwrite", async (tx) => {
 		const os = tx.objectStore("progress")
 		const current = await request<StoredRecord | undefined>(os.get([profileId, itemId]))
@@ -67,7 +68,11 @@ export function writeDone(
 		}
 		if (current?.note !== undefined) record.note = current.note
 		await request(os.put(toStored(profileId, record)))
-		return { record, changed: (current?.done ?? false) !== done }
+		return {
+			record,
+			changed: (current?.done ?? false) !== done,
+			before: current ? fromStored(current) : undefined,
+		}
 	})
 }
 

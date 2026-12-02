@@ -399,10 +399,27 @@ describe("restoreBackup", () => {
 			now,
 			counter()
 		)
-		expect(results.map((r) => [r.profileId, r.created])).toEqual([
-			["d", false],
-			["d2", false],
-			["m", false],
+		expect(results.map((r) => [r.profileId, r.name, r.created])).toEqual([
+			["d", "Dad", false],
+			["d2", "DAD", false],
+			["m", "Malin", false],
+		])
+	})
+
+	it("never lets an earlier capitalization take the profile a later exact name names", async () => {
+		const store = await seed()
+		const results = await restoreBackup(
+			store,
+			[
+				{ name: "dad", records: [] },
+				{ name: "Dad", records: [] },
+			],
+			now,
+			counter()
+		)
+		expect(results.map((r) => [r.profileId, r.name, r.created])).toEqual([
+			["new-1", "dad", true],
+			["d", "Dad", false],
 		])
 	})
 

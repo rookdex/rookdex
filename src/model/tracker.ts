@@ -15,8 +15,8 @@ import {
 	restoreProfile as restoreProfileRecord,
 	softDeleteProfile,
 } from "./profiles"
-import { listRecords, type StoredRecord, writeDone } from "./progress"
-import type { ExportFile, Profile } from "./schema"
+import { listRecords, writeDone } from "./progress"
+import type { ExportFile, Profile, ProgressRecord } from "./schema"
 import { countItems, groupKey, type Records, shown } from "./stats"
 import type { Store } from "./store"
 import { categoryIds, groupItems, type TrackItem, withText } from "./trackItems"
@@ -89,9 +89,10 @@ export interface TrackerDeps {
 	/**
 	 * Called after each saved change to an item's done state: +1 when it became done, -1 when it
 	 * stopped being done, on any profile. A tick on an item that was already done calls nothing.
-	 * The backup reminder keeps its count with it.
+	 * An untick passes when the tick it undoes was made, so the backup reminder only takes back
+	 * ticks made since the last backup.
 	 */
-	onTick?: (delta: 1 | -1) => void
+	onTick?: (delta: 1 | -1, tickedAt?: string) => void
 	/** Loads the import and backup code. A test seam; the default is import("./transfer"). */
 	transfer?: () => Promise<TransferModule>
 }
@@ -105,8 +106,13 @@ export interface Tracker {
 	getState(): TrackerState
 	subscribe(listener: () => void): () => void
 	init(): Promise<void>
-	/** Re-reads profiles and ticks, for a page the browser restored from its back/forward cache. */
-	refresh(): Promise<void>
+	/**
+	 * Re-reads profiles and ticks. `follow` (the default) also follows a profile switch made on
+	 * another page, for a page the browser restored from its back/forward cache. A return to a tab
+	 * passes false: the shown profile stays while it is active, so a dialog open on it keeps its
+	 * target. `retry` (the default) tries failed card text again.
+	 */
+	refresh(options?: { follow?: boolean; retry?: boolean }): Promise<void>
 	tick(itemId: string): Promise<void>
 	untick(itemId: string): Promise<void>
 	selectCategories(ids: string[]): void
@@ -123,8 +129,8 @@ export interface Tracker {
 	exportProfile(): Promise<{ filename: string; json: string; complete: boolean } | undefined>
 	/** Every active profile in one version 2 file (Settings' Back up, the backup reminder). */
 	exportAll(): Promise<{ filename: string; json: string } | undefined>
-	/** How many items are done across the active profiles, for the backup reminder. Undefined
-	 *  before the store is ready or when it cannot be read. */
+	/** How many items are done on this device, deleted profiles not yet purged included (they can
+	 *  come back), for the backup reminder. Undefined before the store is ready or unreadable. */
 	countDone(): Promise<number | undefined>
 	readImport(file: ImportFileLike): Promise<void>
 	cancelImport(): void
@@ -291,7 +297,12 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		persistHint: false,
 	}
 
+	// Bumped by every change to the profiles, the shown profile or its records, so a refresh whose
+	// reads started before such a change drops its patch instead of putting the old view back.
+	let changes = 0
+
 	function set(patch: Partial<TrackerState>): void {
+		if ("records" in patch || "profiles" in patch || "profileId" in patch) changes++
 		state = { ...state, ...patch }
 		for (const listener of listeners) listener()
 	}
@@ -458,9 +469,9 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	async function setDoneFor(itemId: string, done: boolean): Promise<void> {
 		const profileId = state.profileId
 		try {
-			const { record, changed } = await writeDone(ready(), profileId, itemId, done, now())
+			const { record, changed, before } = await writeDone(ready(), profileId, itemId, done, now())
 			// Before the profile check: the write landed, whichever profile is shown now.
-			if (changed) deps.onTick?.(done ? 1 : -1)
+			if (changed) deps.onTick?.(done ? 1 : -1, done ? undefined : before?.updated_at)
 			if (state.profileId !== profileId) return
 			const records = { ...state.records, [itemId]: record }
 			const item = deps.items.find((i) => i.id === itemId)
@@ -511,6 +522,30 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	}
 	let booted: Promise<void> | undefined
 
+	let refreshing: Promise<void> = Promise.resolve()
+	/** refresh()'s work. Never rejects: guard turns a failed read into the storage error. */
+	async function reread(follow: boolean, retry: boolean): Promise<void> {
+		if (retry) retryFailed()
+		// Only a booted, open store: before init there is nothing on screen to bring up to date.
+		if (state.status !== "ready" || closed || !store) return
+		const started = changes
+		const shownId = state.profileId
+		await guard(async () => {
+			const db = ready()
+			const kept = follow
+				? undefined
+				: activeProfiles(await listProfiles(db)).find((p) => p.id === shownId)
+			const { profile, saved } = kept ? { profile: kept, saved: kept.id } : await pickProfile(db)
+			const patch = await profilePatch(db, profile)
+			// A switch, tick or import while this read ran is newer than what it read.
+			if (changes !== started) return
+			// A refresh that finds nothing new leaves the state alone, so a return to the tab
+			// re-renders nothing and keeps an error or announcement that is still on screen.
+			if (!sameView(patch, state)) set(patch)
+			if (profile.id !== saved) deps.activeProfile?.write(profile.id)
+		})
+	}
+
 	return {
 		getState: () => state,
 		subscribe(listener) {
@@ -530,19 +565,12 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			booted ??= boot()
 			return booted
 		},
-		async refresh() {
-			retryFailed()
-			// Only a booted, open store: before init there is nothing on screen to bring up to date.
-			if (state.status !== "ready" || closed || !store) return
-			await guard(async () => {
-				const db = ready()
-				const { profile, saved } = await pickProfile(db)
-				const patch = await profilePatch(db, profile)
-				// A refresh that finds nothing new leaves the state alone, so a return to the tab
-				// re-renders nothing and keeps an error or announcement that is still on screen.
-				if (!sameView(patch, state)) set(patch)
-				if (profile.id !== saved) deps.activeProfile?.write(profile.id)
-			})
+		refresh({ follow = true, retry = true } = {}) {
+			// One at a time, each starting from what the last one left: a bfcache restore fires both
+			// pageshow (follow) and visibilitychange (stay), and the follow must not be undone.
+			const run = refreshing.then(() => reread(follow, retry))
+			refreshing = run
+			return run
 		},
 		tick: (itemId) => setDoneFor(itemId, true),
 		untick: (itemId) => setDoneFor(itemId, false),
@@ -603,22 +631,24 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			}),
 		async exportProfile() {
 			const profileId = state.profileId
+			const write = (profile: Profile, records: ProgressRecord[], complete: boolean) => {
+				const { filename, file } = buildExport(profile, records, now())
+				return { filename, json: JSON.stringify(file, null, "\t"), complete }
+			}
 			try {
 				const db = ready()
 				const profiles = activeProfiles(await listProfiles(db))
 				const profile = profiles.find((p) => p.id === profileId)
-				if (!profile) return undefined
-				const records = await listRecords(db, profile.id)
-				const { filename, file } = buildExport(profile, records, now())
-				return {
-					filename,
-					json: JSON.stringify(file, null, "\t"),
-					complete: profiles.length === 1,
+				if (profile) {
+					return write(profile, await listRecords(db, profile.id), profiles.length === 1)
 				}
 			} catch {
-				fail(writeError())
-				return undefined
+				// The store is closed or unreadable: what is on screen is the last copy left.
 			}
+			// Deleted in another tab, or no store: the records on screen still make a file.
+			const shown = state.profiles.find((p) => p.id === profileId)
+			if (!shown) return undefined
+			return write(shown, Object.values(state.records), false)
 		},
 		async exportAll() {
 			const mod = await transfer()
@@ -635,10 +665,8 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		async countDone() {
 			if (state.status !== "ready" || closed || !store) return undefined
 			try {
-				const db = ready()
-				const active = new Set(activeProfiles(await listProfiles(db)).map((p) => p.id))
-				const records = await db.getAll<StoredRecord>("progress")
-				return records.filter((r) => r.done && active.has(r.profile_id)).length
+				const records = await ready().getAll<ProgressRecord>("progress")
+				return records.filter((r) => r.done).length
 			} catch {
 				return undefined
 			}

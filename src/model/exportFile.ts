@@ -1,5 +1,5 @@
 // A version 1 export file for one profile. Its own module with type-only imports, so the tracker
-// exports synchronously without loading Zod (data delivery plan, Task 6b). transfer.ts re-exports it.
+// exports one profile without loading Zod (data delivery plan, Task 6b). transfer.ts re-exports it.
 import type { ExportFileV1, Profile, ProgressRecord } from "./schema"
 
 /** The day in an export or backup file name: the date on the player's clock, not in UTC, so a

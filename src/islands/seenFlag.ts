@@ -126,14 +126,19 @@ function writeBackupLog(log: BackupLog): void {
 	}
 }
 
-/** +1 when an item became done, -1 when it stopped being done. Never below 0. */
-export function countBackupTick(delta: 1 | -1): void {
+/**
+ * +1 when an item became done. -1 when it stopped being done, but only when its tick came after
+ * the last backup (`tickedAt`): unticking an item the backup already holds loses nothing, so it
+ * must not cancel a new tick that no backup holds. Never below 0.
+ */
+export function countBackupTick(delta: 1 | -1, tickedAt?: string): void {
 	const log = readBackupLog()
+	if (delta < 0 && log.at && tickedAt && Date.parse(tickedAt) <= Date.parse(log.at)) return
 	writeBackupLog({ ...log, ticks: Math.max(0, log.ticks + delta) })
 }
 
 /**
- * The count can never be more than the ticks the device holds: a deleted profile or a cleared
+ * The count can never be more than the ticks the device holds: a purged profile or a cleared
  * database takes ticks away without an untick. Lowers the stored count to `held` and returns the log.
  */
 export function clampBackupTicks(held: number): BackupLog {

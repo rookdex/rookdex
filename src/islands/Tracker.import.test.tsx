@@ -281,9 +281,25 @@ describe("backup reminder", () => {
 		await holdTicks(2)
 		await ready()
 		await waitFor(() => expect(JSON.parse(localStorage.getItem(BACKUP_KEY) ?? "").ticks).toBe(2))
-		expect(
-			screen.queryByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
-		).not.toBeInTheDocument()
+		await waitFor(() =>
+			expect(
+				screen.queryByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
+			).not.toBeInTheDocument()
+		)
+	})
+
+	it("hides when a backup made in another tab is found on a return to the page", async () => {
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: null, ticks: 30 }))
+		await holdTicks(30)
+		await ready()
+		await screen.findByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: "2026-11-20T10:00:00.000Z", ticks: 0 }))
+		document.dispatchEvent(new Event("visibilitychange"))
+		await waitFor(() =>
+			expect(
+				screen.queryByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
+			).not.toBeInTheDocument()
+		)
 	})
 
 	it("an untick takes one off the count", async () => {

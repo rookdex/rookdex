@@ -28,7 +28,12 @@ describe("onTick (backup reminder)", () => {
 		await tracker.untick("wildlife/a")
 		await tracker.untick("wildlife/b")
 		await tracker.tick("wildlife/b")
-		expect(onTick.mock.calls).toEqual([[1], [-1], [1]])
+		// The untick passes when the tick it undoes was made, for the reminder's backup check.
+		expect(onTick.mock.calls).toEqual([
+			[1, undefined],
+			[-1, now().toISOString()],
+			[1, undefined],
+		])
 	})
 
 	it("counts a tick that saved while the player switched profile", async () => {
@@ -61,7 +66,7 @@ describe("onTick (backup reminder)", () => {
 		await tracker.switchProfile(player1)
 		open()
 		await pending
-		expect(onTick.mock.calls).toEqual([[1]])
+		expect(onTick.mock.calls).toEqual([[1, undefined]])
 		expect(tracker.getState().records["wildlife/a"]).toBeUndefined()
 	})
 })
@@ -330,6 +335,21 @@ describe("export and import", () => {
 		const file = JSON.parse((await tracker.exportProfile())?.json ?? "")
 		expect(file.records.map((r: { item_id: string }) => r.item_id)).toEqual(["wildlife/b"])
 	})
+	it("still saves the records on screen after another tab deleted the database", async () => {
+		const factory = new IDBFactory()
+		const { tracker } = make({ openStore: () => openStore(factory) })
+		await tracker.init()
+		await tracker.tick("wildlife/a")
+		await new Promise((resolve) => {
+			factory.deleteDatabase("rookdex").onsuccess = resolve
+		})
+		expect(tracker.getState().error).toBe("closed")
+		const result = await tracker.exportProfile()
+		expect(
+			JSON.parse(result?.json ?? "").records.map((r: { item_id: string }) => r.item_id)
+		).toEqual(["wildlife/a"])
+		expect(result?.complete).toBe(false)
+	})
 	it("is not complete while another active profile is left out of the file", async () => {
 		const { tracker } = make({ now: clock() })
 		await tracker.init()
@@ -589,6 +609,37 @@ describe("active profile (dashboard spec §5)", () => {
 			const { tracker } = make()
 			await tracker.refresh()
 			expect(tracker.getState().status).toBe("loading")
+		})
+
+		it("keeps the shown profile on a return to the tab, and follows on a bfcache restore", async () => {
+			const open = shared()
+			const { store } = memory()
+			const page = make({ openStore: open, activeProfile: store, now: clock() }).tracker
+			await page.init()
+			const player1 = page.getState().profileId
+			const other = make({ openStore: open, activeProfile: store, now: clock() }).tracker
+			await other.init()
+			await other.createProfile("Dad")
+
+			await page.refresh({ follow: false })
+			expect(page.getState().profileId).toBe(player1)
+			expect(page.getState().profiles.map((p) => p.name)).toEqual(["Player 1", "Dad"])
+			expect(store.read()).toBe(other.getState().profileId)
+
+			// Both events on one restore, in either order: the follow wins.
+			await Promise.all([page.refresh(), page.refresh({ follow: false })])
+			expect(page.getState().profileId).toBe(other.getState().profileId)
+		})
+
+		it("drops a refresh whose reads were overtaken by a tick", async () => {
+			const open = shared()
+			const { store } = memory()
+			const page = make({ openStore: open, activeProfile: store }).tracker
+			await page.init()
+			const refreshed = page.refresh()
+			await page.tick("wildlife/a")
+			await refreshed
+			expect(page.getState().records["wildlife/a"]?.done).toBe(true)
 		})
 
 		it("leaves the state alone when nothing changed", async () => {
