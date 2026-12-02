@@ -60,6 +60,7 @@ export async function wireStorageRow(
 		offer(false)
 		return
 	}
+	button.disabled = false
 	button.addEventListener("click", async () => {
 		let granted = false
 		try {
@@ -129,6 +130,11 @@ function errorKey(error: ImportError | "storage"): string {
 	return `error-${error}`.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())
 }
 
+/** Takes out "Last backup" and the Back up / Restore row, for a device the page can't back up. */
+export function removeBackupRows(root: HTMLElement): void {
+	for (const row of root.querySelectorAll("[data-backup-date], [data-backup-row]")) row.remove()
+}
+
 /**
  * "Last backup" and the Back up / Restore row. Back up saves every profile in one file and stamps
  * the date. Restore takes a backup or a one-profile export and merges each profile into the one
@@ -144,7 +150,10 @@ export function wireBackupRows(root: HTMLElement, deps: BackupDeps): void {
 	const backUp = row?.querySelector<HTMLButtonElement>("[data-backup-button]")
 	const restore = row?.querySelector<HTMLButtonElement>("[data-restore-button]")
 	const input = row?.querySelector<HTMLInputElement>("[data-restore-input]")
-	if (!dateRow || !row || !date || !status || !backUp || !restore || !input) return
+	if (!dateRow || !row || !date || !status || !backUp || !restore || !input) {
+		removeBackupRows(root)
+		return
+	}
 	const dateValue: HTMLElement = date
 	const statusLine: HTMLElement = status
 
@@ -158,6 +167,8 @@ export function wireBackupRows(root: HTMLElement, deps: BackupDeps): void {
 		dateValue.textContent = at ? dottedDate(new Date(at)) : text("never")
 	}
 	showDate()
+	backUp.disabled = false
+	restore.disabled = false
 
 	async function withStore<T>(fn: (store: Store) => Promise<T>): Promise<T> {
 		const store = await deps.openStore()

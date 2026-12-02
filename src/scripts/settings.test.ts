@@ -10,6 +10,7 @@ import {
 	type BackupDeps,
 	type InstallWindow,
 	type RemovedDeps,
+	removeBackupRows,
 	wireBackupRows,
 	wireDeleteDialog,
 	wireInstallRow,
@@ -36,7 +37,7 @@ describe("wireStorageRow (spec §7.2)", () => {
 	])("shows persisted() = %s as %s", async (persisted, text) => {
 		const row = storageRow()
 		await wireStorageRow(row, { persisted: () => Promise.resolve(persisted) })
-		expect(row.hidden).toBe(false)
+		expect(row.isConnected).toBe(true)
 		expect(row.querySelector("[data-value]")?.textContent).toBe(text)
 	})
 
@@ -364,7 +365,7 @@ function protectRow(): HTMLElement {
 				<dd>
 					<span role="status" data-persist-status></span>
 					<span data-value></span>
-					<button type="button" data-persist-button>Protect</button>
+					<button type="button" data-persist-button disabled>Protect</button>
 				</dd>
 				<dd data-persist-note>Asks your browser not to clear.</dd>
 			</div>
@@ -388,6 +389,7 @@ describe("wireStorageRow: Protect button", () => {
 		const no = protectRow()
 		await wireStorageRow(no, { persisted: async () => false, persist: async () => true })
 		expect(parts(no).button.hidden).toBe(false)
+		expect(parts(no).button.disabled).toBe(false)
 		expect(parts(no).note.hidden).toBe(false)
 	})
 
@@ -436,7 +438,7 @@ describe("wireUsageRow", () => {
 	])("shows %s usage of %i bytes as %s", async (locale, usage, text) => {
 		const row = usageRow()
 		await wireUsageRow(row, { estimate: async () => ({ usage }) }, locale)
-		expect(row.hidden).toBe(false)
+		expect(row.isConnected).toBe(true)
 		expect(row.querySelector("[data-value]")?.textContent?.replace(/\s/g, " ")).toBe(text)
 	})
 
@@ -478,8 +480,8 @@ function backupSection(): HTMLElement {
 					<dt>All profiles</dt>
 					<dd>
 						<span role="status" data-backup-status></span>
-						<button type="button" data-backup-button>Back up</button>
-						<button type="button" data-restore-button>Restore</button>
+						<button type="button" data-backup-button disabled>Back up</button>
+						<button type="button" data-restore-button disabled>Restore</button>
 						<input type="file" data-restore-input />
 					</dd>
 				</div>
@@ -547,12 +549,30 @@ describe("wireBackupRows", () => {
 		}
 	}
 
-	it("shows the rows, with Never before the first backup", async () => {
+	it("keeps the rows and turns the buttons on, with Never before the first backup", async () => {
 		const page = setup()
 		await page.ready
-		expect(page.root.querySelector<HTMLElement>("[data-backup-date]")?.hidden).toBe(false)
-		expect(page.root.querySelector<HTMLElement>("[data-backup-row]")?.hidden).toBe(false)
+		expect(page.root.querySelector("[data-backup-date]")).not.toBeNull()
+		expect(page.root.querySelector<HTMLButtonElement>("[data-backup-button]")?.disabled).toBe(false)
+		expect(page.root.querySelector<HTMLButtonElement>("[data-restore-button]")?.disabled).toBe(
+			false
+		)
 		expect(page.date()).toBe("Never")
+	})
+
+	it("takes both rows out when the markup is missing a part, instead of showing dead buttons", () => {
+		const root = backupSection()
+		root.querySelector("[data-restore-input]")?.remove()
+		wireBackupRows(root, {} as BackupDeps)
+		expect(root.querySelector("[data-backup-date]")).toBeNull()
+		expect(root.querySelector("[data-backup-row]")).toBeNull()
+	})
+
+	it("removeBackupRows takes out both rows, for a device without IndexedDB", () => {
+		const root = backupSection()
+		removeBackupRows(root)
+		expect(root.querySelector("[data-backup-date]")).toBeNull()
+		expect(root.querySelector("[data-backup-row]")).toBeNull()
 	})
 
 	it("shows the last backup as a dotted date", async () => {

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import pkg from "../../package.json"
 import Settings from "../pages/[locale]/settings.astro"
+import { settingsPrepaintScript } from "../scripts/settings-prepaint"
 import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
@@ -70,6 +71,17 @@ describe("Settings page (spec §7)", () => {
 		]) {
 			expect(doc.querySelector(selector)?.hasAttribute("hidden"), selector).toBe(false)
 		}
+		// Shown before the script wires them, so they stay off until it does.
+		for (const selector of [
+			"[data-persist-button]",
+			"[data-backup-button]",
+			"[data-restore-button]",
+		]) {
+			expect(doc.querySelector(selector)?.hasAttribute("disabled"), selector).toBe(true)
+		}
+		// Right after the Data list, so it can take out a row the browser can't back before paint.
+		const prepaint = doc.querySelector('section[aria-labelledby="settings-data"] > dl + script')
+		expect(prepaint?.textContent).toBe(settingsPrepaintScript())
 	})
 
 	it("ships the other browser-dependent rows hidden until the script decides", async () => {

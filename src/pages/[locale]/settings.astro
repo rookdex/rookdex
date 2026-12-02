@@ -7,9 +7,11 @@ import LanguageList from "../../components/LanguageList.astro"
 import { isLocale, type Locale, locales, seedLang, translator } from "../../i18n"
 import Base from "../../layouts/Base.astro"
 import { retiredItems } from "../../model/removed"
+import { scriptHash } from "../../model/root-resolver"
 import { seedItems } from "../../model/seed"
 import { jsonLd, SITE } from "../../model/seo"
 import { appVersion, commitUrl } from "../../model/version"
+import { settingsPrepaintScript } from "../../scripts/settings-prepaint"
 
 export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale }, props: {} }))
@@ -24,6 +26,8 @@ const { t, displayName } = translator(locale as Locale)
 const sha = process.env.GITHUB_SHA
 // Spec §6: the script tells the active profile about ticks on these. Empty while nothing is retired.
 const retired = retiredItems(seedItems)
+const prepaint = settingsPrepaintScript()
+Astro.csp?.insertScriptHash(scriptHash(prepaint))
 ---
 
 <Base locale={locale} title={t("seo.titles.settings")} description={t("settings.description")} path="settings">
@@ -47,7 +51,8 @@ const retired = retiredItems(seedItems)
 	{/* Every message the backup script can show ships here, so the script needs no copy bundle.
 	    The storage, usage and backup rows ship shown, because nearly every browser keeps them: the
 	    script fills their values and removes a row the browser can't back. Shown after first paint,
-	    they pushed About down (CLS 0.20 in Lighthouse). */}
+	    they pushed About down (CLS 0.20 in Lighthouse). Their buttons ship disabled until the script
+	    wires them, so an early tap is never lost. */}
 	<section
 		class="settings-group"
 		aria-labelledby="settings-data"
@@ -88,7 +93,7 @@ const retired = retiredItems(seedItems)
 				<dd class="row-actions">
 					<span class="row-status" role="status" data-persist-status></span>
 					<span class="row-answer" data-value></span>
-					<button type="button" class="row-button" data-persist-button aria-describedby="persist-note">
+					<button type="button" class="row-button" data-persist-button aria-describedby="persist-note" disabled>
 						{t("settings.persistButton")}
 					</button>
 				</dd>
@@ -107,8 +112,8 @@ const retired = retiredItems(seedItems)
 				<dd class="row-actions">
 					<span class="row-status" role="status" data-backup-status></span>
 					<span class="row-buttons">
-						<button type="button" class="row-button" data-backup-button>{t("settings.backupButton")}</button>
-						<button type="button" class="row-button" data-restore-button>{t("settings.restoreButton")}</button>
+						<button type="button" class="row-button" data-backup-button disabled>{t("settings.backupButton")}</button>
+						<button type="button" class="row-button" data-restore-button disabled>{t("settings.restoreButton")}</button>
 					</span>
 					<input
 						type="file"
@@ -144,6 +149,8 @@ const retired = retiredItems(seedItems)
 				<dd><a href={getRelativeLocaleUrl(locale, "privacy")}>{t("settings.privacyLink")}<Chevron /></a></dd>
 			</div>
 		</dl>
+		{/* Takes out a row whose browser API is missing before first paint (scripts/settings-prepaint.ts). */}
+		<script is:inline set:html={prepaint}></script>
 		{/* Data, never run, so it needs no CSP hash. jsonLd escapes "<". */}
 		<script type="application/json" id="retired-items" is:inline set:html={jsonLd(retired)}></script>
 	</section>
@@ -282,6 +289,7 @@ const retired = retiredItems(seedItems)
 	import { deleteAllData } from "../../scripts/delete-all"
 	import { downloadJson } from "../../scripts/download"
 	import {
+		removeBackupRows,
 		wireBackupRows,
 		wireDeleteDialog,
 		wireInstallRow,
@@ -328,10 +336,11 @@ const retired = retiredItems(seedItems)
 			: undefined
 	refreshRemoved?.()
 
-	// Without IndexedDB there is nothing to back up or restore into, so the rows go.
+	// Without IndexedDB there is nothing to back up or restore into, so the rows go. The pre-paint
+	// script has usually taken them out already.
 	const backup = document.querySelector<HTMLElement>("[data-backup]")
 	if (backup && !idb) {
-		for (const row of backup.querySelectorAll("[data-backup-date], [data-backup-row]")) row.remove()
+		removeBackupRows(backup)
 	} else if (backup && idb) {
 		wireBackupRows(backup, {
 			openStore: () => openStore(idb),
