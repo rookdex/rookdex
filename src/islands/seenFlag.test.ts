@@ -5,6 +5,7 @@ import {
 	BACKUP_KEY,
 	BACKUP_REMINDER_TICKS,
 	backupDue,
+	clampBackupTicks,
 	clearFlag,
 	countBackupTick,
 	HIDE_FOUND_KEY,
@@ -38,8 +39,8 @@ describe("backup log (last backup date and ticks since)", () => {
 
 	it("counts ticks, and a backup stamps the date and starts the count again", () => {
 		const map = memoryStorage()
-		countBackupTick()
-		countBackupTick()
+		countBackupTick(1)
+		countBackupTick(1)
 		expect(readBackupLog()).toEqual({ at: null, ticks: 2 })
 		recordBackup(at)
 		expect(readBackupLog()).toEqual({ at: at.toISOString(), ticks: 0 })
@@ -47,10 +48,31 @@ describe("backup log (last backup date and ticks since)", () => {
 		expect(BACKUP_KEY).toBe("rookdex.backup")
 	})
 
+	it("an untick takes one off, never below 0", () => {
+		memoryStorage()
+		countBackupTick(1)
+		countBackupTick(1)
+		countBackupTick(-1)
+		expect(readBackupLog().ticks).toBe(1)
+		countBackupTick(-1)
+		countBackupTick(-1)
+		expect(readBackupLog().ticks).toBe(0)
+	})
+
+	it("lowers the count to the ticks the device holds, never raises it", () => {
+		const map = memoryStorage()
+		recordBackup(at)
+		for (let i = 0; i < 30; i++) countBackupTick(1)
+		expect(clampBackupTicks(3)).toEqual({ at: at.toISOString(), ticks: 3 })
+		expect(JSON.parse(map.get(BACKUP_KEY) ?? "").ticks).toBe(3)
+		expect(clampBackupTicks(50)).toEqual({ at: at.toISOString(), ticks: 3 })
+		expect(clampBackupTicks(0).ticks).toBe(0)
+	})
+
 	it("snoozing starts the count again and keeps the date", () => {
 		memoryStorage()
 		recordBackup(at)
-		countBackupTick()
+		countBackupTick(1)
 		snoozeBackupReminder()
 		expect(readBackupLog()).toEqual({ at: at.toISOString(), ticks: 0 })
 	})
@@ -79,7 +101,8 @@ describe("backup log (last backup date and ticks since)", () => {
 			},
 		})
 		expect(readBackupLog()).toEqual({ at: null, ticks: 0 })
-		expect(() => countBackupTick()).not.toThrow()
+		expect(() => countBackupTick(1)).not.toThrow()
+		expect(() => clampBackupTicks(0)).not.toThrow()
 		expect(() => recordBackup(at)).not.toThrow()
 		expect(() => snoozeBackupReminder()).not.toThrow()
 	})

@@ -33,7 +33,11 @@ export async function createProfile(
 	return profile
 }
 
-/** The first active profile, or a new `defaultName` when none exists. */
+/**
+ * The first active profile, or a new `defaultName` when none exists. The create looks again inside
+ * its own write, so two tabs opening at once queue behind each other and make one profile, not two.
+ * The first look is a read, so a page that already has a profile never writes here.
+ */
 export async function ensureActiveProfile(
 	store: Store,
 	defaultName: string,
@@ -41,7 +45,19 @@ export async function ensureActiveProfile(
 	newId: () => string = defaultId
 ): Promise<Profile> {
 	const active = activeProfiles(await listProfiles(store))
-	return active[0] ?? createProfile(store, defaultName, now, newId)
+	if (active[0]) return active[0]
+	return store.transaction(["profiles"], "readwrite", async (tx) => {
+		const os = tx.objectStore("profiles")
+		const first = activeProfiles(await request<Profile[]>(os.getAll()))[0]
+		if (first) return first
+		const profile: Profile = {
+			id: newId(),
+			name: defaultName.trim(),
+			created_at: now.toISOString(),
+		}
+		await request(os.put(profile))
+		return profile
+	})
 }
 
 async function update(store: Store, id: string, change: (profile: Profile) => Profile) {

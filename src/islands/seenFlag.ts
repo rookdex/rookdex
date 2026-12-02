@@ -126,9 +126,22 @@ function writeBackupLog(log: BackupLog): void {
 	}
 }
 
-export function countBackupTick(): void {
+/** +1 when an item became done, -1 when it stopped being done. Never below 0. */
+export function countBackupTick(delta: 1 | -1): void {
 	const log = readBackupLog()
-	writeBackupLog({ ...log, ticks: log.ticks + 1 })
+	writeBackupLog({ ...log, ticks: Math.max(0, log.ticks + delta) })
+}
+
+/**
+ * The count can never be more than the ticks the device holds: a deleted profile or a cleared
+ * database takes ticks away without an untick. Lowers the stored count to `held` and returns the log.
+ */
+export function clampBackupTicks(held: number): BackupLog {
+	const log = readBackupLog()
+	if (log.ticks <= held) return log
+	const clamped = { ...log, ticks: Math.max(0, held) }
+	writeBackupLog(clamped)
+	return clamped
 }
 
 /** Any export that produced a file: stamps the date and starts the tick count again. */

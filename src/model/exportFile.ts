@@ -2,9 +2,11 @@
 // exports synchronously without loading Zod (data delivery plan, Task 6b). transfer.ts re-exports it.
 import type { ExportFileV1, Profile, ProgressRecord } from "./schema"
 
-/** The day in an export or backup file name: the UTC date of `now`. */
+/** The day in an export or backup file name: the date on the player's clock, not in UTC, so a
+ *  backup made at 00:30 carries the day it was made. */
 export function exportDay(now: Date): string {
-	return now.toISOString().slice(0, 10)
+	const pad = (n: number) => String(n).padStart(2, "0")
+	return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }
 
 export function buildExport(

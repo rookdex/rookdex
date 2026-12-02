@@ -15,7 +15,7 @@ import {
 	restoreProfile as restoreProfileRecord,
 	softDeleteProfile,
 } from "./profiles"
-import { listRecords, setDone } from "./progress"
+import { listRecords, type StoredRecord, writeDone } from "./progress"
 import type { ExportFile, Profile } from "./schema"
 import { countItems, groupKey, type Records, shown } from "./stats"
 import type { Store } from "./store"
@@ -86,8 +86,12 @@ export interface TrackerDeps {
 	hintSeen?: boolean
 	/** Remembers the active profile across pages and reloads. Leave undefined to always open the first. */
 	activeProfile?: ActiveProfileStore
-	/** Called after each saved tick (not an untick), so the backup reminder can count them. */
-	onTick?: () => void
+	/**
+	 * Called after each saved change to an item's done state: +1 when it became done, -1 when it
+	 * stopped being done, on any profile. A tick on an item that was already done calls nothing.
+	 * The backup reminder keeps its count with it.
+	 */
+	onTick?: (delta: 1 | -1) => void
 	/** Loads the import and backup code. A test seam; the default is import("./transfer"). */
 	transfer?: () => Promise<TransferModule>
 }
@@ -112,9 +116,16 @@ export interface Tracker {
 	renameProfile(id: string, name: string): Promise<void>
 	deleteProfile(id: string): Promise<void>
 	restoreProfile(id: string): Promise<void>
-	exportProfile(): { filename: string; json: string } | undefined
+	/**
+	 * The shown profile as a version 1 file, read from the store so ticks from another tab are in it.
+	 * `complete` is true when it is the only active profile, so the file holds everything a backup would.
+	 */
+	exportProfile(): Promise<{ filename: string; json: string; complete: boolean } | undefined>
 	/** Every active profile in one version 2 file (Settings' Back up, the backup reminder). */
 	exportAll(): Promise<{ filename: string; json: string } | undefined>
+	/** How many items are done across the active profiles, for the backup reminder. Undefined
+	 *  before the store is ready or when it cannot be read. */
+	countDone(): Promise<number | undefined>
 	readImport(file: ImportFileLike): Promise<void>
 	cancelImport(): void
 	/**
@@ -230,6 +241,28 @@ export function viewParams(selected: string[], groups: string[]): string | null 
 	if (show) params.set("show", show)
 	if (group) params.set("group", group)
 	return show || group ? params.toString() : null
+}
+
+/** The profiles, the shown profile and its records are what they were: nothing to re-render. */
+function sameView(patch: Partial<TrackerState>, state: TrackerState): boolean {
+	if (patch.profileId !== state.profileId) return false
+	const profiles = patch.profiles ?? []
+	if (
+		profiles.length !== state.profiles.length ||
+		profiles.some((p, i) => JSON.stringify(p) !== JSON.stringify(state.profiles[i]))
+	) {
+		return false
+	}
+	const records = patch.records ?? {}
+	const ids = Object.keys(records)
+	if (ids.length !== Object.keys(state.records).length) return false
+	return ids.every((id) => {
+		const a = records[id]
+		const b = state.records[id]
+		return (
+			b !== undefined && a.done === b.done && a.updated_at === b.updated_at && a.note === b.note
+		)
+	})
 }
 
 function validName(name: string): boolean {
@@ -425,7 +458,9 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	async function setDoneFor(itemId: string, done: boolean): Promise<void> {
 		const profileId = state.profileId
 		try {
-			const record = await setDone(ready(), profileId, itemId, done, now())
+			const { record, changed } = await writeDone(ready(), profileId, itemId, done, now())
+			// Before the profile check: the write landed, whichever profile is shown now.
+			if (changed) deps.onTick?.(done ? 1 : -1)
 			if (state.profileId !== profileId) return
 			const records = { ...state.records, [itemId]: record }
 			const item = deps.items.find((i) => i.id === itemId)
@@ -439,7 +474,6 @@ export function createTracker(deps: TrackerDeps): Tracker {
 					}
 				: undefined
 			set({ records, announcement, error: undefined })
-			if (done) deps.onTick?.()
 		} catch {
 			fail(writeError())
 		}
@@ -503,7 +537,10 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			await guard(async () => {
 				const db = ready()
 				const { profile, saved } = await pickProfile(db)
-				set(await profilePatch(db, profile))
+				const patch = await profilePatch(db, profile)
+				// A refresh that finds nothing new leaves the state alone, so a return to the tab
+				// re-renders nothing and keeps an error or announcement that is still on screen.
+				if (!sameView(patch, state)) set(patch)
 				if (profile.id !== saved) deps.activeProfile?.write(profile.id)
 			})
 		},
@@ -564,11 +601,24 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				await restoreProfileRecord(db, id)
 				set({ profiles: await listProfiles(db), error: undefined })
 			}),
-		exportProfile() {
-			const profile = state.profiles.find((p) => p.id === state.profileId)
-			if (!profile) return undefined
-			const { filename, file } = buildExport(profile, Object.values(state.records), now())
-			return { filename, json: JSON.stringify(file, null, "\t") }
+		async exportProfile() {
+			const profileId = state.profileId
+			try {
+				const db = ready()
+				const profiles = activeProfiles(await listProfiles(db))
+				const profile = profiles.find((p) => p.id === profileId)
+				if (!profile) return undefined
+				const records = await listRecords(db, profile.id)
+				const { filename, file } = buildExport(profile, records, now())
+				return {
+					filename,
+					json: JSON.stringify(file, null, "\t"),
+					complete: profiles.length === 1,
+				}
+			} catch {
+				fail(writeError())
+				return undefined
+			}
 		},
 		async exportAll() {
 			const mod = await transfer()
@@ -579,6 +629,17 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				return { filename: backup.filename, json: JSON.stringify(backup.file, null, "\t") }
 			} catch {
 				fail(writeError())
+				return undefined
+			}
+		},
+		async countDone() {
+			if (state.status !== "ready" || closed || !store) return undefined
+			try {
+				const db = ready()
+				const active = new Set(activeProfiles(await listProfiles(db)).map((p) => p.id))
+				const records = await db.getAll<StoredRecord>("progress")
+				return records.filter((r) => r.done && active.has(r.profile_id)).length
+			} catch {
 				return undefined
 			}
 		},
@@ -630,7 +691,7 @@ export function createTracker(deps: TrackerDeps): Tracker {
 					return
 				}
 				const name = state.profiles.find((p) => p.id === profileId)?.name ?? ""
-				const { records, count } = await mod.importRecords(db, profileId, file.records)
+				const { records, count } = await mod.importRecords(db, profileId, file.records, now())
 				results = [{ profileId, name, count, created: false }]
 				if (state.profileId !== profileId) {
 					set({ pendingImport: undefined })

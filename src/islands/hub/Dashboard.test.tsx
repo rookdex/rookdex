@@ -17,9 +17,9 @@ vi.mock("../../model/progress", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("../../model/progress")>()
 	return {
 		...actual,
-		setDone: async (...args: Parameters<typeof actual.setDone>) => {
+		writeDone: async (...args: Parameters<typeof actual.writeDone>) => {
 			await writes.hold
-			return actual.setDone(...args)
+			return actual.writeDone(...args)
 		},
 	}
 })

@@ -16,6 +16,7 @@ import {
 	BACKUP_REMINDER_TICKS,
 	type BackupLog,
 	backupDue,
+	clampBackupTicks,
 	HINT_SEEN_KEY,
 	readBackupLog,
 	readTrackerView,
@@ -202,10 +203,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const menuButton = useRef<HTMLButtonElement>(null)
 	const fileInput = useRef<HTMLInputElement>(null)
 	// The backup reminder (shown while set) and the last import's result, both in plain view.
-	const [nudge, setNudge] = useState<BackupLog | null>(() => {
-		const log = readBackupLog()
-		return backupDue(log) ? log : null
-	})
+	const [nudge, setNudge] = useState<BackupLog | null>(null)
 	const [importNote, setImportNote] = useState("")
 	const current = state.profiles.find((p) => p.id === state.profileId)
 	const currentName = current?.name ?? ""
@@ -264,10 +262,33 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		setNudge(null)
 	}
 
-	function exportNow() {
-		const result = tracker.exportProfile()
-		if (result) save(result)
+	// A one-profile export is a backup only when it is the only profile: with more, the others
+	// are not in the file, so the reminder keeps counting and Settings keeps its date.
+	async function exportNow() {
+		const result = await tracker.exportProfile()
+		if (!result) return
+		if (result.complete) save(result)
+		else downloadJson(result.filename, result.json)
 	}
+
+	/** The reminder's log when it is due, checked against the ticks the device holds, so a deleted
+	 *  profile or a cleared database never leaves a reminder about ticks that are gone. */
+	async function dueLog(): Promise<BackupLog | null> {
+		if (!backupDue(readBackupLog())) return null
+		const held = await tracker.countDone()
+		const log = held === undefined ? readBackupLog() : clampBackupTicks(held)
+		return backupDue(log) ? log : null
+	}
+
+	// Once the store is open: a reminder left due from an earlier visit.
+	const nudgeChecked = useRef(false)
+	useEffect(() => {
+		if (state.status !== "ready" || nudgeChecked.current) return
+		nudgeChecked.current = true
+		void dueLog().then((log) => {
+			if (log) setNudge((shown) => shown ?? log)
+		})
+	})
 
 	function nudgeText(log: BackupLog): string {
 		return t(log.at ? "tracker.backupNudge" : "tracker.backupNudgeFirst", { count: log.ticks })
@@ -451,8 +472,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			done: after.done,
 			total: after.total,
 		})
-		const log = readBackupLog()
-		if (done && !nudge && backupDue(log)) {
+		const log = done && !nudge ? await dueLog() : null
+		if (log) {
 			setNudge(log)
 			text = `${text}. ${nudgeText(log)}`
 		}

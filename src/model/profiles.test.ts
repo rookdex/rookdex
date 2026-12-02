@@ -27,6 +27,15 @@ describe("ensureActiveProfile", () => {
 		expect(again.id).toBe(first.id)
 		expect(await listProfiles(store)).toHaveLength(1)
 	})
+	it("makes one default profile when two pages open at once", async () => {
+		const store = await openStore(new IDBFactory())
+		const [a, b] = await Promise.all([
+			ensureActiveProfile(store, "Player 1", now, newId),
+			ensureActiveProfile(store, "Player 1", now, newId),
+		])
+		expect(a.id).toBe(b.id)
+		expect(await listProfiles(store)).toHaveLength(1)
+	})
 	it("creates a fresh default when every profile is deleted", async () => {
 		const store = await openStore(new IDBFactory())
 		const only = await createProfile(store, "Malin", now, newId)

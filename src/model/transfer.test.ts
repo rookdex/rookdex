@@ -2,12 +2,19 @@ import { IDBFactory } from "fake-indexeddb"
 import { describe, expect, it } from "vitest"
 import { activeProfiles, listProfiles } from "./profiles"
 import { listRecords, replaceRecords } from "./progress"
-import { type ExportFile, MAX_BACKUP_PROFILES, MAX_RECORDS, type ProgressRecord } from "./schema"
+import {
+	type ExportFile,
+	MAX_BACKUP_PROFILES,
+	MAX_RECORDS,
+	type ProgressRecord,
+	recordCount,
+} from "./schema"
 import { openStore } from "./store"
 import {
 	backupEntries,
 	buildBackup,
 	buildExport,
+	clampFuture,
 	collectBackup,
 	importAsNewProfile,
 	importRecords,
@@ -37,6 +44,13 @@ describe("buildExport", () => {
 		})
 		expect(Object.keys(file)).toEqual(["version", "exported_at", "profile_name", "records"])
 		expect(filename).toBe("rookdex-malin-dad-2026-09-16.json")
+	})
+
+	it("names the file after the day on the player's clock, not in UTC", () => {
+		// 23:30 UTC on the 15th is 01:30 on the 16th in Oslo (tests run in Europe/Oslo).
+		const lateNight = new Date("2026-09-15T23:30:00.000Z")
+		expect(buildExport(profile, [], lateNight).filename).toBe("rookdex-malin-dad-2026-09-16.json")
+		expect(buildBackup([], lateNight).filename).toBe("rookdex-backup-2026-09-16.json")
 	})
 })
 
@@ -81,10 +95,12 @@ describe("importRecords", () => {
 				origin: "manual",
 			},
 		])
-		const { records: merged } = await importRecords(store, "p1", [
-			record,
-			{ ...record, item_id: "wildlife/c" },
-		])
+		const { records: merged } = await importRecords(
+			store,
+			"p1",
+			[record, { ...record, item_id: "wildlife/c" }],
+			now
+		)
 		const byId = Object.fromEntries(merged.map((r) => [r.item_id, r]))
 		expect(byId["wildlife/a"].done).toBe(false)
 		expect(byId["wildlife/b"].done).toBe(true)
@@ -123,6 +139,29 @@ describe("export format v2 (backup of every profile)", () => {
 			],
 		})
 		expect(filename).toBe("rookdex-backup-2026-09-16.json")
+	})
+
+	it("reads back a backup at the record limit, written the way Back up writes it", () => {
+		// Ids as long as the longest shipped one, so the file is as large as a real one gets.
+		const records = Array.from({ length: MAX_RECORDS }, (_, i) => ({
+			item_id: `vehicles/vapid-lowline-police-${String(i).padStart(6, "0")}`,
+			done: true,
+			updated_at: "2026-09-10T00:00:00.000Z",
+			origin: "manual" as const,
+		}))
+		const half = MAX_RECORDS / 2
+		const { file } = buildBackup(
+			[
+				{ name: "Malin", records: records.slice(0, half) },
+				{ name: "Dad", records: records.slice(half) },
+			],
+			now
+		)
+		const text = JSON.stringify(file, null, "\t")
+		expect(text.length).toBeLessThanOrEqual(MAX_IMPORT_BYTES)
+		const parsed = parseImport(text)
+		expect(parsed.ok).toBe(true)
+		expect(parsed.ok && recordCount(backupEntries(parsed.file))).toBe(MAX_RECORDS)
 	})
 
 	it("parses a backup it built", () => {
@@ -210,10 +249,15 @@ describe("importRecords count", () => {
 	it("counts only the records that came in", async () => {
 		const store = await openStore(new IDBFactory())
 		await replaceRecords(store, "p1", [tick("wildlife/a", "2026-09-12T00:00:00.000Z")])
-		const result = await importRecords(store, "p1", [
-			tick("wildlife/a", "2026-09-01T00:00:00.000Z", false),
-			tick("wildlife/b", "2026-09-01T00:00:00.000Z"),
-		])
+		const result = await importRecords(
+			store,
+			"p1",
+			[
+				tick("wildlife/a", "2026-09-01T00:00:00.000Z", false),
+				tick("wildlife/b", "2026-09-01T00:00:00.000Z"),
+			],
+			now
+		)
 		expect(result.count).toBe(1)
 		expect(result.records.map((r) => r.item_id).sort()).toEqual(["wildlife/a", "wildlife/b"])
 	})
@@ -235,6 +279,44 @@ describe("importAsNewProfile", () => {
 		).rejects.toThrow()
 		expect(await listProfiles(store)).toEqual([])
 		expect(await listRecords(store, "new-1")).toEqual([])
+	})
+})
+
+describe("future timestamps", () => {
+	const ahead = "2027-01-01T00:00:00.000Z"
+
+	it("are stamped with the import time, so a fast clock cannot win every later merge", async () => {
+		const store = await openStore(new IDBFactory())
+		await importRecords(store, "p1", [tick("wildlife/a", ahead)], now)
+		const [stored] = await listRecords(store, "p1")
+		expect(stored.updated_at).toBe(now.toISOString())
+		const later = new Date("2026-09-17T10:00:00.000Z")
+		await importRecords(store, "p1", [tick("wildlife/a", "2026-09-16T12:00:00.000Z", false)], later)
+		expect((await listRecords(store, "p1"))[0].done).toBe(false)
+	})
+
+	it("are clamped in a new profile and in a restore too", async () => {
+		const store = await openStore(new IDBFactory())
+		const { profile } = await importAsNewProfile(
+			store,
+			"Dad",
+			[tick("wildlife/a", ahead)],
+			now,
+			counter()
+		)
+		expect((await listRecords(store, profile.id))[0].updated_at).toBe(now.toISOString())
+		const [result] = await restoreBackup(
+			store,
+			[{ name: "Kid", records: [tick("wildlife/b", ahead)] }],
+			now,
+			counter()
+		)
+		expect((await listRecords(store, result.profileId))[0].updated_at).toBe(now.toISOString())
+	})
+
+	it("leave a past timestamp as it is", () => {
+		const past = tick("wildlife/a", "2026-09-01T00:00:00.000Z")
+		expect(clampFuture([past], now)).toEqual([past])
 	})
 })
 
@@ -302,6 +384,26 @@ describe("restoreBackup", () => {
 		})
 		const [result] = await restoreBackup(store, [{ name: "Dad", records: [] }], now, counter())
 		expect(result).toMatchObject({ profileId: "new-1", created: true })
+	})
+
+	it("finds a profile whose name differs only in capitals, the exact spelling first", async () => {
+		const store = await seed()
+		await store.put("profiles", { id: "d2", name: "DAD", created_at: "2026-09-03T00:00:00.000Z" })
+		const results = await restoreBackup(
+			store,
+			[
+				{ name: "dad", records: [] },
+				{ name: "DAD", records: [] },
+				{ name: "malin", records: [] },
+			],
+			now,
+			counter()
+		)
+		expect(results.map((r) => [r.profileId, r.created])).toEqual([
+			["d", false],
+			["d2", false],
+			["m", false],
+		])
 	})
 
 	it("keeps the file's order for profiles it creates", async () => {

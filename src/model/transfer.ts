@@ -101,14 +101,27 @@ export function parseImport(text: string, bytes = text.length): ParseResult {
 	return parsed.success ? { ok: true, file: parsed.data } : { ok: false, error: "not-export" }
 }
 
+/**
+ * A record stamped after `now` comes back stamped `now`. Newest wins every merge, so a file from a
+ * device whose clock ran ahead would otherwise beat every tick made here until that date passed.
+ */
+export function clampFuture(records: ProgressRecord[], now: Date): ProgressRecord[] {
+	const limit = now.getTime()
+	const stamp = now.toISOString()
+	return records.map((record) =>
+		Date.parse(record.updated_at) > limit ? { ...record, updated_at: stamp } : record
+	)
+}
+
 /** Merges `records` into the profile's in one transaction, newest wins. */
 export function importRecords(
 	store: Store,
 	profileId: string,
-	records: ProgressRecord[]
+	records: ProgressRecord[],
+	now: Date
 ): Promise<{ records: ProgressRecord[]; count: number }> {
 	return store.transaction(["progress"], "readwrite", (tx) =>
-		mergeInto(tx.objectStore("progress"), profileId, records)
+		mergeInto(tx.objectStore("progress"), profileId, clampFuture(records, now))
 	)
 }
 
@@ -123,15 +136,20 @@ export async function importAsNewProfile(
 	const profile: Profile = { id: newId(), name: name.trim(), created_at: now.toISOString() }
 	return store.transaction(["profiles", "progress"], "readwrite", async (tx) => {
 		await request(tx.objectStore("profiles").put(profile))
-		const { count } = await mergeInto(tx.objectStore("progress"), profile.id, records)
+		const { count } = await mergeInto(
+			tx.objectStore("progress"),
+			profile.id,
+			clampFuture(records, now)
+		)
 		return { profile, count }
 	})
 }
 
 /**
  * Restores every entry in one transaction, so a failure writes nothing. An entry merges into the
- * active profile with the same name; when names repeat, the n-th entry pairs with the n-th
- * profile (oldest first). An entry without a partner becomes a new profile, in the file's order.
+ * active profile with the same name, the exact spelling first and then any capitalization ("dad"
+ * finds "Dad"); when names repeat, the n-th entry pairs with the n-th profile (oldest first). An
+ * entry without a partner becomes a new profile, in the file's order.
  */
 export function restoreBackup(
 	store: Store,
@@ -147,7 +165,9 @@ export function restoreBackup(
 		let created = 0
 		for (const entry of entries) {
 			const name = entry.name.trim()
-			const index = free.findIndex((p) => p.name === name)
+			const folded = name.toLowerCase()
+			let index = free.findIndex((p) => p.name === name)
+			if (index < 0) index = free.findIndex((p) => p.name.toLowerCase() === folded)
 			let profileId: string
 			if (index >= 0) {
 				profileId = free[index].id
@@ -158,7 +178,7 @@ export function restoreBackup(
 				profileId = newId()
 				await request(profiles.put({ id: profileId, name, created_at } satisfies Profile))
 			}
-			const { count } = await mergeInto(progress, profileId, entry.records)
+			const { count } = await mergeInto(progress, profileId, clampFuture(entry.records, now))
 			results.push({ profileId, name, count, created: index < 0 })
 		}
 		return results

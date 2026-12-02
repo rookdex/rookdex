@@ -72,7 +72,7 @@ describe("no prices in copy (locale spec §5.5, standard §13)", () => {
 		"{price:standard}",
 		"The standard digital edition is {standard}.",
 		"19 Nov 2026",
-		"That file is larger than 5 MB.",
+		"That file is larger than 20 MB.",
 		"Give the profile a name of 1 to 40 characters.",
 		"30 sekunder",
 		"2 europeiske land",

@@ -35,13 +35,27 @@ export async function listRecords(store: Store, profileId: string): Promise<Prog
 }
 
 /** Ticks or un-ticks one item, stamping `now`. An existing note survives. */
-export function setDone(
+export async function setDone(
 	store: Store,
 	profileId: string,
 	itemId: string,
 	done: boolean,
 	now: Date
 ): Promise<ProgressRecord> {
+	return (await writeDone(store, profileId, itemId, done, now)).record
+}
+
+/**
+ * setDone that also says whether `done` changed, read in the same transaction as the write, so a
+ * tick another tab already made does not count twice (the backup reminder counts changes only).
+ */
+export function writeDone(
+	store: Store,
+	profileId: string,
+	itemId: string,
+	done: boolean,
+	now: Date
+): Promise<{ record: ProgressRecord; changed: boolean }> {
 	return store.transaction(["progress"], "readwrite", async (tx) => {
 		const os = tx.objectStore("progress")
 		const current = await request<StoredRecord | undefined>(os.get([profileId, itemId]))
@@ -53,7 +67,7 @@ export function setDone(
 		}
 		if (current?.note !== undefined) record.note = current.note
 		await request(os.put(toStored(profileId, record)))
-		return record
+		return { record, changed: (current?.done ?? false) !== done }
 	})
 }
 

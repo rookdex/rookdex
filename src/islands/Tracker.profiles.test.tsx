@@ -70,7 +70,7 @@ describe("profiles in the island", () => {
 		const buttons = within(dialog).getAllByRole("button")
 		expect(buttons.map((b) => b.textContent)).toEqual(["Export first", "Delete", "Cancel"])
 		fireEvent.click(buttons[0])
-		expect(URL.createObjectURL).toHaveBeenCalledTimes(1)
+		await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledTimes(1))
 		expect(screen.getByRole("heading", { name: "Delete Player 1?" })).toBeInTheDocument()
 		fireEvent.click(buttons[1])
 		await waitFor(() =>
@@ -96,7 +96,7 @@ describe("profiles in the island", () => {
 		await ready()
 		openMenu()
 		fireEvent.click(screen.getByRole("menuitem", { name: "Export" }))
-		expect(URL.createObjectURL).toHaveBeenCalledTimes(1)
+		await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledTimes(1))
 		expect(downloads).toHaveLength(1)
 		expect(downloads[0].download).toMatch(/^rookdex-player-1-\d{4}-\d{2}-\d{2}\.json$/)
 		expect(downloads[0].href).toBe("blob:rookdex")

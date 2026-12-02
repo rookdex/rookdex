@@ -33,18 +33,40 @@ export interface Store {
 	close(): void
 }
 
-function upgrade(db: IDBDatabase): void {
-	db.createObjectStore("profiles", { keyPath: "id" })
-	const progress = db.createObjectStore("progress", { keyPath: ["profile_id", "item_id"] })
-	progress.createIndex("profile_id", "profile_id")
+/** Each step runs once, from the version the device has; the next DB_VERSION adds a step below. */
+function upgrade(db: IDBDatabase, oldVersion: number): void {
+	if (oldVersion < 1) {
+		db.createObjectStore("profiles", { keyPath: "id" })
+		const progress = db.createObjectStore("progress", { keyPath: ["profile_id", "item_id"] })
+		progress.createIndex("profile_id", "profile_id")
+	}
 }
 
-export function openStore(factory: IDBFactory, name = DB_NAME): Promise<Store> {
+/**
+ * Opens the database, creating or upgrading it. An upgrade that another open tab blocks rejects,
+ * so the page shows its storage error instead of loading forever; every Rookdex tab closes its
+ * connection on versionchange, so only a stuck tab gets here. `version` is a test seam.
+ */
+export function openStore(
+	factory: IDBFactory,
+	name = DB_NAME,
+	version = DB_VERSION
+): Promise<Store> {
 	return new Promise((resolve, reject) => {
-		const open = factory.open(name, DB_VERSION)
-		open.onupgradeneeded = () => upgrade(open.result)
+		let blocked = false
+		const open = factory.open(name, version)
+		open.onupgradeneeded = (event) => upgrade(open.result, event.oldVersion)
+		open.onblocked = () => {
+			blocked = true
+			reject(new Error("Database upgrade blocked by another tab"))
+		}
 		open.onerror = () => reject(open.error)
-		open.onsuccess = () => resolve(wrap(open.result))
+		open.onsuccess = () => {
+			// Unblocked after the page gave up: nothing uses this connection, so it must not hold
+			// the database open against the next upgrade or delete.
+			if (blocked) open.result.close()
+			else resolve(wrap(open.result))
+		}
 	})
 }
 
