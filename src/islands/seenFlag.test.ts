@@ -69,6 +69,22 @@ describe("backup log (last backup date and ticks since)", () => {
 		expect(readBackupLog().ticks).toBe(0)
 	})
 
+	it("an untick of a tick counted before Not now leaves the new count alone", () => {
+		memoryStorage()
+		recordBackup(at)
+		countBackupTick(1)
+		snoozeBackupReminder(new Date("2026-11-13T10:00:00.000Z"))
+		countBackupTick(1)
+		countBackupTick(-1, "2026-11-12T13:00:00.000Z")
+		expect(readBackupLog()).toEqual({
+			at: at.toISOString(),
+			ticks: 1,
+			since: "2026-11-13T10:00:00.000Z",
+		})
+		countBackupTick(-1, "2026-11-13T11:00:00.000Z")
+		expect(readBackupLog().ticks).toBe(0)
+	})
+
 	it("lowers the count to the ticks the device holds, never raises it", () => {
 		const map = memoryStorage()
 		recordBackup(at)
@@ -83,8 +99,12 @@ describe("backup log (last backup date and ticks since)", () => {
 		memoryStorage()
 		recordBackup(at)
 		countBackupTick(1)
-		snoozeBackupReminder()
-		expect(readBackupLog()).toEqual({ at: at.toISOString(), ticks: 0 })
+		snoozeBackupReminder(new Date("2026-11-13T10:00:00.000Z"))
+		expect(readBackupLog()).toEqual({
+			at: at.toISOString(),
+			ticks: 0,
+			since: "2026-11-13T10:00:00.000Z",
+		})
 	})
 
 	it.each(["not json", "[]", '{"at":5,"ticks":-1}', '{"at":"yesterday","ticks":1.5}'])(

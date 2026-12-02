@@ -43,9 +43,10 @@ function upgrade(db: IDBDatabase, oldVersion: number): void {
 }
 
 /**
- * Opens the database, creating or upgrading it. An upgrade that another open tab blocks rejects,
- * so the page shows its storage error instead of loading forever; every Rookdex tab closes its
- * connection on versionchange, so only a stuck tab gets here. `version` is a test seam.
+ * Opens the database, creating or upgrading it. An upgrade another open tab blocks waits, with no
+ * blocked handler on purpose: every Rookdex tab closes its connection on versionchange, and a
+ * frozen background tab lets go when it is discarded, so the open completes and the page loads
+ * without a reload. `version` is a test seam.
  */
 export function openStore(
 	factory: IDBFactory,
@@ -53,20 +54,10 @@ export function openStore(
 	version = DB_VERSION
 ): Promise<Store> {
 	return new Promise((resolve, reject) => {
-		let blocked = false
 		const open = factory.open(name, version)
 		open.onupgradeneeded = (event) => upgrade(open.result, event.oldVersion)
-		open.onblocked = () => {
-			blocked = true
-			reject(new Error("Database upgrade blocked by another tab"))
-		}
 		open.onerror = () => reject(open.error)
-		open.onsuccess = () => {
-			// Unblocked after the page gave up: nothing uses this connection, so it must not hold
-			// the database open against the next upgrade or delete.
-			if (blocked) open.result.close()
-			else resolve(wrap(open.result))
-		}
+		open.onsuccess = () => resolve(wrap(open.result))
 	})
 }
 

@@ -34,7 +34,8 @@ export async function listRecords(store: Store, profileId: string): Promise<Prog
 	return stored.map(fromStored)
 }
 
-/** Ticks or un-ticks one item, stamping `now`. An existing note survives. */
+/** Ticks or un-ticks one item, stamping `now`. An existing note survives. An item already in that
+ *  state is left as it is, so its time still says when it changed. */
 export async function setDone(
 	store: Store,
 	profileId: string,
@@ -60,6 +61,11 @@ export function writeDone(
 	return store.transaction(["progress"], "readwrite", async (tx) => {
 		const os = tx.objectStore("progress")
 		const current = await request<StoredRecord | undefined>(os.get([profileId, itemId]))
+		// Already so (another tab got there first): the record keeps the time it changed.
+		if (current && current.done === done) {
+			const record = fromStored(current)
+			return { record, changed: false, before: record }
+		}
 		const record: ProgressRecord = {
 			item_id: itemId,
 			done,

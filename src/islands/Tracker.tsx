@@ -288,7 +288,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// made in Settings or another tab hides the reminder, and ticks made on the hub can make it due.
 	const checkNudge = useRef(() => {})
 	checkNudge.current = () => {
-		void dueLog().then(setNudge)
+		void dueLog().then(showNudge)
 	}
 	useEffect(() => {
 		if (state.status === "ready") checkNudge.current()
@@ -302,6 +302,14 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		document.addEventListener("visibilitychange", onVisible)
 		return () => document.removeEventListener("visibilitychange", onVisible)
 	}, [tracker])
+
+	// The reminder as it is now, or gone. Focus inside it moves to the profile menu button first,
+	// as the reminder's own buttons do, so it never falls back to <body>.
+	const nudgeBox = useRef<HTMLParagraphElement>(null)
+	function showNudge(log: BackupLog | null) {
+		if (!log && nudgeBox.current?.contains(document.activeElement)) menuButton.current?.focus()
+		setNudge(log)
+	}
 
 	function nudgeText(log: BackupLog): string {
 		return t(log.at ? "tracker.backupNudge" : "tracker.backupNudgeFirst", { count: log.ticks })
@@ -489,6 +497,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (done && !nudge && backupDue(log)) {
 			setNudge(log)
 			text = `${text}. ${nudgeText(log)}`
+		} else if (!done && nudge) {
+			// An untick lowers the count: the reminder shows the new one, or leaves below the line.
+			showNudge(backupDue(log) ? log : null)
 		}
 		live.say(text)
 	}
@@ -580,7 +591,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			)}
 			{/* Not a live region: the tick that brings it speaks it once through the status line. */}
 			{nudge && (
-				<p className="hint backup-nudge">
+				<p className="hint backup-nudge" ref={nudgeBox}>
 					<span>{nudgeText(nudge)}</span>{" "}
 					<button type="button" onClick={backUpAll}>
 						{t("tracker.backupNow")}

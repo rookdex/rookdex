@@ -92,6 +92,8 @@ export interface BackupLog {
 	/** ISO time of the last successful export or backup, or null when there has been none. */
 	at: string | null
 	ticks: number
+	/** ISO time Not now last started the count again, when later than `at`. Absent otherwise. */
+	since?: string
 }
 
 /** Never throws. Blocked storage and garbage read as no backup and no ticks. */
@@ -108,14 +110,19 @@ export function readBackupLog(): BackupLog {
 	} catch {
 		data = {}
 	}
-	const { at, ticks } = (typeof data === "object" && data !== null ? data : {}) as Record<
+	const { at, ticks, since } = (typeof data === "object" && data !== null ? data : {}) as Record<
 		string,
 		unknown
 	>
-	return {
-		at: typeof at === "string" && !Number.isNaN(Date.parse(at)) ? at : null,
+	const time = (value: unknown) =>
+		typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null
+	const log: BackupLog = {
+		at: time(at),
 		ticks: Number.isInteger(ticks) && (ticks as number) >= 0 ? (ticks as number) : 0,
 	}
+	const started = time(since)
+	if (started) log.since = started
+	return log
 }
 
 function writeBackupLog(log: BackupLog): void {
@@ -127,13 +134,15 @@ function writeBackupLog(log: BackupLog): void {
 }
 
 /**
- * +1 when an item became done. -1 when it stopped being done, but only when its tick came after
- * the last backup (`tickedAt`): unticking an item the backup already holds loses nothing, so it
- * must not cancel a new tick that no backup holds. Never below 0.
+ * +1 when an item became done. -1 when it stopped being done, but only when its tick (`tickedAt`)
+ * came after the count last started again: unticking an item the last backup holds, or one
+ * counted before Not now, must not cancel a new tick that no backup holds. Never below 0.
+ * An imported record was never counted, so its untick can still take one off; the floor bounds it.
  */
 export function countBackupTick(delta: 1 | -1, tickedAt?: string): void {
 	const log = readBackupLog()
-	if (delta < 0 && log.at && tickedAt && Date.parse(tickedAt) <= Date.parse(log.at)) return
+	const start = log.since ?? log.at
+	if (delta < 0 && start && tickedAt && Date.parse(tickedAt) <= Date.parse(start)) return
 	writeBackupLog({ ...log, ticks: Math.max(0, log.ticks + delta) })
 }
 
@@ -155,8 +164,8 @@ export function recordBackup(now: Date): void {
 }
 
 /** "Not now" on the reminder: it comes back after another BACKUP_REMINDER_TICKS ticks. */
-export function snoozeBackupReminder(): void {
-	writeBackupLog({ ...readBackupLog(), ticks: 0 })
+export function snoozeBackupReminder(now = new Date()): void {
+	writeBackupLog({ ...readBackupLog(), ticks: 0, since: now.toISOString() })
 }
 
 export function backupDue(log: BackupLog): boolean {

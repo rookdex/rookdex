@@ -526,23 +526,31 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	/** refresh()'s work. Never rejects: guard turns a failed read into the storage error. */
 	async function reread(follow: boolean, retry: boolean): Promise<void> {
 		if (retry) retryFailed()
-		// Only a booted, open store: before init there is nothing on screen to bring up to date.
-		if (state.status !== "ready" || closed || !store) return
-		const started = changes
-		const shownId = state.profileId
 		await guard(async () => {
-			const db = ready()
-			const kept = follow
-				? undefined
-				: activeProfiles(await listProfiles(db)).find((p) => p.id === shownId)
-			const { profile, saved } = kept ? { profile: kept, saved: kept.id } : await pickProfile(db)
-			const patch = await profilePatch(db, profile)
-			// A switch, tick or import while this read ran is newer than what it read.
-			if (changes !== started) return
-			// A refresh that finds nothing new leaves the state alone, so a return to the tab
-			// re-renders nothing and keeps an error or announcement that is still on screen.
-			if (!sameView(patch, state)) set(patch)
-			if (profile.id !== saved) deps.activeProfile?.write(profile.id)
+			// A switch, tick or import while a read ran is newer than what it read, so the read
+			// starts again from there. Three tries; a player still busy after that sees the
+			// change on the next return to the page.
+			for (let attempt = 0; attempt < 3; attempt++) {
+				// Only a booted, open store: before init there is nothing on screen to bring up to date.
+				if (state.status !== "ready" || closed || !store) return
+				const started = changes
+				const shownId = state.profileId
+				const db = ready()
+				const kept = follow
+					? undefined
+					: activeProfiles(await listProfiles(db)).find((p) => p.id === shownId)
+				const { profile, saved } = kept ? { profile: kept, saved: kept.id } : await pickProfile(db)
+				const patch = await profilePatch(db, profile)
+				if (changes !== started) continue
+				// A refresh that finds nothing new leaves the state alone, so a return to the tab
+				// re-renders nothing. It keeps any error but a storage one, which this read just
+				// proved wrong: an import's "too large" may have landed while it ran.
+				const error = state.error === "storage" ? undefined : state.error
+				if (!sameView(patch, state)) set({ ...patch, error })
+				else if (error !== state.error) set({ error })
+				if (profile.id !== saved) deps.activeProfile?.write(profile.id)
+				return
+			}
 		})
 	}
 
@@ -568,7 +576,8 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		refresh({ follow = true, retry = true } = {}) {
 			// One at a time, each starting from what the last one left: a bfcache restore fires both
 			// pageshow (follow) and visibilitychange (stay), and the follow must not be undone.
-			const run = refreshing.then(() => reread(follow, retry))
+			const task = () => reread(follow, retry)
+			const run = refreshing.then(task, task)
 			refreshing = run
 			return run
 		},
@@ -645,9 +654,10 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			} catch {
 				// The store is closed or unreadable: what is on screen is the last copy left.
 			}
-			// Deleted in another tab, or no store: the records on screen still make a file.
+			// Deleted in another tab, or no store: the records on screen still make a file, as long
+			// as the screen still shows the profile this export was asked for.
 			const shown = state.profiles.find((p) => p.id === profileId)
-			if (!shown) return undefined
+			if (!shown || state.profileId !== profileId) return undefined
 			return write(shown, Object.values(state.records), false)
 		},
 		async exportAll() {

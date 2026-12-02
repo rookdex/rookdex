@@ -302,6 +302,21 @@ describe("backup reminder", () => {
 		)
 	})
 
+	it("leaves when an untick takes the count below the line", async () => {
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: null, ticks: 24 }))
+		await holdTicks(24)
+		await ready()
+		const box = screen.getByRole("checkbox", { name: "American alligator" })
+		fireEvent.click(box)
+		await screen.findByText(/25 ticks and no backup yet/, { selector: ".backup-nudge > span" })
+		fireEvent.click(box)
+		await waitFor(() =>
+			expect(
+				screen.queryByText(/ticks and no backup yet/, { selector: ".backup-nudge > span" })
+			).not.toBeInTheDocument()
+		)
+	})
+
 	it("an untick takes one off the count", async () => {
 		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: null, ticks: 3 }))
 		await holdTicks(3)

@@ -54,16 +54,20 @@ describe("openStore", () => {
 		v2.close()
 	})
 
-	it("rejects an upgrade another tab blocks instead of waiting forever", async () => {
+	it("waits out an upgrade another tab blocks, and opens once it lets go", async () => {
 		const factory = new IDBFactory()
-		// A connection that ignores versionchange, as a stuck tab would.
+		;(await openStore(factory)).close()
+		// A connection that ignores versionchange, as a frozen tab would.
 		const stuck = await new Promise<IDBDatabase>((resolve) => {
 			const open = factory.open(DB_NAME, DB_VERSION)
-			open.onupgradeneeded = () => open.result.createObjectStore("profiles", { keyPath: "id" })
 			open.onsuccess = () => resolve(open.result)
 		})
-		await expect(openStore(factory, DB_NAME, DB_VERSION + 1)).rejects.toThrow(/blocked/)
+		const opening = openStore(factory, DB_NAME, DB_VERSION + 1)
+		await new Promise((resolve) => setTimeout(resolve, 20))
 		stuck.close()
+		const store = await opening
+		expect(await store.getAll("progress")).toEqual([])
+		store.close()
 	})
 
 	it("calls onClosed after another connection deletes the database (spec §7.2)", async () => {
