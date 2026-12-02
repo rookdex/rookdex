@@ -27,3 +27,7 @@ signing-key-info.txt
 *.idsig
 # The PWABuilder download (Android spec §6) holds the signing key, so it never lands either.
 *.zip
+
+# Playwright smoke test output (playwright.config.ts)
+test-results/
+playwright-report/

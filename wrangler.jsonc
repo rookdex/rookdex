@@ -2,6 +2,8 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "rookdex",
 	"compatibility_date": "2026-09-09",
+	// No usage metrics to Cloudflare from any wrangler run, local or CI.
+	"send_metrics": false,
 	// Static site: no Worker script until the 1c plan adds the API and cron.
 	"assets": {
 		"directory": "./dist",
