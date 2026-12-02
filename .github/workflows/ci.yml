@@ -94,9 +94,10 @@ jobs:
     # Playwright over the built site: pages hydrate without errors, a tick survives a reload, Dex
     # search finds an item, Settings saves a backup. Not a required check yet, so a flaky browser
     # run cannot block a merge. To make it required, rename the script to `test:e2e` (Ward's gate
-    # runs that after the build) and delete this job. Until then, Dependabot auto-merge waits only
-    # for the required checks: a red smoke run on a Dependabot PR needs auto-merge turned off by hand.
+    # runs that after the build) and delete this job. Until then, a red smoke run does not stop a
+    # Dependabot auto-merge or the deploy that follows it.
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

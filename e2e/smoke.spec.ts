@@ -76,15 +76,35 @@ async function tickFirstItem(page: Page): Promise<string> {
 	await expect(box).toBeChecked()
 	const itemId = String(inputId).slice("item-".length)
 	await expect.poll(() => storedTick(page, itemId)).toBe(true)
+	await expectNoFailure(page)
+	// A page opened before the first worker takes control would read its claim as an update and
+	// reload, so the next page waits for it.
+	await expect
+		.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null), {
+			timeout: WORKER_TIMEOUT,
+		})
+		.toBe(true)
 	return itemId
 }
 
-// The hub and the tracker catch a failed start and show an alert without logging it, so their
-// tests wait for the page to be ready. Pages without an island are checked for errors only; the
-// flows below cover their scripts.
+/** The first install fetches every precached file, which takes a while on a cold runner. */
+const WORKER_TIMEOUT = 20_000
+
+/**
+ * The hub and the tracker catch a failed start or a failed data file and show a message without
+ * logging it. Empty alert slots sit in the markup; only one with text means something failed.
+ */
+async function expectNoFailure(page: Page): Promise<void> {
+	await expect(page.locator(".tracker-alert").filter({ hasText: /\S/ })).toHaveCount(0)
+	await expect(page.locator(".chunk-notice")).toHaveCount(0)
+}
+
+// The hub and the tracker are checked once they are ready; the hub's skeleton also carries the
+// `dashboard` class. Pages without an island are checked for errors only; the flows below cover
+// their scripts.
 const ready: Record<string, string> = {
-	"/en/": ".dashboard",
-	"/nb/": ".dashboard",
+	"/en/": ".dashboard:not(.is-skeleton)",
+	"/nb/": ".dashboard:not(.is-skeleton)",
 	"/en/tracker/": ".item-check:enabled",
 	"/nb/tracker/": ".item-check:enabled",
 }
@@ -105,8 +125,7 @@ for (const path of pages) {
 		await expectHydrated(page)
 		if (ready[path]) await expect(page.locator(ready[path]).first()).toBeVisible()
 		await page.waitForLoadState("networkidle")
-		// Empty alert slots sit in the markup; only one with text means something failed.
-		await expect(page.locator(".tracker-alert").filter({ hasText: /\S/ })).toHaveCount(0)
+		await expectNoFailure(page)
 	})
 }
 
@@ -115,12 +134,14 @@ test("the service worker installs and activates", async ({ page }) => {
 	// Install rejects when any precached file fails to load, so the worker never activates.
 	// Reads the registration as it is, so a failed install shows up as the state it stopped at.
 	await expect
-		.poll(() =>
-			page.evaluate(async () => {
-				const registration = await navigator.serviceWorker.getRegistration()
-				const worker = registration?.active ?? registration?.waiting ?? registration?.installing
-				return worker?.state ?? "none"
-			})
+		.poll(
+			() =>
+				page.evaluate(async () => {
+					const registration = await navigator.serviceWorker.getRegistration()
+					const worker = registration?.active ?? registration?.waiting ?? registration?.installing
+					return worker?.state ?? "none"
+				}),
+			{ timeout: WORKER_TIMEOUT }
 		)
 		.toBe("activated")
 })
@@ -130,6 +151,7 @@ test("a tick survives a reload", async ({ page }) => {
 	await page.reload()
 	await expectHydrated(page)
 	await expect(page.locator(`[id="item-${itemId}"]`)).toBeChecked()
+	await expectNoFailure(page)
 })
 
 test("Dex search shows the matching item and hides the rest", async ({ page }) => {
