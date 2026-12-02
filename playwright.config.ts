@@ -4,7 +4,8 @@ import { defineConfig, devices } from "@playwright/test"
 // tests cannot see. Run `npm run build` first; `npm run test:smoke` serves dist/ with astro preview.
 // astro preview ignores public/_headers and wrangler.jsonc, so headers and Cloudflare's routing
 // are not covered here.
-const port = 4322
+// Outside the ports astro dev falls back to when 4321 is busy.
+const port = 4399
 
 export default defineConfig({
 	testDir: "e2e",

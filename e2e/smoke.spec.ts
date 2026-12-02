@@ -11,7 +11,8 @@ const test = base.extend<{ errors: string[] }>({
 			const errors: string[] = []
 			page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`))
 			page.on("console", (message) => {
-				if (message.type() === "error") errors.push(`console: ${message.text()}`)
+				if (message.type() === "error")
+					errors.push(`console: ${message.text()} (${message.location().url})`)
 			})
 			await use(errors)
 			expect(errors).toEqual([])
@@ -78,12 +79,17 @@ async function tickFirstItem(page: Page): Promise<string> {
 	return itemId
 }
 
-// Pages without an island are checked for errors only; the flows below cover their scripts.
+// The hub and the tracker catch a failed start and show an alert without logging it, so their
+// tests wait for the page to be ready. Pages without an island are checked for errors only; the
+// flows below cover their scripts.
+const ready: Record<string, string> = {
+	"/en/": ".dashboard",
+	"/nb/": ".dashboard",
+	"/en/tracker/": ".item-check:enabled",
+	"/nb/tracker/": ".item-check:enabled",
+}
 const pages = [
-	"/en/",
-	"/nb/",
-	"/en/tracker/",
-	"/nb/tracker/",
+	...Object.keys(ready),
 	"/en/dex/",
 	"/en/dex/vehicles/",
 	"/en/news/",
@@ -97,17 +103,24 @@ for (const path of pages) {
 		const response = await page.goto(path)
 		expect(response?.status()).toBe(200)
 		await expectHydrated(page)
+		if (ready[path]) await expect(page.locator(ready[path]).first()).toBeVisible()
 		await page.waitForLoadState("networkidle")
+		// Empty alert slots sit in the markup; only one with text means something failed.
+		await expect(page.locator(".tracker-alert").filter({ hasText: /\S/ })).toHaveCount(0)
 	})
 }
 
 test("the service worker installs and activates", async ({ page }) => {
 	await page.goto("/en/")
 	// Install rejects when any precached file fails to load, so the worker never activates.
-	// `ready` resolves while the worker may still be activating, so wait for the last state.
+	// Reads the registration as it is, so a failed install shows up as the state it stopped at.
 	await expect
 		.poll(() =>
-			page.evaluate(async () => (await navigator.serviceWorker.ready).active?.state ?? "none")
+			page.evaluate(async () => {
+				const registration = await navigator.serviceWorker.getRegistration()
+				const worker = registration?.active ?? registration?.waiting ?? registration?.installing
+				return worker?.state ?? "none"
+			})
 		)
 		.toBe("activated")
 })
@@ -148,4 +161,6 @@ test("Settings backs up the ticks to a file", async ({ page }) => {
 	expect(backup).toMatchObject({ version: 2 })
 	const records = backup.profiles.flatMap((p: { records: unknown[] }) => p.records)
 	expect(records).toContainEqual(expect.objectContaining({ item_id: itemId, done: true }))
+	// The date stamp the tracker's backup reminder reads is written after the download.
+	await expect(page.locator("[data-backup-status]")).toHaveText(/^Backup saved as rookdex-backup-/)
 })

@@ -18,6 +18,10 @@ on:
 permissions:
   contents: read
 
+# Astro sends usage data from every build unless this is set, CI included.
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
 # One production deploy at a time, in push order. A running deploy is never cancelled halfway;
 # a newer push replaces any run still waiting, so main's latest commit is what ends up live.
 # A by-hand run on another branch gets its own group: it never deploys, so it must not replace
