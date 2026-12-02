@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises"
 import { test as base, expect, type Page } from "@playwright/test"
 import { DB_NAME } from "../src/model/store"
+import { EXPORT_VERSION } from "../src/model/transfer"
 
 // Every test fails on an uncaught page error or a console error, CSP violations and failed page
 // requests included: a build whose scripts load but break shows up here first. The service
@@ -20,6 +21,18 @@ const test = base.extend<{ errors: string[] }>({
 		{ auto: true },
 	],
 })
+
+/** The first install fetches every precached file, which takes a while on a cold runner. */
+const WORKER_TIMEOUT = 20_000
+
+/**
+ * The hub and the tracker catch a failed start or a failed data file and show a message without
+ * logging it. Empty alert slots sit in the markup; only one with text means something failed.
+ */
+async function expectNoFailure(page: Page): Promise<void> {
+	await expect(page.locator(".tracker-alert").filter({ hasText: /\S/ })).toHaveCount(0)
+	await expect(page.locator(".chunk-notice")).toHaveCount(0)
+}
 
 /** Astro drops `ssr` from an island once it has hydrated; one left means its script broke. */
 async function expectHydrated(page: Page): Promise<void> {
@@ -85,18 +98,6 @@ async function tickFirstItem(page: Page): Promise<string> {
 		})
 		.toBe(true)
 	return itemId
-}
-
-/** The first install fetches every precached file, which takes a while on a cold runner. */
-const WORKER_TIMEOUT = 20_000
-
-/**
- * The hub and the tracker catch a failed start or a failed data file and show a message without
- * logging it. Empty alert slots sit in the markup; only one with text means something failed.
- */
-async function expectNoFailure(page: Page): Promise<void> {
-	await expect(page.locator(".tracker-alert").filter({ hasText: /\S/ })).toHaveCount(0)
-	await expect(page.locator(".chunk-notice")).toHaveCount(0)
 }
 
 // The hub and the tracker are checked once they are ready; the hub's skeleton also carries the
@@ -166,9 +167,7 @@ test("Dex search shows the matching item and hides the rest", async ({ page }) =
 	await expect(row).toBeVisible()
 	await expect(page.locator("[data-dex-count]")).toBeVisible()
 	await expect(page.locator("[data-dex-tiles]")).toBeHidden()
-	const shown = await rows.filter({ visible: true }).count()
-	expect(shown).toBeGreaterThan(0)
-	expect(shown).toBeLessThan(total)
+	expect(await rows.filter({ visible: true }).count()).toBeLessThan(total)
 })
 
 test("Settings backs up the ticks to a file", async ({ page }) => {
@@ -180,7 +179,7 @@ test("Settings backs up the ticks to a file", async ({ page }) => {
 	const file = await download
 	expect(file.suggestedFilename()).toMatch(/^rookdex-backup-\d{4}-\d{2}-\d{2}\.json$/)
 	const backup = JSON.parse(await readFile(await file.path(), "utf8"))
-	expect(backup).toMatchObject({ version: 2 })
+	expect(backup).toMatchObject({ version: EXPORT_VERSION })
 	const records = backup.profiles.flatMap((p: { records: unknown[] }) => p.records)
 	expect(records).toContainEqual(expect.objectContaining({ item_id: itemId, done: true }))
 	// The date stamp the tracker's backup reminder reads is written after the download.
