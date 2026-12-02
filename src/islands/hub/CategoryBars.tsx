@@ -14,6 +14,11 @@ interface Props {
 	t: Translate
 }
 
+/** A category's group names in tracker order, as one line for its row. The dashboard skeleton holds
+ *  the same text, so its rows wrap to the same height. */
+export const groupNames = (groups: string[], t: Translate) =>
+	groups.map((g) => seedLabel(t, "group", g)).join(" · ")
+
 /**
  * One row-as-bar per category (desktop dashboard spec §4.3). The fill sits behind the text. Before
  * launch every fill is 0 and the row emits no style attribute, because this renders on the server.
@@ -45,15 +50,10 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 									aria-hidden="true"
 									style={row.done > 0 ? barFill(row) : undefined}
 								/>
-								<span className="ledger-name">
-									<h3>
-										{seedLabel(t, "category", row.id)}
-										{tagged && <span className="tag">{t("hub.closestLabel")}</span>}
-									</h3>
-									<span className="ledger-groups">
-										{row.groups.map((g) => seedLabel(t, "group", g)).join(" · ")}
-									</span>
-								</span>
+								<h3 className="ledger-name">
+									{seedLabel(t, "category", row.id)}
+									{tagged && <span className="tag">{t("hub.closestLabel")}</span>}
+								</h3>
 								<span className="ledger-left">{status}</span>
 								<span className="ledger-frac" aria-hidden="true">
 									{row.done}
@@ -62,6 +62,8 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 								<span className="visually-hidden">
 									{t("hub.foundCount", { done: row.done, total: row.total })}
 								</span>
+								{/* After the top line's text, so it reads in the order it shows. */}
+								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
 								<Chev />
 							</a>
 						</li>

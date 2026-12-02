@@ -28,7 +28,7 @@ Mockups (gitignored, not product code): `.superpowers/mockups/dashboard/`. `d1-b
 | Decision | Choice | Why |
 |---|---|---|
 | Layout | Mockup D1 "Bento": hero and What's next on top, category bars, then Recent finds, news, and a column of link tiles | A mix of A, B and C. Hero, What's next and every category fit above the fold at 1280 |
-| Categories | One row-as-bar per category, the fill behind the text, 2 columns from 1200 px | Scales to any item count and any category count. C's one-cell-per-item grid doesn't |
+| Categories | One row-as-bar per category, the fill behind the text, 2 columns from 1200 px while each is at least 26 rem, else 1 (02.12.2026) | Scales to any item count and any category count. C's one-cell-per-item grid doesn't |
 | Before launch | Option C: countdown in the hero, a tickable checklist beside it, categories at 0 below | Gives visitors a reason to come back during the 3 weeks before launch |
 | Checklist on phones | Yes, under the countdown | Most visitors before launch are on phones |
 | One tree, CSS layout | The same `Dashboard` renders at every width; CSS places blocks and hides the desktop-only ones below 1024 px | No `matchMedia` in JavaScript, so no flash and no layout shift between layouts |
@@ -60,7 +60,7 @@ From 1024 px the hub is a 12-column grid with a 16 px gap (`--space-3`). Areas, 
 
 | Width | After launch | Before launch |
 |---|---|---|
-| 1200 px and up | `hero` 8 + `next` 4 · `bars` 12 (2 columns) · `recent` 4 + `news` 5 + `tiles` 3 | `hero` 7 + `checklist` 5 · `bars` 12 (2 columns) · `news` 8 + `tiles` 4 |
+| 1200 px and up | `hero` 8 + `next` 4 · `bars` 12 (2 columns, 1 below 26 rem each) · `recent` 4 + `news` 5 + `tiles` 3 | `hero` 7 + `checklist` 5 · `bars` 12 (2 columns, 1 below 26 rem each) · `news` 8 + `tiles` 4 |
 | 1024 to 1199 px | `hero` 12 · `next` 6 + `recent` 6 · `bars` 12 (1 column) · `news` 6 + `tiles` 6 | `hero` 12 · `checklist` 12 · `bars` 12 (1 column) · `news` 6 + `tiles` 6 |
 
 The tagline line sits above the grid. An art-deco divider labelled "Categories" sits above `bars`, the only place it is used. Below 1024 px the order is today's phone order, with the checklist straight after the countdown before launch.
@@ -74,11 +74,11 @@ The tagline line sits above the grid. An art-deco divider labelled "Categories" 
 ### 4.3 Category bars
 
 - One link per category to `tracker/?show=<category>`. The whole row is the target.
-- Left: the category name (`h3`), and under it the group names joined by " · " (`seedLabel(t, "group", id)`), one line, cut with an ellipsis only if it would wrap.
-- Right: "N left" (or "N to find" before launch, "All found" at 100 %), the fraction in Bebas, and a chevron in `--link`.
+- Top line: the category name (`h3`) on the left; "N left" (or "N to find" before launch, "All found" at 100 %) and the fraction in Bebas on the right. A chevron in `--link` ends the row.
+- Under it, on a line of its own across the row's width, the group names joined by " · " (`seedLabel(t, "group", id)`). The line wraps, so no name is cut. The loading skeleton holds the same names unseen, so its rows wrap to the same height (changed 02.12.2026; the names sat under the category name and were cut with an ellipsis, which hid up to three of five rows' groups at 200 % text).
 - The fill sits behind the text: the brand gradient at 22 % and 16 % strength, no edge line. The name and fraction over it keep at least 7:1; the muted secondary lines (groups, "N left") keep at least 4.5:1 (WCAG AA). Checked during the build.
 - The closest category gets the "Closest" tag after its name, after launch only. The tag has a 1 px border in its own background colour, so it stays outlined in forced-colours mode.
-- Rows are 72 px tall.
+- Rows are at least 72 px tall and grow when the group names wrap (changed 02.12.2026; they were 72 px).
 
 ### 4.4 What's next
 
@@ -268,7 +268,7 @@ New keys go into both `src/locales/en.json` and `nb.json`. `nav.home` is renamed
 - **An edge line at the end of each bar's fill.** It ran through the text in the mockup.
 - **Category colours.** Cyan is for links only, and the brand allows one accent.
 - **Live checklist sync between tabs** (`storage` event). The read-before-write keeps ticks from being lost; a second open tab shows the other tab's ticks after a reload, as the tracker does.
-- **A tooltip for cut-off group names.** Only possible at 1200 px and up with long `nb` group lists; the full list is still in the link's accessible name and on the tracker.
+- **A tooltip for cut-off group names.** No name is cut since 02.12.2026 (section 4.3).
 - **Clearing the checklist key at launch.** It holds 5 fixed ids. Delete all removes it, and keeping it costs nothing.
 
 ## 15. After this spec

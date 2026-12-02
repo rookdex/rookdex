@@ -162,7 +162,10 @@ describe("chunks in the tracker (spec §5, §10)", () => {
 				trackerHref="/en/tracker/"
 				dexHref="/en/dex/"
 				announce={() => {}}
-				categoryCount={2}
+				categories={[
+					{ id: "vehicles", groups: [] },
+					{ id: "animals", groups: [] },
+				]}
 			/>
 		)
 		await screen.findByRole("button", { name: /^Profile: / })

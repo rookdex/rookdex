@@ -222,11 +222,11 @@ export function Hub({
 							trackerHref={trackerHref}
 							dexHref={dexHref}
 							announce={announce}
-							categoryCount={categories.length}
+							categories={categories}
 							retryFocus={heading}
 						/>
 					) : (
-						<DashboardSkeleton categoryCount={categories.length} t={t} />
+						<DashboardSkeleton categories={categories} t={t} />
 					)}
 					{news.length > 0 && (
 						<Latest
