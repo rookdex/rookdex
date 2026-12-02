@@ -34,17 +34,36 @@ export async function listRecords(store: Store, profileId: string): Promise<Prog
 	return stored.map(fromStored)
 }
 
-/** Ticks or un-ticks one item, stamping `now`. An existing note survives. */
-export function setDone(
+/** Ticks or un-ticks one item, stamping `now`. An existing note survives. An item already in that
+ *  state is left as it is, so its time still says when it changed. The app writes through
+ *  writeDone; tests seed stores with this. */
+export async function setDone(
 	store: Store,
 	profileId: string,
 	itemId: string,
 	done: boolean,
 	now: Date
 ): Promise<ProgressRecord> {
+	return (await writeDone(store, profileId, itemId, done, now)).record
+}
+
+/**
+ * setDone that also says whether `done` changed, read in the same transaction as the write, so a
+ * tick another tab already made does not count twice (the backup reminder counts changes only).
+ * `before` is the record this write replaced, so an untick can tell when its tick was made.
+ */
+export function writeDone(
+	store: Store,
+	profileId: string,
+	itemId: string,
+	done: boolean,
+	now: Date
+): Promise<{ record: ProgressRecord; changed: boolean; before?: ProgressRecord }> {
 	return store.transaction(["progress"], "readwrite", async (tx) => {
 		const os = tx.objectStore("progress")
 		const current = await request<StoredRecord | undefined>(os.get([profileId, itemId]))
+		// Already so (another tab got there first): the record keeps the time it changed.
+		if (current && current.done === done) return { record: fromStored(current), changed: false }
 		const record: ProgressRecord = {
 			item_id: itemId,
 			done,
@@ -53,22 +72,48 @@ export function setDone(
 		}
 		if (current?.note !== undefined) record.note = current.note
 		await request(os.put(toStored(profileId, record)))
-		return record
+		return {
+			record,
+			changed: (current?.done ?? false) !== done,
+			before: current ? fromStored(current) : undefined,
+		}
 	})
+}
+
+/** How many done records in every profile changed after `after` (ms). Reads the whole store. */
+export async function countDoneSince(store: Store, after: number): Promise<number> {
+	const records = await store.getAll<StoredRecord>("progress")
+	return records.filter((r) => r.done && Date.parse(r.updated_at) > after).length
+}
+
+/**
+ * A record stamped after `now` comes back stamped `now`. Newest wins every merge, so a file from a
+ * device whose clock ran ahead would otherwise beat every tick made here until that date passed.
+ * Importing the same file again stamps it again, so it still wins once per import, as any file
+ * imported later than a tick does.
+ */
+export function clampFuture(records: ProgressRecord[], now: Date): ProgressRecord[] {
+	const limit = now.getTime()
+	const stamp = now.toISOString()
+	return records.map((record) =>
+		Date.parse(record.updated_at) > limit ? { ...record, updated_at: stamp } : record
+	)
 }
 
 /**
  * Runs inside the caller's readwrite transaction, so an import can create profiles and records
- * together. Writes only the incoming records that win the merge; `count` is how many came in.
+ * together. Incoming times after `now` are clamped first. Writes only the incoming records that
+ * win the merge; `count` is how many came in.
  */
 export async function mergeInto(
 	progress: IDBObjectStore,
 	profileId: string,
-	incoming: ProgressRecord[]
+	incoming: ProgressRecord[],
+	now: Date
 ): Promise<{ records: ProgressRecord[]; count: number }> {
 	const stored = await request<StoredRecord[]>(progress.index("profile_id").getAll(profileId))
 	const existing = stored.map(fromStored)
-	const merged = mergeRecords(existing, incoming)
+	const merged = mergeRecords(existing, clampFuture(incoming, now))
 	const kept = new Set(existing)
 	const changed = merged.filter((record) => !kept.has(record))
 	for (const record of changed) await request(progress.put(toStored(profileId, record)))

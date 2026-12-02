@@ -16,10 +16,12 @@ import {
 	BACKUP_REMINDER_TICKS,
 	type BackupLog,
 	backupDue,
+	backupStart,
 	HINT_SEEN_KEY,
 	readBackupLog,
 	readTrackerView,
 	recordBackup,
+	setBackupTicks,
 	snoozeBackupReminder,
 	writeFlag,
 } from "./seenFlag"
@@ -201,7 +203,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// Owned here so dialogs opened from the menu can return focus to its button.
 	const menuButton = useRef<HTMLButtonElement>(null)
 	const fileInput = useRef<HTMLInputElement>(null)
-	// The backup reminder (shown while set) and the last import's result, both in plain view.
+	// The backup reminder (shown while set) and the last import's result, both in plain view. The
+	// reminder is read on the first render, so it is in place before the list paints below it.
 	const [nudge, setNudge] = useState<BackupLog | null>(() => {
 		const log = readBackupLog()
 		return backupDue(log) ? log : null
@@ -209,6 +212,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const [importNote, setImportNote] = useState("")
 	const current = state.profiles.find((p) => p.id === state.profileId)
 	const currentName = current?.name ?? ""
+
+	// A return to the tab shows another profile when the shown one was deleted in another tab. A
+	// dialog open on the old one closes, so Rename, Delete or Import into never lands on the new
+	// one. The player's own switches and creates happen with no such dialog open.
+	const shownProfile = useRef(state.profileId)
+	useEffect(() => {
+		if (shownProfile.current === state.profileId) return
+		shownProfile.current = state.profileId
+		if (dialog === "rename" || dialog === "delete") setDialog(null)
+		if (tracker.getState().pendingImport) tracker.cancelImport()
+	}, [state.profileId, dialog, tracker])
 
 	// Arriving from a Dex link or a Sources page back link (feedback spec §4): once, when the store
 	// is ready and the checkboxes can take focus. focusVisible is passed because a focus right after
@@ -256,17 +270,75 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		setDialog(null)
 	}
 
-	// Any export that produced a file counts as a backup: it stamps the date Settings shows and
-	// starts the reminder's tick count again.
+	// Saves a file that holds every active profile (a backup): it stamps the date Settings shows
+	// and starts the reminder's tick count again.
 	function save(result: { filename: string; json: string }) {
 		downloadJson(result.filename, result.json)
 		recordBackup(new Date())
 		setNudge(null)
 	}
 
-	function exportNow() {
-		const result = tracker.exportProfile()
-		if (result) save(result)
+	// A one-profile export is a backup only when it is the only profile: with more, the others
+	// are not in the file, so the reminder keeps counting and Settings keeps its date.
+	async function exportNow() {
+		const result = await tracker.exportProfile()
+		if (!result) return
+		if (result.complete) save(result)
+		else downloadJson(result.filename, result.json)
+	}
+
+	/**
+	 * The reminder's log when it is due, recounted from the store, so a purge or a cleared database
+	 * never leaves a reminder about ticks that are gone. The recount reads every record, so it runs
+	 * only while the count says due, or after an import (`recount`). An imported record counts by
+	 * its own tick time like any other: one from before the last backup or Not now is in the file
+	 * it came from, so only newer ones raise the count.
+	 */
+	async function dueLog(recount = false): Promise<BackupLog | null> {
+		const before = readBackupLog()
+		if (!recount && !backupDue(before)) return null
+		const held = await tracker.countDoneSince(backupStart(before))
+		// A backup or Not now while the store was read starts the count again: the recount is
+		// about the old start, so it must not overwrite the new one.
+		const latest = readBackupLog()
+		const log =
+			held === undefined || backupStart(latest) !== backupStart(before)
+				? latest
+				: setBackupTicks(held)
+		return backupDue(log) ? log : null
+	}
+
+	// Checked once the store is open, again whenever the page comes back into view (a backup made
+	// in Settings or another tab hides the reminder, ticks made on the hub can make it due), and
+	// after an import. Only a reminder that turns up later than the page is spoken: on load it is
+	// already in reading order above the list.
+	const checkNudge = useRef((_options: { speak: boolean; recount: boolean }) => {})
+	checkNudge.current = ({ speak, recount }) => {
+		const shown = nudge !== null
+		void dueLog(recount).then((log) => {
+			showNudge(log)
+			if (log && !shown && speak) live.say(nudgeText(log))
+		})
+	}
+	useEffect(() => {
+		if (state.status === "ready") checkNudge.current({ speak: false, recount: false })
+	}, [state.status])
+	useEffect(() => {
+		const onVisible = () => {
+			if (document.visibilityState === "visible" && tracker.getState().status === "ready") {
+				checkNudge.current({ speak: true, recount: false })
+			}
+		}
+		document.addEventListener("visibilitychange", onVisible)
+		return () => document.removeEventListener("visibilitychange", onVisible)
+	}, [tracker])
+
+	// The reminder as it is now, or gone. Focus inside it moves to the profile menu button first,
+	// as the reminder's own buttons do, so it never falls back to <body>.
+	const nudgeBox = useRef<HTMLParagraphElement>(null)
+	function showNudge(log: BackupLog | null) {
+		if (!log && nudgeBox.current?.contains(document.activeElement)) menuButton.current?.focus()
+		setNudge(log)
 	}
 
 	function nudgeText(log: BackupLog): string {
@@ -455,6 +527,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (done && !nudge && backupDue(log)) {
 			setNudge(log)
 			text = `${text}. ${nudgeText(log)}`
+		} else if (nudge) {
+			// Shown already: it keeps the count current, and leaves once the count is below the
+			// line (an untick, or a backup or Not now in another window).
+			showNudge(backupDue(log) ? log : null)
 		}
 		live.say(text)
 	}
@@ -466,6 +542,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		const text = importText(results)
 		setImportNote(text)
 		live.say(text)
+		// The import can bring ticks newer than the last backup; the reminder is shown, not spoken,
+		// so it does not cut off the import's own line.
+		checkNudge.current({ speak: false, recount: true })
 	}
 
 	// A restore keeps the current profile, but the list can change under a new snapshot (F16).
@@ -546,7 +625,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			)}
 			{/* Not a live region: the tick that brings it speaks it once through the status line. */}
 			{nudge && (
-				<p className="hint backup-nudge">
+				<p className="hint backup-nudge" ref={nudgeBox}>
 					<span>{nudgeText(nudge)}</span>{" "}
 					<button type="button" onClick={backUpAll}>
 						{t("tracker.backupNow")}

@@ -92,6 +92,8 @@ export interface BackupLog {
 	/** ISO time of the last successful export or backup, or null when there has been none. */
 	at: string | null
 	ticks: number
+	/** ISO time Not now last started the count again, when later than `at`. Absent otherwise. */
+	since?: string
 }
 
 /** Never throws. Blocked storage and garbage read as no backup and no ticks. */
@@ -108,14 +110,19 @@ export function readBackupLog(): BackupLog {
 	} catch {
 		data = {}
 	}
-	const { at, ticks } = (typeof data === "object" && data !== null ? data : {}) as Record<
+	const { at, ticks, since } = (typeof data === "object" && data !== null ? data : {}) as Record<
 		string,
 		unknown
 	>
-	return {
-		at: typeof at === "string" && !Number.isNaN(Date.parse(at)) ? at : null,
+	const time = (value: unknown) =>
+		typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null
+	const log: BackupLog = {
+		at: time(at),
 		ticks: Number.isInteger(ticks) && (ticks as number) >= 0 ? (ticks as number) : 0,
 	}
+	const started = time(since)
+	if (started) log.since = started
+	return log
 }
 
 function writeBackupLog(log: BackupLog): void {
@@ -126,19 +133,43 @@ function writeBackupLog(log: BackupLog): void {
 	}
 }
 
-export function countBackupTick(): void {
-	const log = readBackupLog()
-	writeBackupLog({ ...log, ticks: log.ticks + 1 })
+/** When the count last started again: Not now, else the last backup, else never (null). */
+export function backupStart(log: BackupLog): string | null {
+	return log.since ?? log.at
 }
 
-/** Any export that produced a file: stamps the date and starts the tick count again. */
+/**
+ * The count is the number of done items changed after backupStart: the ticks no backup holds.
+ * This keeps it up to date between recounts. +1 when an item became done. -1 when it stopped
+ * being done, but only when its tick (`tickedAt`) came after the start: unticking an item the
+ * last backup holds, or one counted before Not now, must not cancel a new tick. Never below 0.
+ */
+export function countBackupTick(delta: 1 | -1, tickedAt?: string): void {
+	const log = readBackupLog()
+	const start = backupStart(log)
+	if (delta < 0 && start && tickedAt && Date.parse(tickedAt) <= Date.parse(start)) return
+	writeBackupLog({ ...log, ticks: Math.max(0, log.ticks + delta) })
+}
+
+/**
+ * Sets the count to a recount from the store, the number countBackupTick keeps up to date. The
+ * recount also sees what ticks cannot: an import adds records no backup holds, and a purge or a
+ * cleared database takes some away. Returns the log.
+ */
+export function setBackupTicks(held: number): BackupLog {
+	const log = { ...readBackupLog(), ticks: Math.max(0, held) }
+	writeBackupLog(log)
+	return log
+}
+
+/** A saved file that holds every active profile: stamps the date and starts the tick count again. */
 export function recordBackup(now: Date): void {
 	writeBackupLog({ at: now.toISOString(), ticks: 0 })
 }
 
 /** "Not now" on the reminder: it comes back after another BACKUP_REMINDER_TICKS ticks. */
-export function snoozeBackupReminder(): void {
-	writeBackupLog({ ...readBackupLog(), ticks: 0 })
+export function snoozeBackupReminder(now = new Date()): void {
+	writeBackupLog({ ...readBackupLog(), ticks: 0, since: now.toISOString() })
 }
 
 export function backupDue(log: BackupLog): boolean {

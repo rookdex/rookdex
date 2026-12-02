@@ -2,8 +2,11 @@
 import { act, fireEvent, screen, waitFor } from "@testing-library/react"
 import { createElement } from "react"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
+import { setDone } from "../model/progress"
 import { relativeTime } from "../model/relativeTime"
+import { openStore } from "../model/store"
 import { renderReady, resetBrowser } from "../test/tracker-fixtures"
+import { ACTIVE_PROFILE_KEY } from "./seenFlag"
 import { Tracker } from "./Tracker"
 
 const renders = vi.hoisted(() => ({ list: 0 }))
@@ -48,4 +51,25 @@ it("updates the time on a tick without re-rendering the list (tracker refresh sp
 	expect(time.textContent).not.toBe(before)
 	expect(time.textContent).toBe(relativeTime(time.getAttribute("datetime") ?? "", new Date(), "en"))
 	expect(renders.list).toBe(listRenders)
+})
+
+it("shows a tick another tab saved when the page comes back into view, and re-renders nothing otherwise", async () => {
+	await renderReady(<Tracker locale="en" />)
+	const box = screen.getByRole("checkbox", { name: "Pelican" })
+	expect(box).not.toBeChecked()
+	const show = () =>
+		act(async () => {
+			document.dispatchEvent(new Event("visibilitychange"))
+		})
+
+	const before = renders.list
+	await show()
+	expect(renders.list).toBe(before)
+
+	const profileId = localStorage.getItem(ACTIVE_PROFILE_KEY) ?? ""
+	const db = await openStore(indexedDB)
+	await setDone(db, profileId, "wildlife/pelican", true, new Date("2026-11-20T10:00:00Z"))
+	db.close()
+	await show()
+	await waitFor(() => expect(screen.getByRole("checkbox", { name: "Pelican" })).toBeChecked())
 })

@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
 import { beforeEach, describe, expect, it } from "vitest"
+import { listProfiles, softDeleteProfile } from "../model/profiles"
+import { openStore } from "../model/store"
 import { downloads, openMenu, renderReady, resetBrowser } from "../test/tracker-fixtures"
 import { Tracker } from "./Tracker"
 
@@ -70,7 +72,7 @@ describe("profiles in the island", () => {
 		const buttons = within(dialog).getAllByRole("button")
 		expect(buttons.map((b) => b.textContent)).toEqual(["Export first", "Delete", "Cancel"])
 		fireEvent.click(buttons[0])
-		expect(URL.createObjectURL).toHaveBeenCalledTimes(1)
+		await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledTimes(1))
 		expect(screen.getByRole("heading", { name: "Delete Player 1?" })).toBeInTheDocument()
 		fireEvent.click(buttons[1])
 		await waitFor(() =>
@@ -92,11 +94,26 @@ describe("profiles in the island", () => {
 		expect(within(deleted).getByRole("button", { name: "Close" })).toHaveFocus()
 	})
 
+	it("closes a Delete dialog whose profile was deleted in another tab, so it never deletes the next one", async () => {
+		await ready()
+		openMenu()
+		fireEvent.click(screen.getByRole("menuitem", { name: "Delete" }))
+		screen.getByRole("dialog", { name: "Delete Player 1?" })
+		const db = await openStore(indexedDB)
+		const [shown] = await listProfiles(db)
+		await softDeleteProfile(db, shown.id, new Date())
+		db.close()
+		document.dispatchEvent(new Event("visibilitychange"))
+		await waitFor(() =>
+			expect(screen.queryByRole("heading", { name: /^Delete / })).not.toBeInTheDocument()
+		)
+	})
+
 	it("export downloads a file named after the profile", async () => {
 		await ready()
 		openMenu()
 		fireEvent.click(screen.getByRole("menuitem", { name: "Export" }))
-		expect(URL.createObjectURL).toHaveBeenCalledTimes(1)
+		await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledTimes(1))
 		expect(downloads).toHaveLength(1)
 		expect(downloads[0].download).toMatch(/^rookdex-player-1-\d{4}-\d{2}-\d{2}\.json$/)
 		expect(downloads[0].href).toBe("blob:rookdex")

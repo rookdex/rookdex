@@ -17,13 +17,26 @@ export function useTrackerState(tracker: Tracker): TrackerState {
 	}, [tracker])
 
 	// Back and Forward can restore the page from the bfcache with its old state, so a tick made on
-	// another page would look lost. Re-read the store whenever that happens.
+	// another page would look lost. Re-read the store whenever that happens, and whenever the page
+	// comes back into view: the installed app resuming, or a return from a second tab that ticked.
 	useEffect(() => {
 		const onShow = (event: PageTransitionEvent) => {
 			if (event.persisted) tracker.refresh()
 		}
+		// The shown profile stays (a dialog may be open on it). Only card text that failed offline
+		// is tried again, and only while online: text from an older deploy needs a reload, so a
+		// return to the tab never fetches it again or repeats its failure notice.
+		const onVisible = () => {
+			if (document.visibilityState === "visible") {
+				tracker.refresh({ follow: false, retry: navigator.onLine ? "offline" : false })
+			}
+		}
 		window.addEventListener("pageshow", onShow)
-		return () => window.removeEventListener("pageshow", onShow)
+		document.addEventListener("visibilitychange", onVisible)
+		return () => {
+			window.removeEventListener("pageshow", onShow)
+			document.removeEventListener("visibilitychange", onVisible)
+		}
 	}, [tracker])
 
 	return state
