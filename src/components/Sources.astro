@@ -11,8 +11,10 @@ interface Props {
 
 // A quiet line under the guide: the label and the outlet links flow like one sentence (spec §9).
 // The <h2> stays a real heading, because the section is labeled by it; only its look shrinks.
-// Each <li> is an inline block, so a line can break between sources (feedback spec §9).
+// With large text a long host breaks after one of its dots (the <wbr>), never before its last
+// part, so the ↗ that ExternalLink adds stays on the same line as the end of the host.
 const { urls, label, locale } = Astro.props
+const hosts = urls.map((url) => outletOf(url).split("."))
 ---
 
 {
@@ -20,10 +22,17 @@ const { urls, label, locale } = Astro.props
 		<section class="sources" aria-labelledby="sources">
 			<h2 id="sources">{label}</h2>
 			<ul>
-				{urls.map((url) => (
+				{urls.map((url, index) => (
 					<li>
 						<ExternalLink href={url} locale={locale} class="go-link">
-							{outletOf(url)}
+							<span class="host">
+								{hosts[index].slice(0, -1).map((part) => (
+									<>
+										{part}.<wbr />
+									</>
+								))}
+							</span>
+							<span class="tail">{hosts[index].at(-1)}</span>
 						</ExternalLink>
 					</li>
 				))}
@@ -33,7 +42,7 @@ const { urls, label, locale } = Astro.props
 }
 
 <style>
-	/* 44 px lines give every link its tap height without padding. */
+	/* 44 px lines, and the link's padding fills its line, so every link line is a 44 px target. */
 	.sources {
 		margin-top: var(--space-4);
 		font-size: 0.75rem;
@@ -56,18 +65,32 @@ const { urls, label, locale } = Astro.props
 		padding: 0;
 	}
 
+	/* A box per source, so a line breaks between sources first. Only a source wider than the
+	   whole line breaks inside, after one of its host's dots. */
 	.sources li {
 		display: inline-block;
+		max-width: 100%;
 	}
 
+	/* The no-break space holds the "·" to the link before it. */
 	.sources li:not(:last-child)::after {
-		content: "·";
-		margin-inline: var(--space-2);
+		content: "\00a0·";
+		margin-inline-end: var(--space-2);
 		color: var(--text-muted);
 	}
 
-	/* The link is rendered by ExternalLink, outside this component's scope. */
+	/* The link is rendered by ExternalLink, outside this component's scope. Inline, not a box, so
+	   a wrapped host ends where its text ends and the "·" follows it. Chrome decides a break by
+	   the text before it: nowrap here (so on .tail too), normal only inside .host, so a line
+	   breaks at the host's dots and never before the ↗. */
 	.sources :global(a) {
+		display: inline;
+		padding-block: calc((44px - 1.2em) / 2);
 		white-space: nowrap;
+	}
+
+	.sources .host {
+		white-space: normal;
+		overflow-wrap: anywhere;
 	}
 </style>

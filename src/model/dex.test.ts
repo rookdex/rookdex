@@ -107,15 +107,15 @@ describe("dexCopy (category pages spec §8)", () => {
 
 	it("builds the title, lede and description for a category", () => {
 		const copy = dexCopy(en, dexCategory(fixture, "animals"))
-		expect(copy.title).toBe("GTA 6 animals: every species confirmed so far · Rookdex")
-		expect(copy.lede).toBe("3 animals so far: 2 confirmed, 1 expected.")
-		expect(copy.description).toMatch(/^All 3 GTA 6 animals in the Dex so far/)
+		expect(copy.title).toBe("GTA 6 animals: every species in the Dex · Rookdex")
+		expect(copy.lede).toBe("3 animals: 2 confirmed, 1 expected.")
+		expect(copy.description).toMatch(/^All 3 GTA 6 animals in the Dex:/)
 	})
 
 	it("picks the singular and keeps zero counts readable", () => {
 		const one = dexCategory([item("crane", "birds")], "animals")
-		expect(dexCopy(en, one).lede).toBe("1 animal so far: 1 confirmed, 0 expected.")
-		expect(dexCopy(nb, one).lede).toBe("1 dyr så langt: 1 bekreftet, 0 forventet.")
+		expect(dexCopy(en, one).lede).toBe("1 animal: 1 confirmed, 0 expected.")
+		expect(dexCopy(nb, one).lede).toBe("1 dyr: 1 bekreftet, 0 forventet.")
 	})
 
 	it("throws on a category without copy, naming the key", () => {

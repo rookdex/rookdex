@@ -18,9 +18,9 @@ describe("Dex category page (category pages spec §5)", () => {
 		expect(doc.querySelectorAll("h1")).toHaveLength(1)
 		expect(text(doc.querySelector("h1"))).toBe("Animals")
 		expect(text(doc.querySelector(".lede"))).toBe(
-			`${dex.total} animals so far: ${dex.confirmed} confirmed, ${dex.expected} expected.`
+			`${dex.total} animals: ${dex.confirmed} confirmed, ${dex.expected} expected.`
 		)
-		expect(doc.title).toBe("GTA 6 animals: every species confirmed so far · Rookdex")
+		expect(doc.title).toBe("GTA 6 animals: every species in the Dex · Rookdex")
 		const lit = doc.querySelector('nav[aria-label="Main"] [aria-current]')
 		expect(text(lit)).toBe("Dex")
 		expect(lit?.getAttribute("aria-current")).toBe("true")

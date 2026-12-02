@@ -26,6 +26,28 @@ describe("guide sources (spec §9)", () => {
 		])
 	})
 
+	it("lets a long host break only after its dots, with the last part held to the ↗", async () => {
+		const doc = await renderDoc(Sources, {
+			props: {
+				urls: ["https://support.rockstargames.com/articles/x"],
+				label: "Sources",
+				locale: "en",
+			},
+		})
+		const link = doc.querySelector("section a")
+		const host = link?.querySelector(".host")
+		expect(host?.textContent).toBe("support.rockstargames.")
+		expect([...(host?.childNodes ?? [])].map((node) => node.nodeName)).toEqual([
+			"#text",
+			"WBR",
+			"#text",
+			"WBR",
+		])
+		const tail = link?.querySelector(".tail")
+		expect(tail?.textContent).toBe("com")
+		expect(tail?.nextElementSibling?.matches("svg.ext-icon")).toBe(true)
+	})
+
 	it("renders nothing for a guide without sources", async () => {
 		const doc = await renderDoc(Sources, { props: { urls: [], label: "Sources", locale: "en" } })
 		expect(doc.querySelector("section")).toBeNull()

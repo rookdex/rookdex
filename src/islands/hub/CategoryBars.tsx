@@ -51,7 +51,7 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 										{tagged && <span className="tag">{t("hub.closestLabel")}</span>}
 									</h3>
 									<span className="ledger-groups">
-										{row.groups.map((g) => seedLabel(t, "group", g)).join(" · ")}
+										{row.groups.map((g) => seedLabel(t, "group", g)).join("\u00a0· ")}
 									</span>
 								</span>
 								<span className="ledger-left">{status}</span>
