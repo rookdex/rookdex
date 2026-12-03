@@ -95,7 +95,7 @@ export interface DexSearchRow {
 	statusWord: string
 	/** "<category> · <group>" in the page language. */
 	place: string
-	/** The name, its aliases, the group's words and its own words, normalized. One string is enough: a
+	/** What searchFields gives (name, aliases, group, set and own words), normalized. One string is enough: a
 	 *  query word never holds a space after normalize, so it cannot match across two fields. */
 	search: string
 }

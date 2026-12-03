@@ -53,7 +53,11 @@ describe("Dex category page (category pages spec §5)", () => {
 				const section = h2?.closest("section")
 				expect(section?.getAttribute("aria-labelledby")).toBe(`group-${group.id}`)
 				const ids = [...(section?.querySelectorAll("article.dex-card") ?? [])].map((a) => a.id)
-				expect(ids).toEqual(group.items.map((item) => item.id))
+				// Set by set (the weapon classes), loose items first: the order the page renders.
+				const cards = group.sections.flatMap((section) => section.items)
+				expect(ids).toEqual(cards.map((item) => item.id))
+				// And every item of the group renders, so a set that drops one fails here.
+				expect([...ids].sort()).toEqual(group.items.map((item) => item.id).sort())
 			}
 		}
 	)

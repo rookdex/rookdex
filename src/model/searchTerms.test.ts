@@ -81,6 +81,51 @@ describe("search terms (spec §3.2)", () => {
 		).toEqual([])
 	})
 
+	it("cover every seed set with both of its labels, under the key searchFields reads", () => {
+		const setLabels = (bundle: Record<string, string>) =>
+			Object.fromEntries(
+				Object.entries(bundle)
+					.filter(([key]) => key.startsWith("set."))
+					.map(([key, value]) => [`set:${key.slice("set.".length)}`, value])
+			)
+		const sets = [
+			...new Set(seedItems.flatMap((item) => (item.set === undefined ? [] : [`set:${item.set}`]))),
+		]
+		expect(sets.length).toBeGreaterThan(0)
+		expect(missingTerms(sets, SEARCH_TERMS, { en: setLabels(en), nb: setLabels(nb) })).toEqual([])
+	})
+
+	it("find guns and their variants by class word", () => {
+		const fields = (id: string) => {
+			const item = seedItems.find((i) => i.id === id)
+			if (!item) throw new Error(`no seed item ${id}`)
+			return searchFields(item, SEARCH_TERMS, ITEM_TERMS).map((word) => word.toLowerCase())
+		}
+		expect(fields("weapons/klose-k17")).toContain("pistol")
+		expect(fields("weapons/nite-raptor-k17")).toContain("pistol")
+		expect(fields("weapons/duke-mustang-357")).toContain("revolver")
+		expect(fields("weapons/mason-keen-longshot")).toContain("hagle")
+		expect(fields("weapons/shrewsbury-sm-69")).toContain("sniper rifle")
+		expect(fields("weapons/firebreak-sm-69")).toContain("sniper rifle")
+		expect(fields("weapons/mason-keen-longshot")).toContain("haglgevær")
+		expect(fields("weapons/hauners-h-at")).toContain("rpg")
+		// English "pistol" stays on the handguns: no SMG word holds it in English.
+		expect(fields("weapons/vom-feuer-vf5")).not.toContain("machine pistol")
+		// The launcher type words sit on the one launcher they describe, not on the whole set.
+		expect(fields("weapons/hauners-h-at").some((word) => word.includes("grenade"))).toBe(false)
+		expect(fields("weapons/deever-tech-glr40").some((word) => word.includes("rocket"))).toBe(false)
+	})
+
+	it('let "gun" find every gun variant and no melee variant', () => {
+		const variants = seedItems.filter((i) => i.category === "weapons" && i.group === "variants")
+		const hasGun = (item: (typeof seedItems)[number]) =>
+			searchFields(item, SEARCH_TERMS, ITEM_TERMS).some((word) =>
+				word.toLowerCase().includes("gun")
+			)
+		expect(variants.filter((v) => v.set !== "melee" && !hasGun(v)).map((v) => v.id)).toEqual([])
+		expect(variants.filter((v) => v.set === "melee" && hasGun(v)).map((v) => v.id)).toEqual([])
+	})
+
 	it("compare labels the way search does, ignoring case and accents", () => {
 		const labels = { en: { boats: "Boats" }, nb: { boats: "Båter" } }
 		expect(missingTerms(["boats"], { boats: ["BOATS", "bater"] }, labels)).toEqual([])

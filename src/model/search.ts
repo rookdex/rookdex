@@ -10,8 +10,9 @@ export { normalize }
 export type SearchTerms = Readonly<Record<string, readonly string[]>>
 
 /** The text a query searches for one item: its name, its aliases, its group's words (a
- *  "category/group" entry before a bare group id, for group ids two categories share) and its own
- *  words. One list for the tracker and the Dex, so both answer a query the same way. */
+ *  "category/group" entry before a bare group id, for group ids two categories share), its set's
+ *  words ("set:<id>") and its own words. One list for the tracker and the Dex, so both answer a
+ *  query the same way. */
 export function searchFields(
 	item: TrackItem,
 	terms: SearchTerms,
@@ -21,6 +22,7 @@ export function searchFields(
 		item.name,
 		...(item.aliases ?? []),
 		...(terms[`${item.category}/${item.group}`] ?? terms[item.group] ?? []),
+		...(item.set === undefined ? [] : (terms[`set:${item.set}`] ?? [])),
 		...(itemTerms[item.id] ?? []),
 		// One word for every marked item, so "ultimate" lists them (edition spec §7).
 		...(item.edition === "ultimate" ? ["ultimate"] : []),

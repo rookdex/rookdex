@@ -216,6 +216,29 @@ describe("shipped seed", () => {
 			expect(Object.keys(fact.summary).sort(), fact.id).toEqual([...locales].sort())
 		}
 	})
+	it("puts every gun and every variant under a weapon class", () => {
+		const weapons = seedItems.filter(
+			(item) => item.category === "weapons" && ["guns", "variants"].includes(item.group)
+		)
+		expect(weapons.length).toBeGreaterThan(0)
+		expect(weapons.filter((item) => item.set === undefined).map((item) => item.id)).toEqual([])
+	})
+	it("files each variant under its base weapon's class", () => {
+		// Variant descriptions name the base: "A variant of the Klose K17.". The base melee weapons
+		// have no class of their own, so their variants sit under Melee.
+		const guns = seedItems.filter((item) => item.category === "weapons" && item.group === "guns")
+		const classOf = new Map(guns.map((gun) => [gun.name, gun.set]))
+		for (const melee of seedItems.filter((i) => i.category === "weapons" && i.group === "melee"))
+			classOf.set(melee.name, "melee")
+		const variants = seedItems.filter(
+			(item) => item.category === "weapons" && item.group === "variants"
+		)
+		const wrong = variants.filter((variant) => {
+			const base = /^A variant of the (.+)\.$/.exec(variant.description ?? "")?.[1]
+			return base === undefined || classOf.get(base) !== variant.set
+		})
+		expect(wrong.map((item) => item.id)).toEqual([])
+	})
 	it("keeps brand tokens out of item, rumour and fact ids (whole segment only)", () => {
 		const banned = ["gta", "gta6", "gtavi", "rockstar", "leonida", "vice"]
 		for (const { id } of [...seedItems, ...rumours, ...facts]) {
