@@ -169,7 +169,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			window.scrollTo({ top: startView.scroll, behavior: "instant" })
 		}
 	}, [listReady, startView.scroll, moved])
-	const live = useLiveStatus()
+	// A non-empty query was typed while the list could not be described yet.
+	const unspoken = useRef(false)
+	// The storage hint waits while a typed query is not yet described, and while one of the
+	// tracker's modals makes the region behind it inert.
+	const live = useLiveStatus(
+		() => unspoken.current || document.querySelector(".tracker dialog[open]") !== null
+	)
 	// One message for every chunk that failed (spec §5): stale wins, because Reload fixes it.
 	const notice = (() => {
 		const { failed } = chunkView
@@ -191,9 +197,19 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		else if (live.message !== "" && live.message === lastNotice.current) live.say("")
 		lastNotice.current = notice
 	}, [notice])
+	// The persistence hint shows after the first write (phase 1b spec §5). A region added with its
+	// text in it is not spoken, and the tracker keeps one status region, so the hint goes through
+	// that line once it is quiet: after the tick's count, an import's result or a search result,
+	// never in place of one. Like every message, it stays in the region until the next one, so
+	// browse mode finds it twice until then; Got it empties it.
+	const hintQueued = useRef(false)
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `live` is a new object each render; only the hint showing should speak
+	useEffect(() => {
+		if (!state.persistHint || hintQueued.current) return
+		hintQueued.current = true
+		live.sayWhenQuiet(t("tracker.persistHint"))
+	}, [state.persistHint])
 	const searchField = useRef<HTMLInputElement>(null)
-	// A non-empty query was typed while the list could not be described yet.
-	const unspoken = useRef(false)
 	// From launch on the hub is the dashboard, so Overall links there (dashboard spec §4).
 	const [hubHref] = useState(() => (hubPhase(new Date()) === "after" ? `/${locale}/` : undefined))
 	const [dialog, setDialog] = useState<"new" | "rename" | "delete" | "deleted" | null>(null)
@@ -391,6 +407,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	function dismissHint() {
 		writeFlag(HINT_KEY)
 		tracker.dismissPersistHint()
+		// Dismissed before it was said: never said. Said already: gone from the status line too, so
+		// browse mode does not find a notice the reader put away.
+		live.withdraw(t("tracker.persistHint"))
 	}
 
 	// The text that stands in for the list when it is empty (spec §4). "elsewhere" has none: the
@@ -515,36 +534,48 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		live.cancel()
 		setImportNote("")
 		const before = tracker.getState().announcement
-		await (done ? tracker.tick(id) : tracker.untick(id))
-		const after = tracker.getState().announcement
-		if (!after || after === before) return
-		let text = t("tracker.announce", {
-			category: seedLabel(t, "category", after.category),
-			done: after.done,
-			total: after.total,
-		})
-		const log = readBackupLog()
-		if (done && !nudge && backupDue(log)) {
-			setNudge(log)
-			text = `${text}. ${nudgeText(log)}`
-		} else if (nudge) {
-			// Shown already: it keeps the count current, and leaves once the count is below the
-			// line (an untick, or a backup or Not now in another window).
-			showNudge(backupDue(log) ? log : null)
+		// Held until the count is said, so a hint queued by this write waits for it (one per tick, so
+		// overlapping ticks all finish first).
+		const release = live.hold()
+		try {
+			await (done ? tracker.tick(id) : tracker.untick(id))
+			const after = tracker.getState().announcement
+			if (!after || after === before) return
+			let text = t("tracker.announce", {
+				category: seedLabel(t, "category", after.category),
+				done: after.done,
+				total: after.total,
+			})
+			const log = readBackupLog()
+			if (done && !nudge && backupDue(log)) {
+				setNudge(log)
+				text = `${text}. ${nudgeText(log)}`
+			} else if (nudge) {
+				// Shown already: it keeps the count current, and leaves once the count is below the
+				// line (an untick, or a backup or Not now in another window).
+				showNudge(backupDue(log) ? log : null)
+			}
+			live.say(text)
+		} finally {
+			release()
 		}
-		live.say(text)
 	}
 
 	async function confirmImport(target: "current" | "new" | "all") {
-		const results = await tracker.confirmImport(target)
-		search.resnapshot()
-		if (!results) return
-		const text = importText(results)
-		setImportNote(text)
-		live.say(text)
-		// The import can bring ticks newer than the last backup; the reminder is shown, not spoken,
-		// so it does not cut off the import's own line.
-		checkNudge.current({ speak: false, recount: true })
+		const release = live.hold()
+		try {
+			const results = await tracker.confirmImport(target)
+			search.resnapshot()
+			if (!results) return
+			const text = importText(results)
+			setImportNote(text)
+			live.say(text)
+			// The import can bring ticks newer than the last backup; the reminder is shown, not
+			// spoken, so it does not cut off the import's own line.
+			checkNudge.current({ speak: false, recount: true })
+		} finally {
+			release()
+		}
 	}
 
 	// A restore keeps the current profile, but the list can change under a new snapshot (F16).
@@ -615,8 +646,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				onToggleHideFound={toggleHideFound}
 				t={t}
 			/>
+			{/* Not a live region: one added with its text in it is not spoken. The status line says it. */}
 			{state.persistHint && (
-				<p className="hint" role="status">
+				<p className="hint">
 					{t("tracker.persistHint")}{" "}
 					<button type="button" onClick={dismissHint}>
 						{t("tracker.dismiss")}
