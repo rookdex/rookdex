@@ -33,9 +33,15 @@ export function EditionDialog({
 	const [choice, setChoice] = useState<Edition | undefined>(current)
 	const [missing, setMissing] = useState(false)
 	const group = useRef<HTMLFieldSetElement>(null)
-	// A failed Save puts focus on the first radio: the screen reader then reads the group name,
-	// the radio and the error through aria-describedby, and says it again on a second failure.
-	const focusFirst = () => group.current?.querySelector<HTMLInputElement>("input")?.focus()
+	// A failed Save puts focus on the checked radio, else the first (the radio-group convention):
+	// the screen reader then reads the group name, the radio and the error through
+	// aria-describedby, and says it again on a second failure.
+	const focusRadio = () => {
+		const radios = group.current
+		;(
+			radios?.querySelector<HTMLInputElement>("input:checked") ?? radios?.querySelector("input")
+		)?.focus()
+	}
 	return (
 		<Modal open={open} labelledBy="edition-title" onClose={onCancel} returnTo={returnTo}>
 			<form
@@ -44,8 +50,8 @@ export function EditionDialog({
 					// Save stays enabled: a disabled button would not say what is missing.
 					if (!choice) {
 						setMissing(true)
-						focusFirst()
-					} else if (!(await onSave(choice))) focusFirst()
+						focusRadio()
+					} else if (!(await onSave(choice))) focusRadio()
 				}}
 			>
 				<h2 id="edition-title">{t("edition.title")}</h2>
