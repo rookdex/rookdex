@@ -5,6 +5,7 @@ import { CloseIcon } from "../../../islands/tracker/icons"
 import Base from "../../../layouts/Base.astro"
 import { dexIndex, dexSearchRows } from "../../../model/dex"
 import { seedItems } from "../../../model/seed"
+import { tileColumns } from "../../../model/tileColumns"
 
 export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale }, props: {} }))
@@ -18,6 +19,10 @@ if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
 const { t } = translator(locale as Locale)
 const live = seedItems.filter((item) => !item.retired)
 const categories = dexIndex(live)
+// Columns from 1600 and 1920 px, picked so no tile sits alone in a row (category model spec §7).
+// Data attributes, not inline custom properties: the CSP blocks style attributes.
+const colsLg = tileColumns(categories.length, 4)
+const colsXl = tileColumns(categories.length, 6)
 const rows = dexSearchRows(
 	t,
 	(category) => getRelativeLocaleUrl(locale as Locale, `dex/${category}`),
@@ -59,7 +64,7 @@ const itemLang = seedLang(locale)
 			<p class="dex-search-count" hidden aria-hidden="true" data-dex-count></p>
 			<p class="visually-hidden" role="status" data-dex-status></p>
 		</div>
-		<ul class="dex-index" data-dex-tiles>
+		<ul class="dex-index" data-dex-tiles data-cols-lg={colsLg} data-cols-xl={colsXl}>
 			{
 				categories.map((c) => (
 					<li>
@@ -140,9 +145,14 @@ const itemLang = seedLang(locale)
 		list-style: none;
 	}
 
+	/* Two across. An odd last tile spans the row, so no tile sits alone beside a hole. */
 	@media (min-width: 768px) {
 		.dex-index {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.dex-index li:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
 		}
 	}
 
@@ -179,19 +189,40 @@ const itemLang = seedLang(locale)
 	}
 
 	/* From 1600 px main widens with the card pages (Base cardsWide): every 20rem adds a result
-	   column, and the six tiles go three across, then all in one row from 1920 px. */
+	   column, and the tiles take up to four columns, then up to six from 1920 px. The page picks
+	   each count (tileColumns) so no tile sits alone in a row. */
 	@media (min-width: 1600px) {
 		.dex-results {
 			grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
 		}
 
-		.dex-index {
+		.dex-index[data-cols-lg="3"] {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.dex-index[data-cols-lg="4"] {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.dex-index li:last-child:nth-child(odd) {
+			grid-column: auto;
 		}
 	}
 
 	@media (min-width: 1920px) {
-		.dex-index {
+		.dex-index[data-cols-xl="3"] {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.dex-index[data-cols-xl="4"] {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.dex-index[data-cols-xl="5"] {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+
+		.dex-index[data-cols-xl="6"] {
 			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}
 	}

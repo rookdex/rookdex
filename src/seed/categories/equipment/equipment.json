@@ -1,0 +1,95 @@
+{
+	"group": "equipment",
+	"order": 1,
+	"total": 12,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-equipment/",
+			"title": "GTA 6 All Equipment"
+		},
+		{
+			"url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-equipment-explained/",
+			"title": "All 12 pieces of equipment"
+		}
+	],
+	"items": [
+		{
+			"id": "equipment/binoculars",
+			"name": "Binoculars",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Equipment"]
+				}
+			]
+		},
+		{
+			"id": "equipment/flashlight",
+			"name": "Flashlight",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/duffel-bag",
+			"name": "Duffel Bag",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/headphones",
+			"name": "Headphones",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/pry-bar",
+			"name": "Pry Bar",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/masks",
+			"name": "Masks",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/metal-detector",
+			"name": "Metal Detector",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/slim-jim",
+			"name": "Slim Jim",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/snap-gun",
+			"name": "Snap Gun",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/cut-off-tool",
+			"name": "Cut-Off Tool",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/key-cloner",
+			"name": "Key Cloner",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "equipment/dye-pack-jammer",
+			"name": "Dye Pack Jammer",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}

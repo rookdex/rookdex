@@ -100,6 +100,7 @@ export const SEARCH_TERMS: SearchTerms = {
 	sports: [...CHALLENGE, "sports", "sport", "idrett"],
 	survival: [...CHALLENGE, "survival", "survivalist", "overlevelse"],
 	vehicle: [...CHALLENGE, ...VEHICLE],
+	equipment: ["equipment", "gear", "tool", "tools", "utstyr", "verktøy"],
 	neighborhoods: ["neighborhood", "neighborhoods", "district", "bydel", "bydeler"],
 }
 

@@ -2,6 +2,7 @@ import type { ReactElement } from "react"
 import type { Translate } from "../../i18n"
 import { barFill } from "../../model/percent"
 import type { Count } from "../../model/stats"
+import { tileColumns } from "../../model/tileColumns"
 import { AllIcon, categoryIcon } from "./icons"
 
 interface Category extends Count {
@@ -56,20 +57,6 @@ function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
 			</span>
 		</button>
 	)
-}
-
-/** Columns for the category row from 768 px (spec §7: no tile may sit alone in a row): the fewest
- *  rows of at most 5, then the fullest last row. 6 categories give 3 + 3, 11 give 4 + 4 + 3. */
-export function tileColumns(count: number): number {
-	let best = { columns: 0, rows: Number.POSITIVE_INFINITY, fill: 0 }
-	for (let columns = Math.min(count, 5); columns >= 2; columns--) {
-		const rows = Math.ceil(count / columns)
-		const last = count - (rows - 1) * columns
-		if (last === 1) continue
-		const fill = last / columns
-		if (rows < best.rows || (rows === best.rows && fill > best.fill)) best = { columns, rows, fill }
-	}
-	return best.columns || Math.min(Math.max(count, 1), 5)
 }
 
 /** Multi-select toggles with an explicit All, so a screen reader never hears "all, not pressed". */
