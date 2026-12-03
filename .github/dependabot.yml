@@ -1,8 +1,11 @@
-# Release freeze: version updates are paused (limit 0) until Google Play grants production access.
-# The launch freeze was due to end 03.12.2026; I extended it because bundle 3 and the production
-# application are in flight. Dependabot runs on Thursdays and auto-merges, and its merges start no
-# Deploy, so a bump would ride the next fix into the closed test untested. Security updates still
-# open. Remove both `open-pull-requests-limit` lines once production access is granted.
+# Release freeze until Google Play grants production access. The launch freeze was due to end
+# 03.12.2026; I extended it because bundle 3 and the production application are in flight.
+# Dependabot merges start no Deploy, so a bump would ride the next fix into the closed test untested.
+# The freeze is held by "Allow auto-merge" being off in the repo settings (since 03.12.2026), so
+# every Dependabot PR waits for me. `open-pull-requests-limit: 0` does not stop version PRs here:
+# Dependabot still opened them every Thursday and Ward auto-merged them. Security updates still open.
+# Once production access is granted: switch "Allow auto-merge" back on and remove both
+# `open-pull-requests-limit` lines.
 version: 2
 updates:
   - package-ecosystem: npm
