@@ -1,4 +1,5 @@
 import { type ChangeEvent, type RefObject, useEffect, useMemo, useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import { type Locale, seedLabel, seedLang, translator } from "../i18n"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
@@ -54,13 +55,6 @@ interface Props {
 const KEYBOARD_SETTLE_MS = 1000
 // Not keydown: the Enter that started this is still bubbling up to window.
 const USER_SCROLL = ["touchstart", "wheel"] as const
-
-/** The page offset of the last rendered card's bottom edge, or 0 with no card. */
-function cardsEnd(results: HTMLElement | null): number {
-	const cards = results?.querySelectorAll(".item")
-	const last = cards?.[cards.length - 1]
-	return last ? last.getBoundingClientRect().bottom + window.scrollY : 0
-}
 
 function scrollToStart(element: HTMLElement) {
 	const scroll = () => element.scrollIntoView({ block: "start" })
@@ -170,9 +164,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const shownCards = search.view.visible.filter((item) => revealed.has(item.category))
 	// The store and every needed chunk are in.
 	const dataReady = state.status === "ready" && chunkView.settled
-	// The cards render in slices after the first screen (tracker speed). Each slice adds cards below
-	// the last card already in, so a spot above that card is final. (Only a pressed category's chip
-	// row can sit past the cut, and it moves down as the cards before it fill in.)
+	// The cards render in slices after the first screen (tracker speed). A page that opens on a spot
+	// deep in the list (a saved scroll, a #item- hash) renders every card at once instead: waiting
+	// for the slices would leave it at the top, and a tap meanwhile would drop the spot.
 	const fill = useFill(shownCards.length, dataReady)
 	// Counted over every item, so a slice (a new limit) does not count them again.
 	const groupCounts = useMemo(
@@ -182,19 +176,19 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const setCounts = useMemo(() => perSet(state.items, state.records), [state.items, state.records])
 	// Back where the list was left, once it has loaded (the saved view's scroll position). Earlier
 	// categories can be read while a later one loads, so once the user has moved, the page stays.
-	// The saved spot is restored as soon as the rendered cards reach below the window there, not
-	// after the last slice, so the page does not sit at the top while the rest fills in.
+	// A saved spot renders every card first, then scrolls there.
 	const scrolled = useRef(false)
-	// biome-ignore lint/correctness/useExhaustiveDependencies: each slice (a new limit) can bring the cards far enough
 	useEffect(() => {
 		if (scrolled.current || !dataReady) return
+		// 0 is where a fresh page already sits, so there is nothing to restore.
 		const top = startView.scroll ?? 0
-		// 0 is where a fresh page already sits, so there is nothing to restore. Checked before the
-		// cards are measured, because measuring forces a layout of the whole page.
-		if (top && !fill.full && cardsEnd(results.current) < top + window.innerHeight) return
+		if (top && !fill.full) {
+			fill.all()
+			return
+		}
 		scrolled.current = true
 		if (top && !moved.current) window.scrollTo({ top, behavior: "instant" })
-	}, [dataReady, fill.limit, fill.full, startView.scroll, moved])
+	}, [dataReady, fill.full, fill.all, startView.scroll, moved])
 	const live = useLiveStatus()
 	// One message for every chunk that failed (spec §5): stale wins, because Reload fixes it.
 	const notice = (() => {
@@ -256,14 +250,20 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// the card is marked and styled while the checkbox keeps that focus. Nothing here may throw
 	// into React: an uncaught error would unmount the whole Tracker, and the hash survives a reload.
 	// A user who has moved since the page opened keeps their place: neither focus nor the page
-	// jumps to the item under them. The target's card can arrive in a later slice; once every card
-	// is in, a target still missing is a hash for an item the list does not show.
+	// jumps to the item under them. A target in a slice not yet in renders every card first; once
+	// every card is in, a target still missing is a hash for an item the list does not show.
 	const arrived = useRef(false)
-	// biome-ignore lint/correctness/useExhaustiveDependencies: each slice (a new limit) can bring the target's card
 	useEffect(() => {
 		if (!dataReady || arrived.current) return
+		if (arrival === undefined) {
+			arrived.current = true
+			return
+		}
 		const box = hashTarget(window.location.hash, document)
-		if (!box && !fill.full) return
+		if (!box && !fill.full) {
+			fill.all()
+			return
+		}
 		arrived.current = true
 		if (moved.current || !box) return
 		try {
@@ -274,14 +274,14 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		} catch {
 			// A browser without scrollIntoView options still got the focus.
 		}
-	}, [dataReady, fill.limit, fill.full, moved])
+	}, [dataReady, arrival, fill.full, fill.all, moved])
 
 	// The Last found row (spec §5.3). The card scrolls, not the checkbox: the checkbox sits 22 px
 	// below the card's top, so a focus scroll would tuck the card under the sticky search row.
 	// scroll-padding-top still clears the row for scrollIntoView. Instant: a focus move, not motion.
 	// A card in a slice not yet in renders every card first: the reader asked for it.
 	function jumpTo(id: string) {
-		if (!document.getElementById(`item-${id}`)) fill.all()
+		if (!document.getElementById(`item-${id}`)) flushSync(fill.all)
 		const box = document.getElementById(`item-${id}`)
 		if (!(box instanceof HTMLInputElement)) return
 		openAncestors(box)
@@ -701,7 +701,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					className={chunkView.reserve ? "tracker-results pending" : "tracker-results"}
 					ref={results}
 					tabIndex={-1}
-					aria-busy={!chunkView.settled || !fill.full}
+					aria-busy={!chunkView.settled}
 				>
 					{notice && (
 						<p className="hint chunk-notice">

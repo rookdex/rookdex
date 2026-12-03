@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react"
-import { flushSync } from "react-dom"
 
 /** Cards in the first render: more than the widest, tallest screen shows at once. */
 export const FILL_FIRST = 48
@@ -26,15 +25,16 @@ function whenIdle(work: () => void): () => void {
  * `total` is the cards the list shows now; `settled` is true once no chunk is on its way. `full`
  * is true once every shown card is rendered and the list has settled. The limit only grows, one
  * slice at a time, so a search typed during the fill and cleared again goes on in slices rather
- * than rendering the rest in one task. `all` renders every card at once, for a jump the reader
- * asked for.
+ * than rendering the rest in one task. `all` renders every card in the next render, for a spot
+ * deep in the list: a saved scroll, a #item- hash, or a jump the reader asked for (wrapped in
+ * flushSync there, so the card is in when it returns).
  */
 export function useFill(
 	total: number,
 	settled: boolean
 ): { limit: number; full: boolean; all: () => void } {
 	const [limit, setLimit] = useState(FILL_FIRST)
-	const all = useCallback(() => flushSync(() => setLimit(Number.POSITIVE_INFINITY)), [])
+	const all = useCallback(() => setLimit(Number.POSITIVE_INFINITY), [])
 	const done = limit >= total
 	// Runs again after each slice (a new limit), so the next slice is scheduled once this one is in.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `limit` is the trigger for the next slice
