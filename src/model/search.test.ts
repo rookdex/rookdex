@@ -69,10 +69,13 @@ describe("normalize (spec §3.1)", () => {
 		expect(normalize("  albany \t  primo  ")).toBe("albany primo")
 	})
 
-	it("folds curly apostrophes to the straight one the seed uses", () => {
+	it("folds characters typed as an apostrophe to the straight one the seed uses", () => {
 		expect(normalize("Morgan’s")).toBe("morgan's")
 		expect(normalize("‘70")).toBe("'70")
 		expect(matches("pay ‘n’ spray", ["Pay 'n' Spray"])).toBe(true)
+		expect(normalize("Morgan´s")).toBe("morgan's")
+		expect(normalize("Morgan`s")).toBe("morgan's")
+		expect(normalize("Morganʼs")).toBe("morgan's")
 	})
 })
 
