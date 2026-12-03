@@ -44,6 +44,21 @@ describe("useLiveStatus (tracker search spec §5)", () => {
 		expect(result.current.message).toBe("")
 	})
 
+	it("gives every write a new key, so the region's content is new nodes each time", () => {
+		const { result } = renderHook(() => useLiveStatus())
+		const first = result.current.key
+		act(() => result.current.say("Showing items for the Standard Edition"))
+		const second = result.current.key
+		expect(second).not.toBe(first)
+		act(() => result.current.sayLater("1 result"))
+		expect(result.current.key).toBe(second)
+		act(() => vi.advanceTimersByTime(SETTLE_MS))
+		expect(result.current.key).not.toBe(second)
+		const third = result.current.key
+		act(() => result.current.cancel())
+		expect(result.current.key).toBe(third)
+	})
+
 	it("leaves no timer behind after unmount", () => {
 		const { result, unmount } = renderHook(() => useLiveStatus())
 		act(() => result.current.sayLater("1 result"))

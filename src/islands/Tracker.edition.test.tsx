@@ -168,6 +168,26 @@ describe("The edition dialog (edition spec §6)", () => {
 		expect(screen.getByRole("status").textContent).toBe("Showing items for the Standard Edition")
 	})
 
+	// NVDA walk 03.12: a second switch was not spoken. Patching only the edition name's text node
+	// inside the region left the screen reader with a fragment, so each message is new nodes.
+	it("replaces the status line's nodes when the edition changes again", async () => {
+		await seedProfile()
+		await ready()
+		let dialog = await openEditionDialog()
+		fireEvent.click(within(dialog).getByLabelText("Standard Edition"))
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		await waitFor(() => expect((dialog as HTMLDialogElement).open).toBe(false))
+		const region = screen.getByRole("status")
+		const nodes = (root: Node): Node[] => [...root.childNodes].flatMap((n) => [n, ...nodes(n)])
+		const before = nodes(region)
+		expect(before.length).toBeGreaterThan(0)
+		dialog = await openEditionDialog()
+		fireEvent.click(within(dialog).getByLabelText("Ultimate Edition"))
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		await waitFor(() => expect(region.textContent).toBe("Showing items for the Ultimate Edition"))
+		expect(before.some((node) => region.contains(node))).toBe(false)
+	})
+
 	it("a failed write keeps the dialog open with the storage text and focuses the checked radio", async () => {
 		await seedProfile()
 		await ready()

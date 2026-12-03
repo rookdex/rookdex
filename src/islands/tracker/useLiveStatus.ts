@@ -5,6 +5,10 @@ export { SETTLE_MS }
 
 export interface LiveStatus {
 	message: ReactNode
+	/** New on every write. Key the region's content on it: a message built from parts (a name in
+	 * its own span or text node) is then new nodes, and a screen reader reads all of it, not only
+	 * the part React would otherwise patch. */
+	key: number
 	/** Writes now; anything pending is dropped. */
 	say(text: ReactNode): void
 	/** Writes after SETTLE_MS, replacing anything pending. */
@@ -14,10 +18,16 @@ export interface LiveStatus {
 
 /** The text of the tracker's one polite status region. The last event wins. */
 export function useLiveStatus(): LiveStatus {
-	const [message, setMessage] = useState<ReactNode>("")
+	const [message, setText] = useState<ReactNode>("")
+	const [key, setKey] = useState(0)
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
 	useEffect(() => () => clearTimeout(timer.current), [])
+
+	function setMessage(text: ReactNode) {
+		setText(text)
+		setKey((n) => n + 1)
+	}
 
 	function cancel() {
 		clearTimeout(timer.current)
@@ -26,6 +36,7 @@ export function useLiveStatus(): LiveStatus {
 
 	return {
 		message,
+		key,
 		say(text) {
 			cancel()
 			setMessage(text)

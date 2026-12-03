@@ -1,5 +1,6 @@
 import {
 	type ChangeEvent,
+	Fragment,
 	type ReactNode,
 	type RefObject,
 	useEffect,
@@ -847,7 +848,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				/>
 			</div>
 			<p className="visually-hidden" role="status" aria-live="polite">
-				{live.message}
+				<Fragment key={live.key}>{live.message}</Fragment>
 			</p>
 			{importNote && <p className="tracker-note">{importNote}</p>}
 			<p className="tracker-alert" role="alert">
