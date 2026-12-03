@@ -150,6 +150,7 @@
 	"tracker.empty": "Nothing here yet.",
 	"tracker.confirmed": "Confirmed",
 	"tracker.expectedFrom": "Expected, as in {precedent}",
+	"edition.ultimate": "Ultimate Edition",
 	"tracker.inDex": "In the Dex",
 	"tracker.report": "Report",
 	"tracker.more": "Full text",

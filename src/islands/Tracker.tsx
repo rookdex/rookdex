@@ -1,4 +1,4 @@
-import { type ChangeEvent, type RefObject, useEffect, useRef, useState } from "react"
+import { type ChangeEvent, type RefObject, useEffect, useMemo, useRef, useState } from "react"
 import { type Locale, seedLabel, seedLang, translator } from "../i18n"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
@@ -140,14 +140,15 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			chunks: true,
 		})
 	})
-	// The index never changes within a view, so the sets and totals are read once.
-	const [groupMeta] = useState(
+	const state = useTrackerState(tracker)
+	// The headers after the edition seam: an Ultimate profile's totals include its Ultimate items.
+	const groupMeta = useMemo(
 		() =>
 			new Map(
-				index.groups.map((g) => [groupKey(g.category, g.id), { sets: g.sets, total: g.total }])
-			)
+				state.seedGroups.map((g) => [groupKey(g.category, g.id), { sets: g.sets, total: g.total }])
+			),
+		[state.seedGroups]
 	)
-	const state = useTrackerState(tracker)
 	// Cards render once their text is in, so no card grows under the reader (data delivery plan).
 	// Everything that needs every needed card in the DOM waits for listReady, not for the store.
 	const chunkView = listChunks(state)
