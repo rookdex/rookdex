@@ -18,9 +18,9 @@ describe("useFill", () => {
 	it("renders the first screen at once, then one slice per idle turn until every card is in", () => {
 		const total = FILL_FIRST + FILL_STEP + 5
 		const { result } = renderHook(() => useFill(total, true))
-		expect(result.current).toEqual({ limit: FILL_FIRST, full: false })
+		expect(result.current).toMatchObject({ limit: FILL_FIRST, full: false })
 		nextSlice()
-		expect(result.current).toEqual({ limit: FILL_FIRST + FILL_STEP, full: false })
+		expect(result.current).toMatchObject({ limit: FILL_FIRST + FILL_STEP, full: false })
 		nextSlice()
 		expect(result.current.full).toBe(true)
 		expect(result.current.limit).toBeGreaterThanOrEqual(total)
@@ -44,7 +44,7 @@ describe("useFill", () => {
 		})
 		act(() => vi.runAllTimers())
 		rerender({ total: FILL_FIRST * 10 })
-		expect(result.current).toEqual({ limit: Number.POSITIVE_INFINITY, full: true })
+		expect(result.current).toMatchObject({ limit: Number.POSITIVE_INFINITY, full: true })
 	})
 
 	it("keeps filling as later chunks add cards before the list has settled", () => {
@@ -54,7 +54,7 @@ describe("useFill", () => {
 		act(() => vi.runAllTimers())
 		expect(result.current.limit).toBe(FILL_FIRST)
 		rerender({ total: FILL_FIRST + 1, settled: true })
-		expect(result.current).toEqual({ limit: FILL_FIRST, full: false })
+		expect(result.current).toMatchObject({ limit: FILL_FIRST, full: false })
 		nextSlice()
 		expect(result.current.full).toBe(true)
 	})

@@ -1,4 +1,4 @@
-import { memo, useCallback, useRef, useState } from "react"
+import { memo, useCallback, useLayoutEffect, useRef, useState } from "react"
 import type { Translate } from "../../i18n"
 import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
@@ -72,9 +72,12 @@ export function ItemList({
 	t,
 }: Props) {
 	// The tracker passes new functions on every render. The rows get stable ones that call the
-	// latest, so a tick or a new slice re-renders only the rows whose own props changed.
+	// latest, so a tick or a new slice re-renders only the rows whose own props changed. A row
+	// re-renders for its own props alone, so it assumes `t` is fixed for the page (one locale).
 	const latest = useRef({ onToggle, t })
-	latest.current = { onToggle, t }
+	useLayoutEffect(() => {
+		latest.current = { onToggle, t }
+	})
 	const rowToggle = useCallback(
 		(id: string, done: boolean) => latest.current.onToggle(id, done),
 		[]
@@ -109,8 +112,9 @@ export function ItemList({
 		t("tracker.count", { done: count.done, total: count.total })
 
 	// Cards still to render in this pass. The list is cut after the `limit`th card, and a category
-	// or group with no card before the cut waits for a later slice, heading and all. The maps below
-	// run in list order, so each call takes the next cards.
+	// or group with no card before the cut waits for a later slice, heading and all. A category with
+	// chips and no card still renders, so its chips keep their place (R17). The maps below run in
+	// list order, so each call takes the next cards.
 	let left = limit
 	const take = (list: TrackItem[]) => {
 		const kept = list.slice(0, Math.max(left, 0))
@@ -121,7 +125,7 @@ export function ItemList({
 	return (
 		<div className="item-list">
 			{sections.map((category) => {
-				if (left <= 0) return null
+				if (left <= 0 && withCards.has(category)) return null
 				const Icon = categoryIcon(category)
 				const chipRow = chips.get(category)
 				return (

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
+import { flushSync } from "react-dom"
 
 /** Cards in the first render: more than the widest, tallest screen shows at once. */
 export const FILL_FIRST = 48
@@ -27,8 +28,13 @@ function whenIdle(work: () => void): () => void {
  * Infinity for good: a filter removed later brings cards back in the middle of the list, and a
  * cut there would unmount cards the reader has already seen.
  */
-export function useFill(total: number, settled: boolean): { limit: number; full: boolean } {
+export function useFill(
+	total: number,
+	settled: boolean
+): { limit: number; full: boolean; all: () => void } {
 	const [limit, setLimit] = useState(FILL_FIRST)
+	// For a jump the reader asked for: every card renders before it returns, so the target is in.
+	const all = useCallback(() => flushSync(() => setLimit(Number.POSITIVE_INFINITY)), [])
 	const done = limit >= total
 	// Runs again after each slice (a new limit), so the next slice is scheduled once this one is in.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `limit` is the trigger for the next slice
@@ -36,5 +42,5 @@ export function useFill(total: number, settled: boolean): { limit: number; full:
 		if (!done) return whenIdle(() => setLimit((n) => n + FILL_STEP))
 		if (settled) setLimit(Number.POSITIVE_INFINITY)
 	}, [limit, done, settled])
-	return { limit, full: done && settled }
+	return { limit, full: done && settled, all }
 }

@@ -1,4 +1,4 @@
-import { type ChangeEvent, type RefObject, useEffect, useRef, useState } from "react"
+import { type ChangeEvent, type RefObject, useEffect, useMemo, useRef, useState } from "react"
 import { type Locale, seedLabel, seedLang, translator } from "../i18n"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
@@ -161,21 +161,34 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// late or failed chunk never paints a card above one already on screen.
 	const revealed = new Set(chunkView.revealed)
 	const shownCards = search.view.visible.filter((item) => revealed.has(item.category))
-	// The cards render in slices after the first screen (tracker speed). Everything that needs every
-	// needed card in the DOM waits for listReady: the store, every needed chunk and every slice.
-	const fill = useFill(shownCards.length, state.status === "ready" && chunkView.settled)
-	const listReady = state.status === "ready" && chunkView.settled && fill.full
+	// The store and every needed chunk are in.
+	const dataReady = state.status === "ready" && chunkView.settled
+	// The cards render in slices after the first screen (tracker speed). Each slice appends below
+	// the cards already in, so a spot on the page is final once the slices have reached it.
+	const fill = useFill(shownCards.length, dataReady)
+	// Counted over every item, so a slice (a new limit) does not count them again.
+	const groupCounts = useMemo(
+		() => perGroup(state.items, state.records),
+		[state.items, state.records]
+	)
+	const setCounts = useMemo(() => perSet(state.items, state.records), [state.items, state.records])
 	// Back where the list was left, once it has loaded (the saved view's scroll position). Earlier
 	// categories can be read while a later one loads, so once the user has moved, the page stays.
+	// The saved spot is restored as soon as the rendered page reaches below it, not after the
+	// last slice, so the page does not sit at the top while the rest fills in.
 	const scrolled = useRef(false)
+	// biome-ignore lint/correctness/useExhaustiveDependencies: each slice (a new limit) can make the page tall enough
 	useEffect(() => {
-		if (scrolled.current || !listReady) return
-		scrolled.current = true
-		// 0 is where a fresh page already sits, so there is nothing to restore.
-		if (startView.scroll && !moved.current) {
-			window.scrollTo({ top: startView.scroll, behavior: "instant" })
+		if (scrolled.current || !dataReady) return
+		const top = startView.scroll ?? 0
+		// 0 is where a fresh page already sits, so there is nothing to restore. Checked before the
+		// height, because reading the height forces a layout of the whole page.
+		if (top && !fill.full) {
+			if (document.documentElement.scrollHeight < top + window.innerHeight) return
 		}
-	}, [listReady, startView.scroll, moved])
+		scrolled.current = true
+		if (top && !moved.current) window.scrollTo({ top, behavior: "instant" })
+	}, [dataReady, fill.limit, fill.full, startView.scroll, moved])
 	const live = useLiveStatus()
 	// One message for every chunk that failed (spec §5): stale wins, because Reload fixes it.
 	const notice = (() => {
@@ -237,15 +250,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// the card is marked and styled while the checkbox keeps that focus. Nothing here may throw
 	// into React: an uncaught error would unmount the whole Tracker, and the hash survives a reload.
 	// A user who has moved since the page opened keeps their place: neither focus nor the page
-	// jumps to the item under them.
+	// jumps to the item under them. The target's card can arrive in a later slice; once every card
+	// is in, a target still missing is a hash for an item the list does not show.
 	const arrived = useRef(false)
+	// biome-ignore lint/correctness/useExhaustiveDependencies: each slice (a new limit) can bring the target's card
 	useEffect(() => {
-		if (!listReady || arrived.current) return
+		if (!dataReady || arrived.current) return
+		const box = hashTarget(window.location.hash, document)
+		if (!box && !fill.full) return
 		arrived.current = true
-		if (moved.current) return
+		if (moved.current || !box) return
 		try {
-			const box = hashTarget(window.location.hash, document)
-			if (!box) return
 			openAncestors(box)
 			markCard(box)
 			box.focus({ preventScroll: true, focusVisible: true })
@@ -253,12 +268,14 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		} catch {
 			// A browser without scrollIntoView options still got the focus.
 		}
-	}, [listReady, moved])
+	}, [dataReady, fill.limit, fill.full, moved])
 
 	// The Last found row (spec §5.3). The card scrolls, not the checkbox: the checkbox sits 22 px
 	// below the card's top, so a focus scroll would tuck the card under the sticky search row.
 	// scroll-padding-top still clears the row for scrollIntoView. Instant: a focus move, not motion.
+	// A card in a slice not yet in renders every card first: the reader asked for it.
 	function jumpTo(id: string) {
+		if (!document.getElementById(`item-${id}`)) fill.all()
 		const box = document.getElementById(`item-${id}`)
 		if (!(box instanceof HTMLInputElement)) return
 		openAncestors(box)
@@ -668,7 +685,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				/>
 				<LastFound
 					find={recent[0]}
-					canJump={jumpable(recent[0], shownCards, listReady)}
+					canJump={jumpable(recent[0], shownCards, dataReady)}
 					onJump={jumpTo}
 					locale={locale}
 					itemLang={itemLang}
@@ -678,7 +695,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					className={chunkView.reserve ? "tracker-results pending" : "tracker-results"}
 					ref={results}
 					tabIndex={-1}
-					aria-busy={!chunkView.settled}
+					aria-busy={!chunkView.settled || !fill.full}
 				>
 					{notice && (
 						<p className="hint chunk-notice">
@@ -701,9 +718,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							categoryLabel={(id) => seedLabel(t, "category", id)}
 							groupLabel={(id) => seedLabel(t, "group", id)}
 							categoryCounts={categoryCounts}
-							groupCounts={perGroup(state.items, state.records)}
+							groupCounts={groupCounts}
 							groupMeta={groupMeta}
-							setCounts={perSet(state.items, state.records)}
+							setCounts={setCounts}
 							query={search.query}
 							setLabel={(id) => seedLabel(t, "set", id)}
 							onToggle={toggleItem}
