@@ -204,6 +204,77 @@
 					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
+		},
+		{
+			"id": "vehicles/pay-n-spray",
+			"name": "Pay 'n' Sprays",
+			"status": "confirmed",
+			"aliases": ["Pay 'n' Spray"],
+			"description": "Respray shops, listed under Vehicles on the game's map. There are 19 across Leonida, and the Carjacking challenge ends at one.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Map", "Vehicles"]
+				},
+				{
+					"url": "https://allthings.how/gta-6-pay-n-spray-locations/",
+					"title": "GTA 6 Pay ‘n’ Spray Locations: All 19 Garages Across Leonida"
+				},
+				{
+					"url": "https://www.ign.com/maps/gta-6/leonida",
+					"title": "Grand Theft Auto 6 Interactive Map - IGN"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vehicle-customization",
+			"name": "Mod Shops",
+			"status": "confirmed",
+			"aliases": ["Vehicle Customization Shops"],
+			"description": "Shops that modify cars, listed under Vehicles on the game's map. There are 14, and each car's Progress card names the shop that specializes in it.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Map", "Vehicles"]
+				},
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles"]
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/map/?feature=mod-shop",
+					"title": "GTA 6 Map: Official Interactive Map & Collectibles Tracker"
+				},
+				{
+					"url": "https://www.ign.com/maps/gta-6/leonida",
+					"title": "Grand Theft Auto 6 Interactive Map - IGN"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vehicle-garages",
+			"name": "Garages",
+			"status": "confirmed",
+			"aliases": ["Vehicle Garages"],
+			"description": "Garages that store your vehicles, listed on the game's map under Vehicles and Personal, and under Robberies as drop-offs for stolen goods. Some are bought in the Vice City Real Estate app.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Map", "Vehicles"]
+				},
+				{
+					"kind": "game",
+					"screen": ["Map", "Personal"]
+				},
+				{
+					"kind": "game",
+					"screen": ["Map", "Robberies"]
+				},
+				{
+					"url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+					"title": "Can you buy houses in GTA 6? Property, garages and safehouses explained"
+				}
+			]
 		}
 	]
 }

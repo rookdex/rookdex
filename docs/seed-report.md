@@ -440,3 +440,45 @@ rather than that it is confirmed. One pattern to know: the Extended Look vehicle
 article as their official source, and that text never names a vehicle, so the identification rests
 on GTABase. The gate only demands a press source when every official source is a YouTube video. Each
 of these items has one anyway.
+
+## Released-game check, 02.12.2026
+
+The game came out on 19.11.2026. Three research rounds (01.12 and 02.12, notes in
+`docs/research/content-2026-12/` on the research branch) checked each pre-launch guess against the
+game's Progress menu, its 100 % list and the guide sites.
+
+### Retired (5)
+
+None of these is in the game's Progress menu or on its 100 % list, and no patch up to 30.11 adds
+one. They stay in the seed with `retired: true`, so the ids never come back as something else.
+
+| Id | Name | Why |
+|---|---|---|
+| collectibles/time-trials | Time Trials | no tab or tile; the timed races are the Race Challenges tab |
+| collectibles/sea-races | Sea Races | none of the 40 races is on water |
+| collectibles/spaceship-parts | Spaceship Parts | in no full collectible list |
+| collectibles/letter-scraps | Letter Scraps | in no full collectible list |
+| collectibles/hidden-packages | Hidden Packages | in no full collectible list |
+
+### Moved to Places (3)
+
+These are real, but they are place types on the game's map, not vehicles. Each entry moved from
+`vehicles/service.json` to `places/businesses.json` with its id kept, so a tick on it stays. The old
+name stays as a search alias.
+
+| Id | Was | Now | Sources |
+|---|---|---|---|
+| vehicles/pay-n-spray | Pay 'n' Spray, expected | Pay 'n' Sprays, confirmed | the game's map (Vehicles); AllThingsHow; IGN's map (19 each) |
+| vehicles/vehicle-customization | Vehicle Customization Shops, expected | Mod Shops, confirmed | the game's map (Vehicles) and Progress cards; GTABase's and IGN's maps (14 each) |
+| vehicles/vehicle-garages | Vehicle Garages, expected | Garages, confirmed | the game's map (Vehicles, Personal, Robberies); VGC |
+
+How many garages can be bought is still open (VGC says 8, IGN's map marks 17), so the Garages card
+gives no number yet.
+
+### Renamed (1)
+
+| Id | Was | Now | Sources |
+|---|---|---|---|
+| collectibles/sunken-treasure | Sunken Treasure, expected (GTA Online) | Kenton's Treasures, confirmed | PowerPyx; Push Square (the name is also on the game's own screen) |
+
+The old name stays as a search alias. The id stays, so a tick on it is kept.

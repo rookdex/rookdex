@@ -33,6 +33,7 @@
 			"id": "collectibles/spaceship-parts",
 			"name": "Spaceship Parts",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA V",
 			"description": "Fifty UFO-themed novelty parts scattered across San Andreas in GTA V; press coverage expects a similar find-the-pieces set in GTA 6.",
 			"sources": [
@@ -50,6 +51,7 @@
 			"id": "collectibles/letter-scraps",
 			"name": "Letter Scraps",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA V",
 			"description": "Fifty scattered paper pieces that assemble into a killer's letters in GTA V; press coverage expects a similar novelty collectible in GTA 6.",
 			"sources": [
@@ -67,6 +69,7 @@
 			"id": "collectibles/hidden-packages",
 			"name": "Hidden Packages",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA Vice City",
 			"description": "One hundred hidden packages shaped like tiki statues in GTA Vice City, with a reward for every ten found and all of them needed for 100% completion. Press coverage expects hidden packages in GTA 6.",
 			"sources": [
@@ -82,24 +85,20 @@
 		},
 		{
 			"id": "collectibles/sunken-treasure",
-			"name": "Sunken Treasure",
-			"status": "expected",
-			"precedent": "GTA Online",
-			"description": "Hidden caches of cash on the sea floor, found with a submarine's sonar in GTA Online. Previews say scuba diving in GTA 6 lets you search for treasure, including in shipwrecks.",
+			"name": "Kenton's Treasures",
+			"status": "confirmed",
+			"description": "Seven sets of sunken treasure, 41 pieces in all, found with a metal detector while diving and sold to Kenton. The game tracks them in their own Collections tab.",
 			"sources": [
 				{
-					"url": "https://www.gamespot.com/articles/how-to-make-money-in-gta-6/",
-					"title": "There's A Lot Of Ways To Make Money In GTA 6"
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
 				},
 				{
-					"url": "https://www.gtabase.com/articles/gta-6/gta-6-previews-recap-all-new-gameplay-features-revealed",
-					"title": "GTA 6 Previews Roundup: All New Gameplay Features Revealed"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-online-sonar-station/",
-					"title": "GTA Online Sonar Station - how to use it to find hidden treasure caches"
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
 				}
-			]
+			],
+			"aliases": ["Sunken Treasure"]
 		}
 	]
 }
