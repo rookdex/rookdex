@@ -1,7 +1,7 @@
 {
 	"group": "variants",
 	"order": 4,
-	"total": 130,
+	"total": 127,
 	"sort": "file",
 	"sources": [
 		{
@@ -169,7 +169,6 @@
 			"id": "weapons/russos-1922",
 			"name": "Russo's 1922",
 			"status": "confirmed",
-			"aliases": ["President Russo's Pistol"],
 			"description": "A variant of the Duke 1922.",
 			"sources": []
 		},
@@ -923,23 +922,53 @@
 			"id": "weapons/duval-signature-es9",
 			"name": "Duval Signature ES9",
 			"status": "confirmed",
+			"edition": "ultimate",
 			"description": "A variant of the Girardi ES9.",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
+				}
+			]
 		},
 		{
 			"id": "weapons/caminos-signature-k17",
 			"name": "Caminos Signature K17",
 			"status": "confirmed",
+			"edition": "ultimate",
 			"aliases": ["Caminos Signature K17 Pistol"],
 			"description": "A variant of the Klose K17.",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
+				},
+				{
+					"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+					"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+				}
+			]
 		},
 		{
 			"id": "weapons/eris-fresh-dsg",
 			"name": "Eris Fresh DSG",
 			"status": "confirmed",
+			"edition": "ultimate",
 			"description": "A variant of the Deever Tech DSG.",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://www.gtabase.com/gta-6/weapons/eris-fresh-dsg",
+					"title": "GTABase: Eris Fresh DSG"
+				},
+				{
+					"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+					"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+				}
+			]
 		}
 	]
 }
