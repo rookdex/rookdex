@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 import { axe } from "vitest-axe"
 import { createProfile } from "../model/profiles"
 import { setDone } from "../model/progress"
@@ -437,14 +437,36 @@ describe("persistence hint", () => {
 		expect(localStorage.getItem(HINT_KEY)).toBe("1")
 	})
 
+	// The page's title-row slot comes before the island, as on /tracker/, so the profile button is
+	// portaled above the search field and the hint, where it is on the site.
+	async function readyWithTitleSlot() {
+		const slot = document.createElement("div")
+		slot.id = "tracker-profile"
+		document.body.append(slot)
+		onTestFinished(() => slot.remove())
+		await ready()
+	}
+
 	it("moves focus to the profile menu button when Got it leaves with the hint", async () => {
 		stubPersist(false)
-		await ready()
+		await readyWithTitleSlot()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
 		const gotIt = await screen.findByRole("button", { name: "Got it" })
 		gotIt.focus()
 		fireEvent.click(gotIt)
-		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Profile: Player 1" }))
+		const menu = screen.getByRole("button", { name: "Profile: Player 1" })
+		expect(menu.closest("#tracker-profile")).not.toBeNull()
+		expect(document.activeElement).toBe(menu)
+	})
+
+	it("leaves focus where it is when a click on Got it did not focus it (Safari)", async () => {
+		stubPersist(false)
+		await readyWithTitleSlot()
+		const box = screen.getByRole("checkbox", { name: "American alligator" })
+		fireEvent.click(box)
+		box.focus()
+		fireEvent.click(await screen.findByRole("button", { name: "Got it" }))
+		expect(document.activeElement).toBe(box)
 	})
 
 	// NVDA walk 03.12: a status region added with its text already in it is not spoken. The hint
