@@ -191,6 +191,7 @@ New keys go into both `src/locales/en.json` and `nb.json`; `copy.test.ts` checks
 - GitHub can delay scheduled runs. Until it lands, the client still switches by clock; the only cost is a one-time layout shift for anyone loading the hub in that window.
 - A `workflow_dispatch` dry run on a preview happens before the freeze.
 - **Noticing a missed run.** GitHub emails me when the run fails. A run that never starts sends nothing, so on the morning of 19 Nov I check the Actions tab and the hub's page source; if the rebuild is missing, I start `deploy.yml` by hand.
+- **As built.** The launch cron ran once and I removed it on 02.12.2026. A yearly rebuild (`17 0 1-3 1 *`, 00:17 UTC on 1-3 January) took its place, for the build-time year in News dates and the footer.
 
 ## 13. Testing
 

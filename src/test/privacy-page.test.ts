@@ -62,6 +62,23 @@ describe("Privacy page (Android spec §3)", () => {
 		}
 	)
 
+	it.each(["en", "nb"] as const)(
+		"says what the Android app asks Google Play at launch in %s (age signals spec)",
+		async (locale) => {
+			const { t } = translator(locale)
+			const doc = await page(locale)
+			const paragraphs = [
+				...doc.querySelectorAll('section[aria-labelledby="privacy-android"] p'),
+			].map((p) => text(p))
+			expect(paragraphs[1]).toBe(t("privacy.androidAgeCheck"))
+			if (locale === "en") {
+				expect(paragraphs[1]).toBe(
+					"Each time it starts, the Android app asks Google Play whether a law where you live requires an age check. Only where it does, it asks Google Play for an age signal (your age range and related details, such as whether a parent approved a change), and it never stores or sends the answer."
+				)
+			}
+		}
+	)
+
 	it.each(["en", "nb"] as const)("has the nine sections in order in %s", async (locale) => {
 		const { t } = translator(locale)
 		const doc = await page(locale)
@@ -96,7 +113,7 @@ describe("Privacy page (Android spec §3)", () => {
 		const items = [...doc.querySelectorAll('section[aria-labelledby="privacy-stored"] li')]
 		expect(items.map((li) => li.textContent)).toEqual([
 			"Your profiles and what you have ticked off (IndexedDB).",
-			'Which profile is active, the language you picked, which items you ticked on the before-launch list, whether Hide found is on in the tracker, when you last saved a backup and how many ticks you made since (the backup reminder counts them, and "Not now" sets the count back to zero), and two notes that a message was already shown: the install prompt and the storage hint (localStorage). Two things are kept only until you close the tab (sessionStorage): that you chose "update later", and what you filtered and searched for in the tracker and how far down you had scrolled.',
+			'Which profile is active, the language you picked, which items you ticked on the checklist from before launch, whether Hide found is on in the tracker, when you last saved a backup and how many ticks you made since (the backup reminder counts them, and "Not now" sets the count back to zero), and two notes that a message was already shown: the install prompt and the storage hint (localStorage). Two things are kept only until you close the tab (sessionStorage): that you chose "update later", and what you filtered and searched for in the tracker and how far down you had scrolled.',
 			"An offline copy of the site, so it works without a network (the service worker cache).",
 		])
 	})
@@ -132,8 +149,8 @@ describe("Privacy page (Android spec §3)", () => {
 		const section = doc.querySelector('section[aria-labelledby="privacy-delete"]')
 		expect(section?.textContent).toContain(
 			locale === "en"
-				? "It deletes your profiles and progress, which profile is active, your language choice, the before-launch list, whether Hide found is on, and your last backup date with the reminder's tick count."
-				: "Det sletter profilene og fremgangen din, hvilken profil som er aktiv, språkvalget ditt, listen før lansering, om Skjul funnet er på, og datoen for siste sikkerhetskopi med påminnelsens telling."
+				? "It deletes your profiles and progress, which profile is active, your language choice, the checklist from before launch, whether Hide found is on, and your last backup date with the reminder's tick count."
+				: "Det sletter profilene og fremgangen din, hvilken profil som er aktiv, språkvalget ditt, sjekklisten fra før lansering, om Skjul funnet er på, og datoen for siste sikkerhetskopi med påminnelsens telling."
 		)
 	})
 

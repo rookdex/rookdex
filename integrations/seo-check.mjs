@@ -13,7 +13,12 @@ export const NOT_IN_SITEMAP = ["settings"]
 const LOCALES = ["en", "nb"]
 const PAGE = /^(en|nb)\/(.+\/)?index\.html$/
 const ROOT_FILES = ["index.html", "404.html", "sitemap.xml", "robots.txt", "indexnow-key.txt"]
+/** The root 404 and one per language but the default (integrations/locale-404.mjs). */
+const NOT_FOUND = ["404.html", ...LOCALES.slice(1).map((locale) => `${locale}/404.html`)]
 const LD_BLOCK = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g
+const INLINE_SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi
+/** Script types the browser runs; every other type is a data block. "" is no type at all. */
+const RUNS = new Set(["", "module", "text/javascript"])
 
 /** The entities Astro writes in text and attributes, decoded so lengths count characters. */
 function decode(text) {
@@ -70,8 +75,8 @@ function previewErrors(rule, file, html, base) {
 
 /**
  * Every broken rule, as "[seo N] …" messages. `files` maps a dist-relative posix path to its text:
- * every page under en/ and nb/, plus index.html (the root page), 404.html, sitemap.xml, robots.txt
- * and indexnow-key.txt. A missing entry counts as a missing file.
+ * every page under en/ and nb/, plus index.html (the root page), 404.html, nb/404.html,
+ * sitemap.xml, robots.txt and indexnow-key.txt. A missing entry counts as a missing file.
  */
 export function seoErrors(files, site) {
 	const base = site.replace(/\/$/, "")
@@ -106,11 +111,18 @@ export function seoErrors(files, site) {
 		}
 	}
 
-	// Rule 3: the 404 claims no address and carries no JSON-LD. Its body links each language with
-	// hreflang, so only the head is searched; substrings can't be dodged by attribute order.
-	const notFoundHead = head(files["404.html"] ?? "")
-	for (const needle of ['rel="canonical"', "hreflang=", "og:url", "application/ld+json"]) {
-		if (notFoundHead.includes(needle)) errors.push(`[seo 3] 404.html head contains ${needle}`)
+	// Rule 3: each 404 exists, claims no address and carries no JSON-LD. Its body links each
+	// language with hreflang, so only the head is searched; substrings can't be dodged by attribute
+	// order.
+	for (const file of NOT_FOUND) {
+		if (files[file] === undefined) {
+			errors.push(`[seo 3] ${file} is missing`)
+			continue
+		}
+		const notFoundHead = head(files[file])
+		for (const needle of ['rel="canonical"', "hreflang=", "og:url", "application/ld+json"]) {
+			if (notFoundHead.includes(needle)) errors.push(`[seo 3] ${file} head contains ${needle}`)
+		}
 	}
 
 	// Rule 4: listed pages have a preview image, a card, a description and a title that fits.
@@ -210,6 +222,28 @@ export function seoErrors(files, site) {
 		}
 	}
 
+	// Rule 10: every inline script that runs has its hash in its page's CSP, so the browser never
+	// blocks one in silence (the hub's and Settings' pre-paint scripts). Data blocks never run. The
+	// hash counts only under script-src, or default-src where the page has no script-src.
+	for (const [file, html] of Object.entries(files)) {
+		if (!file.endsWith(".html")) continue
+		const csp = metas(html, "http-equiv", "content-security-policy")[0]
+		const directives = decode(attr(csp ?? "", "content") ?? "")
+			.split(";")
+			.map((part) => part.trim().split(/\s+/))
+		const sources =
+			directives.find(([name]) => name === "script-src") ??
+			directives.find(([name]) => name === "default-src") ??
+			[]
+		for (const [, attrs, body] of html.matchAll(INLINE_SCRIPT)) {
+			if (attr(attrs, "src") !== undefined || !RUNS.has(attr(attrs, "type") ?? "")) continue
+			const hash = `'sha256-${createHash("sha256").update(body, "utf8").digest("base64")}'`
+			if (!sources.includes(hash)) {
+				errors.push(`[seo 10] ${file} has an inline script whose hash is not in its CSP`)
+			}
+		}
+	}
+
 	return errors
 }
 
@@ -225,7 +259,7 @@ export default function seoCheck() {
 				if (!site) throw new Error("seo check: astro.config.mjs has no site")
 				const root = fileURLToPath(dir)
 				const wanted = (await listFiles(root)).filter(
-					(file) => PAGE.test(file) || ROOT_FILES.includes(file)
+					(file) => PAGE.test(file) || ROOT_FILES.includes(file) || NOT_FOUND.includes(file)
 				)
 				const files = {}
 				for (const file of wanted) files[file] = await readFile(join(root, file), "utf8")

@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import { axe } from "vitest-axe"
 import { translator } from "../../i18n"
-import { initial, ProfileMenu } from "./ProfileMenu"
+import { initial, MENU_EDGE, menuLeft, ProfileMenu } from "./ProfileMenu"
 
 const profiles = [
 	{ id: "p1", name: "Player 1", created_at: "2026-09-01T00:00:00.000Z" },
@@ -159,6 +159,141 @@ describe("ProfileMenu in the title row (tracker refresh spec §5.5)", () => {
 		expect(trigger.querySelector(".avatar")).toHaveAttribute("aria-hidden", "true")
 		expect(trigger.querySelector(".avatar")).toHaveTextContent("D")
 		expect(trigger.querySelector(".profile-name")).toHaveTextContent("Dad")
+	})
+})
+
+// The numbers are the ones measured on main before this fix (01.12): menus 224 px wide at 100 %
+// text and 448 px at 200 %.
+describe("menuLeft keeps the open menu on screen", () => {
+	it("opens leftwards from a trigger in the right half (tracker slot, hub chip from 1024 px)", () => {
+		expect(menuLeft({ left: 848, right: 968 }, 224, 1024)).toBe(968 - 224)
+		expect(menuLeft({ left: 872, right: 992 }, 224, 1024)).toBe(992 - 224)
+	})
+
+	it("opens rightwards from a trigger in the left half (hub chip on phones)", () => {
+		expect(menuLeft({ left: 33, right: 153 }, 224, 320)).toBe(33)
+	})
+
+	it("shifts back inside the right edge", () => {
+		// Hub at 320 px and 200 %: the trigger sits left of the middle, the menu is 288 px.
+		expect(menuLeft({ left: 49, right: 159 }, 288, 320)).toBe(320 - MENU_EDGE - 288)
+	})
+
+	it("shifts back inside the left edge", () => {
+		// The trigger sits right of the middle, so opening from its right edge would start at -38.
+		expect(menuLeft({ left: 130, right: 250 }, 288, 320)).toBe(MENU_EDGE)
+	})
+
+	it("keeps the left edge, where the text starts, when the menu is wider than the room", () => {
+		expect(menuLeft({ left: 200, right: 300 }, 400, 320)).toBe(MENU_EDGE)
+	})
+})
+
+describe("ProfileMenu placement", () => {
+	function rect(left: number, width: number): DOMRect {
+		return {
+			left,
+			right: left + width,
+			width,
+			top: 0,
+			bottom: 44,
+			height: 44,
+			x: left,
+			y: 0,
+			toJSON() {},
+		}
+	}
+
+	it("on open caps the width to the screen and holds a leftwards menu by its right edge", () => {
+		const clientWidth = vi
+			.spyOn(document.documentElement, "clientWidth", "get")
+			.mockReturnValue(320)
+		const boxes = vi
+			.spyOn(HTMLElement.prototype, "getBoundingClientRect")
+			.mockImplementation(function (this: HTMLElement) {
+				// A fractional width rounds up, so the longest line never wraps by a hair.
+				if (this.classList.contains("menu")) return rect(0, 287.2)
+				return rect(94, 210)
+			})
+		try {
+			render(
+				<ProfileMenu
+					profiles={profiles}
+					current={profiles[0]}
+					onSwitch={vi.fn()}
+					t={translator("en").t}
+				/>
+			)
+			fireEvent.click(screen.getByRole("button", { name: "Profile: Player 1" }))
+			const menu = screen.getByRole("menu")
+			expect(menu.style.maxWidth).toBe("288px")
+			expect(menu.style.minWidth).toBe("min(14rem, 288px)")
+			expect(menu.style.width).toBe("288px")
+			// The trigger (94 to 304) is in the right half: the menu runs 16 to 304, so its right edge
+			// sits on the host's right edge and follows it if the trigger changes width.
+			expect(menu.style.left).toBe("auto")
+			expect(menu.style.right).toBe("0px")
+		} finally {
+			clientWidth.mockRestore()
+			boxes.mockRestore()
+		}
+	})
+
+	it("places the menu again when the trigger or the page changes size while it is open", () => {
+		const observers: { callback: () => void; watched: Element[]; disconnected: boolean }[] = []
+		vi.stubGlobal(
+			"ResizeObserver",
+			class {
+				entry: (typeof observers)[number]
+				constructor(callback: () => void) {
+					this.entry = { callback, watched: [], disconnected: false }
+					observers.push(this.entry)
+				}
+				observe(target: Element) {
+					this.entry.watched.push(target)
+				}
+				disconnect() {
+					this.entry.disconnected = true
+				}
+			}
+		)
+		let triggerBox = rect(94, 210)
+		const clientWidth = vi
+			.spyOn(document.documentElement, "clientWidth", "get")
+			.mockReturnValue(320)
+		const boxes = vi
+			.spyOn(HTMLElement.prototype, "getBoundingClientRect")
+			.mockImplementation(function (this: HTMLElement) {
+				if (this.classList.contains("menu")) return rect(0, 224)
+				return triggerBox
+			})
+		try {
+			render(
+				<ProfileMenu
+					profiles={profiles}
+					current={profiles[0]}
+					onSwitch={vi.fn()}
+					t={translator("en").t}
+				/>
+			)
+			const trigger = screen.getByRole("button", { name: "Profile: Player 1" })
+			fireEvent.click(trigger)
+			const menu = screen.getByRole("menu")
+			expect(menu.style.right).toBe("0px")
+			const [watcher] = observers
+			expect(watcher?.watched).toEqual([trigger, document.documentElement])
+			// The name shrinks to one letter and the trigger now sits in the left half.
+			triggerBox = rect(33, 72)
+			watcher?.callback()
+			expect(menu.style.left).toBe("0px")
+			expect(menu.style.right).toBe("auto")
+			fireEvent.keyDown(menu, { key: "Escape" })
+			expect(watcher?.disconnected).toBe(true)
+		} finally {
+			vi.unstubAllGlobals()
+			clientWidth.mockRestore()
+			boxes.mockRestore()
+		}
 	})
 })
 

@@ -1,8 +1,14 @@
-import type { Translate } from "../../i18n"
+import { seedLabel, type Translate } from "../../i18n"
+import type { CategoryRow } from "../../model/dashboard"
+import { groupNames } from "./CategoryBars"
+import { Chev } from "./Chev"
 import { NEXT_LIMIT, RECENT_LIMIT } from "./limits"
 
+/** What a category row's height depends on: its name and its group names. */
+export type SkeletonCategory = Pick<CategoryRow, "id" | "groups">
+
 interface Props {
-	categoryCount: number
+	categories: SkeletonCategory[]
 	t: Translate
 }
 
@@ -14,15 +20,20 @@ const keys = (prefix: string, count: number) =>
  * it for the dashboard shifts nothing (dashboard spec §4, §10). Hidden from screen readers, which
  * hear the loading line instead.
  */
-export function DashboardSkeleton({ categoryCount, t }: Props) {
+export function DashboardSkeleton({ categories, t }: Props) {
 	return (
 		<div className="dashboard is-skeleton">
 			<p className="visually-hidden">{t("tracker.loading")}</p>
-			<div className="dash-top" aria-hidden="true">
-				<span className="dash-day">&nbsp;</span>
-				<span className="skeleton skeleton-chip" />
+			<div className="tile hero hero-after skeleton" aria-hidden="true">
+				{/* The real label, so the top row wraps where the loaded one does. */}
+				<div className="hero-top">
+					<p className="tile-label">{t("hub.dashboardHeading")}</p>
+					<div className="dash-top">
+						<span className="dash-day">&nbsp;</span>
+						<span className="skeleton skeleton-chip" />
+					</div>
+				</div>
 			</div>
-			<div className="tile hero hero-after skeleton" aria-hidden="true" />
 			{/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a dl is not focusable; the rule misreads it. */}
 			<dl className="stat-pair" aria-hidden="true">
 				{keys("tile", 2).map((key) => (
@@ -49,7 +60,7 @@ export function DashboardSkeleton({ categoryCount, t }: Props) {
 			</section>
 			<section className="dash-progress" aria-hidden="true">
 				<h2>{t("tracker.progress")}</h2>
-				{keys("bar", categoryCount).map((key) => (
+				{keys("bar", categories.length).map((key) => (
 					<div key={key} className="progress">
 						<div className="progress-label">
 							<span>&nbsp;</span>
@@ -63,10 +74,17 @@ export function DashboardSkeleton({ categoryCount, t }: Props) {
 					<h2>{t("hub.categories")}</h2>
 					<span className="go-link deco-link">{t("dex.everyItem")}</span>
 				</div>
+				{/* Each row holds its real name, group names and chevron, hidden, so a long group line
+				    wraps here as it will in the loaded row and the rows below it stay put. */}
 				<ul className="ledger">
-					{keys("cat", categoryCount).map((key) => (
-						<li key={key}>
-							<span className="ledger-row skeleton" />
+					{categories.map((row) => (
+						<li key={row.id}>
+							<div className="ledger-row skeleton">
+								<h3 className="ledger-name">{seedLabel(t, "category", row.id)}</h3>
+								<span className="ledger-frac">&nbsp;</span>
+								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
+								<Chev />
+							</div>
 						</li>
 					))}
 				</ul>

@@ -33,6 +33,7 @@ describe("precacheUrls", () => {
 			"en/index.html",
 			"index.html",
 			"manifest.webmanifest",
+			"nb/404.html",
 			"monochrome-icon-512x512.png",
 			"pwa-192x192.png",
 			"shortcut-news-96x96.png",
@@ -70,6 +71,16 @@ describe("precacheUrls", () => {
 			"/_astro/dm-sans-latin-wght-normal.Jk56lmN_.woff2",
 			"/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
 		])
+	})
+
+	it("never precaches a .woff, the fallback a browser with a service worker never asks for", () => {
+		expect(
+			precacheUrls([
+				"_astro/bebas-neue-latin-400-normal.Ab-12cd_.woff2",
+				"_astro/bebas-neue-latin-400-normal.Bi-ndsyu.woff",
+				"_astro/bebas-neue-latin-ext-400-normal.HFKRJXnW.woff",
+			])
+		).toEqual(["/_astro/bebas-neue-latin-400-normal.Ab-12cd_.woff2"])
 	})
 
 	it("never precaches the OG banner", () => {

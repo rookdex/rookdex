@@ -1,8 +1,8 @@
 // Export file build and import validation. A file carries profile names and records only.
 // Version 1 holds one profile (Tracker's profile menu); version 2 holds every profile (Settings).
-import { exportDay } from "./exportFile"
+import { localDayKey } from "./days"
 import { MAX_IMPORT_BYTES } from "./limits"
-import { activeProfiles, listProfiles } from "./profiles"
+import { activeProfiles, listProfiles, newProfile } from "./profiles"
 import { listRecords, mergeInto } from "./progress"
 import {
 	type BackupFile,
@@ -43,7 +43,8 @@ export function buildBackup(
 	now: Date
 ): { filename: string; file: BackupFile } {
 	const file: BackupFile = { version: 2, exported_at: now.toISOString(), profiles }
-	return { filename: `rookdex-backup-${exportDay(now)}.json`, file }
+	// The day on the player's clock, not in UTC, so a backup made at 00:30 carries the day it was made.
+	return { filename: `rookdex-backup-${localDayKey(now)}.json`, file }
 }
 
 /** Every active profile with its records, oldest first. Undefined when there is none yet. */
@@ -105,10 +106,11 @@ export function parseImport(text: string, bytes = text.length): ParseResult {
 export function importRecords(
 	store: Store,
 	profileId: string,
-	records: ProgressRecord[]
+	records: ProgressRecord[],
+	now: Date
 ): Promise<{ records: ProgressRecord[]; count: number }> {
 	return store.transaction(["progress"], "readwrite", (tx) =>
-		mergeInto(tx.objectStore("progress"), profileId, records)
+		mergeInto(tx.objectStore("progress"), profileId, records, now)
 	)
 }
 
@@ -118,12 +120,12 @@ export async function importAsNewProfile(
 	name: string,
 	records: ProgressRecord[],
 	now: Date,
-	newId: () => string = () => crypto.randomUUID()
+	newId?: () => string
 ): Promise<{ profile: Profile; count: number }> {
-	const profile: Profile = { id: newId(), name: name.trim(), created_at: now.toISOString() }
+	const profile = newProfile(name, now, newId)
 	return store.transaction(["profiles", "progress"], "readwrite", async (tx) => {
 		await request(tx.objectStore("profiles").put(profile))
-		const { count } = await mergeInto(tx.objectStore("progress"), profile.id, records)
+		const { count } = await mergeInto(tx.objectStore("progress"), profile.id, records, now)
 		return { profile, count }
 	})
 }
@@ -131,35 +133,43 @@ export async function importAsNewProfile(
 /**
  * Restores every entry in one transaction, so a failure writes nothing. An entry merges into the
  * active profile with the same name; when names repeat, the n-th entry pairs with the n-th
- * profile (oldest first). An entry without a partner becomes a new profile, in the file's order.
+ * profile (oldest first). Every exact spelling pairs first, then the entries left over pair by any
+ * capitalization ("dad" finds "Dad"), so an earlier "dad" never takes the profile a later "Dad"
+ * names. An entry without a partner becomes a new profile, in the file's order. A result carries
+ * the device's spelling of the name.
  */
 export function restoreBackup(
 	store: Store,
 	entries: BackupEntry[],
 	now: Date,
-	newId: () => string = () => crypto.randomUUID()
+	newId?: () => string
 ): Promise<ImportResult[]> {
 	return store.transaction(["profiles", "progress"], "readwrite", async (tx) => {
 		const profiles = tx.objectStore("profiles")
 		const progress = tx.objectStore("progress")
 		const free = activeProfiles(await request<Profile[]>(profiles.getAll()))
+		const names = entries.map((entry) => entry.name.trim())
+		const partners: (Profile | undefined)[] = names.map(() => undefined)
+		const pair = (same: (a: string, b: string) => boolean) => {
+			names.forEach((name, i) => {
+				if (partners[i]) return
+				const index = free.findIndex((p) => same(p.name, name))
+				if (index >= 0) partners[i] = free.splice(index, 1)[0]
+			})
+		}
+		pair((a, b) => a === b)
+		pair((a, b) => a.toLowerCase() === b.toLowerCase())
 		const results: ImportResult[] = []
 		let created = 0
-		for (const entry of entries) {
-			const name = entry.name.trim()
-			const index = free.findIndex((p) => p.name === name)
-			let profileId: string
-			if (index >= 0) {
-				profileId = free[index].id
-				free.splice(index, 1)
-			} else {
+		for (const [i, entry] of entries.entries()) {
+			let profile = partners[i]
+			if (!profile) {
 				// A millisecond apart, so the new profiles sort in the file's order.
-				const created_at = new Date(now.getTime() + created++).toISOString()
-				profileId = newId()
-				await request(profiles.put({ id: profileId, name, created_at } satisfies Profile))
+				profile = newProfile(names[i], new Date(now.getTime() + created++), newId)
+				await request(profiles.put(profile))
 			}
-			const { count } = await mergeInto(progress, profileId, entry.records)
-			results.push({ profileId, name, count, created: index < 0 })
+			const { count } = await mergeInto(progress, profile.id, entry.records, now)
+			results.push({ profileId: profile.id, name: profile.name, count, created: !partners[i] })
 		}
 		return results
 	})

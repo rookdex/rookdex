@@ -28,10 +28,15 @@ interface Props {
 	/** false drops the canonical, hreflang links, og:url and JSON-LD: the 404 has no address of
 	 *  its own and is served with a real 404 status, so it needs no noindex (SEO spec §4.4). */
 	indexable?: boolean
-	/** The hub's wider page: caps at 85rem from 1600 px instead of 72rem (desktop spec §3). */
+	/** The hub's and News' wider page: 85rem from 1600 px, 120rem from 1920 px, centered
+	 *  (desktop spec §3, widened 02.12.2026). */
 	wide?: boolean
-	/** The tracker's wider page: 90rem from 1600 px, 120rem from 1920 px (tracker refresh spec §14.2). */
-	trackerWide?: boolean
+	/** The card pages' wider page (tracker, Dex, All sources): 90rem from 1600 px, 120rem from
+	 *  1920 px, centered (tracker refresh spec §14.2). */
+	cardsWide?: boolean
+	/** With cardsWide: the whole screen from 2560 px. Only pages whose rows stay full (the tracker,
+	 *  All sources); the Dex groups are too short and left the right side empty. */
+	fillScreen?: boolean
 }
 
 const {
@@ -42,7 +47,8 @@ const {
 	tab,
 	indexable = true,
 	wide = false,
-	trackerWide = false,
+	cardsWide = false,
+	fillScreen = false,
 } = Astro.props
 const { t } = translator(locale)
 const current = currentTab(path, tab)
@@ -127,7 +133,13 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			<LanguageSwitch locale={locale} path={path} />
 		</header>
 		<TabBar locale={locale} current={current} sub={sub} />
-		<div class="update-notice" data-update-notice data-text={t("update.ready")} hidden>
+		<div
+			class="update-notice"
+			data-update-notice
+			data-text={t("update.ready")}
+			data-busy={t("update.updating")}
+			hidden
+		>
 			<p>{t("update.ready")}</p>
 			<div class="actions">
 				<button type="button" class="primary" data-update-reload>{t("update.reload")}</button>
@@ -135,7 +147,7 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			</div>
 		</div>
 		<p class="visually-hidden" role="status" data-update-status></p>
-		<main id="main" class:list={["wrap", { wide, "tracker-wide": trackerWide }]}>
+		<main id="main" class:list={["wrap", { wide, "cards-wide": cardsWide, "fill-screen": cardsWide && fillScreen }]}>
 			<slot />
 		</main>
 		<p

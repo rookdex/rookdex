@@ -4,49 +4,34 @@ on:
   push:
     branches: [main]
     paths-ignore: ["docs/**", "README.md"]
+  # By hand: gh workflow run deploy.yml -R rookdex/rookdex --ref main
+  # Bad deploy: npx wrangler rollback (or Cloudflare > Workers > rookdex > Deployments), then
+  # revert on main: the next deploy, the January rebuild below included, puts main back live.
   workflow_dispatch:
-  # launch-rebuild (dashboard spec §12): 23:05 UTC on 18 Nov is 00:05 CET on 19 Nov. The hub's
-  # server HTML is built with the build time, so this rebuild is what makes it the dashboard.
-  # The game unlocks at each player's own midnight, so the browser corrects the static page
-  # either way: dashboard early in Asia and Australia, countdown until midnight in the Americas.
-  # GitHub can delay or drop a scheduled run, so a second one follows at 00:35 CET. Both build
-  # after the launch instant, so they give the same service worker version and players see one
-  # update, not two. Launch night by hand:
-  #   no run by 00:45 CET: gh workflow run deploy.yml -R rookdex/rookdex --ref main
-  #   bad deploy: npx wrangler rollback (or Cloudflare > Workers > rookdex > Deployments)
+  # The year in News dates and the footer is set at build time, so a rebuild early on 1 January
+  # turns it over. 00:17 UTC (01:17 in Oslo) on 1-3 January: GitHub delays scheduled runs near the
+  # top of the hour and can drop one, and a repeat build of the same commit changes no page.
+  # GitHub turns schedules off after 60 days without a commit, so check the Actions tab on 1 January.
   schedule:
-    - cron: "5 23 18 11 *"
-    - cron: "35 23 18 11 *"
+    - cron: "17 0 1-3 1 *"
 
 permissions:
   contents: read
 
+# Astro sends usage data from every build unless this is set, CI included.
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
 # One production deploy at a time, in push order. A running deploy is never cancelled halfway;
 # a newer push replaces any run still waiting, so main's latest commit is what ends up live.
+# A by-hand run on another branch gets its own group: it never deploys, so it must not replace
+# a main run that is waiting.
 concurrency:
-  group: deploy-production
+  group: ${{ github.ref == 'refs/heads/main' && 'deploy-production' || format('deploy-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
-  # Scheduled runs go ahead only in 2026, so the launch rebuild doesn't fire again next year.
-  gate:
-    runs-on: ubuntu-latest
-    outputs:
-      go: ${{ steps.year.outputs.go }}
-    steps:
-      - id: year
-        env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          if [ "$EVENT" != "schedule" ] || [ "$(date -u +%Y)" = "2026" ]; then
-            echo "go=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          fi
-
   test:
-    needs: gate
-    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -64,11 +49,9 @@ jobs:
         run: npm test
 
   deploy:
-    needs: [gate, test]
+    needs: test
     # workflow_dispatch can target any branch; only main may reach production (SEO spec §4.6).
-    # On the launch schedule a failed test is reported but doesn't stop the rebuild: the same
-    # commit already passed on its push (dashboard spec §12).
-    if: github.ref == 'refs/heads/main' && !cancelled() && needs.gate.outputs.go == 'true' && (needs.test.result == 'success' || github.event_name == 'schedule')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     steps:

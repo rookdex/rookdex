@@ -41,6 +41,20 @@ describe("DexCard", () => {
 		expect(doc.querySelector("h3")).toBeNull()
 	})
 
+	it("marks only the precedent game title English in an expected item's status on nb", async () => {
+		const expected: SeedItem = { ...base, status: "expected", precedent: "GTA V" }
+		const nb = await card(expected, "nb")
+		const status = nb.querySelector(".status")
+		expect(status?.textContent?.trim()).toBe("Forventet, som i GTA V")
+		const marked = status?.querySelectorAll("[lang]")
+		expect(marked).toHaveLength(1)
+		expect(marked?.[0].getAttribute("lang")).toBe("en")
+		expect(marked?.[0].textContent).toBe("GTA V")
+		const en = await card(expected)
+		expect(en.querySelector(".status")?.textContent?.trim()).toBe("Expected, as in GTA V")
+		expect(en.querySelectorAll(".status [lang]")).toHaveLength(0)
+	})
+
 	it("gives the folding row the card's scoped-style attribute", async () => {
 		const doc = await card(base)
 		const attr = (el: Element | null) =>

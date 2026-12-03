@@ -33,16 +33,29 @@ export interface Store {
 	close(): void
 }
 
-function upgrade(db: IDBDatabase): void {
-	db.createObjectStore("profiles", { keyPath: "id" })
-	const progress = db.createObjectStore("progress", { keyPath: ["profile_id", "item_id"] })
-	progress.createIndex("profile_id", "profile_id")
+/** Each step runs once, from the version the device has; the next DB_VERSION adds a step below. */
+function upgrade(db: IDBDatabase, oldVersion: number): void {
+	if (oldVersion < 1) {
+		db.createObjectStore("profiles", { keyPath: "id" })
+		const progress = db.createObjectStore("progress", { keyPath: ["profile_id", "item_id"] })
+		progress.createIndex("profile_id", "profile_id")
+	}
 }
 
-export function openStore(factory: IDBFactory, name = DB_NAME): Promise<Store> {
+/**
+ * Opens the database, creating or upgrading it. An upgrade another open tab blocks waits, with no
+ * blocked handler on purpose: every Rookdex tab closes its connection on versionchange, and a
+ * frozen background tab lets go when it is discarded, so the open completes and the page loads
+ * without a reload. `version` is a test seam.
+ */
+export function openStore(
+	factory: IDBFactory,
+	name = DB_NAME,
+	version = DB_VERSION
+): Promise<Store> {
 	return new Promise((resolve, reject) => {
-		const open = factory.open(name, DB_VERSION)
-		open.onupgradeneeded = () => upgrade(open.result)
+		const open = factory.open(name, version)
+		open.onupgradeneeded = (event) => upgrade(open.result, event.oldVersion)
 		open.onerror = () => reject(open.error)
 		open.onsuccess = () => resolve(wrap(open.result))
 	})

@@ -8,6 +8,8 @@ The 12th tester opted in on the morning of 31 October, so the 14-day clock start
 
 **Status 19 November:** I applied for production access on 16 November at 10:09. Google answered on 18 November at 22:56 with "More testing required": the closed test has to run for 14 more days before I can apply again. The site went live as a PWA at midnight on 19 November as planned. Round 2 is described below.
 
+**Status 2 December:** bundle 2 (`1.1.0`, version code `2`) has been on the closed track since 19 November. Bundle 3 (`1.2.0`, version code `3`) was built, checked on a phone and sent for review on the closed track on 2 December (New bundles below). By the evening of 2 December Play Console let me apply for production again: 12 or more of the 17 testers had been opted in for 14 days without a break. The store text, the Data safety notes, the feature graphic and the screenshots now describe the released game instead of the countdown. The feedback reminder planned for 26 November never went out: a new tester message replaces it before I apply.
+
 | Day | Steps |
 |---|---|
 | Monday 26 | Testers, 1, 2, 3 |
@@ -102,13 +104,13 @@ What Play could see in round 1 (my reading, not Google's):
 
 - [ ] Test and release, Closed testing: count the releases on the track.
 - [ ] Ratings and reviews, Testing feedback: count the entries.
-- [ ] Dashboard: note the earliest date to apply again (about 2 December).
+- [x] Dashboard: note the earliest date to apply again. On 2 December it showed 13 of the 14 days, so about 3 December.
 
 ### Testers
 
-- [ ] Send the round 2 message. Three things to try: tick finds in the tracker and use the search, look something up in the Dex, make a backup in Settings. Two places for feedback: the private feedback field on Rookdex's page in the Play Store, and the report button in the app.
+- [x] Send the round 2 message (sent 19 November). Three things to try: tick finds in the tracker and use the search, look something up in the Dex, make a backup in Settings. Two places for feedback: the private feedback field on Rookdex's page in the Play Store, and the report button in the app.
 - [ ] Keep everyone opted in until production access is granted.
-- [ ] Around 26 November: one reminder with one concrete question.
+- Around 26 November: one reminder with one concrete question. Skipped: the tester message before I apply replaces it.
 
 ### Feedback log
 
@@ -134,19 +136,36 @@ I build the bundles with Bubblewrap on my own machine, so the keystore and both 
 At least two new releases on the closed track before I apply again, the first by 25 November. Each one carries a real change.
 
 - [x] Decide how to sign before the first rebuild. Decided 19 November: Bubblewrap on my own machine (setup above). PWABuilder's update path (Signing key: Use mine) takes the keystore file, the key alias and both passwords on its site, where the key was generated in October. An unsigned package can't be uploaded to Play.
-- [ ] Rebuild with the existing key, following Build a bundle below. The values from step 2 are in `docs/android/twa-manifest.json`, with App version `1.1.0` and App version code `2` (then `3`). I type the passwords myself, never into a chat or an AI tool.
+- [x] Rebuild with the existing key, following Build a bundle below (bundle 2, 19 November). The values from step 2 are in `docs/android/twa-manifest.json`, with App version `1.1.0` and App version code `2` (then `3`). I type the passwords myself, never into a chat or an AI tool.
 - [x] Changes that live in the wrapper, manifest side (done 19 November): `public/manifest.webmanifest` has app shortcuts to Tracker, Dex and News and a monochrome icon (`/monochrome-icon-512x512.png`, `purpose: "monochrome"`). The shortcut URLs are `/?tab=tracker`, `/?tab=dex` and `/?tab=news`. The root page opens the tab in the reader's language, the same way it resolves `start_url`. Fixes testers ask for ship on the web and are named in the release notes.
 - [x] Rebuild only after that manifest is deployed (done 19 November): `twa-manifest.json` was generated from the live `https://rookdex.app/manifest.webmanifest`. It lists the three `shortcuts` and has the monochrome icon URL, `https://rookdex.app/monochrome-icon-512x512.png`. When the web manifest changes again, `twa-manifest.json` has to follow before the next bundle: see Build a bundle below.
 - [ ] What a tester sees in bundle 2 is the shortcuts (long-press the app icon). The monochrome icon doesn't show yet: Bubblewrap and PWABuilder use it only as the notification icon, and notification delegation is off. Neither builds an Android themed icon from it today, so bundle 3 needs a change of its own.
-- [ ] Closed testing, Create new release: upload the `.aab`, write release notes in English and Norwegian that say which feedback the release answers, send for review.
-- [ ] `assetlinks.json` stays as it is: same upload key, same app signing key.
+- [x] Bundle 3 (`1.2.0`, version code `3`) carries the wrapper change for the age check (`docs/superpowers/specs/2026-12-01-play-age-signals-design.md`). The privacy page change deploys first: check that rookdex.app/en/privacy/ names the age check before the upload. The version is already set in `twa-manifest.json`, so step 1 of Build a bundle is skipped for bundle 3.
+- [x] Bundle 3 checks before the upload, on a release build signed with the upload key and sideloaded after uninstalling the Play copy: the app opens with no prompt and without a URL bar, the shortcuts still work, it still opens in flight mode. After each of these, `adb shell dumpsys activity activities` lists no `app.rookdex/.LauncherActivity` and the Rookdex task holds a single web app activity: rotating during the launch; pressing Home during the launch, then opening the app again from its icon; pressing Home during the launch, then tapping the icon again at once. Pressing Back during the launch closes the app: `dumpsys` then lists no Rookdex task at all, on Android 12 or newer too. After that, opening a rookdex.app link opens one web app, and Back from it goes to where I came from, not to a second web app or a splash.
+  - Done on 2 December on a Nothing Phone (3) with Android 17 and Play services intact. Every check passed: no prompt and no URL bar, with flight mode off and on; Home during the launch, then the icon again (both after a pause and at once), left one web app activity and no `LauncherActivity`; Back during the launch left no Rookdex task; a rookdex.app link opened one web app and Back left the app; the long-press showed Tracker, Dex and News, and Tracker opened as one web app.
+  - In Norway the age check answers in about 160 ms after the launch starts. Home and Back fired by `adb` from the computer arrive too late to land inside it. They have to be fired from the phone's own shell in one command, for example `adb shell "am start -n app.rookdex/.LauncherActivity & sleep 0.05; input keyevent BACK"`.
+  - Rotating during the launch could not be tested: Android holds the rotation until the opening animation ends, so it never landed inside the age check (three tries). The final state was fine. That path is covered by the wrapper's unit tests only.
+  - The bundle checked was the upload-key build, so its certificate's SHA-256 matches the upload key in `assetlinks.json`. `apksigner` read it as `app.rookdex`, `1.2.0`, version code `3`, minimum SDK 24, target SDK 36, with the age check's consent activity and three shortcuts in the manifest.
+- [x] Bundle 3 startup budget: a screen recording of 5 cold launches each of bundle 2 and bundle 3, after `adb shell am force-stop com.android.vending` and `adb shell am force-stop app.rookdex`. Frames from the tap to the first frame of the web app go in the PR (the splash shows first in both bundles, so it doesn't count), once with flight mode off and once with it on. The median may grow by 150 ms at most on the slowest tester phone.
+  - Measured on 2 December on the same phone, bundle 2 from Play before it was uninstalled. Start is the first frame that differs from the home screen, end is the first frame of the Rookdex header after the splash, timed by each frame's own timestamp (`screenrecord` doesn't record at a fixed rate). Within budget:
+
+    | Flight mode | Bundle 2, median | Bundle 3, median | Growth |
+    | --- | --- | --- | --- |
+    | Off | 706 ms (673, 705, 706, 713, 731) | 748 ms (731, 747, 748, 772, 779) | +42 ms |
+    | On | 648 ms (613, 622, 648, 655, 664) | 706 ms (681, 688, 706, 706, 739) | +58 ms |
+
+  - The Phone (3) is likely not the slowest tester phone. I have no slower phone to measure on, and the growth leaves about 90 ms of room.
+- The US and Brazil stay off the Play country list until I decide in issue #154 what each law asks beyond the request (decision of 20.11.2026).
+- [x] Closed testing, Create new release: upload the `.aab`, write release notes in English and Norwegian that say which feedback the release answers, send for review.
+  - Bundle 3: sent for review on 2 December, full rollout, bundle 2 not kept in the release. Play Console listed no lost devices and 781 KB for a new install (19.9 KB more than bundle 2). No tester has asked for a change since 16 November, so the notes list what changed and claim no request.
+- [x] `assetlinks.json` stays as it is: same upload key, same app signing key.
 - [ ] When the release is live: check on a tester phone that the app still opens without a URL bar, and that a long-press on the icon shows Tracker, Dex and News, each opening in the language the app already uses. A Site settings entry from the wrapper itself can sit beside them (`enableSiteSettingsShortcut`, on by default). A phone that hasn't opened the app since the manifest deploy still holds the old start page and lands on the home page once.
 
 ### Build a bundle
 
 `docs/android/twa-manifest.json` holds what the wrapper is built from: the values from step 2, the version, `minSdkVersion` `24` and the shortcuts. Bubblewrap generates the Android project from it into `rookdex-android`, a folder beside this repo. That folder is build output and is not in git: I can delete it and generate it again.
 
-Steps 2 and 3 run in `rookdex-android`, with this repo on an up-to-date `main`: the commands read the manifest from the checkout, whatever branch it is on. If the folder is gone, I create it empty first.
+Steps 2 to 7 run in `rookdex-android`, with this repo on an up-to-date `main`: the commands read the manifest from the checkout, whatever branch it is on. If the folder is gone, I create it empty first.
 
 1. For a new version, raise `appVersionCode` by one in `twa-manifest.json`, and `appVersion` when the wrapper itself changed. I edit the file by hand: Bubblewrap's own version bump rewrites it with spaces, and Biome wants tabs.
 2. Generate the project:
@@ -155,21 +174,49 @@ Steps 2 and 3 run in `rookdex-android`, with this repo on an up-to-date `main`: 
    bubblewrap update --skipVersionUpgrade --manifest=..\rookdex\docs\android\twa-manifest.json
    ```
 
-3. Build and sign, with my keystore path and alias in place of the two example values. I run this in Windows Terminal, not in a terminal tab inside the Claude desktop app: that app sets `NoDefaultCurrentDirectoryInExePath`, and the build then stops after the passwords with "'gradlew.bat' is not recognized". Bubblewrap asks for the keystore password and the key password:
+3. Put the age check back in (`bubblewrap update` wipes it):
+
+   ```powershell
+   node ..\rookdex\docs\android\age-signals\patch.mjs
+   ```
+
+4. Run the age check's unit tests:
+
+   ```powershell
+   $env:JAVA_HOME = "$HOME\.bubblewrap\jdk\jdk-17.0.21+9"; $env:ANDROID_HOME = "$HOME\.bubblewrap\android_sdk"; .\gradlew.bat testDebugUnitTest
+   ```
+
+5. Build and sign, with my keystore path and alias in place of the two example values (typed as they stand, they fail). I run this in Windows Terminal, not in a terminal tab inside the Claude desktop app: that app sets `NoDefaultCurrentDirectoryInExePath`, and the build then stops after the passwords with "'gradlew.bat' is not recognized". Bubblewrap asks for the keystore password and the key password:
 
    ```powershell
    bubblewrap build --manifest=..\rookdex\docs\android\twa-manifest.json --signingKeyPath=C:\path\to\keystore-file --signingKeyAlias=key-alias
    ```
 
-4. Upload `app-release-bundle.aab` from `rookdex-android` to Play.
+6. Check that the age check and the checksum file are still in place:
+
+   ```powershell
+   node ..\rookdex\docs\android\age-signals\patch.mjs --check
+   ```
+
+   The library hashes need no step of their own. The patch puts `gradle/verification-metadata.xml` in place, and Gradle checks every library against it before any of its code runs, in step 4 and step 5 alike. The file pins `age-signals` 0.0.6 and the three libraries it pulls in (`play-services-basement` 18.9.0, `play-services-tasks` 18.2.0, `core-common` 2.0.4) to the hashes I checked on 01.12.2026.
+
+   If Gradle stops with "Dependency verification failed", a library changed or a new one came in. A changed hash for the same version: stop, don't upload. A new version after a Bubblewrap upgrade: read what changed and why, then regenerate the file in `rookdex-android`, copy it to `..\rookdex\docs\android\age-signals\verification-metadata.xml` and commit it on a branch:
+
+   ```powershell
+   .\gradlew.bat --write-verification-metadata sha256 testDebugUnitTest assembleRelease bundleRelease
+   ```
+
+7. Upload `app-release-bundle.aab` from `rookdex-android` to Play.
 
 - The keystore path and the alias come in as flags, so the repo says nothing about the key. `signingKey` in `twa-manifest.json` holds Bubblewrap's defaults (`./android.keystore`, `android`). The password prompt names those defaults even with the flags set. The signing tools get the flags.
 - The keystore path can't contain a space: Bubblewrap hands the flag to the signing tools without quotes.
 - A password with a double quote or a percent sign in it can break signing: Bubblewrap passes both passwords to the signing tools through `cmd.exe`, inside double quotes. If signing fails after a good build, I check that first.
-- If `build` says "There are changes in twa-manifest.json" and offers to apply them, I stop it with Ctrl+C and run step 2 first. Yes raises the version code and rewrites the file. No builds the old project.
+- When signing fails, Bubblewrap prints the whole failed command in red, with both passwords in plain text. I never screenshot that screen or paste it anywhere, a chat or an AI tool included: I copy only the error line, or describe it in words. If the passwords were shared anyway, I change the keystore password with `keytool -storepasswd` (and the key password with `keytool -keypasswd`). The key and its fingerprint stay the same, so Play and `assetlinks.json` need no change.
+- If `build` says "There are changes in twa-manifest.json" and offers to apply them, I stop it with Ctrl+C and run step 2 first, then the patch again (step 3). Yes raises the version code and rewrites the file. No builds the old project.
 - When the web manifest changes (a new shortcut, a new icon): `bubblewrap merge --skipVersionUpgrade`, run in `docs/android`, because `merge` only reads the `twa-manifest.json` in the current folder. It rewrites the file with spaces and adds an `appVersionName` line. I delete that line (Bubblewrap reads `appVersion` only), run `npx biome format --write docs/android/twa-manifest.json` from the repo root and read the diff.
 - Bundle 1 from PWABuilder was API 24+ and target SDK 36 as well (Play Console, 19 November), so `minSdkVersion` `24` drops no devices.
 - Checked on 19 November on the signed build from this manifest: package `app.rookdex`, version `1.1.0`, version code `2`, minimum SDK 24, target SDK 36, three shortcuts. `jarsigner -verify` passes, and the certificate's SHA-256 is the upload key fingerprint in `assetlinks.json`. Play accepted the bundle as 2 (1.1.0), and it went to review on the closed track the same day.
+- [ ] Every bundle: the age signals [release notes](https://developer.android.com/google/play/age-signals/release-notes) show no newer version and no deprecation. Dependabot can't see this version: it lives in `patch.mjs`. Bundle 3, 2 December: 0.0.6 was still the newest. Licenses, read from each POM on 01.12.2026: the Android Software Development Kit License (https://developer.android.com/studio/terms.html) for `age-signals`, `play-services-basement` and `play-services-tasks`, and the Play Core Software Development Kit Terms of Service (https://developer.android.com/guide/playcore/license) for `core-common`.
 
 ### Apply again
 
@@ -179,4 +226,5 @@ Steps 2 and 3 run in `rookdex-android`, with this repo on an up-to-date `main`: 
 ## Later
 
 - [x] Applied for production access on 16 November. Rejected on 18 November: see Round 2.
-- [ ] After launch (19 November): the hub screenshots show the countdown, which is gone by then. Re-run `docs/android/screenshots.mjs` against a local `npm run preview` with the hub path set to `?phase=after` (works on localhost only) and replace the hub shots in Play Console.
+- [x] After launch (19 November): the hub screenshots showed the countdown. Re-shot on 2 December with `node docs/android/screenshots.mjs` from the repo root: it builds the checkout, serves it, takes all ten shots and stops the server. The hub now shows the dashboard on its own, because the launch date has passed.
+- [ ] Before applying: run the same command again on an up-to-date `main` once the content and edition work has merged, so the tracker and the Dex match what reviewers see, then replace all ten shots in Play Console (Store listings, Edit default listing, then the Norwegian translation).

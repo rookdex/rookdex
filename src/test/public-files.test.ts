@@ -110,14 +110,37 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 	it("deploys only from main, and the IndexNow ping can't fail the deploy", () => {
 		const workflow = read(".github/workflows/deploy.yml").replace(/\r\n/g, "\n")
 		const job = workflow.slice(workflow.indexOf("\n  deploy:\n"))
-		// The guard sits on the job, not a step, and the ping runs after the deploy it announces.
-		expect(job.split("\n    steps:")[0]).toContain("\n    if: github.ref == 'refs/heads/main'")
+		// The guard sits on the job, not a step, and is the whole condition: nothing ORed onto it can
+		// reopen production to other branches. The ping runs after the deploy it announces.
+		expect(job.split("\n    steps:")[0]).toContain("\n    if: github.ref == 'refs/heads/main'\n")
 		expect(job.indexOf("- name: Ping IndexNow")).toBeGreaterThan(job.indexOf("- name: Deploy"))
 		const ping = workflow.slice(workflow.indexOf("- name: Ping IndexNow"))
 		expect(ping).toContain("continue-on-error: true")
 		expect(ping).toContain("timeout-minutes: 2")
 		expect(ping).not.toContain("--fail")
 		expect(ping).not.toContain("secrets.")
+	})
+
+	it("rebuilds on 1 January, and a run on another branch can't replace a waiting main deploy", () => {
+		const workflow = read(".github/workflows/deploy.yml").replace(/\r\n/g, "\n")
+		// News dates and the footer read the year at build time (news.astro, Footer.astro).
+		const triggers = workflow.slice(workflow.indexOf("\non:\n"), workflow.indexOf("\npermissions:"))
+		expect(triggers).toContain('\n  schedule:\n    - cron: "17 0 1-3 1 *"\n')
+		// Main runs queue behind each other and are never cancelled halfway; other refs queue apart.
+		const group =
+			// biome-ignore lint/suspicious/noTemplateCurlyInString: a literal GitHub Actions expression
+			"${{ github.ref == 'refs/heads/main' && 'deploy-production' || format('deploy-{0}', github.ref) }}"
+		expect(workflow).toContain(`\nconcurrency:\n  group: ${group}\n  cancel-in-progress: false\n`)
+	})
+
+	it("runs Ward's CI job, ci.yml and the deploy on one Node major", () => {
+		const majors = ["ward", "ci", "deploy"].flatMap((name) =>
+			[...read(`.github/workflows/${name}.yml`).matchAll(/node-version:\s*"?(\d+)"?/g)].map(
+				(match) => match[1]
+			)
+		)
+		expect(majors.length).toBeGreaterThanOrEqual(6)
+		expect(new Set(majors).size).toBe(1)
 	})
 })
 

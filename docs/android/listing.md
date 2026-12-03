@@ -30,14 +30,14 @@ Offline progress tracker, Dex, news and guides. No account needed.
 ```text
 Rookdex is an unofficial fan project. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
-Rookdex is a free, open-source companion for GTA VI. It counts down to launch at midnight in your own time zone, then helps you keep track of what you find.
+Rookdex is a free, open-source companion for GTA VI. It helps you keep track of what you find as you play.
 
 What you get:
-• A countdown to launch, then a dashboard with your progress, what to find next and your latest finds
-• A tracker for collectibles, places, vehicles and wildlife, with search, a Hide found filter and progress per category
-• A Dex to browse every animal, vehicle, place and collectible, with search
+• A dashboard with your progress, what to find next and your latest finds
+• A tracker for vehicles, animals, places, collections and activities, with search, a Hide found filter and progress per category
+• A Dex with search to browse every category, with the sources for each entry
 • News that keeps what Rockstar has confirmed apart from rumors in the press, each with its source
-• Guides to what to sort out before launch night and to your first hour
+• Guides to what to sort out before you start and to your first hour
 • Several profiles on one device, with backup and restore
 • A report button for items that are wrong or missing
 • English and Norwegian
@@ -60,14 +60,14 @@ Sjekkliste som virker uten nett, Dex, nyheter og guider. Ingen konto.
 ```text
 Rookdex er et uoffisielt fanprosjekt. Det er ikke tilknyttet eller godkjent av Rockstar Games eller Take-Two Interactive.
 
-Rookdex er en gratis følgesvenn med åpen kildekode for GTA VI. Den teller ned til lanseringen ved midnatt i din egen tidssone, og hjelper deg å holde oversikt over det du finner.
+Rookdex er en gratis følgesvenn med åpen kildekode for GTA VI. Den hjelper deg å holde oversikt over det du finner mens du spiller.
 
 Dette får du:
-• Nedtelling til lansering, deretter en oversikt med fremdriften din, hva du kan finne nå og de siste funnene dine
-• Sjekkliste for samleobjekter, steder, kjøretøy og dyreliv, med søk, Skjul funnet og fremdrift per kategori
-• En Dex der du kan bla gjennom alle dyr, kjøretøy, steder og samleobjekter, med søk
+• Et dashbord med fremdriften din, hva du kan finne nå og de siste funnene dine
+• Oversikten der du krysser av kjøretøy, dyr, steder, samlinger og aktiviteter, med søk, Skjul funnet og fremdrift per kategori
+• En Dex med søk der du kan bla gjennom hver kategori, med kilder til hver oppføring
 • Nyheter som holder det Rockstar har bekreftet adskilt fra rykter i pressen, hver sak med kilde
-• Guider til hva du bør ordne før lanseringskvelden og til den første timen
+• Guider til hva du bør ordne før du begynner og til den første timen
 • Flere profiler på én enhet, med sikkerhetskopi og gjenoppretting
 • En knapp for å melde fra om feil eller manglende objekter
 • Engelsk og norsk

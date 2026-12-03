@@ -1,31 +1,7 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n"
-import { locales, translator } from "../i18n"
-import Base from "../layouts/Base.astro"
+import NotFound from "../components/NotFound.astro"
 
-// The 404 is English (there is no locale in an unknown URL) and links every language home.
-const { t, displayName } = translator("en")
+// The root 404 is English: an unknown address outside /nb/ has no language of its own.
 ---
 
-<Base
-	locale="en"
-	title={t("seo.titles.notFound")}
-	description={t("notFound.body")}
-	path=""
-	tab={null}
-	indexable={false}
->
-	<h1>{t("notFound.title")}</h1>
-	<p>{t("notFound.body")}</p>
-	<ul class="tap-links">
-		{
-			locales.map((l) => (
-				<li>
-					<a class="go-link" href={getRelativeLocaleUrl(l, "")} hreflang={l} lang={l}>
-						{displayName(l)}
-					</a>
-				</li>
-			))
-		}
-	</ul>
-</Base>
+<NotFound locale="en" />

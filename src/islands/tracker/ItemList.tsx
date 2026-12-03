@@ -1,8 +1,10 @@
 import { useRef, useState } from "react"
 import type { Translate } from "../../i18n"
+import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
 import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
+import { dexStatus } from "../../model/status"
 import { categoryIds, groupItems, type TrackItem } from "../../model/trackItems"
 import { NAME_SLOT, Named } from "../Named"
 import { GroupChips } from "./GroupChips"
@@ -161,10 +163,6 @@ export function ItemList({
 													if (!section.set) return rows
 													const key = setKey(category, group, section.set.id)
 													const count = setCounts[key] ?? none
-													// Floored, so the bar is never full before every item is. Multiplied first:
-													// (29 / 100) * 100 is 28.999… in floating point and would floor to 28.
-													const share =
-														count.total === 0 ? 0 : Math.floor((count.done * 100) / count.total)
 													return (
 														<details
 															key={key}
@@ -180,10 +178,7 @@ export function ItemList({
 																	<>
 																		<span className="set-count">{countText(count)}</span>
 																		<span className="set-bar" aria-hidden="true">
-																			<span
-																				className="set-fill"
-																				style={{ inlineSize: `${share}%` }}
-																			/>
+																			<span className="set-fill" style={barFill(count)} />
 																		</span>
 																	</>
 																)}
@@ -234,10 +229,11 @@ function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang,
 	const inputId = `item-${item.id}`
 	const panelId = `more-${item.id}`
 	const Icon = categoryIcon(item.category)
-	const tier =
-		item.status === "confirmed"
-			? t("tracker.confirmed")
-			: t("tracker.expectedFrom", { precedent: item.precedent ?? "" })
+	// Worded as on the Dex card. The precedent is a game title, English like the seed, so it
+	// alone carries lang on nb.
+	const tier = (
+		<Named text={dexStatus(t, item, NAME_SLOT)} name={item.precedent ?? ""} lang={itemLang} />
+	)
 	return (
 		<li ref={cardRef} className={done ? "item found" : "item"}>
 			{/* First in the DOM, so Tab runs checkbox, chevron, book, flag. CSS places it top right. */}

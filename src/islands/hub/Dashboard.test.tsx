@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { IDBObjectStore } from "fake-indexeddb"
+import { renderToStaticMarkup } from "react-dom/server"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { axe } from "vitest-axe"
 import { createProfile } from "../../model/profiles"
@@ -16,14 +17,16 @@ vi.mock("../../model/progress", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("../../model/progress")>()
 	return {
 		...actual,
-		setDone: async (...args: Parameters<typeof actual.setDone>) => {
+		writeDone: async (...args: Parameters<typeof actual.writeDone>) => {
 			await writes.hold
-			return actual.setDone(...args)
+			return actual.writeDone(...args)
 		},
 	}
 })
 
 const announce = vi.fn()
+/** Every announced line as HTML, so a name's lang shows. */
+const said = () => announce.mock.calls.map(([line]) => renderToStaticMarkup(line))
 
 beforeEach(() => {
 	resetBrowser()
@@ -58,7 +61,10 @@ function props(today = "2026-11-20"): DashboardProps {
 		trackerHref: "/en/tracker/",
 		dexHref: "/en/dex/",
 		announce,
-		categoryCount: 2,
+		categories: [
+			{ id: "vehicles", groups: [] },
+			{ id: "animals", groups: [] },
+		],
 	}
 }
 
@@ -189,6 +195,9 @@ describe("desktop blocks (desktop spec §3)", () => {
 			"/en/tracker/?show=animals"
 		)
 		expect(document.querySelector(".dash-top .dash-day")).toHaveTextContent("Day 1 since launch")
+		// The day line and the chip share the label's row, so they wrap under it instead of covering it.
+		expect(document.querySelector(".hero .hero-top > .dash-top .profile-menu")).not.toBeNull()
+		expect(document.querySelector(".hero .hero-top > .tile-label")).not.toBeNull()
 		expect(screen.getByRole("link", { name: "Every item in the Dex" })).toHaveAttribute(
 			"href",
 			"/en/dex/"
@@ -235,6 +244,23 @@ describe("desktop blocks (desktop spec §3)", () => {
 describe("ticking on the hub (dashboard spec §6.1, §7)", () => {
 	const next = () => screen.getByRole("region", { name: "What's next" })
 
+	it("announces a tick and its Undo on nb with only the seed name marked English", async () => {
+		render(<Dashboard {...props()} locale="nb" />)
+		await screen.findByRole("button", { name: /^Profil: / })
+		fireEvent.click(
+			within(screen.getByRole("region", { name: /neste/i })).getByRole("checkbox", {
+				name: "Pelican",
+			})
+		)
+		fireEvent.click(await screen.findByRole("button", { name: "Angre" }))
+		await waitFor(() =>
+			expect(said()).toEqual([
+				'<span lang="en">Pelican</span> er merket som funnet.',
+				'<span lang="en">Pelican</span> er merket som ikke funnet.',
+			])
+		)
+	})
+
 	it("ticks from What's next, announces it, and Undo puts it back with focus on it", async () => {
 		await ready()
 		// Tracker order: Reptiles & Amphibians before Birds, then Vehicles fills the third row.
@@ -245,7 +271,7 @@ describe("ticking on the hub (dashboard spec §6.1, §7)", () => {
 		).toEqual(["next-wildlife/american-alligator", "next-wildlife/pelican", "next-vehicles/bike"])
 		fireEvent.click(within(next()).getByRole("checkbox", { name: "Pelican" }))
 		const undo = await screen.findByRole("button", { name: "Undo" })
-		expect(announce).toHaveBeenCalledWith("Pelican marked as found.")
+		expect(said()).toContain("Pelican marked as found.")
 		await waitFor(() =>
 			expect(within(next()).queryByRole("checkbox", { name: "Pelican" })).toBeNull()
 		)
@@ -257,7 +283,7 @@ describe("ticking on the hub (dashboard spec §6.1, §7)", () => {
 		await waitFor(() =>
 			expect(within(next()).getByRole("checkbox", { name: "Pelican" })).toHaveFocus()
 		)
-		expect(announce).toHaveBeenCalledWith("Pelican marked as not found.")
+		expect(said()).toContain("Pelican marked as not found.")
 		expect(screen.queryByRole("button", { name: "Undo" })).toBeNull()
 	})
 
@@ -342,7 +368,7 @@ describe("ticking on the hub (dashboard spec §6.1, §7)", () => {
 		await waitFor(() =>
 			expect(within(next()).getByRole("checkbox", { name: "Pelican" })).not.toBeChecked()
 		)
-		expect(announce).not.toHaveBeenCalledWith("Pelican marked as found.")
+		expect(said()).not.toContain("Pelican marked as found.")
 		expect(screen.queryByRole("button", { name: "Undo" })).toBeNull()
 	})
 

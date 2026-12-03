@@ -12,15 +12,21 @@ const page = (locale: "en" | "nb", category: string) =>
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
 
 describe("Dex category page (category pages spec §5)", () => {
+	it("takes the card pages' wide steps but stops at 120rem, centered (02.12.2026)", async () => {
+		const main = (await page("en", "animals")).querySelector("main")
+		expect(main?.classList.contains("cards-wide")).toBe(true)
+		expect(main?.classList.contains("fill-screen")).toBe(false)
+	})
+
 	it("is a titled sub page under the Dex tab, with its counts in the lede", async () => {
 		const doc = await page("en", "animals")
 		const dex = dexCategory(live, "animals")
 		expect(doc.querySelectorAll("h1")).toHaveLength(1)
 		expect(text(doc.querySelector("h1"))).toBe("Animals")
 		expect(text(doc.querySelector(".lede"))).toBe(
-			`${dex.total} animals so far: ${dex.confirmed} confirmed, ${dex.expected} expected.`
+			`${dex.total} animals: ${dex.confirmed} confirmed, ${dex.expected} expected.`
 		)
-		expect(doc.title).toBe("GTA 6 animals: every species confirmed so far · Rookdex")
+		expect(doc.title).toBe("GTA 6 animals: every species in the Dex · Rookdex")
 		const lit = doc.querySelector('nav[aria-label="Main"] [aria-current]')
 		expect(text(lit)).toBe("Dex")
 		expect(lit?.getAttribute("aria-current")).toBe("true")

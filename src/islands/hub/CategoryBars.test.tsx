@@ -45,6 +45,12 @@ describe("CategoryBars (desktop dashboard spec §4.3)", () => {
 		expect(animals.querySelector(".ledger-groups")?.textContent).toMatch(/ · /)
 	})
 
+	it("reads the top line before the group names under it, as they show", () => {
+		bars("after", "animals")
+		const text = rowLinks()[1].textContent ?? ""
+		expect(text.indexOf("9 of 23 found")).toBeLessThan(text.indexOf("Birds"))
+	})
+
 	it("says All found at 100 % and tags only the closest category, after launch", () => {
 		bars("after", "animals")
 		const [vehicles, animals] = rowLinks()
@@ -56,6 +62,13 @@ describe("CategoryBars (desktop dashboard spec §4.3)", () => {
 	it("fills a bar to the same rounded-down percent as the hero (2 of 3 is 66 %)", () => {
 		bars("after", undefined, [{ id: "animals", done: 2, total: 3, groups: [] }])
 		expect(document.querySelector<HTMLElement>(".ledger-fill")?.style.width).toBe("66%")
+	})
+
+	it("draws a first find in a big category as a 1 % sliver", () => {
+		bars("after", undefined, [{ id: "animals", done: 1, total: 150, groups: [] }])
+		const fill = document.querySelector<HTMLElement>(".ledger-fill")
+		expect(fill?.style.width).toBe("1%")
+		expect(fill?.style.minWidth).toBe("min(2px, 100%)")
 	})
 
 	it("says 'N to find' before launch, with no tag and no style attribute on the server", () => {

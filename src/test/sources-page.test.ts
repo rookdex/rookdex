@@ -9,6 +9,12 @@ const page = (locale: "en" | "nb") => renderDoc(Sources, { params: { locale } })
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
 
 describe("Sources page (feedback spec §5)", () => {
+	it("fills the screen from 2560 px like the tracker (tracker refresh spec §14.2)", async () => {
+		const main = (await page("en")).querySelector("main")
+		expect(main?.classList.contains("cards-wide")).toBe(true)
+		expect(main?.classList.contains("fill-screen")).toBe(true)
+	})
+
 	it("is a titled page under the Tracker tab", async () => {
 		const doc = await page("en")
 		expect(doc.querySelector("h1")?.textContent).toBe("Sources")

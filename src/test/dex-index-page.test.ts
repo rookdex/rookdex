@@ -39,6 +39,12 @@ describe("Dex index page (category pages spec §6)", () => {
 		}
 	})
 
+	it("takes the card pages' wide steps but stops at 120rem, centered (02.12.2026)", async () => {
+		const main = (await page("en")).querySelector("main")
+		expect(main?.classList.contains("cards-wide")).toBe(true)
+		expect(main?.classList.contains("fill-screen")).toBe(false)
+	})
+
 	it("links to the Sources page under the grid", async () => {
 		const doc = await page("en")
 		const link = doc.querySelector("main a.sources-link")

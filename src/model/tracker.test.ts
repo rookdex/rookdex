@@ -19,14 +19,55 @@ import {
 import { buildBackup, buildExport } from "./transfer"
 
 describe("onTick (backup reminder)", () => {
-	it("is called after each saved tick, never for an untick", async () => {
+	it("moves +1 or -1 only when an item's done state changes", async () => {
 		const onTick = vi.fn()
 		const { tracker } = make({ onTick })
 		await tracker.init()
 		await tracker.tick("wildlife/a")
+		await tracker.tick("wildlife/a")
 		await tracker.untick("wildlife/a")
+		await tracker.untick("wildlife/b")
 		await tracker.tick("wildlife/b")
-		expect(onTick).toHaveBeenCalledTimes(2)
+		// The untick passes when the tick it undoes was made, for the reminder's backup check.
+		expect(onTick.mock.calls).toEqual([
+			[1, undefined],
+			[-1, now().toISOString()],
+			[1, undefined],
+		])
+	})
+
+	it("counts a tick that saved while the player switched profile", async () => {
+		const onTick = vi.fn()
+		const factory = new IDBFactory()
+		let gate: Promise<void> | undefined
+		const { tracker } = make({
+			onTick,
+			now: clock(),
+			// Holds progress writes until the test opens the gate, so the switch lands first.
+			openStore: async () => {
+				const store = await openStore(factory)
+				return {
+					...store,
+					transaction: async (names, mode, fn) => {
+						if (gate && names.includes("progress") && mode === "readwrite") await gate
+						return store.transaction(names, mode, fn)
+					},
+				}
+			},
+		})
+		await tracker.init()
+		const player1 = tracker.getState().profileId
+		await tracker.createProfile("Dad")
+		let open = () => {}
+		gate = new Promise((resolve) => {
+			open = resolve
+		})
+		const pending = tracker.tick("wildlife/a")
+		await tracker.switchProfile(player1)
+		open()
+		await pending
+		expect(onTick.mock.calls).toEqual([[1, undefined]])
+		expect(tracker.getState().records["wildlife/a"]).toBeUndefined()
 	})
 })
 
@@ -53,6 +94,28 @@ function make(overrides: Partial<TrackerDeps> = {}) {
 		...overrides,
 	}
 	return { tracker: createTracker(deps), factory }
+}
+
+/** An in-memory stand-in for the localStorage wrapper. */
+function memory(initial: string | null = null) {
+	const box = { value: initial }
+	const store = {
+		read: () => box.value,
+		write: vi.fn((id: string) => {
+			box.value = id
+		}),
+	}
+	return { box, store }
+}
+/** One database for two trackers, as two page loads would share it. */
+function shared() {
+	const factory = new IDBFactory()
+	return () => openStore(factory)
+}
+/** A clock that moves a second per call, so profiles sort by creation and not by id. */
+function clock() {
+	let second = 0
+	return () => new Date(Date.UTC(2026, 8, 16, 10, 0, second++))
 }
 
 describe("init", () => {
@@ -255,14 +318,62 @@ describe("export and import", () => {
 		const { tracker } = make()
 		await tracker.init()
 		await tracker.tick("wildlife/a")
-		const result = tracker.exportProfile()
+		const result = await tracker.exportProfile()
 		expect(result?.filename).toBe("rookdex-player-1-2026-09-16.json")
 		expect(JSON.parse(result?.json ?? "")).toMatchObject({ version: 1, profile_name: "Player 1" })
+		expect(result?.complete).toBe(true)
+	})
+	it("exports what the store holds, ticks from another tab included", async () => {
+		const open = shared()
+		const { store } = memory()
+		const { tracker } = make({ openStore: open, activeProfile: store })
+		await tracker.init()
+		const other = make({ openStore: open, activeProfile: store }).tracker
+		await other.init()
+		await other.tick("wildlife/b")
+		expect(tracker.getState().records["wildlife/b"]).toBeUndefined()
+		const file = JSON.parse((await tracker.exportProfile())?.json ?? "")
+		expect(file.records.map((r: { item_id: string }) => r.item_id)).toEqual(["wildlife/b"])
+	})
+	it("still saves the records on screen after another tab deleted the database", async () => {
+		const factory = new IDBFactory()
+		const { tracker } = make({ openStore: () => openStore(factory) })
+		await tracker.init()
+		await tracker.tick("wildlife/a")
+		await new Promise((resolve) => {
+			factory.deleteDatabase("rookdex").onsuccess = resolve
+		})
+		expect(tracker.getState().error).toBe("closed")
+		const result = await tracker.exportProfile()
+		expect(
+			JSON.parse(result?.json ?? "").records.map((r: { item_id: string }) => r.item_id)
+		).toEqual(["wildlife/a"])
+		expect(result?.complete).toBe(false)
+	})
+	it("counts the done items changed after a time, on every profile, for the reminder", async () => {
+		const { tracker } = make({ now: clock() })
+		expect(await tracker.countDoneSince(null)).toBeUndefined()
+		await tracker.init()
+		await tracker.tick("wildlife/a")
+		const first = tracker.getState().records["wildlife/a"].updated_at
+		await tracker.tick("wildlife/b")
+		await tracker.untick("wildlife/b")
+		await tracker.createProfile("Dad")
+		await tracker.tick("vehicles/c")
+		expect(await tracker.countDoneSince(null)).toBe(2)
+		// Changed after, not at: the first tick is the start, so only Dad's counts.
+		expect(await tracker.countDoneSince(first)).toBe(1)
+	})
+	it("is not complete while another active profile is left out of the file", async () => {
+		const { tracker } = make({ now: clock() })
+		await tracker.init()
+		await tracker.createProfile("Dad")
+		expect((await tracker.exportProfile())?.complete).toBe(false)
 	})
 	it("rejects oversized and invalid files in words the view can map", async () => {
 		const { tracker } = make()
 		await tracker.init()
-		await tracker.readImport(fileOf("{}", 5 * 1024 * 1024 + 1))
+		await tracker.readImport(fileOf("{}", MAX_IMPORT_BYTES + 1))
 		expect(tracker.getState().error).toBe("too-large")
 		await tracker.readImport(fileOf("{oops"))
 		expect(tracker.getState().error).toBe("not-json")
@@ -438,28 +549,6 @@ describe("closed (spec §7.2)", () => {
 })
 
 describe("active profile (dashboard spec §5)", () => {
-	/** An in-memory stand-in for the localStorage wrapper. */
-	function memory(initial: string | null = null) {
-		const box = { value: initial }
-		const store = {
-			read: () => box.value,
-			write: vi.fn((id: string) => {
-				box.value = id
-			}),
-		}
-		return { box, store }
-	}
-	/** One database for two trackers, as two page loads would share it. */
-	function shared() {
-		const factory = new IDBFactory()
-		return () => openStore(factory)
-	}
-	/** A clock that moves a second per call, so profiles sort by creation and not by id. */
-	function clock() {
-		let second = 0
-		return () => new Date(Date.UTC(2026, 8, 16, 10, 0, second++))
-	}
-
 	it("reopens the remembered profile", async () => {
 		const open = shared()
 		const { box, store } = memory()
@@ -534,6 +623,49 @@ describe("active profile (dashboard spec §5)", () => {
 			const { tracker } = make()
 			await tracker.refresh()
 			expect(tracker.getState().status).toBe("loading")
+		})
+
+		it("keeps the shown profile on a return to the tab, and follows on a bfcache restore", async () => {
+			const open = shared()
+			const { store } = memory()
+			const page = make({ openStore: open, activeProfile: store, now: clock() }).tracker
+			await page.init()
+			const player1 = page.getState().profileId
+			const other = make({ openStore: open, activeProfile: store, now: clock() }).tracker
+			await other.init()
+			await other.createProfile("Dad")
+
+			await page.refresh({ follow: false })
+			expect(page.getState().profileId).toBe(player1)
+			expect(page.getState().profiles.map((p) => p.name)).toEqual(["Player 1", "Dad"])
+			expect(store.read()).toBe(other.getState().profileId)
+
+			// Both events on one restore, in either order: the follow wins.
+			await Promise.all([page.refresh(), page.refresh({ follow: false })])
+			expect(page.getState().profileId).toBe(other.getState().profileId)
+		})
+
+		it("drops a refresh whose reads were overtaken by a tick", async () => {
+			const open = shared()
+			const { store } = memory()
+			const page = make({ openStore: open, activeProfile: store }).tracker
+			await page.init()
+			const refreshed = page.refresh()
+			await page.tick("wildlife/a")
+			await refreshed
+			expect(page.getState().records["wildlife/a"]?.done).toBe(true)
+		})
+
+		it("leaves the state alone when nothing changed", async () => {
+			const { tracker } = make()
+			await tracker.init()
+			await tracker.tick("wildlife/a")
+			const before = tracker.getState()
+			const listener = vi.fn()
+			tracker.subscribe(listener)
+			await tracker.refresh()
+			expect(listener).not.toHaveBeenCalled()
+			expect(tracker.getState()).toBe(before)
 		})
 	})
 

@@ -149,6 +149,11 @@ p {
 	margin: 0 0 var(--space-3);
 }
 
+/* Lists in running text keep the same reading width as the paragraphs around them. */
+:where(.guide > :is(ul, ol), .privacy ul, .source-list) {
+	max-width: var(--measure);
+}
+
 /* Layout */
 
 .wrap {
@@ -571,6 +576,9 @@ p {
 	position: absolute;
 	left: var(--space-3);
 	top: -100%;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap);
 	padding: var(--space-2) var(--space-3);
 	background: var(--accent);
 	color: var(--accent-text);
@@ -1088,13 +1096,15 @@ p {
 	accent-color: var(--accent);
 }
 
-/* The label fills the row, so the whole 44 px row is the target. */
+/* The label fills the row, so the whole 44 px row is the target. The negative margin reaches over
+   the row's 1px borders, which would otherwise leave 42 px. */
 .next-row label {
 	display: flex;
 	align-items: center;
 	align-self: stretch;
 	flex: 1;
 	min-width: 0;
+	margin-block: -1px;
 	padding: var(--space-1) 0;
 	overflow-wrap: anywhere;
 	cursor: pointer;
@@ -1226,6 +1236,11 @@ p {
 	width: 10rem;
 	height: var(--tap);
 	border-radius: var(--radius);
+}
+
+/* Inside the hero placeholder the shared fill would vanish against the hero's own. */
+.is-skeleton .hero .skeleton-chip {
+	background: var(--text-muted);
 }
 
 /* PWA */
@@ -2498,8 +2513,10 @@ html:has(.search-row) {
 	color: var(--text);
 }
 
-/* The index notice's button while its retry runs: still focusable, so focus stays on it. */
-.hint button[aria-disabled="true"] {
+/* The index notice's button while its retry runs, and the update notice's Reload while the new
+   version takes over: still focusable, so focus stays on it. */
+.hint button[aria-disabled="true"],
+.update-notice button[aria-disabled="true"] {
 	cursor: progress;
 }
 
@@ -2537,12 +2554,6 @@ html:has(.search-row) {
 	white-space: nowrap;
 }
 
-/* The slot sits at the right edge, so the menu opens leftwards and stays on screen. */
-#tracker-profile .menu {
-	left: auto;
-	right: 0;
-}
-
 /* The menu and its button stay inside their row (the tracker's slot, the hub's top row), so the
    name ellipses instead of squeezing the title or widening the page. */
 .profile-menu,
@@ -2550,12 +2561,14 @@ html:has(.search-row) {
 	max-width: 100%;
 }
 
+/* ProfileMenu sets the menu's side (left, or right when it opens leftwards), its width and its width
+   bounds when it opens, so it opens toward the middle of the screen and stays inside its edges at
+   every width and text size. Only the starting left: 0 lives here. */
 .menu {
 	position: absolute;
 	top: calc(100% + var(--space-1));
 	left: 0;
 	z-index: 8;
-	min-width: 14rem;
 	margin: 0;
 	padding: var(--space-1);
 	list-style: none;
@@ -2586,6 +2599,9 @@ html:has(.search-row) {
 	color: var(--text);
 	text-align: left;
 	text-decoration: none;
+	/* A profile name can be one 40-character word; it breaks inside the menu instead of running
+	   past it and widening the page on a phone. */
+	overflow-wrap: anywhere;
 }
 
 .menu button[aria-checked="true"] {
@@ -2856,7 +2872,7 @@ html:has(.search-row) {
 	}
 }
 
-/* 5 rows below 1200 px; the wide step shows all 7 (NEWS_LIMIT), where the row has room. */
+/* 5 rows below the wide step (1200 px and 59em); the wide step shows all 7 (NEWS_LIMIT), where the row has room. */
 .news-tile-list li:nth-child(n + 6) {
 	display: none;
 }
@@ -2908,8 +2924,8 @@ html:has(.search-row) {
 	color: var(--accent-text);
 }
 
-/* Hero (spec §4.2). The label, the count and the segmented bar are three grid items; space-between
-   keeps the bar on the hero's bottom edge whatever the height. */
+/* Hero (spec §4.2). The top row (label, day line, chip), the count and the segmented bar are three
+   grid items; space-between keeps the bar on the hero's bottom edge whatever the height. */
 .hero {
 	align-content: space-between;
 	min-height: 18.75rem;
@@ -3039,10 +3055,18 @@ html:has(.search-row) {
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto auto auto;
+	/* Height a row gains goes under the group names, so the top lines of two rows side by side stay
+	   on one line when one row wraps more and stretches the other. */
+	grid-template-rows: auto 1fr;
+	grid-template-areas:
+		"name left frac chev"
+		"groups groups groups chev";
 	align-items: center;
-	gap: var(--space-3);
+	gap: 0 var(--space-3);
+	/* Fills its list item, so two rows side by side end on one bottom edge when one wraps more. */
+	height: 100%;
 	min-height: 4.5rem;
-	padding: var(--space-2) var(--space-3);
+	padding: calc(var(--space-2) + var(--space-1) / 2) var(--space-3);
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
 	background: var(--bg-raised);
@@ -3064,13 +3088,9 @@ html:has(.search-row) {
 	);
 }
 
-.ledger-name {
-	display: grid;
-	min-width: 0;
-}
-
 /* Wraps so the Closest tag drops under a long name at 200 % text instead of running under "N left". */
-.ledger-name h3 {
+.ledger-name {
+	grid-area: name;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -3080,23 +3100,30 @@ html:has(.search-row) {
 	font-size: 1rem;
 }
 
-/* The one allowed text clip: the full group list is in the link's text for screen readers, and the
-   line has no fixed height. */
+/* The group names get the row's whole width under the name and the numbers, and wrap there, so
+   none is cut (02.12.2026, replacing the ellipsis in desktop dashboard spec §4.3). */
 .ledger-groups {
-	overflow: hidden;
+	grid-area: groups;
+	align-self: start;
+	overflow-wrap: anywhere;
 	font-size: 0.8125rem;
 	color: var(--text-muted);
-	text-overflow: ellipsis;
-	white-space: nowrap;
+}
+
+/* The skeleton's rows hold the real name and group names for their height, unseen. */
+.is-skeleton .ledger-row > * {
+	visibility: hidden;
 }
 
 .ledger-left {
+	grid-area: left;
 	font-size: 0.875rem;
 	color: var(--text-muted);
 	white-space: nowrap;
 }
 
 .ledger-frac {
+	grid-area: frac;
 	font-family: var(--font-display);
 	font-size: 1.75rem;
 	line-height: 1;
@@ -3110,6 +3137,7 @@ html:has(.search-row) {
 }
 
 .ledger-row .row-chevron {
+	grid-area: chev;
 	color: var(--link);
 }
 
@@ -3126,7 +3154,7 @@ html:has(.search-row) {
 }
 
 @media (hover: hover) {
-	.ledger-row:hover {
+	a.ledger-row:hover {
 		background: var(--bg-hover);
 	}
 }
@@ -3141,7 +3169,6 @@ html:has(.search-row) {
 .hub-prelaunch .cat-bars,
 .hub-prelaunch .news-tile,
 .hub-prelaunch .link-tiles,
-.hub-dashboard .hero,
 .hub-dashboard .cat-bars,
 .hub-dashboard .news-tile,
 .hub-dashboard .link-tiles,
@@ -3154,6 +3181,18 @@ html:has(.search-row) {
 /* The before-launch hero is a plain wrapper on phones: the countdown keeps its own tile. */
 .hero-before {
 	display: contents;
+}
+
+/* So is the after-launch hero, around its top row: phones keep the profile chip from it and
+   nothing else (the stat tiles carry the numbers). */
+.hero-after,
+.hero-top {
+	display: contents;
+}
+
+.hero-top > .tile-label,
+.hero-after .hero-body {
+	display: none;
 }
 
 /* Phones keep names only (phone dashboard spec); the extras show from 1024 px (Task 10). */
@@ -3505,8 +3544,8 @@ html:has(.search-row) {
 	   of covering the hero. The grid is pulled up by one gap, so the empty row costs nothing. Child
 	   combinators keep the Undo toast's own alert out of this. --bottom-row-min is one reserved
 	   minimum height for the blocks of the bottom row, so the chart showing or not shifts nothing.
-	   Recent finds holds it from 1024 px; at 1200 px news and the tiles share the row. The areas are
-	   for 1024 to 1199 px (desktop spec §4.1). */
+	   Recent finds holds it from 1024 px; at the wide step news and the tiles share the row. The areas
+	   are for 1024 px up to the wide step (desktop spec §4.1). */
 	.hub-dashboard {
 		--bottom-row-min: 26rem;
 		margin-block-start: calc(var(--space-3) * -1);
@@ -3583,6 +3622,8 @@ html:has(.search-row) {
 
 	/* .recent-meta is left out: only the Latest highlight shows the category line. */
 	.hero-art,
+	.hero-top > .tile-label,
+	.hero-after .hero-body,
 	.recent-label,
 	.recent-when,
 	.dash-day {
@@ -3640,18 +3681,38 @@ html:has(.search-row) {
 		gap: var(--space-2) var(--space-5);
 	}
 
-	/* The chip sits in the hero's top-right corner, with the day line beside it. */
-	.hub-dashboard .dash-top {
-		grid-area: hero;
+	/* Above the blocks after it, so the profile menu that opens inside the hero is not covered. */
+	.hub-dashboard .hero {
 		z-index: 1;
-		align-self: start;
-		justify-self: end;
-		align-items: center;
-		gap: var(--space-3);
-		padding: var(--space-3) var(--space-4) 0 0;
 	}
 
-	/* Full text color for the same reason as .hero-date: from 1200 px the line can sit on the sun. */
+	/* The label on the left; the day line and the chip in the top-right corner. One row while they
+	   fit; when they don't (200 % text, a long profile name), the corner wraps under the label and
+	   stays on the right instead of covering it. The pull-up keeps the chip var(--space-3) from the
+	   top edge, where it sat when it was laid over the hero. The hero's min-height absorbs the
+	   second line, so the skeleton and the loaded hero stay the same height. */
+	.hero-top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		margin-block-start: calc(var(--space-3) - var(--space-4));
+	}
+
+	.hero-top > .tile-label {
+		margin-inline-end: auto;
+	}
+
+	.hub-dashboard .dash-top {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		max-width: 100%;
+		margin-inline-start: auto;
+	}
+
+	/* Full text color for the same reason as .hero-date: at the wide step the line can sit on the sun. */
 	.dash-day {
 		font-size: 0.875rem;
 		color: var(--text);
@@ -3688,7 +3749,7 @@ html:has(.search-row) {
 	}
 
 	/* Recent finds: the first row is the Latest highlight, then up to 4 rows, or 2 with the chart
-	   below 1200 px.
+	   below the wide step.
 	   The rows under it are one line each: the name, with the relative day pushed to the right. The
 	   day comes first in the DOM and moves with CSS order, so the reading order is unchanged. */
 	.dash-recent .recent li {
@@ -3833,7 +3894,12 @@ html:has(.search-row) {
 	}
 }
 
-@media (min-width: 1200px) {
+/* The wide step: 1200 px and 59em. At 200 % text 59em is 1888 px, so a maximized window on a
+   1920 px screen (about 1903 px) still gets it. Narrower, the three-column bottom row left the
+   link tiles about 8rem wide, and their words broke in the middle ("Rockstars"); large text keeps
+   the 1024 px layout there, where the tiles get half the row. At the default text size 59em is
+   944 px, so 1200 px stays the step. */
+@media (min-width: 1200px) and (min-width: 59em) {
 	.hub-dashboard {
 		grid-template-areas:
 			"alert alert alert alert alert alert alert alert alert alert alert alert"
@@ -3873,28 +3939,71 @@ html:has(.search-row) {
 		display: flex;
 	}
 
+	/* Two columns while each is at least 26rem, one below that. A narrower row wraps the Closest tag
+	   under the name at 200 % text, and the skeleton can't know which row gets the tag, so the rows
+	   below moved when the dashboard loaded. The calc caps it at two columns; its 1px spare keeps a
+	   half rounded up from dropping the pair to one column. */
 	.ledger {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(
+				auto-fit,
+				minmax(max(min(100%, 26rem), calc((100% - var(--space-3)) / 2 - 1px)), 1fr)
+			);
 	}
 }
 
 /* Wide steps (tracker refresh spec §14.2). Each step adds a whole card column at the 280 px card
-   minimum: 90rem gives the list 880 px (3 cards), 120rem gives 1360 px (4). Lifting
-   --tracker-max-w lets the tracker, its title row and the Browse row fill main together. Above
-   120rem the page stays centered; more than four columns is harder to scan. */
+   minimum: 90rem gives the tracker list 880 px (3 cards), 120rem gives 1360 px (4). Lifting
+   --tracker-max-w lets the tracker, its title row and the Browse row fill main together. The Dex
+   and All sources pages share the steps. From 2560 px the tracker and All sources fill the screen
+   with more columns instead of empty sides (02.12.2026, replacing the spec's four-column cap). The
+   hub, News and the Dex stop at 120rem and sit centered: their rows are short, so a full-width
+   page left the right side empty. Prose pages keep 72rem. */
 @media (min-width: 1600px) {
 	.wrap.wide {
 		max-width: 85rem;
 	}
 
-	.wrap.tracker-wide {
+	.wrap.cards-wide {
 		max-width: 90rem;
 		--tracker-max-w: none;
 	}
 }
 
 @media (min-width: 1920px) {
-	.wrap.tracker-wide {
+	.wrap.wide,
+	.wrap.cards-wide {
 		max-width: 120rem;
+	}
+
+	/* The hub's ledger takes a third column on the 120rem page, so the counts stay near the names,
+	   still only while each column is at least 26rem (two or one at 200 % text). */
+	.ledger {
+		grid-template-columns: repeat(
+				auto-fit,
+				minmax(max(min(100%, 26rem), calc((100% - 2 * var(--space-3)) / 3 - 1px)), 1fr)
+			);
+	}
+}
+
+/* The search field stops at its 1920 px width and sits centered, while "Hide found" keeps the
+   right edge: three columns, the field in the middle one. */
+@media (min-width: 2560px) {
+	.wrap.fill-screen {
+		max-width: none;
+	}
+
+	.wrap.fill-screen .search-row {
+		display: grid;
+		grid-template-columns: 1fr minmax(0, 120rem) 1fr;
+		align-items: end;
+	}
+
+	.wrap.fill-screen .search-row > .search-field {
+		grid-column: 2;
+	}
+
+	.wrap.fill-screen .search-row > .search-toggle {
+		grid-column: 3;
+		justify-self: end;
 	}
 }

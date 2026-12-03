@@ -6,6 +6,8 @@ const css = readFileSync(new URL("./global.css", import.meta.url), "utf8").repla
 	""
 )
 
+const page = readFileSync(new URL("../pages/[locale]/tracker/index.astro", import.meta.url), "utf8")
+
 /** The body of the first rule whose selector list is exactly `selector`. */
 function rule(selector: string): string {
 	const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
@@ -132,30 +134,46 @@ describe("layout without the rail below 1024 px (spec §3, §5.3)", () => {
 })
 
 describe("profile in the title row (spec §5.5)", () => {
-	it("sets the initial in --text and opens the menu leftwards from the slot", () => {
+	it("sets the initial in --text and leaves the menu's side to ProfileMenu", () => {
 		expect(rule(".avatar")).toMatch(/color:\s*var\(--text\)/)
-		expect(rule("#tracker-profile .menu")).toMatch(/right:\s*0/)
+		// A fixed side would fight the left or right ProfileMenu sets (ProfileMenu.test.tsx, menuLeft),
+		// whether it lives in global.css or in the tracker page's own styles.
+		// global.css keeps only the base `left: 0` the placement starts from.
+		expect(css).not.toMatch(/\.menu(?![\w-])[^{]*\{[^}]*[\s;{](right|inset[\w-]*):/)
+		expect(page).not.toMatch(/\.menu(?![\w-])[^{]*\{[^}]*[\s;{](left|right|inset[\w-]*):/)
 	})
 })
 
 describe("wide steps (spec §14.2)", () => {
-	it("widens the tracker page in two steps that each add a card column", () => {
+	it("widens the card pages in steps that each add a card column, then fills the screen", () => {
 		const step = (px: number) =>
 			css.match(new RegExp(`@media \\(min-width: ${px}px\\) \\{([\\s\\S]*?)\\n\\}`))?.[1] ?? ""
-		expect(step(1600)).toMatch(/\.wrap\.tracker-wide\s*\{[^}]*max-width:\s*90rem/)
-		expect(step(1600)).toMatch(/\.wrap\.tracker-wide\s*\{[^}]*--tracker-max-w:\s*none/)
-		expect(step(1920)).toMatch(/\.wrap\.tracker-wide\s*\{[^}]*max-width:\s*120rem/)
-		// The hub keeps its own cap.
+		expect(step(1600)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*max-width:\s*90rem/)
+		expect(step(1600)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*--tracker-max-w:\s*none/)
+		expect(step(1920)).toMatch(/\.wrap\.cards-wide\s*\{[^}]*max-width:\s*120rem/)
+		// Only the pages that opt in fill the screen; the Dex stays at 120rem, centered.
+		expect(step(2560)).toMatch(/\.wrap\.fill-screen\s*\{[^}]*max-width:\s*none/)
+		expect(step(2560)).not.toMatch(/\.wrap\.cards-wide\s*\{/)
+		// The search field stops at 120rem in the middle column; "Hide found" keeps the right edge.
+		expect(step(2560)).toMatch(
+			/\.search-row\s*\{[^}]*grid-template-columns:\s*1fr minmax\(0, 120rem\) 1fr/
+		)
+		expect(step(2560)).toMatch(/\.search-row > \.search-field\s*\{[^}]*grid-column:\s*2/)
+		expect(step(2560)).toMatch(
+			/\.search-row > \.search-toggle\s*\{[^}]*grid-column:\s*3;[^}]*justify-self:\s*end/
+		)
+		// The hub and News: 85rem from 1600, then the card pages' 120rem from 1920, never full width.
 		expect(step(1600)).toMatch(/\.wrap\.wide\s*\{[^}]*max-width:\s*85rem/)
+		expect(step(1920)).toMatch(/\.wrap\.wide,\s*\.wrap\.cards-wide\s*\{[^}]*max-width:\s*120rem/)
+		expect(step(2560)).not.toMatch(/\.wrap\.wide/)
+		// The hub's ledger takes a third column at 1920, while each column is at least 26rem.
+		expect(step(1920)).toMatch(
+			/\.ledger\s*\{[^}]*minmax\(max\(min\(100%, 26rem\), calc\(\(100% - 2 \* var\(--space-3\)\) \/ 3 - 1px\)\), 1fr\)/
+		)
 	})
 })
 
 describe("profile button size and the title row (final review E1, E3)", () => {
-	const page = readFileSync(
-		new URL("../pages/[locale]/tracker/index.astro", import.meta.url),
-		"utf8"
-	)
-
 	it("holds the profile button at the tap height with no vertical padding", () => {
 		expect(rule(".profile-menu > button")).toMatch(/padding-block:\s*0/)
 	})

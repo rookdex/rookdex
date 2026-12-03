@@ -36,6 +36,20 @@ describe("NewsTile (desktop dashboard spec §4.6)", () => {
 		)
 	})
 
+	it("puts a row's lang on its link, so an English rumor name is marked on nb", () => {
+		render(
+			<NewsTile
+				news={[{ ...news[0], lang: "en" }, news[1]]}
+				today="2026-11-22"
+				locale="nb"
+				newsHref="/nb/news/"
+				t={translator("nb").t}
+			/>
+		)
+		expect(screen.getByRole("link", { name: "Online in 2027" })).toHaveAttribute("lang", "en")
+		expect(screen.getByRole("link", { name: "Preload on 12 November" })).not.toHaveAttribute("lang")
+	})
+
 	it("writes relative dates after mount", () => {
 		tile()
 		const times = screen.getAllByRole("listitem").map((r) => r.querySelector("time")?.textContent)

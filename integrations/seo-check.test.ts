@@ -34,6 +34,7 @@ function good(): Record<string, string> {
 		"nb/settings/index.html": page(`${SITE}/nb/settings/`),
 		// The body's language links carry hreflang; only the head is checked (rule 3).
 		"404.html": `<html><head><title>Page not found · Rookdex</title></head><body><a href="/en/" hreflang="en">English</a></body></html>`,
+		"nb/404.html": `<html lang="nb"><head><title>Siden finnes ikke · Rookdex</title></head><body><a href="/nb/" hreflang="nb">Norsk</a></body></html>`,
 		"sitemap.xml": sitemap(["en/", "nb/", "en/news/", "nb/news/"]),
 		// CRLF, as a Windows checkout may have it.
 		"robots.txt": "User-agent: *\r\nAllow: /\r\n\r\nSitemap: https://rookdex.app/sitemap.xml\r\n",
@@ -107,9 +108,19 @@ describe("seoErrors (SEO spec §4.8)", () => {
 		'<meta content="https://rookdex.app/en/" property="og:url">',
 		'<script type="application/ld+json">{}</script>',
 	])("rule 3: the 404 head contains %s", (tag) => {
-		const files = good()
-		files["404.html"] = files["404.html"].replace("</head>", `${tag}</head>`)
-		expect(rules(files)).toContain("[seo 3]")
+		for (const file of ["404.html", "nb/404.html"]) {
+			const files = good()
+			files[file] = files[file].replace("</head>", `${tag}</head>`)
+			expect(seoErrors(files, SITE)).toEqual([expect.stringContaining(`[seo 3] ${file} head`)])
+		}
+	})
+
+	it("rule 3: a missing 404, the Norwegian one included", () => {
+		for (const file of ["404.html", "nb/404.html"]) {
+			const files = good()
+			delete files[file]
+			expect(seoErrors(files, SITE)).toEqual([`[seo 3] ${file} is missing`])
+		}
 	})
 
 	it("rule 4: a listed page without og:image, twitter:card or description", () => {
@@ -217,5 +228,39 @@ describe("seoErrors (SEO spec §4.8)", () => {
 	it("rule 9: a home page whose x-default is not the root", () => {
 		const html = page(`${SITE}/en/`, LD + XDEFAULT.replace(`${SITE}/"`, `${SITE}/en/"`))
 		expect(rules({ ...good(), "en/index.html": html })).toContain("[seo 9]")
+	})
+
+	it("rule 10: an inline script whose hash is not in its page's CSP", () => {
+		const script = "document.currentScript.remove()"
+		const hash = `sha256-${createHash("sha256").update(script).digest("base64")}`
+		const csp = (value: string, directive = "script-src") =>
+			`<meta http-equiv="content-security-policy" content="${directive} 'self' '${value}'">`
+		const settings = (head: string) =>
+			page(`${SITE}/en/settings/`, `${head}<script>${script}</script>`)
+		const errors = (head: string) =>
+			seoErrors({ ...good(), "en/settings/index.html": settings(head) }, SITE)
+		expect(errors(csp(hash))).toEqual([])
+		expect(errors(csp("sha256-stale"))).toEqual([
+			"[seo 10] en/settings/index.html has an inline script whose hash is not in its CSP",
+		])
+		expect(errors("")).toHaveLength(1)
+		// Only script-src counts, or default-src where there is none.
+		expect(errors(csp(hash, "default-src"))).toEqual([])
+		expect(
+			errors(`${csp("sha256-other")}`.replace("'self'", `'self'; style-src '${hash}'`))
+		).toHaveLength(1)
+		// Data blocks and scripts with a src never run inline, so they need no hash.
+		const data = `<script type="application/json" id="x">{}</script><script type="module" src="/_astro/a.js"></script>`
+		expect(
+			seoErrors({ ...good(), "en/news/index.html": page(`${SITE}/en/news/`, data) }, SITE)
+		).toEqual([])
+		// An end tag with a space before ">" still closes the script, so its body is checked too.
+		const spaced = `<script>${script}</script ><script>alert(1)</script >`
+		expect(
+			seoErrors(
+				{ ...good(), "en/settings/index.html": page(`${SITE}/en/settings/`, csp(hash) + spaced) },
+				SITE
+			)
+		).toHaveLength(1)
 	})
 })

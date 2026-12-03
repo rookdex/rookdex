@@ -2,7 +2,9 @@
 import { satteri } from "@astrojs/markdown-satteri"
 import react from "@astrojs/react"
 import { defineConfig } from "astro/config"
+import { chunkGroups } from "./integrations/chunk-groups.mjs"
 import externalLinks from "./integrations/external-links.mjs"
+import locale404 from "./integrations/locale-404.mjs"
 import pricePlugin from "./integrations/markdown-price.mjs"
 import precache from "./integrations/precache.mjs"
 import seoCheck from "./integrations/seo-check.mjs"
@@ -14,8 +16,21 @@ const locales = ["en", "nb"]
 export default defineConfig({
 	site: "https://rookdex.app",
 	output: "static",
-	integrations: [react(), precache(), seoCheck(), externalLinks()],
+	// locale404 first: precache and seoCheck read the nb/404.html it moves into place.
+	integrations: [react(), locale404(), precache(), seoCheck(), externalLinks()],
 	trailingSlash: "always",
+	vite: {
+		environments: {
+			client: {
+				build: {
+					// Fewer script files per page (integrations/chunk-groups.mjs).
+					rolldownOptions: {
+						output: { codeSplitting: { groups: chunkGroups } },
+					},
+				},
+			},
+		},
+	},
 	markdown: {
 		// Explicit satteri() uses the same features as Astro's implicit default, so guide HTML is unchanged.
 		processor: satteri({ mdastPlugins: [pricePlugin({ locales })] }),

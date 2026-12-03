@@ -1,7 +1,7 @@
 import { seedLabel, type Translate } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
+import { barFill } from "../../model/percent"
 import { Chev } from "./Chev"
-import { share } from "./StatPair"
 
 interface Props {
 	rows: CategoryRow[]
@@ -13,6 +13,11 @@ interface Props {
 	dexHref: string
 	t: Translate
 }
+
+/** A category's group names in tracker order, as one line for its row. The dashboard skeleton holds
+ *  the same text, so its rows wrap to the same height. */
+export const groupNames = (groups: string[], t: Translate) =>
+	groups.map((g) => seedLabel(t, "group", g)).join(" · ")
 
 /**
  * One row-as-bar per category (desktop dashboard spec §4.3). The fill sits behind the text. Before
@@ -37,26 +42,18 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 								? t("hub.allFound")
 								: t("hub.left", { count: left })
 					const tagged = phase === "after" && row.id === closest && left > 0
-					// Same rounding as the hero and the segments (share rounds down), so one category never
-					// reads 67 % in one place and 66 % in another.
-					const percent = Math.round(share(row) * 100)
 					return (
 						<li key={row.id}>
 							<a className="ledger-row" href={`${trackerHref}?show=${row.id}`}>
 								<span
 									className="ledger-fill"
 									aria-hidden="true"
-									style={percent > 0 ? { width: `${percent}%` } : undefined}
+									style={row.done > 0 ? barFill(row) : undefined}
 								/>
-								<span className="ledger-name">
-									<h3>
-										{seedLabel(t, "category", row.id)}
-										{tagged && <span className="tag">{t("hub.closestLabel")}</span>}
-									</h3>
-									<span className="ledger-groups">
-										{row.groups.map((g) => seedLabel(t, "group", g)).join(" · ")}
-									</span>
-								</span>
+								<h3 className="ledger-name">
+									{seedLabel(t, "category", row.id)}
+									{tagged && <span className="tag">{t("hub.closestLabel")}</span>}
+								</h3>
 								<span className="ledger-left">{status}</span>
 								<span className="ledger-frac" aria-hidden="true">
 									{row.done}
@@ -65,6 +62,8 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 								<span className="visually-hidden">
 									{t("hub.foundCount", { done: row.done, total: row.total })}
 								</span>
+								{/* After the top line's text, so it reads in the order it shows. */}
+								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
 								<Chev />
 							</a>
 						</li>
