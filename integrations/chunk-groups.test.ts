@@ -12,11 +12,11 @@ const fileOf = (path: string) =>
 	extensions.map((ext) => join(src, path + ext)).find((file) => existsSync(file))
 
 /** Every source file under src/, as src/-relative paths with forward slashes. */
-function sourceFiles(dir = src): string[] {
+function sourceFiles(dir = src, names = /\.(ts|tsx|js|mjs)$/): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
 		const path = join(dir, entry.name)
-		if (entry.isDirectory()) return sourceFiles(path)
-		return /\.(ts|tsx|js|mjs)$/.test(entry.name) ? [relative(src, path).replaceAll("\\", "/")] : []
+		if (entry.isDirectory()) return sourceFiles(path, names)
+		return names.test(entry.name) ? [relative(src, path).replaceAll("\\", "/")] : []
 	})
 }
 
@@ -64,6 +64,35 @@ describe("chunk groups", () => {
 			"/repo/src/islands/react.ts",
 		])
 			expect(test.test(id), id).toBe(false)
+	})
+
+	it("puts Vite's preload helper in app and in no other group", () => {
+		const helper = "\0vite/preload-helper.js"
+		expect(testOf("app").test(helper)).toBe(true)
+		for (const { name, test } of chunkGroups.filter((group) => group.name !== "app"))
+			expect(test.test(helper), name).toBe(false)
+		expect(testOf("app").test("/repo/src/vite/preload-helper.js")).toBe(false)
+	})
+
+	it("knows every file with a runtime import(), since each one loads the app group on its pages", () => {
+		// The bundler gives each import() the preload helper, which sits in app. Every file below is
+		// on a page that loads app already (the tracker, the hub, Settings). Before adding one, check
+		// that its pages load app too, or the whole group lands on a page that never needed it. Any
+		// argument counts, a variable too. Lines that start as a comment are skipped.
+		const dynamic = sourceFiles(src, /\.(ts|tsx|js|mjs|astro)$/)
+			.filter((file) => !/(^|\/)test\/|\.test\.tsx?$/.test(file))
+			.filter((file) =>
+				readFileSync(join(src, file), "utf8")
+					.split("\n")
+					.some(
+						(line) => !/^\s*(\/\/|\/?\*)/.test(line) && /(?<!typeof\s*)\bimport\s*\(/.test(line)
+					)
+			)
+		expect(dynamic.sort()).toEqual([
+			"islands/hub/Hub.tsx",
+			"model/tracker.ts",
+			"pages/[locale]/settings.astro",
+		])
 	})
 
 	it("imports at runtime only from the module's own group or an earlier one", () => {

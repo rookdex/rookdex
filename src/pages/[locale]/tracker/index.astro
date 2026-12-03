@@ -26,7 +26,7 @@ const browse = categoryIds(seedItems.filter((item) => !item.retired)).map((id) =
 		<div id="tracker-profile"></div>
 	</div>
 	<noscript><p>{t("tracker.needsJs")}</p></noscript>
-	<SeedIndex />
+	<SeedIndex chunks />
 	<Tracker client:only="react" locale={locale}>
 		<div slot="fallback" class="tracker-fallback"></div>
 	</Tracker>

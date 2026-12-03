@@ -3,7 +3,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container"
 import { JSDOM } from "jsdom"
 import { describe, expect, it } from "vitest"
 import { categoryIds, seedItems } from "../model/seed"
-import { seedIndexFile } from "../model/seedDelivered"
+import { seedIndex, seedIndexFile } from "../model/seedDelivered"
 import Tracker from "../pages/[locale]/tracker/index.astro"
 
 // The shared renderDoc container has no renderers, and a client:only island needs React's.
@@ -52,6 +52,16 @@ describe("Tracker page", () => {
 		const preload = doc.querySelector('link[rel="preload"][as="fetch"]')
 		expect(preload?.getAttribute("href")).toBe(seedIndexFile.url)
 		expect(preload?.getAttribute("crossorigin")).toBe("anonymous")
+	})
+
+	it("preloads every category chunk after the index, so the cards don't wait for the scripts", async () => {
+		const doc = await renderPage(Tracker)
+		const preloads = [...doc.querySelectorAll('link[rel="preload"][as="fetch"]')]
+		expect(preloads.map((link) => link.getAttribute("href"))).toEqual([
+			seedIndexFile.url,
+			...seedIndex.categories.map((category) => category.chunk),
+		])
+		for (const link of preloads) expect(link.getAttribute("crossorigin")).toBe("anonymous")
 	})
 
 	describe("wide steps (spec §14.2)", () => {
