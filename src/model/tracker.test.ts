@@ -1,5 +1,6 @@
 import { IDBFactory, IDBObjectStore } from "fake-indexeddb"
 import { afterEach, describe, expect, it, vi } from "vitest"
+import type { ChunkOutcome } from "./chunks"
 import { findsByDay, nextGroups } from "./dashboard"
 import { MAX_IMPORT_BYTES } from "./limits"
 import { createProfile, setProfileEdition } from "./profiles"
@@ -7,11 +8,12 @@ import { listRecords } from "./progress"
 import { openingView } from "./savedView"
 import type { Profile, SeedItem } from "./schema"
 import { countItems } from "./stats"
-import { openStore, type Store } from "./store"
+import { openStore, type Store, type StoreName } from "./store"
 import {
 	chipGroups,
 	createTracker,
 	groupParam,
+	listChunks,
 	parseGroups,
 	parseShow,
 	showParam,
@@ -1018,9 +1020,68 @@ describe("edition seam (edition spec §5)", () => {
 		await vi.waitFor(() => expect(tracker().getState().chunks.vehicles).toBe("ready"))
 		expect(tracker().getState().status).toBe("loading")
 		expect(tracker().getState().revealed).toEqual([])
+		// The landed chunk is held back, so the list keeps its reserve and is not settled: no
+		// empty state ("No match") can show or be spoken before the store is ready.
+		expect(listChunks(tracker().getState())).toMatchObject({ settled: false, reserve: true })
 		open()
 		await booting
 		expect(tracker().getState().revealed).toEqual(["vehicles"])
+		expect(listChunks(tracker().getState())).toMatchObject({ settled: true, reserve: false })
 		expect(ids()).toEqual(["vehicles/alpha", "vehicles/beta"])
+	})
+
+	it("a chunk that lands while a profile is read keeps its text", async () => {
+		// The records read of a profile switch is held, then released together with the chunk, which
+		// lands `delay` microtasks later. From there on everything runs in microtasks, so for every
+		// offset up to 12 the chunk lands at a fixed point, one of them between the profile read
+		// and the state it sets.
+		for (let delay = 0; delay <= 12; delay++) {
+			let land = () => {}
+			const loadChunk = vi.fn(
+				() =>
+					new Promise<ChunkOutcome>((resolve) => {
+						land = () =>
+							resolve({ ok: true, text: { "vehicles/alpha": { description: "Alpha text." } } })
+					})
+			)
+			let gate: Promise<void> | undefined
+			let held = false
+			const factory = new IDBFactory()
+			current = make({
+				items: editionItems,
+				seedGroups,
+				loadChunk,
+				openStore: async () => {
+					const db = await openStore(factory)
+					const getAll = (async (name: StoreName, index?: string, query?: IDBValidKey) => {
+						const rows = await db.getAll(name, index, query)
+						if (gate && name === "progress") {
+							held = true
+							await gate
+						}
+						return rows
+					}) as Store["getAll"]
+					return { ...db, getAll }
+				},
+			})
+			const t = current.tracker
+			await t.init()
+			let open = () => {}
+			gate = new Promise<void>((resolve) => {
+				open = resolve
+			})
+			const creating = t.createProfile("Dad")
+			await vi.waitFor(() => expect(held).toBe(true))
+			// The profiles read beside it lands too, so only microtasks are left.
+			await new Promise((resolve) => setTimeout(resolve, 20))
+			open()
+			void (async () => {
+				for (let i = 0; i < delay; i++) await Promise.resolve()
+				land()
+			})()
+			await creating
+			await vi.waitFor(() => expect(t.getState().chunks.vehicles).toBe("ready"))
+			expect(t.getState().items[0].description, `delay ${delay}`).toBe("Alpha text.")
+		}
 	})
 })

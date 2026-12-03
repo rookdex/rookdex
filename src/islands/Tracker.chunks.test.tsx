@@ -276,6 +276,43 @@ describe("the list while chunks arrive (amendment 6, ruling 9)", () => {
 		expect(within(results).queryByText('No match for "Bike".')).toBeNull()
 	})
 
+	it("holds the list, with no empty-state text, while landed cards wait for the store (edition plan A5)", async () => {
+		// The chunks are served at once; the store's open waits until the test lets it go.
+		const real = indexedDB
+		let letGo = () => {}
+		const gate = new Promise<void>((resolve) => {
+			letGo = resolve
+		})
+		Object.defineProperty(globalThis, "indexedDB", {
+			configurable: true,
+			value: {
+				open(name: string, version?: number) {
+					const request = real.open(name, version)
+					const opened = new Promise<Event>((resolve) =>
+						request.addEventListener("success", resolve)
+					)
+					Object.defineProperty(request, "onsuccess", {
+						set(handler: (event: Event) => void) {
+							void Promise.all([opened, gate]).then(([event]) => handler(event))
+						},
+					})
+					return request
+				},
+			},
+		})
+		const { container } = render(<Tracker locale="en" />)
+		fireEvent.change(await screen.findByRole("searchbox"), { target: { value: "Bike" } })
+		await wait(100)
+		const results = container.querySelector(".tracker-results") as HTMLElement
+		expect(results).toHaveClass("pending")
+		expect(results).toHaveAttribute("aria-busy", "true")
+		expect(within(results).queryByText('No match for "Bike".')).toBeNull()
+		expect(liveRegion(container)).not.toHaveTextContent(/No match/)
+		letGo()
+		expect(await screen.findByRole("checkbox", { name: "Bike" })).toBeInTheDocument()
+		expect(within(results).queryByText('No match for "Bike".')).toBeNull()
+	})
+
 	it("holds a screen of height on the first load but not on a retry", async () => {
 		// The first animals request fails when the test says so; the retry waits for answer().
 		let fail: (() => void) | undefined
@@ -291,6 +328,8 @@ describe("the list while chunks arrive (amendment 6, ruling 9)", () => {
 		const results = () => container.querySelector(".tracker-results") as HTMLElement
 		await waitFor(() => expect(fail).toBeDefined())
 		await waitFor(() => expect(results()).toHaveClass("pending"))
+		// The store first: landed cards hold the reserve until it is ready (edition plan A5).
+		await screen.findByRole("button", { name: "Profile: Player 1" })
 		fail?.()
 		await notice(/^Can't load Animals offline yet/)
 		expect(results()).not.toHaveClass("pending")

@@ -84,23 +84,27 @@ describe("chunk loading (spec §5)", () => {
 	it("loads only the pressed category, and the next one when it is pressed", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk, ["animals"])
-		void tracker.init()
+		const booting = tracker.init()
 		expect(calls(loadChunk)).toEqual(["animals"])
 		tracker.selectCategories(["vehicles"])
 		expect(calls(loadChunk)).toEqual(["animals", "vehicles"])
 		expect(listChunks(tracker.getState()).pending).toEqual(["vehicles"])
 		release("vehicles")
 		await flush()
+		// Landed text settles the list once the store is ready (edition plan A5).
+		await booting
 		expect(listChunks(tracker.getState()).settled).toBe(true)
 	})
 
 	it("a slow chunk for a category no longer pressed never holds up the pressed one", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk, ["vehicles"])
-		void tracker.init()
+		const booting = tracker.init()
 		tracker.selectCategories(["animals"])
 		release("animals")
 		await flush()
+		// Landed text settles the list once the store is ready (edition plan A5).
+		await booting
 		expect(listChunks(tracker.getState()).settled).toBe(true)
 		release("vehicles")
 		await flush()
