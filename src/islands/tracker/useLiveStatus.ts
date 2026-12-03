@@ -11,8 +11,9 @@ export interface LiveStatus {
 	sayLater(text: string): void
 	cancel(): void
 	/**
-	 * Writes once the line has been quiet for SETTLE_MS, so it never cuts off or replaces another
-	 * message: every write, a pending `sayLater` and an open `hold` push it back.
+	 * Writes once the line has been quiet long enough to speak what it holds, so it never cuts off
+	 * or replaces another message: every write, a pending `sayLater`, an open `hold` and `busy()`
+	 * push it back.
 	 */
 	sayWhenQuiet(text: string): void
 	/** Drops a text still waiting for quiet. */
@@ -21,42 +22,65 @@ export interface LiveStatus {
 	hold(): () => void
 }
 
-/** The text of the tracker's one polite status region. The last event wins. */
-export function useLiveStatus(): LiveStatus {
+/**
+ * Roughly how long a screen reader takes per character at its default rate (about 14 a second).
+ * A queued text waits this long per character of the line before it, and never less than
+ * SETTLE_MS, so the line is heard to the end first.
+ */
+export const SPEECH_MS_PER_CHAR = 70
+
+/**
+ * The text of the tracker's one polite status region. The last event wins. `busy` reports other
+ * reasons a queued text must wait (a result not yet describable, a modal open over the region).
+ */
+export function useLiveStatus(busy: () => boolean = () => false): LiveStatus {
 	const [message, setMessage] = useState("")
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 	const queued = useRef<string | null>(null)
 	const quiet = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 	const holds = useRef(0)
+	const last = useRef("")
+	const unmounted = useRef(false)
+	const isBusy = useRef(busy)
+	isBusy.current = busy
 
-	useEffect(
-		() => () => {
+	useEffect(() => {
+		unmounted.current = false
+		return () => {
+			unmounted.current = true
 			clearTimeout(timer.current)
 			clearTimeout(quiet.current)
-		},
-		[]
-	)
+		}
+	}, [])
 
 	function cancel() {
 		clearTimeout(timer.current)
 		timer.current = undefined
 	}
 
-	// (Re)starts the quiet wait for a queued text. A pending write or a hold re-arms it when it ends.
+	// (Re)starts the quiet wait for a queued text. A pending write or a hold re-arms it when it
+	// ends; `busy()` is checked again after another wait.
 	function armQuiet() {
 		clearTimeout(quiet.current)
 		quiet.current = undefined
-		if (queued.current === null) return
+		if (queued.current === null || unmounted.current) return
+		const wait = Math.max(SETTLE_MS, last.current.length * SPEECH_MS_PER_CHAR)
 		quiet.current = setTimeout(() => {
 			quiet.current = undefined
 			if (queued.current === null || timer.current !== undefined || holds.current > 0) return
-			setMessage(queued.current)
+			if (isBusy.current()) {
+				armQuiet()
+				return
+			}
+			const text = queued.current
 			queued.current = null
-		}, SETTLE_MS)
+			write(text)
+		}, wait)
 	}
 
 	function write(text: string) {
 		setMessage(text)
+		last.current = text
 		armQuiet()
 	}
 

@@ -427,7 +427,8 @@ describe("persistence hint", () => {
 	// replaces a count, an import result or a search result before it is heard.
 	const HINT =
 		"This browser may clear saved progress after a week without a visit. Install Rookdex or export your profile to keep it safe."
-	const SLOW = { timeout: 2000 }
+	// The hint waits 70 ms per character of the line before it (useLiveStatus).
+	const SLOW = { timeout: 4000 }
 
 	// Every text the status line holds, in order (empty lines left out).
 	function recordStatus(): string[] {
@@ -513,7 +514,7 @@ describe("persistence hint", () => {
 		await waitFor(() => expect(said.at(-1)).toBe(HINT), SLOW)
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
 		await waitFor(() => expect(said.at(-1)).toBe("Animals: 0 of 2"))
-		await new Promise((resolve) => setTimeout(resolve, 700))
+		await new Promise((resolve) => setTimeout(resolve, 1500))
 		expect(said.filter((text) => text === HINT)).toHaveLength(1)
 		expect(said.at(-1)).toBe("Animals: 0 of 2")
 	})
@@ -524,7 +525,7 @@ describe("persistence hint", () => {
 		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
 		fireEvent.click(await screen.findByRole("button", { name: "Got it" }))
-		await new Promise((resolve) => setTimeout(resolve, 700))
+		await new Promise((resolve) => setTimeout(resolve, 1500))
 		expect(said).toEqual(["Animals: 1 of 2"])
 	})
 

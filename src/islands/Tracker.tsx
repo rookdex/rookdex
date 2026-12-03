@@ -169,7 +169,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			window.scrollTo({ top: startView.scroll, behavior: "instant" })
 		}
 	}, [listReady, startView.scroll, moved])
-	const live = useLiveStatus()
+	// A non-empty query was typed while the list could not be described yet.
+	const unspoken = useRef(false)
+	// The storage hint waits while a typed query is not yet described, and while a modal makes the
+	// region behind it inert.
+	const live = useLiveStatus(
+		() => unspoken.current || document.querySelector("dialog[open]") !== null
+	)
 	// One message for every chunk that failed (spec §5): stale wins, because Reload fixes it.
 	const notice = (() => {
 		const { failed } = chunkView
@@ -194,7 +200,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// The persistence hint shows after the first write (phase 1b spec §5). A region added with its
 	// text in it is not spoken, and the tracker keeps one status region, so the hint goes through
 	// that line once it is quiet: after the tick's count, an import's result or a search result,
-	// never in place of one.
+	// never in place of one. Like every message, it stays in the region until the next one, so
+	// browse mode finds it twice until then; Got it empties it.
 	const hintQueued = useRef(false)
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `live` is a new object each render; only the hint showing should speak
 	useEffect(() => {
@@ -203,8 +210,6 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		live.sayWhenQuiet(t("tracker.persistHint"))
 	}, [state.persistHint])
 	const searchField = useRef<HTMLInputElement>(null)
-	// A non-empty query was typed while the list could not be described yet.
-	const unspoken = useRef(false)
 	// From launch on the hub is the dashboard, so Overall links there (dashboard spec §4).
 	const [hubHref] = useState(() => (hubPhase(new Date()) === "after" ? `/${locale}/` : undefined))
 	const [dialog, setDialog] = useState<"new" | "rename" | "delete" | "deleted" | null>(null)

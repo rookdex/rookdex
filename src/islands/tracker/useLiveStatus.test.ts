@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { SETTLE_MS, useLiveStatus } from "./useLiveStatus"
+import { SETTLE_MS, SPEECH_MS_PER_CHAR, useLiveStatus } from "./useLiveStatus"
 
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => vi.useRealTimers())
@@ -44,15 +44,38 @@ describe("useLiveStatus (tracker search spec §5)", () => {
 		expect(result.current.message).toBe("")
 	})
 
-	it("writes a queued text once the line has been quiet for 500 ms", () => {
+	it("writes a queued text once the last line has had time to be spoken", () => {
 		const { result } = renderHook(() => useLiveStatus())
+		expect(SPEECH_MS_PER_CHAR).toBe(70)
 		act(() => result.current.say("Animals: 1 of 2"))
 		act(() => result.current.sayWhenQuiet("hint"))
 		act(() => vi.advanceTimersByTime(300))
 		act(() => result.current.say("Animals: 2 of 2"))
-		act(() => vi.advanceTimersByTime(499))
+		// 15 characters at 70 ms each.
+		act(() => vi.advanceTimersByTime(1049))
 		expect(result.current.message).toBe("Animals: 2 of 2")
 		act(() => vi.advanceTimersByTime(1))
+		expect(result.current.message).toBe("hint")
+	})
+
+	it("waits at least 500 ms after a short line", () => {
+		const { result } = renderHook(() => useLiveStatus())
+		act(() => result.current.say("Hi"))
+		act(() => result.current.sayWhenQuiet("hint"))
+		act(() => vi.advanceTimersByTime(499))
+		expect(result.current.message).toBe("Hi")
+		act(() => vi.advanceTimersByTime(1))
+		expect(result.current.message).toBe("hint")
+	})
+
+	it("keeps a queued text waiting while busy() says so", () => {
+		let busy = true
+		const { result } = renderHook(() => useLiveStatus(() => busy))
+		act(() => result.current.sayWhenQuiet("hint"))
+		act(() => vi.advanceTimersByTime(2000))
+		expect(result.current.message).toBe("")
+		busy = false
+		act(() => vi.advanceTimersByTime(500))
 		expect(result.current.message).toBe("hint")
 	})
 
@@ -71,11 +94,14 @@ describe("useLiveStatus (tracker search spec §5)", () => {
 		act(() => vi.advanceTimersByTime(1000))
 		expect(result.current.message).toBe("1 result")
 		act(() => releaseB())
-		act(() => vi.advanceTimersByTime(500))
+		// "1 result" is 8 characters at 70 ms each.
+		act(() => vi.advanceTimersByTime(559))
+		expect(result.current.message).toBe("1 result")
+		act(() => vi.advanceTimersByTime(1))
 		expect(result.current.message).toBe("hint")
 	})
 
-	it("still writes a queued text when the pending result it waited on is cancelled", () => {
+	it("still writes a queued text when the pending result it waited on is canceled", () => {
 		const { result } = renderHook(() => useLiveStatus())
 		act(() => result.current.sayLater("1 result"))
 		act(() => result.current.sayWhenQuiet("hint"))
@@ -97,6 +123,15 @@ describe("useLiveStatus (tracker search spec §5)", () => {
 		act(() => result.current.sayLater("1 result"))
 		expect(vi.getTimerCount()).toBe(1)
 		unmount()
+		expect(vi.getTimerCount()).toBe(0)
+	})
+
+	it("starts no timer when a hold is released after unmount", () => {
+		const { result, unmount } = renderHook(() => useLiveStatus())
+		act(() => result.current.sayWhenQuiet("hint"))
+		const release = result.current.hold()
+		unmount()
+		release()
 		expect(vi.getTimerCount()).toBe(0)
 	})
 })
