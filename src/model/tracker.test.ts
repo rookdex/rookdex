@@ -16,7 +16,7 @@ import {
 	type TrackerDeps,
 	viewParams,
 } from "./tracker"
-import { buildBackup, buildExport } from "./transfer"
+import { buildExport } from "./transfer"
 
 describe("onTick (backup reminder)", () => {
 	it("moves +1 or -1 only when an item's done state changes", async () => {
@@ -379,7 +379,7 @@ describe("export and import", () => {
 		expect(tracker.getState().error).toBe("not-json")
 		await tracker.readImport(fileOf(JSON.stringify({ version: 1 })))
 		expect(tracker.getState().error).toBe("not-export")
-		await tracker.readImport(fileOf(JSON.stringify({ version: 3 })))
+		await tracker.readImport(fileOf(JSON.stringify({ version: 4 })))
 		expect(tracker.getState().error).toBe("newer-version")
 		expect(tracker.getState().pendingImport).toBeUndefined()
 	})
@@ -427,13 +427,15 @@ describe("export and import", () => {
 			updated_at: now().toISOString(),
 			origin: "manual" as const,
 		})
-		const { file } = buildBackup(
-			[
+		// Written by hand so one test still restores a version 2 file through confirmImport.
+		const file = {
+			version: 2,
+			exported_at: now().toISOString(),
+			profiles: [
 				{ name: "Player 1", records: [record("wildlife/a")] },
 				{ name: "Dad", records: [record("wildlife/b"), record("vehicles/c")] },
 			],
-			now()
-		)
+		}
 		await tracker.readImport(fileOf(JSON.stringify(file)))
 		expect(tracker.getState().pendingImport?.version).toBe(2)
 		const results = await tracker.confirmImport("all")
@@ -454,7 +456,7 @@ describe("export and import", () => {
 		const result = await tracker.exportAll()
 		expect(result?.filename).toBe("rookdex-backup-2026-09-16.json")
 		const file = JSON.parse(result?.json ?? "")
-		expect(file.version).toBe(2)
+		expect(file.version).toBe(3)
 		expect(file.profiles.map((p: { name: string }) => p.name)).toEqual(["Player 1", "Dad"])
 		expect(file.profiles[0].records).toHaveLength(1)
 	})

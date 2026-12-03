@@ -1,4 +1,5 @@
 // Profile rules. Soft delete keeps progress for 30 days; there is always one active profile.
+import type { Edition } from "./edition"
 import type { Profile } from "./schema"
 import { request, type Store } from "./store"
 
@@ -72,6 +73,11 @@ async function update(store: Store, id: string, change: (profile: Profile) => Pr
 
 export function renameProfile(store: Store, id: string, name: string): Promise<void> {
 	return update(store, id, (p) => ({ ...p, name: name.trim() }))
+}
+
+/** Saves what the player owns (edition spec §4). The other fields stay as they are. */
+export function setProfileEdition(store: Store, id: string, edition: Edition): Promise<void> {
+	return update(store, id, (p) => ({ ...p, edition }))
 }
 
 export function softDeleteProfile(store: Store, id: string, now: Date): Promise<void> {

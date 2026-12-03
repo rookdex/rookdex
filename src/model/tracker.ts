@@ -128,7 +128,7 @@ export interface Tracker {
 	 * `complete` is true when it is the only active profile, so the file holds everything a backup would.
 	 */
 	exportProfile(): Promise<{ filename: string; json: string; complete: boolean } | undefined>
-	/** Every active profile in one version 2 file (Settings' Back up, the backup reminder). */
+	/** Every active profile in one version 3 file (Settings' Back up, the backup reminder). */
 	exportAll(): Promise<{ filename: string; json: string } | undefined>
 	/**
 	 * How many items are done on this device and changed after `since` (all of them when null):
@@ -140,7 +140,7 @@ export interface Tracker {
 	readImport(file: ImportFileLike): Promise<void>
 	cancelImport(): void
 	/**
-	 * "current" and "new" take a version 1 file; a version 2 backup always restores "all". Resolves
+	 * "current" and "new" take a version 1 file; a version 2 or 3 backup always restores "all". Resolves
 	 * with what each profile got, or undefined when nothing was imported.
 	 */
 	confirmImport(target: "current" | "new" | "all"): Promise<ImportResult[] | undefined>
@@ -732,7 +732,7 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				const mod = await transfer()
 				if (!mod) return
 				const db = ready()
-				if (file.version === 2 || target === "all") {
+				if (file.version !== 1 || target === "all") {
 					results = await mod.restoreBackup(db, mod.backupEntries(file), now(), deps.newId)
 					// The shown profile may have gained records; it stays the shown one.
 					const profiles = activeProfiles(await listProfiles(db))

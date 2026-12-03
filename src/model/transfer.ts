@@ -1,6 +1,8 @@
-// Export file build and import validation. A file carries profile names and records only.
-// Version 1 holds one profile (Tracker's profile menu); version 2 holds every profile (Settings).
+// Export file build and import validation. A file carries profile names, editions and records only.
+// Version 1 holds one profile (Tracker's profile menu); versions 2 and 3 hold every profile
+// (Settings). Version 3 adds each profile's edition.
 import { localDayKey } from "./days"
+import { type Edition, isEdition } from "./edition"
 import { MAX_IMPORT_BYTES } from "./limits"
 import { activeProfiles, listProfiles, newProfile } from "./profiles"
 import { listRecords, mergeInto } from "./progress"
@@ -19,14 +21,16 @@ import { request, type Store } from "./store"
 export { buildExport } from "./exportFile"
 export { MAX_IMPORT_BYTES } from "./limits"
 /** The newest file version this build reads. A higher one comes from a newer Rookdex. */
-export const EXPORT_VERSION = 2
+export const EXPORT_VERSION = 3
 
 export type ImportError = "too-large" | "not-json" | "not-export" | "newer-version" | "too-many"
 export type ParseResult = { ok: true; file: ExportFile } | { ok: false; error: ImportError }
 
-/** One profile as a file holds it: the name and the records, never the device's profile id. */
+/** One profile as a file holds it: the name, its edition when chosen, and the records. Never the
+ *  device's profile id. */
 export interface BackupEntry {
 	name: string
+	edition?: Edition
 	records: ProgressRecord[]
 }
 
@@ -42,7 +46,14 @@ export function buildBackup(
 	profiles: BackupEntry[],
 	now: Date
 ): { filename: string; file: BackupFile } {
-	const file: BackupFile = { version: 2, exported_at: now.toISOString(), profiles }
+	const file: BackupFile = {
+		version: 3,
+		exported_at: now.toISOString(),
+		// An unset edition leaves no key in the file.
+		profiles: profiles.map(({ name, edition, records }) =>
+			edition ? { name, edition, records } : { name, records }
+		),
+	}
 	// The day on the player's clock, not in UTC, so a backup made at 00:30 carries the day it was made.
 	return { filename: `rookdex-backup-${localDayKey(now)}.json`, file }
 }
@@ -56,12 +67,17 @@ export async function collectBackup(
 	if (profiles.length === 0) return undefined
 	const entries: BackupEntry[] = []
 	for (const profile of profiles) {
-		entries.push({ name: profile.name, records: await listRecords(store, profile.id) })
+		entries.push({
+			name: profile.name,
+			// A value this build does not know is never written: the file would not parse.
+			edition: isEdition(profile.edition) ? profile.edition : undefined,
+			records: await listRecords(store, profile.id),
+		})
 	}
 	return buildBackup(entries, now)
 }
 
-/** A file's profiles as entries: one for version 1, all of them for version 2. */
+/** A file's profiles as entries: one for version 1, all of them for versions 2 and 3. */
 export function backupEntries(file: ExportFile): BackupEntry[] {
 	return file.version === 1 ? [{ name: file.profile_name, records: file.records }] : file.profiles
 }
@@ -74,7 +90,7 @@ const listOf = (value: unknown): unknown[] => (Array.isArray(value) ? value : []
 /** Checked before the schema so the player hears why, not only that the file is wrong. */
 function tooMany(data: Record<string, unknown>): boolean {
 	if (data.version === 1) return listOf(data.records).length > MAX_RECORDS
-	if (data.version !== 2) return false
+	if (data.version !== 2 && data.version !== 3) return false
 	const profiles = listOf(data.profiles)
 	if (profiles.length > MAX_BACKUP_PROFILES) return true
 	return (
@@ -163,9 +179,14 @@ export function restoreBackup(
 		let created = 0
 		for (const [i, entry] of entries.entries()) {
 			let profile = partners[i]
-			if (!profile) {
+			// Restore means "make it like the file": its edition wins, a missing one changes nothing.
+			if (profile && entry.edition && entry.edition !== profile.edition) {
+				profile = { ...profile, edition: entry.edition }
+				await request(profiles.put(profile))
+			} else if (!profile) {
 				// A millisecond apart, so the new profiles sort in the file's order.
 				profile = newProfile(names[i], new Date(now.getTime() + created++), newId)
+				if (entry.edition) profile.edition = entry.edition
 				await request(profiles.put(profile))
 			}
 			const { count } = await mergeInto(progress, profile.id, entry.records, now)

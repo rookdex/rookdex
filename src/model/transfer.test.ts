@@ -120,7 +120,7 @@ const counter = () => {
 	return () => `new-${++n}`
 }
 
-describe("export format v2 (backup of every profile)", () => {
+describe("backup files (versions 2 and 3)", () => {
 	it("builds one file with every profile's name and records", () => {
 		const { filename, file } = buildBackup(
 			[
@@ -130,7 +130,7 @@ describe("export format v2 (backup of every profile)", () => {
 			now
 		)
 		expect(file).toEqual({
-			version: 2,
+			version: 3,
 			exported_at: now.toISOString(),
 			profiles: [
 				{ name: "Malin", records: [record] },
@@ -197,12 +197,97 @@ describe("export format v2 (backup of every profile)", () => {
 	})
 })
 
+describe("version 3 backups with editions", () => {
+	it("writes version 3 with each profile's edition, and leaves the edition out when unset", () => {
+		const { file } = buildBackup(
+			[
+				{ name: "Malin", edition: "ultimate", records: [record] },
+				{ name: "Dad", records: [] },
+			],
+			now
+		)
+		expect(file.version).toBe(3)
+		expect(file.profiles[0]).toEqual({ name: "Malin", edition: "ultimate", records: [record] })
+		expect(Object.keys(file.profiles[1])).toEqual(["name", "records"])
+	})
+
+	it("round-trips each profile's edition through collect, parse and restore", async () => {
+		const source = await openStore(new IDBFactory())
+		await source.put("profiles", { ...profile, edition: "standard" })
+		await source.put("profiles", { id: "p2", name: "Dad", created_at: "2026-09-02T00:00:00.000Z" })
+		const backup = await collectBackup(source, now)
+		const parsed = parseImport(JSON.stringify(backup?.file))
+		if (!parsed.ok) throw new Error(parsed.error)
+		const target = await openStore(new IDBFactory())
+		let n = 0
+		await restoreBackup(target, backupEntries(parsed.file), now, () => `new-${++n}`)
+		const restored = await listProfiles(target)
+		expect(restored.find((p) => p.name === "Malin & Dad")?.edition).toBe("standard")
+		expect(restored.find((p) => p.name === "Dad")?.edition).toBeUndefined()
+	})
+
+	it("never writes an edition this build does not know", async () => {
+		const store = await openStore(new IDBFactory())
+		await store.put("profiles", { ...profile, edition: "deluxe" })
+		const backup = await collectBackup(store, now)
+		expect(parseImport(JSON.stringify(backup?.file)).ok).toBe(true)
+		expect(Object.keys(backup?.file.profiles[0] ?? {})).toEqual(["name", "records"])
+	})
+
+	it("still parses a version 2 backup", () => {
+		const text = JSON.stringify({
+			version: 2,
+			exported_at: now.toISOString(),
+			profiles: [{ name: "A", records: [] }],
+		})
+		expect(parseImport(text).ok).toBe(true)
+	})
+
+	it("restores a version 2 file and leaves the device's edition alone", async () => {
+		const store = await openStore(new IDBFactory())
+		await store.put("profiles", { ...profile, edition: "ultimate" })
+		const text = JSON.stringify({
+			version: 2,
+			exported_at: now.toISOString(),
+			profiles: [{ name: "Malin & Dad", records: [record] }],
+		})
+		const parsed = parseImport(text)
+		if (!parsed.ok) throw new Error(parsed.error)
+		await restoreBackup(store, backupEntries(parsed.file), now)
+		expect((await listProfiles(store))[0].edition).toBe("ultimate")
+	})
+})
+
 describe("parseImport reasons (import feedback)", () => {
 	const v2 = (profiles: unknown[]) =>
 		JSON.stringify({ version: 2, exported_at: now.toISOString(), profiles })
+	const v3 = (profiles: unknown[]) =>
+		JSON.stringify({ version: 3, exported_at: now.toISOString(), profiles })
+
+	it("names an oversized version 3 file as too many, not as foreign", () => {
+		const profiles = Array.from({ length: MAX_BACKUP_PROFILES + 1 }, (_, i) => ({
+			name: `P${i}`,
+			records: [],
+		}))
+		expect(parseImport(v3(profiles))).toEqual({ ok: false, error: "too-many" })
+	})
+
+	it("refuses a version 3 file with an unknown edition", () => {
+		expect(parseImport(v3([{ name: "A", edition: "deluxe", records: [] }]))).toEqual({
+			ok: false,
+			error: "not-export",
+		})
+	})
+
+	it("keeps version 2 strict: an edition there is not a version 2 file", () => {
+		expect(parseImport(v2([{ name: "A", edition: "standard", records: [] }]))).toEqual({
+			ok: false,
+			error: "not-export",
+		})
+	})
 
 	it("names a file from a newer Rookdex as newer, not as foreign", () => {
-		expect(parseImport(JSON.stringify({ version: 3 }))).toEqual({
+		expect(parseImport(JSON.stringify({ version: 4 }))).toEqual({
 			ok: false,
 			error: "newer-version",
 		})
@@ -327,6 +412,45 @@ describe("restoreBackup", () => {
 		await replaceRecords(store, "d", [tick("wildlife/a", "2026-09-12T00:00:00.000Z")])
 		return store
 	}
+
+	it("writes a file's edition over the device's, and a missing edition leaves it alone", async () => {
+		const store = await seed()
+		await store.put("profiles", {
+			id: "m",
+			name: "Malin",
+			created_at: "2026-09-01T00:00:00.000Z",
+			edition: "standard",
+		})
+		await store.put("profiles", {
+			id: "d",
+			name: "Dad",
+			created_at: "2026-09-02T00:00:00.000Z",
+			edition: "ultimate",
+		})
+		await restoreBackup(
+			store,
+			[
+				{ name: "Malin", edition: "ultimate", records: [] },
+				{ name: "Dad", records: [] },
+			],
+			now
+		)
+		const after = await listProfiles(store)
+		expect(after.find((p) => p.id === "m")?.edition).toBe("ultimate")
+		expect(after.find((p) => p.id === "d")?.edition).toBe("ultimate")
+	})
+
+	it("gives a profile created from a version 1 or 2 entry no edition", async () => {
+		const store = await seed()
+		await restoreBackup(store, [{ name: "New", records: [] }], now, () => "n1")
+		expect((await listProfiles(store)).find((p) => p.id === "n1")?.edition).toBeUndefined()
+	})
+
+	it("gives a profile created from a version 3 entry its edition", async () => {
+		const store = await seed()
+		await restoreBackup(store, [{ name: "New", edition: "ultimate", records: [] }], now, () => "n1")
+		expect((await listProfiles(store)).find((p) => p.id === "n1")?.edition).toBe("ultimate")
+	})
 
 	it("merges into the profile with the same name and creates the missing ones", async () => {
 		const store = await seed()
