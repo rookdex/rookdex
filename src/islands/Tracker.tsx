@@ -466,8 +466,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		return t(log.at ? "tracker.backupNudge" : "tracker.backupNudgeFirst", { count: log.ticks })
 	}
 
-	// The reminder's buttons leave with it, so focus moves to the profile menu button, the next
-	// control in reading order and the home of Export, instead of falling back to <body>.
+	// The reminder's buttons leave with it, so focus moves to the profile menu button in the title
+	// row, the home of Export, instead of falling back to <body>.
 	async function backUpAll() {
 		const result = await tracker.exportAll()
 		if (!result) return
@@ -524,7 +524,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (file) await tracker.readImport(file)
 	}
 
+	// Got it leaves with the hint. Focus on it, or already lost to the page (a click in Safari does
+	// not focus a button), moves to the profile menu button in the title row, the backup reminder's
+	// target too. Focus on another control stays there. A lost focus came from a pointer, which
+	// shows no focus ring, so that move does not scroll the page up to the title row.
+	const hintBox = useRef<HTMLParagraphElement>(null)
 	function dismissHint() {
+		const focused = document.activeElement
+		const lost = !focused || focused === document.body || focused === document.documentElement
+		if (lost || hintBox.current?.contains(focused)) {
+			menuButton.current?.focus({ preventScroll: lost })
+		}
 		writeFlag(HINT_KEY)
 		tracker.dismissPersistHint()
 		// Dismissed before it was said: never said. Said already: gone from the status line too, so
@@ -778,7 +788,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			/>
 			{/* Not a live region: one added with its text in it is not spoken. The status line says it. */}
 			{state.persistHint && (
-				<p className="hint">
+				<p className="hint" ref={hintBox}>
 					{t("tracker.persistHint")}{" "}
 					<button type="button" onClick={dismissHint}>
 						{t("tracker.dismiss")}

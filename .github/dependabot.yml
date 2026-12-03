@@ -18,13 +18,15 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+  # Dependabot's cooldown has no semver keys for Actions and rejects them here, so this block keeps
+  # the default 3-day wait for every version update, as Ward's template does. Ward's automerge
+  # still holds Actions majors for my review, apart from a Ward release bump, where the tag is my
+  # review.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
-    cooldown:
-      semver-major-days: 21
     groups:
       ward:
         patterns:

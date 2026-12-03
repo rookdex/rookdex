@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 import { axe } from "vitest-axe"
 import { createProfile } from "../model/profiles"
 import { setDone } from "../model/progress"
@@ -436,6 +436,50 @@ describe("persistence hint", () => {
 		expect(screen.queryByRole("button", { name: "Got it" })).toBeNull()
 		expect(document.querySelector(".hint")).toBeNull()
 		expect(localStorage.getItem(HINT_KEY)).toBe("1")
+	})
+
+	// The page's title-row slot comes before the island, as on /tracker/, so the profile button is
+	// portaled above the search field and the hint, where it is on the site.
+	async function readyWithTitleSlot() {
+		const slot = document.createElement("div")
+		slot.id = "tracker-profile"
+		document.body.append(slot)
+		onTestFinished(() => slot.remove())
+		await ready()
+	}
+
+	it("moves focus to the profile menu button when Got it leaves with the hint", async () => {
+		stubPersist(false)
+		await readyWithTitleSlot()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		const gotIt = await screen.findByRole("button", { name: "Got it" })
+		gotIt.focus()
+		fireEvent.click(gotIt)
+		const menu = screen.getByRole("button", { name: "Profile: Player 1" })
+		expect(menu.closest("#tracker-profile")).not.toBeNull()
+		expect(document.activeElement).toBe(menu)
+	})
+
+	it("moves focus the same way when a click left it on <body> (Safari)", async () => {
+		stubPersist(false)
+		await readyWithTitleSlot()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		const gotIt = await screen.findByRole("button", { name: "Got it" })
+		;(document.activeElement as HTMLElement | null)?.blur()
+		expect(document.activeElement).toBe(document.body)
+		fireEvent.click(gotIt)
+		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Profile: Player 1" }))
+	})
+
+	// A guard against stealing focus: Got it only moves focus that was on it or already lost.
+	it("leaves focus on another control where it is", async () => {
+		stubPersist(false)
+		await readyWithTitleSlot()
+		const box = screen.getByRole("checkbox", { name: "American alligator" })
+		fireEvent.click(box)
+		box.focus()
+		fireEvent.click(await screen.findByRole("button", { name: "Got it" }))
+		expect(document.activeElement).toBe(box)
 	})
 
 	// NVDA walk 03.12: a status region added with its text already in it is not spoken. The hint
