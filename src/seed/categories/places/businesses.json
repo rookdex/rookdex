@@ -83,11 +83,20 @@
 			"id": "places/ptt-youngins-illegal-goods-store",
 			"name": "PTT Youngin$ Illegal Goods Store",
 			"status": "confirmed",
-			"description": "An Ultimate Edition raid on the compound of a Southside Vice City gang. Escape safely to score special items and contraband.",
+			"edition": "ultimate",
+			"description": "A raid on the compound of a Southside Vice City gang. Escape safely to score special items and contraband.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},
@@ -95,11 +104,20 @@
 			"id": "places/rideout-customs-mod-shop",
 			"name": "Rideout Customs Mod Shop",
 			"status": "confirmed",
-			"description": "An Ultimate Edition mod shop for detailed interiors, exquisite rims and donk stylings.",
+			"edition": "ultimate",
+			"description": "A mod shop for detailed interiors, exquisite rims and donk stylings.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},
@@ -107,11 +125,20 @@
 			"id": "places/saras-unisex-salon",
 			"name": "Sara's Unisex Salon",
 			"status": "confirmed",
-			"description": "A salon with signature styles for Jason and Lucia, including facial hair, makeup and nails. Only open with the Ultimate Edition.",
+			"edition": "ultimate",
+			"description": "A salon with signature styles for Jason and Lucia, including facial hair, makeup and nails.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},
@@ -119,11 +146,20 @@
 			"id": "places/stock-305-clothing-store",
 			"name": "Stock 305 Clothing Store",
 			"status": "confirmed",
-			"description": "Stockyard's premier streetwear store, with exclusive looks for Jason and Lucia. Only open with the Ultimate Edition.",
+			"edition": "ultimate",
+			"description": "Stockyard's premier streetwear store, with exclusive looks for Jason and Lucia.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},
@@ -131,11 +167,20 @@
 			"id": "places/electric-fang-tattoo-parlor",
 			"name": "Electric Fang Tattoo Parlor",
 			"status": "confirmed",
-			"description": "Stockyard's best-known ink bar, with over 50 tattoos designed by the artist collective FAILE. Only open with the Ultimate Edition.",
+			"edition": "ultimate",
+			"description": "Stockyard's best-known ink bar, with over 50 tattoos designed by the artist collective FAILE.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},
@@ -143,11 +188,20 @@
 			"id": "places/one-eyed-willies-mod-shop",
 			"name": "One-Eyed Willie's Mod Shop",
 			"status": "confirmed",
-			"description": "A mod shop in Lake Leonida for off-road modifications and hand-painted automotive art. Only open with the Ultimate Edition.",
+			"edition": "ultimate",
+			"description": "A mod shop in Lake Leonida for off-road modifications and hand-painted automotive art.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		}

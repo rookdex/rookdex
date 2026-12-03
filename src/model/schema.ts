@@ -233,7 +233,8 @@ export interface ItemLocation {
 	link?: Source
 }
 /** An item after the build: category and group from its file, sources tiered and joined with the
- *  header's, `uncounted` when its group has `counts: false` or it is edition-only. */
+ *  header's, `uncounted` when its group has `counts: false` or it is an edition item. The tracker
+ *  counts an Ultimate item again for an Ultimate profile (edition spec §5). */
 export type SeedItem = Omit<ItemInput, "sources" | "tips" | "locations"> & {
 	category: string
 	group: string

@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { validInput } from "../test/seed-fixture"
 import type { SeedItem } from "./schema"
-import { seedItems } from "./seed"
+import { seedGroups, seedItems } from "./seed"
 import { buildSeed, type SeedGroup } from "./seedBuild"
 import { seedChunks, seedIndex, seedIndexFile } from "./seedDelivered"
 import { buildChunks, buildIndex, chunkHash } from "./seedDelivery"
+import { countable } from "./stats"
 import { indexItems } from "./trackItems"
 
 const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
@@ -177,5 +178,54 @@ describe("the shipped seed's delivery", () => {
 
 	it("never names a category chunk like the index file", () => {
 		for (const chunk of seedChunks) expect(chunk.file.startsWith("seed-index.")).toBe(false)
+	})
+})
+
+describe("Ultimate Edition items (edition spec §2)", () => {
+	// The rows that passed the two-source test (task 9 report). Paradise Garage failed: Push Square
+	// names it only as the Dominator's garage, and neither Rockstar's page nor Red Bull names it.
+	const marked = [
+		"collectibles/classic-car-collection",
+		"places/ptt-youngins-illegal-goods-store",
+		"places/rideout-customs-mod-shop",
+		"places/saras-unisex-salon",
+		"places/stock-305-clothing-store",
+		"places/electric-fang-tattoo-parlor",
+		"places/one-eyed-willies-mod-shop",
+		"vehicles/grotti-cheetah-95",
+		"vehicles/vapid-dominator-67-buggy",
+		"vehicles/dinka-enduro",
+		"vehicles/crest-kayak",
+		"vehicles/rideout-customs",
+		"vehicles/one-eyed-willies-mod-shop",
+	]
+
+	it("marks exactly the rows that passed the two-source test, and they stay uncounted", () => {
+		const ultimate = seedItems.filter((i) => i.edition === "ultimate")
+		expect(ultimate.map((i) => i.id).sort()).toEqual([...marked].sort())
+		for (const i of ultimate) expect(i.uncounted).toBe(true)
+	})
+
+	it("takes 'Ultimate Edition' out of every marked item's description", () => {
+		for (const i of seedItems.filter((x) => x.edition))
+			expect(i.description ?? "").not.toMatch(/Ultimate Edition/)
+	})
+
+	it("drops each category's countable count by exactly its marked items (R2)", () => {
+		const drop: Record<string, number> = { collections: 1, places: 6, vehicles: 6 }
+		const countsFalse = new Set(
+			seedGroups.filter((g) => !g.counts).map((g) => `${g.category}/${g.id}`)
+		)
+		for (const category of new Set(seedItems.map((i) => i.category))) {
+			const own = seedItems.filter((i) => i.category === category)
+			const inMarked = (i: SeedItem) => marked.includes(i.id)
+			// Before marking: every live item that is countable now, plus the marked ones.
+			const before = own.filter((i) => !i.retired && (!i.uncounted || inMarked(i))).length
+			const after = countable(own).length
+			expect(before - after).toBe(drop[category] ?? 0)
+			// An item that is uncounted and not marked must sit in a counts:false group.
+			for (const i of own.filter((x) => !x.retired && x.uncounted && !inMarked(x)))
+				expect(countsFalse.has(`${i.category}/${i.group}`)).toBe(true)
+		}
 	})
 })

@@ -63,11 +63,11 @@ describe("Dex category page (category pages spec §5)", () => {
 			expect(text(card?.querySelector("h3"))).toBe(item.name)
 			const status = card?.querySelector(".status")
 			expect(status?.classList.contains(item.status)).toBe(true)
-			expect(text(status)).toBe(
+			const word =
 				item.status === "confirmed"
 					? t("tracker.confirmed")
 					: t("tracker.expectedFrom", { precedent: item.precedent ?? "" })
-			)
+			expect(text(status)).toBe(item.edition ? `${word} · ${t("edition.ultimate")}` : word)
 			expect(status?.querySelector(".dot")?.getAttribute("aria-hidden")).toBe("true")
 			expect(text(card?.querySelector(".desc")) ?? null).toBe(item.description ?? null)
 		}

@@ -24,7 +24,8 @@
 			"id": "vehicles/crest-kayak",
 			"name": "Crest Kayak",
 			"status": "confirmed",
-			"description": "A kayak for paddling Leonida's rivers, kept at Jason's safehouse. An Ultimate Edition bonus vehicle.",
+			"edition": "ultimate",
+			"description": "A kayak for paddling Leonida's rivers, kept at Jason's safehouse.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -37,6 +38,14 @@
 				{
 					"url": "https://www.gamesradar.com/gta-6-cars/",
 					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},

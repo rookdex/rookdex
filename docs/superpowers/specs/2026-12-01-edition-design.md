@@ -8,7 +8,7 @@ It replaces § 8.5 of the category model spec (`2026-11-25-category-model-design
 
 - **A label and an edition choice.** Every Ultimate item carries an "Ultimate Edition" label. Each profile can say "Standard" or "Ultimate". A Standard profile no longer sees Ultimate items in the tracker; an Ultimate profile sees them and counts them.
 - **Per profile.** Profiles let several players share one device, and each may own a different edition. The choice lives on the profile and travels in the backup file.
-- **Not chosen yet shows everything.** A profile with no choice (every profile that exists today) sees every item with its label. Totals count Standard, as today. Nothing disappears from anyone's list on the day this ships.
+- **Not chosen yet shows everything.** A profile with no choice (every profile that exists today) sees every item with its label. Totals count Standard. Marked items stop counting for a profile that has not chosen, so its category counts drop by those items. Nothing disappears from anyone's list on the day this ships.
 - **Ticks are never lost.** Choosing Standard hides Ultimate items and keeps their ticks. Choosing Ultimate again brings them back, ticked as before.
 
 ### Non-goals
@@ -21,7 +21,7 @@ It replaces § 8.5 of the category model spec (`2026-11-25-category-model-design
 
 ## 2. Seed rule
 
-`edition: "ultimate"` goes on an item only when the whole item is out of reach without the Ultimate Edition. Two allowed press sources must say so, or a game screen on a Standard copy must lack it.
+`edition: "ultimate"` goes on an item only when the whole item is out of reach without the Ultimate Edition. Two allowed sources must say so, at most one of them Rockstar's own page, or a game screen on a Standard copy must lack it.
 
 An item that only mentions the Ultimate Edition stays unmarked:
 - A place named as where an Ultimate item sits (Gambit Bay, Washington Beach, Watson Bay).
@@ -40,7 +40,7 @@ The phrase "Ultimate Edition" leaves the description of every marked item, since
 | places/businesses | `places/stock-305-clothing-store` | open only on Ultimate |
 | places/businesses | `places/electric-fang-tattoo-parlor` | open only on Ultimate |
 | places/businesses | `places/one-eyed-willies-mod-shop` | open only on Ultimate |
-| places/landmarks | `places/paradise-garage` | Ultimate garage |
+| places/landmarks | `places/paradise-garage` | Ultimate garage (failed the two-source test, see § 10) |
 | vehicles/cars | `vehicles/grotti-cheetah-95` | Ultimate bonus vehicle |
 | vehicles/cars | `vehicles/vapid-dominator-67-buggy` | Ultimate bonus vehicle |
 | vehicles/bikes | `vehicles/dinka-enduro` | Ultimate bonus vehicle |
@@ -133,7 +133,7 @@ All new keys exist in `en.json` and `nb.json`.
 
 ## 9. Delivery
 
-1. **This PR:** the build and delivery changes (`edition` in `TrackItem` and `indexItem`, the two checks), the `forEdition` seam, profile and backup version 3 with every reader in § 4, the label, the dialog, the nudge line, the hidden-item line, the search term, the 14 marked items with their descriptions and totals, and tests. It also brings stale text up to date: category spec § 8.5 and its "not edition-only" line in § 3 point here, and the comments at `sets.ts` and `ItemList.tsx` that call edition items uncounted for good say what § 5 says. Players with no choice see the labels and the nudge; their totals do not change unless a total is corrected under § 3.
+1. **This PR:** the build and delivery changes (`edition` in `TrackItem` and `indexItem`, the two checks), the `forEdition` seam, profile and backup version 3 with every reader in § 4, the label, the dialog, the nudge line, the hidden-item line, the search term, the marked items with their descriptions, and the totals left as they are, and tests. It also brings stale text up to date: category spec § 8.5 and its "not edition-only" line in § 3 point here, and the comments at `sets.ts` and `ItemList.tsx` that call edition items uncounted for good say what § 5 says. Players with no choice see the labels and the nudge. Their category counts drop by the marked items (§ 1), and the release notes say so.
 2. **Content PRs** mark their own Ultimate items as they land: the three signature weapon variants (Duval Signature ES9, Caminos Signature K17, Eris Fresh DSG), Jason's and Lucia's Morgan revolvers once placed, and Wyman's five cars if they become items of their own.
 
 The PR runs `/code-review xhigh`, since it changes the backup format.
@@ -142,11 +142,12 @@ The PR runs `/code-review xhigh`, since it changes the backup format.
 
 - **Vehicle totals.** It is not known whether the class totals on my Ultimate screens include the bonus vehicles. Only a Standard owner's Progress screen settles it. Until then § 3's "origin unclear" rule applies.
 - **Base Hawk & Little Morgan.** One source tags the base revolver "Ultimate Edition Unlock", another implies anyone can buy it. It stays unmarked until two sources agree.
+- **Paradise Garage.** Only Push Square names it, as the garage that holds the Dominator Buggy. Rockstar's Editions page and Red Bull do not, and the GamesRadar page could not be read. Unmarked until a second source names it as Ultimate content.
 - **Bonus vehicle models on Standard.** Press calls the Cheetah, the Dominator Buggy, the Enduro and the Kayak Ultimate bonuses. If a later source shows the same model spawning on a Standard copy, the mark comes off.
 
 ## 11. Testing
 
-- **Delivery:** a marked item in the seed index carries `edition: "ultimate"` and `uncounted: true`. A not-chosen profile's `countItems` over the real seed equals today's.
+- **Delivery:** a marked item in the seed index carries `edition: "ultimate"` and `uncounted: true`. A not-chosen profile's `countItems` over the real seed equals today's minus the marked items.
 - **Seam:** `forEdition` for each edition over one fixture with retired, `counts: false` and Ultimate items. Ultimate: a group of 156 listed Standard items (total 157) plus 1 Ultimate item reads total 158 and still shows "Listed 157 of 158". Standard: a set of only Ultimate items is gone.
 - **Seed build:** fixtures that must fail for a `plus` item and for an edition item in a `counts: false` group. A fixture with 157 Standard items at total 157 plus 1 Ultimate item passes.
 - **Profile and backup:** a version 3 round trip keeps each profile's edition. Versions 1 and 2 still restore and leave an existing edition alone. A version 3 entry overwrites a different device edition. A version 3 file with an unknown edition value is refused. An oversized version 3 file returns "too many". The Tracker's Import takes a version 3 file and keeps the edition.

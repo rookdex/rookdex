@@ -42,7 +42,8 @@
 			"id": "vehicles/rideout-customs",
 			"name": "Rideout Customs",
 			"status": "confirmed",
-			"description": "An Ultimate Edition mod shop that turns stock vehicles into show cars with detailed interiors, custom rims and donk styling.",
+			"edition": "ultimate",
+			"description": "A mod shop that turns stock vehicles into show cars with detailed interiors, custom rims and donk styling.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -51,6 +52,14 @@
 				{
 					"url": "https://www.gamesradar.com/gta-6-cars/",
 					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},
@@ -58,7 +67,8 @@
 			"id": "vehicles/one-eyed-willies-mod-shop",
 			"name": "One-Eyed Willie's Mod Shop",
 			"status": "confirmed",
-			"description": "An Ultimate Edition mod shop in Lake Leonida that specializes in off-road modifications and hand-painted paint jobs.",
+			"edition": "ultimate",
+			"description": "A mod shop in Lake Leonida that specializes in off-road modifications and hand-painted paint jobs.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -67,6 +77,14 @@
 				{
 					"url": "https://www.gamesradar.com/gta-6-cars/",
 					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},
