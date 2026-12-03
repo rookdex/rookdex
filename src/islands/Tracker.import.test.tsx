@@ -437,6 +437,16 @@ describe("persistence hint", () => {
 		expect(localStorage.getItem(HINT_KEY)).toBe("1")
 	})
 
+	it("moves focus to the profile menu button when Got it leaves with the hint", async () => {
+		stubPersist(false)
+		await ready()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		const gotIt = await screen.findByRole("button", { name: "Got it" })
+		gotIt.focus()
+		fireEvent.click(gotIt)
+		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Profile: Player 1" }))
+	})
+
 	// NVDA walk 03.12: a status region added with its text already in it is not spoken. The hint
 	// goes through the tracker's one status line on its own, once that line is quiet, so it never
 	// replaces a count, an import result or a search result before it is heard.

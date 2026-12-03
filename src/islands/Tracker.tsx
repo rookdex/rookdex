@@ -524,9 +524,12 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (file) await tracker.readImport(file)
 	}
 
+	// Got it leaves with the hint, so focus moves to the profile menu button, the next control in
+	// reading order, as the backup reminder's buttons do, instead of falling back to <body>.
 	function dismissHint() {
 		writeFlag(HINT_KEY)
 		tracker.dismissPersistHint()
+		menuButton.current?.focus()
 		// Dismissed before it was said: never said. Said already: gone from the status line too, so
 		// browse mode does not find a notice the reader put away.
 		live.withdraw(t("tracker.persistHint"))
