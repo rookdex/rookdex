@@ -90,7 +90,7 @@ function markCard(box: HTMLElement) {
 }
 
 // The arrival steps for a linked item: open what holds it, mark the card, focus the checkbox and
-// centre it. Never throws into React: a browser without scrollIntoView options still got the focus.
+// center it. Never throws into React: a browser without scrollIntoView options still got the focus.
 function arriveAt(box: HTMLElement) {
 	try {
 		openAncestors(box)
