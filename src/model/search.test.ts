@@ -68,6 +68,12 @@ describe("normalize (spec §3.1)", () => {
 	it("trims and collapses runs of whitespace", () => {
 		expect(normalize("  albany \t  primo  ")).toBe("albany primo")
 	})
+
+	it("folds curly apostrophes to the straight one the seed uses", () => {
+		expect(normalize("Morgan’s")).toBe("morgan's")
+		expect(normalize("‘70")).toBe("'70")
+		expect(matches("pay ‘n’ spray", ["Pay 'n' Spray"])).toBe(true)
+	})
 })
 
 describe("matches (spec §3.1)", () => {
