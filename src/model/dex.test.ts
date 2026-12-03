@@ -180,6 +180,15 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 		expect(matches("reptile", [crane.search])).toBe(false)
 	})
 
+	it("puts the ultimate word in the search text of a marked item only", () => {
+		const [crane, ibis] = dexSearchRows(t, urlFor, [
+			{ ...fixture[0], edition: "ultimate", uncounted: true },
+			fixture[1],
+		])
+		expect(crane.search).toContain("ultimate")
+		expect(ibis.search).not.toContain("ultimate")
+	})
+
 	it("puts aliases in the search text", () => {
 		const [crane] = dexSearchRows(t, urlFor, [{ ...fixture[0], aliases: ["Pegassi Zorrusso"] }])
 		expect(crane.search).toContain("pegassi zorrusso")

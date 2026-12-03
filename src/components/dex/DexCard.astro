@@ -34,6 +34,7 @@ const [statusBefore, statusAfter] = dexStatus(t, item, NAME_SLOT).split(NAME_SLO
 	<p class:list={["status", item.status]}>
 		<span class="dot" aria-hidden="true" />
 		{statusBefore}{statusAfter !== undefined && <span lang={itemLang}>{item.precedent}</span>}{statusAfter}
+		{item.edition === "ultimate" && <span class="edition"> · <span lang={itemLang}>{t("edition.ultimate")}</span></span>}
 	</p>
 	{
 		item.description && (

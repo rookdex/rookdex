@@ -55,6 +55,18 @@ describe("DexCard", () => {
 		expect(en.querySelectorAll(".status [lang]")).toHaveLength(0)
 	})
 
+	it("adds the Ultimate Edition label after the status, English on nb (edition spec §6)", async () => {
+		const marked = { ...base, edition: "ultimate" as const, uncounted: true as const }
+		const en = await card(marked)
+		expect(en.querySelector("p.status")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
+			"Confirmed · Ultimate Edition"
+		)
+		const nb = await card(marked, "nb")
+		expect(nb.querySelector("p.status .edition [lang]")?.getAttribute("lang")).toBe("en")
+		const plain = await card(base)
+		expect(plain.querySelector("p.status .edition")).toBeNull()
+	})
+
 	it("gives the folding row the card's scoped-style attribute", async () => {
 		const doc = await card(base)
 		const attr = (el: Element | null) =>
