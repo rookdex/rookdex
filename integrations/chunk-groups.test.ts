@@ -77,11 +77,16 @@ describe("chunk groups", () => {
 	it("knows every file with a runtime import(), since each one loads the app group on its pages", () => {
 		// The bundler gives each import() the preload helper, which sits in app. Every file below is
 		// on a page that loads app already (the tracker, the hub, Settings). Before adding one, check
-		// that its pages load app too, or the whole group lands on a page that never needed it.
+		// that its pages load app too, or the whole group lands on a page that never needed it. Any
+		// argument counts, a variable too. Lines that start as a comment are skipped.
 		const dynamic = sourceFiles(src, /\.(ts|tsx|js|mjs|astro)$/)
 			.filter((file) => !/(^|\/)test\/|\.test\.tsx?$/.test(file))
 			.filter((file) =>
-				/(?<!typeof\s*)\bimport\(\s*["'`]/.test(readFileSync(join(src, file), "utf8"))
+				readFileSync(join(src, file), "utf8")
+					.split("\n")
+					.some(
+						(line) => !/^\s*(\/\/|\/?\*)/.test(line) && /(?<!typeof\s*)\bimport\s*\(/.test(line)
+					)
 			)
 		expect(dynamic.sort()).toEqual([
 			"islands/hub/Hub.tsx",
