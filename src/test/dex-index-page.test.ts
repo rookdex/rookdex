@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import { translator } from "../i18n"
-import { dexIndex, shownGroups } from "../model/dex"
+import { seedGroupLine, translator } from "../i18n"
+import { dexIndex } from "../model/dex"
 import { seedItems } from "../model/seed"
 import Page from "../pages/[locale]/dex/index.astro"
 import { renderDoc } from "./render"
@@ -37,12 +37,12 @@ describe("Dex index page (category pages spec §6)", () => {
 			for (const hidden of a.querySelectorAll(".dot, .sep")) {
 				expect(hidden.getAttribute("aria-hidden")).toBe("true")
 			}
-			const groups = shownGroups(
+			const line = seedGroupLine(
 				t,
 				c.id,
 				c.groups.map((g) => g.id)
 			)
-			expect(a.querySelector(".groups")?.textContent?.split(" · ") ?? []).toEqual(groups)
+			expect(a.querySelector(".groups")?.textContent ?? "").toBe(line)
 		}
 	})
 

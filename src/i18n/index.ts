@@ -53,3 +53,20 @@ export function seedLabel(t: Translate, kind: "category" | "group" | "set", id: 
 	const key = `${kind}.${id}`
 	return hasKey(key) ? t(key) : id
 }
+
+/** An item's place, "Animals · Birds". A group named like its category (Equipment: "a tile without
+ *  tabs has one group named like the category", category model spec §2) adds nothing, so the place
+ *  is the category alone and never reads "Equipment · Equipment". */
+export function seedPlace(t: Translate, category: string, group: string): string {
+	const categoryLabel = seedLabel(t, "category", category)
+	const groupLabel = seedLabel(t, "group", group)
+	return groupLabel === categoryLabel ? categoryLabel : `${categoryLabel} · ${groupLabel}`
+}
+
+/** A category's group names as one line under its name. Empty when its only group is named like
+ *  it, for the same reason as seedPlace. */
+export function seedGroupLine(t: Translate, category: string, groups: readonly string[]): string {
+	const labels = groups.map((group) => seedLabel(t, "group", group))
+	const repeatsName = labels.length === 1 && labels[0] === seedLabel(t, "category", category)
+	return repeatsName ? "" : labels.join(" · ")
+}

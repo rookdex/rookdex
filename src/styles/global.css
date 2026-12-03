@@ -3963,6 +3963,12 @@ html:has(.search-row) {
 				minmax(max(min(100%, 26rem), calc((100% - var(--space-3)) / 2 - 1px)), 1fr)
 			);
 	}
+
+	/* An odd last row spans both columns, so no category sits alone beside a hole (category model
+	   spec §7). In one column it changes nothing. */
+	.ledger > li:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
 }
 
 /* Wide steps (tracker refresh spec §14.2). Each step adds a whole card column at the 280 px card
@@ -3996,6 +4002,16 @@ html:has(.search-row) {
 				auto-fit,
 				minmax(max(min(100%, 26rem), calc((100% - 2 * var(--space-3)) / 3 - 1px)), 1fr)
 			);
+	}
+
+	/* Three across, a last row of one spans instead. At 200 % text this step can hold two columns;
+	   an odd count still spans there, an even one of 3n + 1 (4, 10) would leave a hole. */
+	.ledger > li:last-child:nth-child(odd) {
+		grid-column: auto;
+	}
+
+	.ledger > li:last-child:nth-child(3n + 1) {
+		grid-column: 1 / -1;
 	}
 }
 

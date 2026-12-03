@@ -1,6 +1,5 @@
-import { seedLabel, type Translate } from "../../i18n"
+import { seedGroupLine, seedLabel, type Translate } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
-import { groupNames } from "./CategoryBars"
 import { Chev } from "./Chev"
 import { NEXT_LIMIT, RECENT_LIMIT } from "./limits"
 
@@ -82,7 +81,7 @@ export function DashboardSkeleton({ categories, t }: Props) {
 							<div className="ledger-row skeleton">
 								<h3 className="ledger-name">{seedLabel(t, "category", row.id)}</h3>
 								<span className="ledger-frac">&nbsp;</span>
-								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
+								<span className="ledger-groups">{seedGroupLine(t, row.id, row.groups)}</span>
 								<Chev />
 							</div>
 						</li>

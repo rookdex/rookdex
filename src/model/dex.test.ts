@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { translator } from "../i18n"
-import { dexCategory, dexCopy, dexIndex, dexKeys, dexSearchRows, shownGroups } from "./dex"
+import { dexCategory, dexCopy, dexIndex, dexKeys, dexSearchRows } from "./dex"
 import type { SeedItem } from "./schema"
 import { matches } from "./search"
 import { categoryIds, groupItems, seedItems } from "./seed"
@@ -178,8 +178,6 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 			category: "equipment",
 		})
 		expect(dexSearchRows(t, urlFor, [binoculars])[0].place).toBe("Utstyr")
-		expect(shownGroups(t, "equipment", ["equipment"])).toEqual([])
-		expect(shownGroups(t, "animals", ["birds"])).toEqual(["Fugler"])
 	})
 
 	it("searches the name and every group term, normalized like the query", () => {

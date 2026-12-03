@@ -1,9 +1,17 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n"
-import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
+import {
+	isLocale,
+	type Locale,
+	locales,
+	seedGroupLine,
+	seedLabel,
+	seedLang,
+	translator,
+} from "../../../i18n"
 import { CloseIcon } from "../../../islands/tracker/icons"
 import Base from "../../../layouts/Base.astro"
-import { dexIndex, dexSearchRows, shownGroups } from "../../../model/dex"
+import { dexIndex, dexSearchRows } from "../../../model/dex"
 import { seedItems } from "../../../model/seed"
 import { tileColumns } from "../../../model/tileColumns"
 
@@ -21,15 +29,17 @@ const live = seedItems.filter((item) => !item.retired)
 const categories = dexIndex(live)
 // Columns from 1600 and 1920 px, picked so no tile sits alone in a row (category model spec §7).
 // Data attributes, not inline custom properties: the CSP blocks style attributes.
-const colsLg = tileColumns(categories.length, 4)
-const colsXl = tileColumns(categories.length, 6)
+// A count with no clean split gets no attribute, so the two-column grid and its span stay.
+const clean = (columns: number) => (categories.length % columns === 1 ? undefined : columns)
+const colsLg = clean(tileColumns(categories.length, 4))
+const colsXl = clean(tileColumns(categories.length, 6))
 // The groups line under each tile name; empty for a one-group category named like its group.
 const groupLine = (category: (typeof categories)[number]) =>
-	shownGroups(
+	seedGroupLine(
 		t,
 		category.id,
 		category.groups.map((group) => group.id)
-	).join(" · ")
+	)
 const rows = dexSearchRows(
 	t,
 	(category) => getRelativeLocaleUrl(locale as Locale, `dex/${category}`),
