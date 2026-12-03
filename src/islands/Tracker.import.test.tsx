@@ -8,6 +8,7 @@ import { openStore } from "../model/store"
 import { renderReady, resetBrowser } from "../test/tracker-fixtures"
 import { BACKUP_KEY } from "./seenFlag"
 import { HINT_KEY, Tracker } from "./Tracker"
+import { SETTLE_MS, SPEECH_MS_PER_CHAR } from "./tracker/useLiveStatus"
 
 // jsdom's File may lack text(); the island only needs size + text().
 if (typeof File.prototype.text !== "function") {
@@ -463,7 +464,8 @@ describe("persistence hint", () => {
 	// The tracker loads on real time; the clock is simulated from then on.
 	async function readyOnClock() {
 		const view = await ready()
-		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+		// A timer the load left on the real clock can still be cleared once the fake one is in.
+		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"], shouldClearNativeTimers: true })
 		return view
 	}
 	afterEach(() => {
@@ -543,8 +545,8 @@ describe("persistence hint", () => {
 		await until(() => expect(said).toEqual(["Imported 1 item into Player 1.", HINT]))
 	})
 
-	// The hint's quiet wait (1050 ms after the count) runs out while the search result is still
-	// pending (500 ms after typing), so only the pending-write check keeps it back.
+	// The hint's quiet wait (from when persist() answers and queues it) runs out halfway through
+	// the search result's wait, so only the pending-write check keeps the hint back.
 	it("waits for a pending search result", async () => {
 		const answer = deferPersist()
 		await readyOnClock()
@@ -553,7 +555,8 @@ describe("persistence hint", () => {
 		await until(() => expect(said).toEqual(["Animals: 1 of 2"]))
 		answer(false)
 		await until(() => screen.getByRole("button", { name: "Got it" }))
-		await elapse(800)
+		const quiet = Math.max(SETTLE_MS, "Animals: 1 of 2".length * SPEECH_MS_PER_CHAR)
+		await elapse(quiet - SETTLE_MS / 2)
 		fireEvent.change(screen.getByRole("searchbox"), { target: { value: "peli" } })
 		await until(() => expect(said).toEqual(["Animals: 1 of 2", "1 result", HINT]))
 	})
