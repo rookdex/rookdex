@@ -106,8 +106,15 @@ describe("Settings page (spec §7)", () => {
 			const doc = await settings(locale)
 			const block = doc.getElementById("retired-items")
 			expect(block?.getAttribute("type")).toBe("application/json")
-			// The shipped seed retires nothing yet; retiredItems() is tested with one in removed.test.ts.
-			expect(JSON.parse(block?.textContent ?? "")).toEqual([])
+			// The placeholders the released game never had (content research of 02.12.2026).
+			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
+			expect(ids.sort()).toEqual([
+				"collectibles/hidden-packages",
+				"collectibles/letter-scraps",
+				"collectibles/sea-races",
+				"collectibles/spaceship-parts",
+				"collectibles/time-trials",
+			])
 			const row = doc.querySelector<HTMLElement>("[data-removed-row]")
 			expect(doc.querySelector("[data-backup-row]")?.nextElementSibling).toBe(row)
 			expect(row?.hasAttribute("hidden")).toBe(true)
@@ -121,21 +128,30 @@ describe("Settings page (spec §7)", () => {
 		}
 	)
 
-	// The shipped seed retires nothing, so this one retires its first item; it fails if the page
-	// stops shipping retiredItems(seedItems).
+	// Retires the seed's first live item as well; it fails if the page stops shipping
+	// retiredItems(seedItems).
 	it("ships a retired item's id and name in the data block", async () => {
 		const { seedItems } = await import("../model/seed")
-		const first = seedItems[0]
+		const first = seedItems.find((item) => !item.retired)
+		if (!first) throw new Error("The seed has no live item")
 		vi.resetModules()
 		vi.doMock("../model/seed", async (actual) => {
 			const real = await actual<typeof import("../model/seed")>()
-			return { ...real, seedItems: [{ ...first, retired: true }, ...real.seedItems.slice(1)] }
+			return {
+				...real,
+				seedItems: real.seedItems.map((item) =>
+					item.id === first.id ? { ...item, retired: true } : item
+				),
+			}
 		})
 		try {
 			const { default: Page } = await import("../pages/[locale]/settings.astro")
 			const doc = await renderDoc(Page, { params: { locale: "en" } })
 			const block = doc.getElementById("retired-items")
-			expect(JSON.parse(block?.textContent ?? "")).toEqual([{ id: first.id, name: first.name }])
+			expect(JSON.parse(block?.textContent ?? "")).toContainEqual({
+				id: first.id,
+				name: first.name,
+			})
 		} finally {
 			vi.doUnmock("../model/seed")
 			vi.resetModules()
