@@ -36,6 +36,7 @@ import { NameDialog } from "./tracker/NameDialog"
 import { ProfileMenu } from "./tracker/ProfileMenu"
 import { SearchBar } from "./tracker/SearchBar"
 import { StatsRail } from "./tracker/StatsRail"
+import { useFill } from "./tracker/useFill"
 import { useLiveStatus } from "./tracker/useLiveStatus"
 import { useSearch } from "./tracker/useSearch"
 import { useGroupParam, useRememberView, useShowParam, useTrackerState } from "./useTracker"
@@ -149,15 +150,21 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	)
 	const state = useTrackerState(tracker)
 	// Cards render once their text is in, so no card grows under the reader (data delivery plan).
-	// Everything that needs every needed card in the DOM waits for listReady, not for the store.
 	const chunkView = listChunks(state)
-	const listReady = state.status === "ready" && chunkView.settled
 	useShowParam(state.selected)
 	useGroupParam(state.groups)
 	// The item a Dex or Sources back link points at stays visible on arrival, even if found.
 	const [arrival] = useState(() => hashItemId(window.location.hash) ?? undefined)
 	const search = useSearch(state, arrival, startView.query)
 	useRememberView(state.selected, state.groups, search.query)
+	// Ruling 9 and I4: only categories the model revealed show cards or chips, in list order, so a
+	// late or failed chunk never paints a card above one already on screen.
+	const revealed = new Set(chunkView.revealed)
+	const shownCards = search.view.visible.filter((item) => revealed.has(item.category))
+	// The cards render in slices after the first screen (tracker speed). Everything that needs every
+	// needed card in the DOM waits for listReady: the store, every needed chunk and every slice.
+	const fill = useFill(shownCards.length, state.status === "ready" && chunkView.settled)
+	const listReady = state.status === "ready" && chunkView.settled && fill.full
 	// Back where the list was left, once it has loaded (the saved view's scroll position). Earlier
 	// categories can be read while a later one loads, so once the user has moved, the page stays.
 	const scrolled = useRef(false)
@@ -570,10 +577,6 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const itemLang = seedLang(locale)
 	const { view } = search
 	const chips = chipGroups(state.items, state.selected)
-	// Ruling 9 and I4: only categories the model revealed show cards or chips, in list order, so a
-	// late or failed chunk never paints a card above one already on screen.
-	const revealed = new Set(chunkView.revealed)
-	const shownCards = view.visible.filter((item) => revealed.has(item.category))
 	const shownChips = new Map([...chips].filter(([id]) => revealed.has(id)))
 	// I9: no empty-state text while a needed chunk is on its way or has failed. The notice speaks then.
 	const listSettled = chunkView.settled && chunkView.failed.length === 0
@@ -710,6 +713,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							onToggleGroup={toggleGroup}
 							dexHref={dexHref}
 							itemLang={itemLang}
+							limit={fill.limit}
 							t={t}
 						/>
 					)}
