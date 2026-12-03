@@ -7,8 +7,10 @@
 // With `chunks`, every category chunk is preloaded too. The tracker's cards and its edition line
 // wait for them, and without the preload their fetches start only once React has run: one more
 // round trip before the largest paint (LCP 3.06 s against 2.87 s in Lighthouse). The service
-// worker precaches every chunk on the first visit anyway, so the preload adds no bytes. A saved
-// view of fewer categories leaves the rest unused, and the browser only warns about that.
+// worker precaches every chunk after load, through the HTTP cache (the chunks are immutable), so
+// the preload fetches them earlier, not twice. A view of fewer categories leaves the rest unused
+// until then, and the browser warns about that. It costs no paint: a first visit to
+// ?show=animals measured 2.87 s against 3.04 s without the preloads.
 import { seedIndex, seedIndexFile } from "../model/seedDelivered"
 import { jsonLd } from "../model/seo"
 
