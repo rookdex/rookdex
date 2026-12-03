@@ -142,7 +142,7 @@
 	"group.vehicle": "Vehicle",
 	"group.equipment": "Equipment",
 	"tracker.title": "Tracker",
-	"tracker.description": "Tick off GTA 6 wildlife, vehicles, places, collectibles and challenges as you find them. Free, works offline, and your progress stays on your device.",
+	"tracker.description": "Tick off everything in GTA 6, from wildlife and vehicles to challenges, as you find it. Free, works offline, and your progress stays on your device.",
 	"tracker.needsJs": "The tracker needs JavaScript. Your progress is stored on this device only.",
 	"tracker.loading": "Loading your progress…",
 	"tracker.storageError": "Your browser is blocking local storage, so progress cannot be saved here.",
@@ -376,10 +376,10 @@
 	"seo.titles.dex.collections": "GTA 6 collectibles: every one in the Dex · Rookdex",
 	"seo.titles.dex.activities": "GTA 6 activities: races and stunts · Rookdex",
 	"seo.titles.dex.challenges": "GTA 6 challenges: all eight tabs in the Dex · Rookdex",
-	"seo.titles.dex.equipment": "GTA 6 equipment: every tool in the Dex · Rookdex",
+	"seo.titles.dex.equipment": "GTA 6 equipment: all 12 pieces in the Dex · Rookdex",
 	"dex.title": "Dex",
-	"dex.indexLede": "Animals, cars, places, collectibles, activities and challenges in GTA 6, each with its status and sources.",
-	"dex.indexDescription": "GTA 6 animals, cars, places, collectibles, activities and challenges, sorted by category, each with its status and a link to the source behind it.",
+	"dex.indexLede": "Everything Rookdex tracks in GTA 6, from animals and cars to equipment and challenges, each with its status and sources.",
+	"dex.indexDescription": "Everything in the GTA 6 Dex, from animals and cars to equipment and challenges, sorted by category, each with its status and a link to the source behind it.",
 	"dex.groups": "Groups",
 	"dex.expected": "Expected",
 	"dex.sources": "Sources ({count})",
@@ -442,5 +442,5 @@
 	"dex.description.challenges.one": "The {count} GTA 6 challenge in the Dex, with its status and a link to the source behind it. More are added as players find them.",
 	"dex.description.challenges.other": "All {count} GTA 6 challenges in the Dex, from combat and fitness to vehicle stunts, each with its status and a link to the source behind it.",
 	"dex.description.equipment.one": "The {count} GTA 6 piece of equipment in the Dex, with its status and a link to the source behind it. More are added as players find them.",
-	"dex.description.equipment.other": "All {count} GTA 6 pieces of equipment in the Dex, from binoculars to the key cloner, each with its status and a link to the source behind it."
+	"dex.description.equipment.other": "All {count} GTA 6 pieces of equipment in the Dex, from binoculars and the flashlight to the key cloner, each with its status and a link to its source."
 }

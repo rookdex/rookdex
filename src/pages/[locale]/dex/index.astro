@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n"
 import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
 import { CloseIcon } from "../../../islands/tracker/icons"
 import Base from "../../../layouts/Base.astro"
-import { dexIndex, dexSearchRows } from "../../../model/dex"
+import { dexIndex, dexSearchRows, shownGroups } from "../../../model/dex"
 import { seedItems } from "../../../model/seed"
 import { tileColumns } from "../../../model/tileColumns"
 
@@ -23,6 +23,13 @@ const categories = dexIndex(live)
 // Data attributes, not inline custom properties: the CSP blocks style attributes.
 const colsLg = tileColumns(categories.length, 4)
 const colsXl = tileColumns(categories.length, 6)
+// The groups line under each tile name; empty for a one-group category named like its group.
+const groupLine = (category: (typeof categories)[number]) =>
+	shownGroups(
+		t,
+		category.id,
+		category.groups.map((group) => group.id)
+	).join(" · ")
 const rows = dexSearchRows(
 	t,
 	(category) => getRelativeLocaleUrl(locale as Locale, `dex/${category}`),
@@ -78,7 +85,7 @@ const itemLang = seedLang(locale)
 								<span class="dot expected" aria-hidden="true" />
 								{t("dex.expectedCount", { count: c.expected })}
 							</span>
-							<span class="groups">{c.groups.map((g) => seedLabel(t, "group", g.id)).join(" · ")}</span>
+							{groupLine(c) && <span class="groups">{groupLine(c)}</span>}
 						</a>
 					</li>
 				))
@@ -204,7 +211,7 @@ const itemLang = seedLang(locale)
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 
-		.dex-index li:last-child:nth-child(odd) {
+		.dex-index:is([data-cols-lg="3"], [data-cols-lg="4"]) li:last-child:nth-child(odd) {
 			grid-column: auto;
 		}
 	}
@@ -281,8 +288,11 @@ const itemLang = seedLang(locale)
 		font: inherit;
 	}
 
+	/* Rows stack from the top, so the name and counts line up across a row of tiles whether or not
+	   a tile has a groups line. */
 	.dex-tile {
 		display: grid;
+		align-content: start;
 		gap: var(--space-1);
 		height: 100%;
 		min-height: var(--tap);

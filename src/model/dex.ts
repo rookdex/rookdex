@@ -100,6 +100,14 @@ export interface DexSearchRow {
 	search: string
 }
 
+/** The group labels shown beside a category's name. A category with one group named like itself
+ *  (Equipment, spec §2: "a tile without tabs has one group named like the category") shows none,
+ *  so the name never reads twice. */
+export function shownGroups(t: Translate, category: string, groups: readonly string[]): string[] {
+	const labels = groups.map((group) => seedLabel(t, "group", group))
+	return labels.length === 1 && labels[0] === seedLabel(t, "category", category) ? [] : labels
+}
+
 /** Every live item as a search row, category by category and group by group in seed order. A
  *  set's items keep their seed place here; the page lists them after the loose ones. `urlFor`
  *  builds a category page URL, so this module stays free of astro:i18n. */
@@ -118,7 +126,10 @@ export function dexSearchRows(
 				href: `${urlFor(category.id)}#${item.id}`,
 				status: item.status,
 				statusWord: item.status === "confirmed" ? t("tracker.confirmed") : t("dex.expected"),
-				place: `${seedLabel(t, "category", category.id)} · ${seedLabel(t, "group", group.id)}`,
+				place: [
+					seedLabel(t, "category", category.id),
+					...shownGroups(t, category.id, [group.id]),
+				].join(" · "),
 				search: normalize(searchFields(item, terms, itemTerms).join(" ")),
 			}))
 		)
