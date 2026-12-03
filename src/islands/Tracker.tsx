@@ -1,6 +1,6 @@
 import { type ChangeEvent, type RefObject, useEffect, useMemo, useRef, useState } from "react"
 import { type Locale, seedLabel, seedLang, translator } from "../i18n"
-import type { Edition } from "../model/edition"
+import { type Edition, hiddenByEdition } from "../model/edition"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
 import { openingView } from "../model/savedView"
@@ -13,6 +13,7 @@ import type { ImportResult } from "../model/transfer"
 import { downloadJson } from "../scripts/download"
 import { buildTracker } from "./buildTracker"
 import { IndexGate } from "./IndexGate"
+import { NAME_SLOT, Named } from "./Named"
 import {
 	BACKUP_REMINDER_TICKS,
 	type BackupLog,
@@ -133,12 +134,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const { t, plural } = translator(locale)
 	// Read once: the filters, search and scroll the tracker opens with (saved view or the URL).
 	const [startView] = useState(() => openingView(window.location, readTrackerView()))
+	// Every item in the index, before the edition seam.
+	const [allItems] = useState(() => indexItems(index))
 	const [tracker] = useState(() => {
-		const items = indexItems(index)
-		const selected = parseShow(startView.search, categoryIds(items))
+		const selected = parseShow(startView.search, categoryIds(allItems))
 		return buildTracker(t("profile.defaultName"), index, {
 			selected,
-			groups: parseGroups(startView.search, chipGroups(items, selected)),
+			groups: parseGroups(startView.search, chipGroups(allItems, selected)),
 			chunks: true,
 		})
 	})
@@ -237,13 +239,18 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// A user who has moved since the page opened keeps their place: neither focus nor the page
 	// jumps to the item under them.
 	const arrived = useRef(false)
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs once, when the list is ready (the `arrived` ref); `live` is a new object each render
 	useEffect(() => {
 		if (!listReady || arrived.current) return
 		arrived.current = true
 		if (moved.current) return
 		try {
 			const box = hashTarget(window.location.hash, document)
-			if (!box) return
+			if (!box) {
+				const hidden = hiddenByEdition(allItems, arrival ?? "", tracker.getState().edition)
+				if (hidden) live.say(t("edition.hiddenItem", { name: hidden.name }))
+				return
+			}
 			openAncestors(box)
 			markCard(box)
 			box.focus({ preventScroll: true, focusVisible: true })
@@ -595,6 +602,16 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const revealed = new Set(chunkView.revealed)
 	const shownCards = view.visible.filter((item) => revealed.has(item.category))
 	const shownChips = new Map([...chips].filter(([id]) => revealed.has(id)))
+	// Spec §6: a profile with no choice and an Ultimate item in a category on screen is asked, until
+	// it chooses. It reads categories, not search results, so typing never moves the list.
+	const showEditionNudge =
+		listReady &&
+		current !== undefined &&
+		state.edition === undefined &&
+		state.items.some((item) => item.edition === "ultimate" && revealed.has(item.category))
+	// Spec §6: a Dex or Sources link to an item this profile's edition hides.
+	const hiddenArrival =
+		listReady && arrival ? hiddenByEdition(allItems, arrival, state.edition) : undefined
 	// I9: no empty-state text while a needed chunk is on its way or has failed. The notice speaks then.
 	const listSettled = chunkView.settled && chunkView.failed.length === 0
 	const empty = emptyState({ ...view, visible: shownCards }, search.query)
@@ -709,6 +726,29 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 									</button>
 								</>
 							)}
+						</p>
+					)}
+					{hiddenArrival && (
+						<p className="hint edition-hidden">
+							<span>
+								<Named
+									text={t("edition.hiddenItem", { name: NAME_SLOT })}
+									name={hiddenArrival.name}
+									lang={itemLang}
+								/>
+							</span>{" "}
+							<button type="button" onClick={() => openDialog("edition")}>
+								{t("edition.change")}
+							</button>
+						</p>
+					)}
+					{/* Not a live region: it shows with the list, and choosing is one tap away. */}
+					{showEditionNudge && (
+						<p className="hint edition-nudge">
+							<span>{t("edition.nudge")}</span>{" "}
+							<button type="button" onClick={() => openDialog("edition")}>
+								{t("edition.choose")}
+							</button>
 						</p>
 					)}
 					{showList && (

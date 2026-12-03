@@ -109,7 +109,7 @@ Every reader downstream stays as it is, because it already reads `retired` and `
 
 ### The nudge line
 
-- Shows above the item list when the active profile has not chosen and the list on screen holds at least one Ultimate item.
+- Shows above the item list when the active profile has not chosen and the categories on screen hold at least one Ultimate item.
 - Text: "Some items here need the Ultimate Edition." and a button "Choose edition" (nb "Noen ting her krever Ultimate Edition." / "Velg utgave") that opens the same dialog.
 - It goes away for good once the profile has chosen. It has no close button: choosing is one tap and makes the totals right.
 

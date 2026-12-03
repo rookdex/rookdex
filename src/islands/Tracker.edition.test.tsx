@@ -22,6 +22,14 @@ const editionItems: SeedItem[] = [
 	car("alpha", "Alpha"),
 	car("beta", "Beta"),
 	car("cheetah", "Cheetah", { edition: "ultimate", uncounted: true }),
+	{
+		id: "wildlife/fox",
+		category: "animals",
+		group: "mammals",
+		name: "Fox",
+		status: "confirmed",
+		sources: [src],
+	},
 ]
 // The seed total is the Standard count (spec §3): 3 Standard cars, 2 of them listed.
 const meta = { "vehicles/cars": { total: 3 } }
@@ -221,5 +229,84 @@ describe("The edition dialog (edition spec §6)", () => {
 		db.close()
 		document.dispatchEvent(new Event("visibilitychange"))
 		await waitFor(() => expect((dialog as HTMLDialogElement).open).toBe(false))
+	})
+})
+
+const NUDGE = "Some items here need the Ultimate Edition."
+
+describe("The nudge line (edition spec §6)", () => {
+	it("shows for a profile with no choice while an Ultimate item is on screen", async () => {
+		await seedProfile()
+		await ready()
+		expect(screen.getByText(NUDGE)).toBeTruthy()
+		expect(screen.getByRole("button", { name: "Choose edition" })).toBeTruthy()
+	})
+
+	it("does not show once the profile has chosen", async () => {
+		await seedProfile("ultimate")
+		await ready()
+		expect(screen.queryByText(NUDGE)).toBeNull()
+	})
+
+	it("stays while typing, and goes when only categories without an Ultimate item are on screen", async () => {
+		await seedProfile()
+		await ready()
+		fireEvent.change(screen.getByRole("searchbox"), { target: { value: "alpha" } })
+		await waitFor(() => expect(screen.queryByRole("checkbox", { name: "Beta" })).toBeNull())
+		expect(screen.getByText(NUDGE)).toBeTruthy()
+		fireEvent.click(screen.getByRole("button", { name: /^Animals/ }))
+		await waitFor(() => expect(screen.queryByText(NUDGE)).toBeNull())
+	})
+
+	it("opens the dialog; after Save it is gone and focus is on the menu button", async () => {
+		await seedProfile()
+		await ready()
+		fireEvent.click(screen.getByRole("button", { name: "Choose edition" }))
+		const dialog = await screen.findByRole("dialog", { name: "Which edition do you own?" })
+		fireEvent.click(within(dialog).getByLabelText("Ultimate Edition"))
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		await waitFor(() => expect(screen.queryByText(NUDGE)).toBeNull())
+		await waitFor(() => expect(document.activeElement).toBe(menuButton()))
+		expect(within(groupHead()).getByText("Listed 3 of 4")).toBeTruthy()
+	})
+})
+
+describe("A link to a hidden item (edition spec §6)", () => {
+	const sentence = "Cheetah needs the Ultimate Edition. This profile is set to Standard."
+
+	it("says why for a Standard profile, in the visible line and the status region, and offers the dialog", async () => {
+		window.history.replaceState(null, "", "/en/tracker/#item-vehicles/cheetah")
+		await seedProfile("standard")
+		await ready()
+		const line = await waitFor(() => {
+			const found = document.querySelector(".edition-hidden")
+			expect(found).toBeTruthy()
+			return found as HTMLElement
+		})
+		expect(line.querySelector("span")?.textContent).toBe(sentence)
+		await waitFor(() => expect(screen.getByRole("status").textContent).toBe(sentence))
+		fireEvent.click(within(line).getByRole("button", { name: "Change edition" }))
+		expect(await screen.findByRole("dialog", { name: "Which edition do you own?" })).toBeTruthy()
+	})
+
+	it("marks the item name as English on a Norwegian page", async () => {
+		window.history.replaceState(null, "", "/nb/tracker/#item-vehicles/cheetah")
+		await seedProfile("standard")
+		await renderReady(<Tracker locale="nb" />, "Alpha")
+		const line = await waitFor(() => {
+			const found = document.querySelector(".edition-hidden")
+			expect(found).toBeTruthy()
+			return found as HTMLElement
+		})
+		expect(line.textContent).toContain("krever Ultimate Edition")
+		expect(line.querySelector('span[lang="en"]')?.textContent).toBe("Cheetah")
+	})
+
+	it("stays away for a profile with no choice, which shows the item", async () => {
+		window.history.replaceState(null, "", "/en/tracker/#item-vehicles/cheetah")
+		await seedProfile()
+		await ready()
+		expect(document.querySelector(".edition-hidden")).toBeNull()
+		expect(screen.queryByText(/This profile is set to Standard/)).toBeNull()
 	})
 })
