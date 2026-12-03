@@ -65,7 +65,7 @@ The PR re-checks each row against `docs/research/content-2026-12/vehicles.md` an
   - `BackupEntry` and `backupEntries` in `transfer.ts` carry `edition`, so `restoreBackup` can write it;
   - `tooMany` in `transfer.ts` checks every multi-profile version, so an oversized version 3 file gets "too many" and not "not an export".
 - **Restore rule:** an entry's edition is written only when the file has one, and it then wins over the device's (restore means "make it like the file"). A missing edition never clears one already set. A version 1 or 2 file therefore leaves every edition as it was, and a new profile made from it starts as not chosen.
-- **Per-profile Export** (the Tracker's profile menu) stays version 1. Importing it gives the new profile no edition, and the player picks again. This is the one place the choice does not travel; it is a one-tap fix and not worth a fourth file format.
+- **Per-profile Export** (the Tracker's profile menu) stays version 1. Importing it gives the new profile no edition, and the player picks again. This is the one place the choice does not travel; it is a one-tap fix and not worth a fourth file format. Because the file drops the edition, an Export of a profile that has one does not count as a full backup: the backup reminder keeps counting.
 - **What users are told:** nothing changes for existing data, so the category model's rule (§ 1 there: tell users before stored data changes) is met without a notice. The release notes for the next deploy mention the new choice.
 
 ## 5. Showing and counting

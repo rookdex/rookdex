@@ -96,6 +96,25 @@ describe("chunk loading (spec §5)", () => {
 		expect(listChunks(tracker.getState()).settled).toBe(true)
 	})
 
+	it("under All, a category the edition hides entirely still holds the list until its chunk lands", async () => {
+		const { loadChunk, release } = staged()
+		const ultimateOnly: TrackItem[] = [{ ...items[0], edition: "ultimate" }, items[1]]
+		const tracker = make(loadChunk, [], { items: ultimateOnly })
+		void tracker.init()
+		await flush()
+		await tracker.setEdition("standard")
+		release("animals")
+		await flush()
+		// Vehicles holds no Standard item, but reveal() still waits for its chunk.
+		expect(tracker.getState().items.map((i) => i.category)).toEqual(["animals"])
+		expect(tracker.getState().chunks.vehicles).toBe("loading")
+		expect(listChunks(tracker.getState()).settled).toBe(false)
+		expect(listChunks(tracker.getState()).pending).toEqual(["vehicles"])
+		release("vehicles")
+		await flush()
+		expect(listChunks(tracker.getState()).settled).toBe(true)
+	})
+
 	it("a slow chunk for a category no longer pressed never holds up the pressed one", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk, ["vehicles"])

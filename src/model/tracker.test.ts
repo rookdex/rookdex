@@ -374,6 +374,12 @@ describe("export and import", () => {
 		await tracker.createProfile("Dad")
 		expect((await tracker.exportProfile())?.complete).toBe(false)
 	})
+	it("is not complete once the profile has an edition, which a version 1 file drops", async () => {
+		const { tracker } = make({ now: clock() })
+		await tracker.init()
+		await tracker.setEdition("ultimate")
+		expect((await tracker.exportProfile())?.complete).toBe(false)
+	})
 	it("rejects oversized and invalid files in words the view can map", async () => {
 		const { tracker } = make()
 		await tracker.init()

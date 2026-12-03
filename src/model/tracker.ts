@@ -63,6 +63,9 @@ export interface TrackerState {
 	/** Group headers after the edition seam: each group's sets and the game's totals as this
 	 *  profile counts them (edition spec §5). */
 	seedGroups: EditionGroup[]
+	/** Every category in list order, from the whole seed and not the edition seam's view of it:
+	 *  reveal() and the chunk loads walk this list, so what the list waits for agrees with them. */
+	categories: string[]
 	/** Card text chunks by category. Empty on the hub, which never loads one. */
 	chunks: Record<string, ChunkState>
 	/** Needed categories the list may show, in list order (plan ruling 9, as changed on 27.11). */
@@ -137,7 +140,7 @@ export interface Tracker {
 	restoreProfile(id: string): Promise<void>
 	/**
 	 * The shown profile as a version 1 file, read from the store so ticks from another tab are in it.
-	 * `complete` is true when it is the only active profile, so the file holds everything a backup would.
+	 * `complete` is true when it is the only active profile and has no edition (version 1 does not carry it), so the file holds everything a backup would.
 	 */
 	exportProfile(): Promise<{ filename: string; json: string; complete: boolean } | undefined>
 	/** Every active profile in one version 3 file (Settings' Back up, the backup reminder). */
@@ -201,13 +204,13 @@ export interface ListChunks {
 }
 
 /** The categories the list needs: the pressed ones, or every category under All. */
-function neededCategories(state: Pick<TrackerState, "selected" | "items">): string[] {
-	return state.selected.length > 0 ? state.selected : categoryIds(state.items)
+function neededCategories(state: Pick<TrackerState, "selected" | "categories">): string[] {
+	return state.selected.length > 0 ? state.selected : state.categories
 }
 
 /** The chunks the list needs: the pressed categories, or every category under All. */
 export function listChunks(
-	state: Pick<TrackerState, "status" | "chunks" | "selected" | "items" | "revealed">
+	state: Pick<TrackerState, "status" | "chunks" | "selected" | "categories" | "revealed">
 ): ListChunks {
 	const needed = neededCategories(state)
 	const failed = needed.flatMap((category) => {
@@ -327,6 +330,7 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		profileId: "",
 		items: deps.items,
 		seedGroups,
+		categories: categoryIds(deps.items),
 		chunks: {},
 		revealed: [],
 		records: {},
@@ -751,7 +755,9 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				const profile = profiles.find((p) => p.id === profileId)
 				if (profile) {
 					const active = activeProfiles(profiles)
-					const complete = active.length === 1 && active[0].id === profileId
+					// Version 1 drops the edition, so a profile that has one is not fully backed up.
+					const complete =
+						active.length === 1 && active[0].id === profileId && !isEdition(profile.edition)
 					return write(profile, await listRecords(db, profile.id), complete)
 				}
 			} catch {
