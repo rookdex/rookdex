@@ -106,6 +106,17 @@ export function ChallengesIcon() {
 	)
 }
 
+/** A toolbox: the game's Equipment tile. */
+export function EquipmentIcon() {
+	return (
+		<svg {...common} aria-hidden="true">
+			<path d="M3 9h18v10H3z" />
+			<path d="M9 9V6h6v3" />
+			<path d="M3 13h18" />
+		</svg>
+	)
+}
+
 export function CollectionsIcon() {
 	return (
 		<svg {...common} aria-hidden="true">
@@ -139,6 +150,7 @@ const byCategory: Record<string, () => ReactElement> = {
 	animals: AnimalsIcon,
 	challenges: ChallengesIcon,
 	collections: CollectionsIcon,
+	equipment: EquipmentIcon,
 	places: PlacesIcon,
 	vehicles: VehiclesIcon,
 }

@@ -38,14 +38,19 @@ const more = categoryIds(live)
 <Base locale={locale} title={copy.title} description={copy.description} path={`dex/${dex.id}`} cardsWide>
 	<h1>{seedLabel(t, "category", dex.id)}</h1>
 	<p class="lede">{copy.lede}</p>
-	<ChipNav
-		label={t("dex.groups")}
-		chips={dex.groups.map((group) => ({
-			href: `#group-${group.id}`,
-			label: seedLabel(t, "group", group.id),
-			count: group.items.length,
-		}))}
-	/>
+	{
+		// One chip would jump to the only group, so a one-group category gets none (as the tracker).
+		dex.groups.length > 1 && (
+			<ChipNav
+				label={t("dex.groups")}
+				chips={dex.groups.map((group) => ({
+					href: `#group-${group.id}`,
+					label: seedLabel(t, "group", group.id),
+					count: group.items.length,
+				}))}
+			/>
+		)
+	}
 	{
 		dex.groups.map((group) => (
 			<section class="dex-group" aria-labelledby={`group-${group.id}`}>

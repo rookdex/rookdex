@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { type Locale, seedLabel, seedLang, type Translate } from "../../i18n"
+import { type Locale, seedLang, seedPlace, type Translate } from "../../i18n"
 import type { DayCount } from "../../model/dashboard"
 import { daysAgo, localDayKey } from "../../model/days"
 import type { RecentFind } from "../../model/stats"
@@ -48,8 +48,7 @@ export function RecentFinds({ recent, days, today, locale, t }: Props) {
 								{find.item.name}
 							</span>
 							<span className="recent-meta">
-								{seedLabel(t, "category", find.item.category)} ·{" "}
-								{seedLabel(t, "group", find.item.group)}
+								{seedPlace(t, find.item.category, find.item.group)}
 							</span>
 						</li>
 					))}
