@@ -3507,9 +3507,22 @@ html:has(.search-row) {
 		font-size: 3.5rem;
 	}
 
-	/* All across, then the five categories in one row, so no tile is left alone. */
+	/* All across, then the categories in rows of up to five. CategoryNav picks the column count so
+	   no tile is left alone in a row (tileColumns). */
 	.tiles {
 		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.tiles[data-columns="4"] {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.tiles[data-columns="3"] {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.tiles[data-columns="2"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.tiles li:last-child:nth-child(even) {
@@ -3883,8 +3896,9 @@ html:has(.search-row) {
 		display: none;
 	}
 
-	/* Every tile is wide here, stacked in one column. */
-	.tiles {
+	/* Every tile is wide here, stacked in one column, whatever row CategoryNav picked below. */
+	.tiles,
+	.tiles[data-columns] {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -3994,6 +4008,12 @@ html:has(.search-row) {
 				minmax(max(min(100%, 26rem), calc((100% - var(--space-3)) / 2 - 1px)), 1fr)
 			);
 	}
+
+	/* An odd last row spans both columns, so no category sits alone beside a hole (category model
+	   spec §7). In one column it changes nothing. */
+	.ledger > li:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
 }
 
 /* Wide steps (tracker refresh spec §14.2). Each step adds a whole card column at the 280 px card
@@ -4027,6 +4047,17 @@ html:has(.search-row) {
 				auto-fit,
 				minmax(max(min(100%, 26rem), calc((100% - 2 * var(--space-3)) / 3 - 1px)), 1fr)
 			);
+	}
+
+	/* Three across, a last row of one spans instead. At 200 % text this step can still hold two
+	   columns, where only a count of 3n + 1 spans: 7 does, but 5, 9 and 11 would leave the last
+	   category alone. Measured with 7 (03.12.2026); recheck when the ninth category lands. */
+	.ledger > li:last-child:nth-child(odd) {
+		grid-column: auto;
+	}
+
+	.ledger > li:last-child:nth-child(3n + 1) {
+		grid-column: 1 / -1;
 	}
 }
 

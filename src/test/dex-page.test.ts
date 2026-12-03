@@ -35,25 +35,28 @@ describe("Dex category page (category pages spec §5)", () => {
 		)
 	})
 
-	it.each(categoryIds(live))("has a chip, a section and one card per item for %s", async (c) => {
-		const doc = await page("en", c)
-		const dex = dexCategory(live, c)
-		const chips = [...doc.querySelectorAll('nav[aria-label="Groups"] a')]
-		expect(chips.map((a) => a.getAttribute("href"))).toEqual(
-			dex.groups.map((g) => `#group-${g.id}`)
-		)
-		expect(chips.map((a) => text(a.querySelector(".count")))).toEqual(
-			dex.groups.map((g) => String(g.items.length))
-		)
-		for (const group of dex.groups) {
-			const h2 = doc.getElementById(`group-${group.id}`)
-			expect(h2?.tagName).toBe("H2")
-			const section = h2?.closest("section")
-			expect(section?.getAttribute("aria-labelledby")).toBe(`group-${group.id}`)
-			const ids = [...(section?.querySelectorAll("article.dex-card") ?? [])].map((a) => a.id)
-			expect(ids).toEqual(group.items.map((item) => item.id))
+	it.each(categoryIds(live))(
+		"has chips (two groups or more), a section and one card per item for %s",
+		async (c) => {
+			const doc = await page("en", c)
+			const dex = dexCategory(live, c)
+			// One chip would only jump to the section below it, so a one-group category gets none.
+			const chipped = dex.groups.length > 1 ? dex.groups : []
+			const chips = [...doc.querySelectorAll('nav[aria-label="Groups"] a')]
+			expect(chips.map((a) => a.getAttribute("href"))).toEqual(chipped.map((g) => `#group-${g.id}`))
+			expect(chips.map((a) => text(a.querySelector(".count")))).toEqual(
+				chipped.map((g) => String(g.items.length))
+			)
+			for (const group of dex.groups) {
+				const h2 = doc.getElementById(`group-${group.id}`)
+				expect(h2?.tagName).toBe("H2")
+				const section = h2?.closest("section")
+				expect(section?.getAttribute("aria-labelledby")).toBe(`group-${group.id}`)
+				const ids = [...(section?.querySelectorAll("article.dex-card") ?? [])].map((a) => a.id)
+				expect(ids).toEqual(group.items.map((item) => item.id))
+			}
 		}
-	})
+	)
 
 	it("shows each item's name, status word and description", async () => {
 		const doc = await page("en", "collections")

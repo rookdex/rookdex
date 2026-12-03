@@ -177,13 +177,15 @@ describe("The edition dialog (edition spec §6)", () => {
 		const region = screen.getByRole("status")
 		const seen: { text: string; open: boolean; focus: Element | null }[] = []
 		new MutationObserver(() =>
-			seen.push({ text: region.textContent ?? "", open: dialog.open, focus: document.activeElement })
+			seen.push({
+				text: region.textContent ?? "",
+				open: dialog.open,
+				focus: document.activeElement,
+			})
 		).observe(region, { childList: true, characterData: true, subtree: true })
 		fireEvent.click(within(dialog).getByLabelText("Standard Edition"))
 		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
-		await waitFor(() =>
-			expect(region.textContent).toBe("Showing items for the Standard Edition")
-		)
+		await waitFor(() => expect(region.textContent).toBe("Showing items for the Standard Edition"))
 		const first = seen.find((entry) => entry.text.startsWith("Showing"))
 		expect(first?.open).toBe(false)
 		expect(first?.focus).toBe(menuButton())

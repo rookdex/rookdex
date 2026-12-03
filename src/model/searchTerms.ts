@@ -4,9 +4,15 @@
 // Norwegian plural changes the stem ("motorsykkel" is not inside "Motorsykler").
 import { normalize, type SearchTerms } from "./search"
 
+const CHALLENGE = ["challenge", "challenges", "utfordring", "utfordringer"]
+// Every vehicle group carries the category word, so "vehicle" finds cars and boats, not only the
+// Vehicle challenges.
+const VEHICLE = ["vehicle", "vehicles", "kjøretøy"]
+
 export const SEARCH_TERMS: SearchTerms = {
-	cars: ["car", "cars", "bil", "biler"],
+	cars: [...VEHICLE, "car", "cars", "bil", "biler"],
 	bikes: [
+		...VEHICLE,
 		"bike",
 		"bikes",
 		"motorcycle",
@@ -20,8 +26,9 @@ export const SEARCH_TERMS: SearchTerms = {
 		"sykler",
 		"mc",
 	],
-	watercraft: ["watercraft", "boat", "boats", "båt", "båter"],
+	watercraft: [...VEHICLE, "watercraft", "boat", "boats", "båt", "båter"],
 	aircraft: [
+		...VEHICLE,
 		"aircraft",
 		"plane",
 		"planes",
@@ -34,7 +41,7 @@ export const SEARCH_TERMS: SearchTerms = {
 	],
 	// Only the group's own name. The old Emergency, Commercial and Service words (police, politi,
 	// bus, verksted) would match every item after the merge, so they live per item in ITEM_TERMS.
-	service: ["service", "services", "tjeneste", "tjenester", "tjenestekjøretøy"],
+	service: [...VEHICLE, "service", "services", "tjeneste", "tjenester", "tjenestekjøretøy"],
 	mammals: ["mammal", "mammals", "animal", "animals", "pattedyr", "dyr"],
 	"reptiles-amphibians": [
 		"reptiles & amphibians",
@@ -76,24 +83,24 @@ export const SEARCH_TERMS: SearchTerms = {
 		"skjult gjenstand",
 		"skjulte gjenstander",
 	],
-	racing: [
-		"racing",
-		"race",
-		"races",
-		"time trial",
-		"løp",
-		"tidsløp",
-		"challenge",
-		"challenges",
-		"utfordring",
-		"utfordringer",
-	],
+	racing: ["racing", "race", "races", "time trial", "løp", "tidsløp"],
 	stunts: ["stunt", "stunts", "jump", "base jump", "hopp"],
 	cities: ["city", "cities", "by", "byer"],
 	keys: ["keys", "island", "islands", "øy", "øyer"],
 	regions: ["region", "regions", "regioner"],
 	landmarks: ["landmark", "landmarks", "landemerke", "landemerker"],
 	businesses: ["business", "businesses", "shop", "store", "bedrift", "bedrifter", "butikk"],
+	// Challenges' tabs. "category/group" keys win over a bare group id, so Challenges' Exploration
+	// tab does not take Collections' "hidden" and "collectible" words.
+	combat: [...CHALLENGE, "combat", "fight", "kamp"],
+	criminal: [...CHALLENGE, "criminal", "crime", "kriminalitet", "kriminell"],
+	"challenges/exploration": [...CHALLENGE, "exploration", "explore", "utforsking", "utforske"],
+	fitness: [...CHALLENGE, "fitness", "workout", "trening"],
+	shopping: [...CHALLENGE, "shopping"],
+	sports: [...CHALLENGE, "sports", "sport", "idrett"],
+	survival: [...CHALLENGE, "survival", "survivalist", "overlevelse"],
+	vehicle: [...CHALLENGE, ...VEHICLE],
+	equipment: ["equipment", "gear", "tool", "tools", "utstyr", "verktøy"],
 	neighborhoods: ["neighborhood", "neighborhoods", "district", "bydel", "bydeler"],
 }
 
@@ -192,8 +199,10 @@ export function missingTerms(
 			continue
 		}
 		const normalized = entry.map(normalize)
+		// A "category/group" key carries the group's own labels.
+		const labelKey = group.slice(group.indexOf("/") + 1)
 		for (const [locale, byGroup] of Object.entries(labels)) {
-			const label = byGroup[group]
+			const label = byGroup[labelKey]
 			if (label === undefined || !normalized.includes(normalize(label)))
 				problems.push(`${group}: no ${locale} label "${label ?? ""}"`)
 		}

@@ -2,6 +2,7 @@ import type { ReactElement } from "react"
 import type { Translate } from "../../i18n"
 import { barFill } from "../../model/percent"
 import type { Count } from "../../model/stats"
+import { tileColumns } from "../../model/tileColumns"
 import { AllIcon, categoryIcon } from "./icons"
 
 interface Category extends Count {
@@ -77,7 +78,7 @@ export function CategoryNav({
 
 	return (
 		<nav className="cat-nav" aria-label={navLabel}>
-			<ul className="tiles">
+			<ul className="tiles" data-columns={tileColumns(categories.length)}>
 				<li className="tile-all">
 					<Tile
 						label={allLabel}

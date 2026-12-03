@@ -172,6 +172,14 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 		expect(dexSearchRows(translator("en").t, urlFor, fixture)[0].place).toBe("Animals · Birds")
 	})
 
+	it("names a one-group category once when its group shares its name", () => {
+		const binoculars = item("binoculars", "equipment", "confirmed", {
+			id: "equipment/binoculars",
+			category: "equipment",
+		})
+		expect(dexSearchRows(t, urlFor, [binoculars])[0].place).toBe("Utstyr")
+	})
+
 	it("searches the name and every group term, normalized like the query", () => {
 		const [crane] = dexSearchRows(t, urlFor, fixture)
 		expect(crane.search).toBe(crane.search.toLowerCase())

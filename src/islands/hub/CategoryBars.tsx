@@ -1,4 +1,4 @@
-import { seedLabel, type Translate } from "../../i18n"
+import { seedGroupLine, seedLabel, type Translate } from "../../i18n"
 import type { CategoryRow } from "../../model/dashboard"
 import { barFill } from "../../model/percent"
 import { Chev } from "./Chev"
@@ -13,11 +13,6 @@ interface Props {
 	dexHref: string
 	t: Translate
 }
-
-/** A category's group names in tracker order, as one line for its row. The dashboard skeleton holds
- *  the same text, so its rows wrap to the same height. */
-export const groupNames = (groups: string[], t: Translate) =>
-	groups.map((g) => seedLabel(t, "group", g)).join(" · ")
 
 /**
  * One row-as-bar per category (desktop dashboard spec §4.3). The fill sits behind the text. Before
@@ -63,7 +58,7 @@ export function CategoryBars({ rows, phase, closest, trackerHref, dexHref, t }: 
 									{t("hub.foundCount", { done: row.done, total: row.total })}
 								</span>
 								{/* After the top line's text, so it reads in the order it shows. */}
-								<span className="ledger-groups">{groupNames(row.groups, t)}</span>
+								<span className="ledger-groups">{seedGroupLine(t, row.id, row.groups)}</span>
 								<Chev />
 							</a>
 						</li>

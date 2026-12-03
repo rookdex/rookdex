@@ -170,11 +170,13 @@ describe("shipped seed", () => {
 		expect(categoryIds(seedItems)).toEqual([
 			"vehicles",
 			"animals",
+			"equipment",
 			"collections",
 			"activities",
+			"challenges",
 			"places",
 		])
-		expect(seedItems).toHaveLength(216)
+		expect(seedItems).toHaveLength(308)
 		expect(seedItems.find((i) => i.id === "wildlife/pelican")).toMatchObject({
 			category: "animals",
 			group: "birds",

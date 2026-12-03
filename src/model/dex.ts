@@ -4,7 +4,7 @@ import {
 	hasKey,
 	type Key,
 	type PluralKey,
-	seedLabel,
+	seedPlace,
 	type Translate,
 	type Translator,
 } from "../i18n"
@@ -118,7 +118,7 @@ export function dexSearchRows(
 				href: `${urlFor(category.id)}#${item.id}`,
 				status: item.status,
 				statusWord: item.status === "confirmed" ? t("tracker.confirmed") : t("dex.expected"),
-				place: `${seedLabel(t, "category", category.id)} · ${seedLabel(t, "group", group.id)}`,
+				place: seedPlace(t, category.id, group.id),
 				search: normalize(searchFields(item, terms, itemTerms).join(" ")),
 			}))
 		)

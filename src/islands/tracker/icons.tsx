@@ -95,6 +95,28 @@ export function AnimalsIcon() {
 	)
 }
 
+/** A trophy: the game's Challenges tile. */
+export function ChallengesIcon() {
+	return (
+		<svg {...common} aria-hidden="true">
+			<path d="M8 4h8v6a4 4 0 0 1-8 0z" />
+			<path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3" />
+			<path d="M12 14v4M8 20h8" />
+		</svg>
+	)
+}
+
+/** A toolbox: the game's Equipment tile. */
+export function EquipmentIcon() {
+	return (
+		<svg {...common} aria-hidden="true">
+			<path d="M3 9h18v10H3z" />
+			<path d="M9 9V6h6v3" />
+			<path d="M3 13h18" />
+		</svg>
+	)
+}
+
 export function CollectionsIcon() {
 	return (
 		<svg {...common} aria-hidden="true">
@@ -126,7 +148,9 @@ export function VehiclesIcon() {
 const byCategory: Record<string, () => ReactElement> = {
 	activities: ActivitiesIcon,
 	animals: AnimalsIcon,
+	challenges: ChallengesIcon,
 	collections: CollectionsIcon,
+	equipment: EquipmentIcon,
 	places: PlacesIcon,
 	vehicles: VehiclesIcon,
 }
