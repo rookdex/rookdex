@@ -3,6 +3,7 @@
 // store before touching state, so a profile switch mid-write never misfiles a tick.
 
 import type { ChunkFailure, ChunkOutcome } from "./chunks"
+import { type Edition, type EditionGroup, forEdition, isEdition } from "./edition"
 import { buildExport } from "./exportFile"
 import { MAX_IMPORT_BYTES, TEXT } from "./limits"
 import {
@@ -13,6 +14,7 @@ import {
 	purgeDeleted,
 	renameProfile as renameProfileRecord,
 	restoreProfile as restoreProfileRecord,
+	setProfileEdition,
 	softDeleteProfile,
 } from "./profiles"
 import { countDoneSince as countDoneRecords, listRecords, writeDone } from "./progress"
@@ -54,7 +56,13 @@ export interface TrackerState {
 	error?: TrackerError
 	profiles: Profile[]
 	profileId: string
+	/** The items after the edition seam for the active profile, with any card text that has landed. */
 	items: TrackItem[]
+	/** The active profile's edition; undefined while it has not chosen (edition spec §4). */
+	edition?: Edition
+	/** Group headers after the edition seam: each group's sets and the game's totals as this
+	 *  profile counts them (edition spec §5). */
+	seedGroups: EditionGroup[]
 	/** Card text chunks by category. Empty on the hub, which never loads one. */
 	chunks: Record<string, ChunkState>
 	/** Needed categories the list may show, in list order (plan ruling 9, as changed on 27.11). */
@@ -71,6 +79,8 @@ export interface TrackerState {
 export interface TrackerDeps {
 	openStore: () => Promise<Store>
 	items: TrackItem[]
+	/** Group headers in display order. The edition seam raises their totals for an Ultimate profile. */
+	seedGroups?: EditionGroup[]
 	/** Loads a category's card text. Leave undefined where no card is shown (the hub). */
 	loadChunk?: (category: string) => Promise<ChunkOutcome>
 	/** Calls `retry` when the browser comes back online; returns the unsubscribe. */
@@ -121,6 +131,8 @@ export interface Tracker {
 	switchProfile(id: string): Promise<void>
 	createProfile(name: string): Promise<void>
 	renameProfile(id: string, name: string): Promise<void>
+	/** Saves what the active profile owns and shows its items (edition spec §6). */
+	setEdition(edition: Edition): Promise<void>
 	deleteProfile(id: string): Promise<void>
 	restoreProfile(id: string): Promise<void>
 	/**
@@ -289,11 +301,16 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	// Set when another tab deletes the database under us; writes stop until the page reloads.
 	let closed = false
 	const selected = (deps.selected ?? []).filter((id) => known.has(id))
+	const seedGroups = deps.seedGroups ?? []
+	// Every item with the card text that has landed. state.items is this list after the edition
+	// seam, so text merges here and hidden items still get theirs for when they come back.
+	let all: TrackItem[] = deps.items
 	let state: TrackerState = {
 		status: "loading",
 		profiles: [],
 		profileId: "",
 		items: deps.items,
+		seedGroups,
 		chunks: {},
 		revealed: [],
 		records: {},
@@ -310,6 +327,17 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		if ("records" in patch || "profiles" in patch || "profileId" in patch) changes++
 		state = { ...state, ...patch }
 		for (const listener of listeners) listener()
+	}
+
+	/** Items, group headers and chips for `edition`, worked out from every item (spec §5). */
+	function editionView(edition: Edition | undefined): Partial<TrackerState> {
+		const view = forEdition(all, seedGroups, edition)
+		return {
+			edition,
+			items: view.items,
+			seedGroups: view.groups,
+			groups: keepChips(state.groups, chipGroups(view.items, state.selected)),
+		}
 	}
 
 	const order = [...known]
@@ -329,6 +357,13 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			if (status === "ready") next.push(category)
 		}
 		return next
+	}
+
+	/** reveal() once the store is ready, nothing before: the active profile's edition is not read
+	 *  yet, so a card shown now could be one its edition hides (edition plan A5). boot() reveals
+	 *  what has landed by then. */
+	function revealNow(chunks: Record<string, ChunkState>, selected: string[]): string[] {
+		return state.status === "ready" ? reveal(chunks, selected) : []
 	}
 
 	// Amendment 5: set once the view's own chunks have settled for the first time.
@@ -351,10 +386,11 @@ export function createTracker(deps: TrackerDeps): Tracker {
 					...state.chunks,
 					[category]: outcome.ok ? "ready" : outcome.reason,
 				}
+				if (outcome.ok) all = withText(all, outcome.text)
 				set({
-					...(outcome.ok ? { items: withText(state.items, outcome.text) } : {}),
+					...(outcome.ok ? { items: forEdition(all, seedGroups, state.edition).items } : {}),
 					chunks,
-					revealed: reveal(chunks, state.selected),
+					revealed: revealNow(chunks, state.selected),
 				})
 				// The rest follow quietly, so a later tile press is instant. Only never-started ones:
 				// a failed chunk waits for a press, refresh() or the online event.
@@ -459,6 +495,8 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			profiles: list,
 			profileId: profile.id,
 			records,
+			// A4: a value from a newer build reads as no choice, as isEdition says.
+			...editionView(isEdition(profile.edition) ? profile.edition : undefined),
 			announcement: undefined,
 			error: undefined,
 		}
@@ -495,12 +533,12 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			if (changed) deps.onTick?.(done ? 1 : -1, done ? undefined : before?.updated_at)
 			if (state.profileId !== profileId) return
 			const records = { ...state.records, [itemId]: record }
-			const item = deps.items.find((i) => i.id === itemId)
+			const item = state.items.find((i) => i.id === itemId)
 			const announcement = item
 				? {
 						category: item.category,
 						...countItems(
-							deps.items.filter((i) => i.category === item.category),
+							state.items.filter((i) => i.category === item.category),
 							records
 						),
 					}
@@ -535,7 +573,11 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				closed = true
 				fail("closed")
 			})
-			set({ ...(await profilePatch(db, profile)), status: "ready" })
+			set({
+				...(await profilePatch(db, profile)),
+				status: "ready",
+				revealed: reveal(state.chunks, state.selected),
+			})
 			if (profile.id !== saved) deps.activeProfile?.write(profile.id)
 		} catch {
 			set({ status: "error" })
@@ -610,13 +652,13 @@ export function createTracker(deps: TrackerDeps): Tracker {
 			const selected = ids.filter((id) => known.has(id))
 			set({
 				selected,
-				groups: keepChips(state.groups, chipGroups(deps.items, selected)),
-				revealed: reveal(state.chunks, selected),
+				groups: keepChips(state.groups, chipGroups(state.items, selected)),
+				revealed: revealNow(state.chunks, selected),
 			})
 			loadChunks(selected)
 		},
 		toggleGroup(key) {
-			const chips = chipGroups(deps.items, state.selected)
+			const chips = chipGroups(state.items, state.selected)
 			if (keepChips([key], chips).length === 0) return
 			const next = new Set(state.groups)
 			if (next.has(key)) next.delete(key)
@@ -642,6 +684,21 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				const db = ready()
 				await renameProfileRecord(db, id, name)
 				set({ profiles: await listProfiles(db), error: undefined })
+			}),
+		setEdition: (edition) =>
+			guard(async () => {
+				const db = ready()
+				const profileId = state.profileId
+				await setProfileEdition(db, profileId, edition)
+				const profiles = await listProfiles(db)
+				// After the last await: a switch while either ran shows its own profile's edition.
+				if (state.profileId !== profileId) return
+				set({
+					profiles,
+					...editionView(edition),
+					announcement: undefined,
+					error: undefined,
+				})
 			}),
 		deleteProfile: (id) =>
 			guard(async () => {
