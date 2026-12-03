@@ -524,14 +524,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (file) await tracker.readImport(file)
 	}
 
-	// Got it leaves with the hint. Focus on it, or already lost to <body> (a click in Safari does
-	// not focus a button), moves to the profile menu button in the title row, as the backup
-	// reminder's buttons do. Focus on another control stays there.
+	// Got it leaves with the hint. Focus on it, or already lost to the page (a click in Safari does
+	// not focus a button), moves to the profile menu button in the title row, the backup reminder's
+	// target too. Focus on another control stays there. A lost focus came from a pointer, which
+	// shows no focus ring, so that move does not scroll the page up to the title row.
 	const hintBox = useRef<HTMLParagraphElement>(null)
 	function dismissHint() {
 		const focused = document.activeElement
-		const lost = !focused || focused === document.body
-		if (lost || hintBox.current?.contains(focused)) menuButton.current?.focus()
+		const lost = !focused || focused === document.body || focused === document.documentElement
+		if (lost || hintBox.current?.contains(focused)) {
+			menuButton.current?.focus({ preventScroll: lost })
+		}
 		writeFlag(HINT_KEY)
 		tracker.dismissPersistHint()
 		// Dismissed before it was said: never said. Said already: gone from the status line too, so

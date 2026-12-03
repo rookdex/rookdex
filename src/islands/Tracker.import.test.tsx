@@ -470,6 +470,7 @@ describe("persistence hint", () => {
 		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Profile: Player 1" }))
 	})
 
+	// A guard against stealing focus: Got it only moves focus that was on it or already lost.
 	it("leaves focus on another control where it is", async () => {
 		stubPersist(false)
 		await readyWithTitleSlot()
