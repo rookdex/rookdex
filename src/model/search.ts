@@ -21,6 +21,8 @@ export function searchFields(
 		...(item.aliases ?? []),
 		...(terms[item.group] ?? []),
 		...(itemTerms[item.id] ?? []),
+		// One word for every marked item, so "ultimate" lists them (edition spec §7).
+		...(item.edition === "ultimate" ? ["ultimate"] : []),
 	]
 }
 

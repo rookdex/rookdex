@@ -289,6 +289,16 @@ describe("buildSeed rejects", () => {
 			/animals\/birds: gate spoilers wait for their disclosure/,
 		],
 		[
+			"a plus item, which has no tier yet",
+			(i: FixtureInput) => (pelican(i).edition = "plus"),
+			/animals\/pelican: plus items wait for their tier's spec \(edition spec §8\)/,
+		],
+		[
+			"an edition item in a counts: false group",
+			(i: FixtureInput) => (i.groups["animals/mammals.json"].items[0].edition = "ultimate"),
+			/animals\/cougar: an edition item cannot sit in a counts: false group \(edition spec §8\)/,
+		],
+		[
 			"a group file in a story category",
 			(i: FixtureInput) =>
 				(i.groups["story/chapters.json"] = {

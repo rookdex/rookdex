@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest"
+import { validInput } from "../test/seed-fixture"
 import type { SeedItem } from "./schema"
 import { seedItems } from "./seed"
-import type { SeedGroup } from "./seedBuild"
+import { buildSeed, type SeedGroup } from "./seedBuild"
 import { seedChunks, seedIndex, seedIndexFile } from "./seedDelivered"
 import { buildChunks, buildIndex, chunkHash } from "./seedDelivery"
 import { indexItems } from "./trackItems"
@@ -90,6 +91,15 @@ describe("buildChunks", () => {
 		)
 		expect(buildChunks(edited)[0].url).not.toBe(buildChunks(items)[0].url)
 		expect(buildChunks(edited)[1].url).toBe(buildChunks(items)[1].url)
+	})
+})
+
+describe("buildIndex edition (edition spec §5)", () => {
+	it("carries an item's edition into the index, beside uncounted (edition spec §5)", () => {
+		const built = buildSeed(validInput())
+		const index = buildIndex(built, buildChunks(built.items))
+		const heron = index.groups.flatMap((g) => g.items).find((item) => item.id === "animals/heron")
+		expect(heron).toMatchObject({ edition: "ultimate", uncounted: true })
 	})
 })
 
