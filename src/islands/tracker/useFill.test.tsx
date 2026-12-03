@@ -36,15 +36,24 @@ describe("useFill", () => {
 		expect(result.current.full).toBe(false)
 	})
 
-	// A filter removed after the fill brings cards back in the middle of the list. Cutting there
-	// would unmount cards the reader has already seen, so the fill never cuts again once done.
-	it("renders every card from then on once the settled list is in", () => {
+	// A search typed during the fill and cleared again must not render the rest in one long task.
+	it("goes on in slices when the list narrows and widens again", () => {
 		const { result, rerender } = renderHook(({ total }) => useFill(total, true), {
-			initialProps: { total: 3 },
+			initialProps: { total: FILL_FIRST * 10 },
 		})
-		act(() => vi.runAllTimers())
+		rerender({ total: 3 })
+		expect(result.current).toMatchObject({ limit: FILL_FIRST, full: true })
 		rerender({ total: FILL_FIRST * 10 })
+		expect(result.current).toMatchObject({ limit: FILL_FIRST, full: false })
+		nextSlice()
+		expect(result.current.limit).toBe(FILL_FIRST + FILL_STEP)
+	})
+
+	it("renders every card at once when asked to", () => {
+		const { result } = renderHook(() => useFill(FILL_FIRST * 10, true))
+		act(() => result.current.all())
 		expect(result.current).toMatchObject({ limit: Number.POSITIVE_INFINITY, full: true })
+		expect(vi.getTimerCount()).toBe(0)
 	})
 
 	it("keeps filling as later chunks add cards before the list has settled", () => {

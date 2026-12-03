@@ -55,6 +55,13 @@ const KEYBOARD_SETTLE_MS = 1000
 // Not keydown: the Enter that started this is still bubbling up to window.
 const USER_SCROLL = ["touchstart", "wheel"] as const
 
+/** The page offset of the last rendered card's bottom edge, or 0 with no card. */
+function cardsEnd(results: HTMLElement | null): number {
+	const cards = results?.querySelectorAll(".item")
+	const last = cards?.[cards.length - 1]
+	return last ? last.getBoundingClientRect().bottom + window.scrollY : 0
+}
+
 function scrollToStart(element: HTMLElement) {
 	const scroll = () => element.scrollIntoView({ block: "start" })
 	scroll()
@@ -163,8 +170,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const shownCards = search.view.visible.filter((item) => revealed.has(item.category))
 	// The store and every needed chunk are in.
 	const dataReady = state.status === "ready" && chunkView.settled
-	// The cards render in slices after the first screen (tracker speed). Each slice appends below
-	// the cards already in, so a spot on the page is final once the slices have reached it.
+	// The cards render in slices after the first screen (tracker speed). Each slice adds cards below
+	// the last card already in, so a spot above that card is final. (Only a pressed category's chip
+	// row can sit past the cut, and it moves down as the cards before it fill in.)
 	const fill = useFill(shownCards.length, dataReady)
 	// Counted over every item, so a slice (a new limit) does not count them again.
 	const groupCounts = useMemo(
@@ -174,18 +182,16 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const setCounts = useMemo(() => perSet(state.items, state.records), [state.items, state.records])
 	// Back where the list was left, once it has loaded (the saved view's scroll position). Earlier
 	// categories can be read while a later one loads, so once the user has moved, the page stays.
-	// The saved spot is restored as soon as the rendered page reaches below it, not after the
-	// last slice, so the page does not sit at the top while the rest fills in.
+	// The saved spot is restored as soon as the rendered cards reach below the window there, not
+	// after the last slice, so the page does not sit at the top while the rest fills in.
 	const scrolled = useRef(false)
-	// biome-ignore lint/correctness/useExhaustiveDependencies: each slice (a new limit) can make the page tall enough
+	// biome-ignore lint/correctness/useExhaustiveDependencies: each slice (a new limit) can bring the cards far enough
 	useEffect(() => {
 		if (scrolled.current || !dataReady) return
 		const top = startView.scroll ?? 0
 		// 0 is where a fresh page already sits, so there is nothing to restore. Checked before the
-		// height, because reading the height forces a layout of the whole page.
-		if (top && !fill.full) {
-			if (document.documentElement.scrollHeight < top + window.innerHeight) return
-		}
+		// cards are measured, because measuring forces a layout of the whole page.
+		if (top && !fill.full && cardsEnd(results.current) < top + window.innerHeight) return
 		scrolled.current = true
 		if (top && !moved.current) window.scrollTo({ top, behavior: "instant" })
 	}, [dataReady, fill.limit, fill.full, startView.scroll, moved])

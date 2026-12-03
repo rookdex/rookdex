@@ -55,9 +55,12 @@ function holdIdle() {
 		})
 }
 
-/** Makes the page this tall, as a laid-out page would be; jsdom lays nothing out. */
-function pageHeight(px: number) {
-	vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(px)
+/** Puts every card's bottom edge this far down the page, as a laid-out page would; jsdom lays
+ *  nothing out. */
+function cardsEndAt(px: number) {
+	vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+		DOMRect.fromRect({ x: 0, y: px - 100, width: 300, height: 100 })
+	)
 }
 
 const results = () => document.querySelector(".tracker-results")
@@ -93,15 +96,15 @@ describe("Filling the list in slices (tracker speed)", () => {
 		expect(boxes()).toBe(FILL_FIRST)
 	})
 
-	it("restores the saved scroll position as soon as the page reaches below it", async () => {
+	it("restores the saved scroll position as soon as the cards reach below the window there", async () => {
 		const runIdle = holdIdle()
-		pageHeight(1000)
+		cardsEndAt(1000)
 		sessionStorage.setItem(TRACKER_VIEW_KEY, JSON.stringify({ params: "", query: "", scroll: 900 }))
 		const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined)
 		await renderReady(<Tracker locale="en" />, "Card 001")
-		// 900 plus a 768 px window is past the bottom of a 1000 px page: not yet.
+		// 900 plus a 768 px window is past the last card at 1000 px: not yet.
 		expect(scrollTo).not.toHaveBeenCalled()
-		pageHeight(4000)
+		cardsEndAt(4000)
 		runIdle()
 		await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ top: 900, behavior: "instant" }))
 		expect(boxes()).toBe(FILL_FIRST + FILL_STEP)

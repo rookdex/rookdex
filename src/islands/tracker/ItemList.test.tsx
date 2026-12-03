@@ -14,11 +14,20 @@ const card = (n: number): TrackItem => ({
 	status: "confirmed",
 })
 
-/** Collections with three cards, then Animals with chips and no card left (a search hid them). */
-function list(limit: number) {
+const bird: TrackItem = {
+	id: "wildlife/pelican",
+	category: "animals",
+	group: "birds",
+	name: "Pelican",
+	status: "confirmed",
+}
+
+/** Collections with three cards, then Animals with chips and, unless given, no card left (a
+ *  search hid them). */
+function list(limit: number, extra: TrackItem[] = []) {
 	return render(
 		<ItemList
-			items={[card(1), card(2), card(3)]}
+			items={[card(1), card(2), card(3), ...extra]}
 			records={{}}
 			disabled={false}
 			categoryLabel={(id) => id}
@@ -56,6 +65,14 @@ describe("ItemList cut at the fill limit", () => {
 		list(2)
 		expect(screen.getByRole("heading", { level: 2, name: "animals" })).toBeTruthy()
 		expect(screen.getByRole("button", { name: /^birds/ })).toBeTruthy()
+	})
+
+	it("keeps the chips of a category with cards after the cut, and holds back only its cards", () => {
+		list(2, [bird])
+		expect(screen.getByRole("heading", { level: 2, name: "animals" })).toBeTruthy()
+		expect(screen.getByRole("button", { name: /^birds/ })).toBeTruthy()
+		expect(document.getElementById("item-wildlife/pelican")).toBeNull()
+		expect(document.querySelectorAll(".item-category:last-child .item-groups")).toHaveLength(0)
 	})
 
 	it("drops a category with cards that falls wholly after the cut, heading and all", () => {

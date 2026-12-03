@@ -113,8 +113,10 @@ export function ItemList({
 
 	// Cards still to render in this pass. The list is cut after the `limit`th card, and a category
 	// or group with no card before the cut waits for a later slice, heading and all. A category with
-	// chips and no card still renders, so its chips keep their place (R17). The maps below run in
-	// list order, so each call takes the next cards.
+	// a chip row always renders its title and chips, cards or not, so a chip press during the fill
+	// never unmounts the chip that has focus (R17); only its cards wait. Such a row past the cut
+	// moves down as earlier cards fill in. The maps below run in list order, so each call takes the
+	// next cards.
 	let left = limit
 	const take = (list: TrackItem[]) => {
 		const kept = list.slice(0, Math.max(left, 0))
@@ -125,7 +127,7 @@ export function ItemList({
 	return (
 		<div className="item-list">
 			{sections.map((category) => {
-				if (left <= 0 && withCards.has(category)) return null
+				if (left <= 0 && !chips.has(category)) return null
 				const Icon = categoryIcon(category)
 				const chipRow = chips.get(category)
 				return (
@@ -151,7 +153,7 @@ export function ItemList({
 								t={t}
 							/>
 						)}
-						{withCards.has(category) && (
+						{withCards.has(category) && left > 0 && (
 							<div className="item-groups">
 								{[...groupItems(live.filter((item) => item.category === category))].map(
 									([group, groupList]) => {
