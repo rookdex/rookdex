@@ -4,6 +4,8 @@
 // Norwegian plural changes the stem ("motorsykkel" is not inside "Motorsykler").
 import { normalize, type SearchTerms } from "./search"
 
+const CHALLENGE = ["challenge", "challenges", "utfordring", "utfordringer"]
+
 export const SEARCH_TERMS: SearchTerms = {
 	cars: ["car", "cars", "bil", "biler"],
 	bikes: [
@@ -94,6 +96,16 @@ export const SEARCH_TERMS: SearchTerms = {
 	regions: ["region", "regions", "regioner"],
 	landmarks: ["landmark", "landmarks", "landemerke", "landemerker"],
 	businesses: ["business", "businesses", "shop", "store", "bedrift", "bedrifter", "butikk"],
+	// Challenges' tabs. "category/group" keys win over a bare group id, so Challenges' Exploration
+	// tab does not take Collections' "hidden" and "collectible" words.
+	combat: [...CHALLENGE, "combat", "fight", "kamp"],
+	criminal: [...CHALLENGE, "criminal", "crime", "kriminalitet", "kriminell"],
+	"challenges/exploration": [...CHALLENGE, "exploration", "explore", "utforsking", "utforske"],
+	fitness: [...CHALLENGE, "fitness", "workout", "trening"],
+	shopping: [...CHALLENGE, "shopping"],
+	sports: [...CHALLENGE, "sports", "sport", "idrett"],
+	survival: [...CHALLENGE, "survival", "survivalist", "overlevelse"],
+	vehicle: [...CHALLENGE, "vehicle", "kjøretøy"],
 	neighborhoods: ["neighborhood", "neighborhoods", "district", "bydel", "bydeler"],
 }
 
@@ -192,8 +204,10 @@ export function missingTerms(
 			continue
 		}
 		const normalized = entry.map(normalize)
+		// A "category/group" key carries the group's own labels.
+		const labelKey = group.slice(group.indexOf("/") + 1)
 		for (const [locale, byGroup] of Object.entries(labels)) {
-			const label = byGroup[group]
+			const label = byGroup[labelKey]
 			if (label === undefined || !normalized.includes(normalize(label)))
 				problems.push(`${group}: no ${locale} label "${label ?? ""}"`)
 		}

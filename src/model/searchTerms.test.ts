@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import en from "../locales/en.json"
 import nb from "../locales/nb.json"
+import { searchFields } from "./search"
 import { ITEM_TERMS, missingTerms, SEARCH_TERMS } from "./searchTerms"
 import { seedItems } from "./seed"
 
@@ -14,11 +15,32 @@ function groupLabels(bundle: Record<string, string>): Record<string, string> {
 
 describe("search terms (spec §3.2)", () => {
 	it("cover every seed group with both of its labels", () => {
-		const groups = [...new Set(seedItems.map((item) => item.group))]
+		// The key searchFields reads: "category/group" when that entry exists, else the group id.
+		const groups = [
+			...new Set(
+				seedItems.map((item) => {
+					const scoped = `${item.category}/${item.group}`
+					return Object.hasOwn(SEARCH_TERMS, scoped) ? scoped : item.group
+				})
+			),
+		]
 		expect(groups.length).toBeGreaterThan(0)
 		expect(
 			missingTerms(groups, SEARCH_TERMS, { en: groupLabels(en), nb: groupLabels(nb) })
 		).toEqual([])
+	})
+
+	it("give Challenges' Exploration tab its own words, not Collections' (two categories share the id)", () => {
+		const tab = seedItems.find(
+			(item) => item.category === "challenges" && item.group === "exploration"
+		)
+		const collectible = seedItems.find(
+			(item) => item.category === "collections" && item.group === "exploration"
+		)
+		if (!tab || !collectible) throw new Error("both Exploration groups need an item")
+		expect(searchFields(tab, SEARCH_TERMS, {})).not.toContain("hidden")
+		expect(searchFields(tab, SEARCH_TERMS, {})).toContain("utfordring")
+		expect(searchFields(collectible, SEARCH_TERMS, {})).toContain("hidden")
 	})
 
 	it("report a group with no entry and an entry missing a label", () => {

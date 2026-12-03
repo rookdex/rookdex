@@ -3462,9 +3462,22 @@ html:has(.search-row) {
 		font-size: 3.5rem;
 	}
 
-	/* All across, then the five categories in one row, so no tile is left alone. */
+	/* All across, then the categories in rows of up to five. CategoryNav picks the column count so
+	   no tile is left alone in a row (tileColumns). */
 	.tiles {
 		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.tiles[data-columns="4"] {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.tiles[data-columns="3"] {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.tiles[data-columns="2"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.tiles li:last-child:nth-child(even) {
@@ -3838,8 +3851,9 @@ html:has(.search-row) {
 		display: none;
 	}
 
-	/* Every tile is wide here, stacked in one column. */
-	.tiles {
+	/* Every tile is wide here, stacked in one column, whatever row CategoryNav picked below. */
+	.tiles,
+	.tiles[data-columns] {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
