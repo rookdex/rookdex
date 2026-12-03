@@ -4004,8 +4004,9 @@ html:has(.search-row) {
 			);
 	}
 
-	/* Three across, a last row of one spans instead. At 200 % text this step can hold two columns;
-	   an odd count still spans there, an even one of 3n + 1 (4, 10) would leave a hole. */
+	/* Three across, a last row of one spans instead. At 200 % text this step can still hold two
+	   columns, where only a count of 3n + 1 spans: 7 does, but 5, 9 and 11 would leave the last
+	   category alone. Measured with 7 (03.12.2026); recheck when the ninth category lands. */
 	.ledger > li:last-child:nth-child(odd) {
 		grid-column: auto;
 	}

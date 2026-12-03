@@ -227,6 +227,10 @@ const itemLang = seedLang(locale)
 	}
 
 	@media (min-width: 1920px) {
+		.dex-index[data-cols-xl] li:last-child:nth-child(odd) {
+			grid-column: auto;
+		}
+
 		.dex-index[data-cols-xl="3"] {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
