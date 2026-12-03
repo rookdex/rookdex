@@ -166,3 +166,58 @@ Still unknown. Published numbers are map layers, not the tile: GB-ATM 227 ATMs, 
 2. **Fast food Lucky Plucker and Mason's Shrimp Shack:** add as 2 tracked items only if tile 3 shows 23.
 3. **Stick Ups line:** keep "50 of 91" as the published total, or show the tile sum (107/109) once screen A is read. The game shows only the need (50) on the 100 % screen.
 4. **Shorefront – Ocean Beach:** PCG-NF confirms the name but not the branch; the app label proposal from round 2 § 3.3 stands.
+
+## IGN check (03.12.2026)
+
+**Source and ruling.** IGN's GTA 6 wiki and interactive map, read from my own browser saves of the pages (02.12.2026). Nothing was fetched: IGN's robots.txt blocks AI crawlers. My ruling (03.12.2026): IGN counts as an independent press source under § 9 ("a game screen, or two independent press sources per item"). Caveat, kept with the ruling: where PowerPyx (PP) and GTABase (GB) differ, IGN sides with GB 6 times in 7, so IGN may draw on GB in places. Names were compared by script, folded for case, punctuation, apostrophes and accents.
+
+| Key | URL | Page date |
+|---|---|---|
+| IGN-CH | https://www.ign.com/wikis/gta-6/Challenges | updated 19.11.2026 06:10 UTC |
+| IGN-IO | https://www.ign.com/wikis/gta-6/Illegal_Operations | updated 19.11.2026 |
+| IGN-100 | https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide | updated 25.11.2026 |
+| IGN-MAP | https://www.ign.com/maps/gta-6/leonida | marker counts per type, no names |
+
+### Challenges (80)
+
+- IGN-CH lists 80 challenges in 8 tabs of 10. Every research name is there, in the same tab and the same position. 78 match exactly, 1 differs in spelling only ("Car Jacking" for Carjacking) and 1 differs in name ("Muscle Regime" for Strength Regime). IGN has no name the research lacks.
+- Tab labels: IGN heads two tabs "High Roller" (the game photo and the research: Shopping) and "Survivalist" (the game: Survival). The game's labels stand.
+- **IGN-CH and GR-CH count as one source for this list.** IGN shares all three of GR-CH's outlier forms ("Car Jacking", "Muscle Regime" and the "Survivalist" tab label) and GR-CH's order. The order alone proves nothing, since it is the game's order (round 2 icon check). The shared outliers fail the brief's copy test. IGN-CH is dated 19.11.2026 and GR-CH 22.11.2026; both may also come from one pre-release source.
+- Effect: Carjacking and Strength Regime stay confirmed, three independent sources (PP-CH, AT-CH, EG-CH) against one group (GR-CH with IGN-CH). If the two are counted separately, each form has two sources and only the game tiles can decide (§ 4 E: Criminal tile 3, Fitness tile 6).
+- "Double Hole in One": IGN also writes a lowercase "in", now four sources against PP's "In".
+- IGN's checklist carries three slip rows beside the correct ones ("03. Explosive Combat", "olf Rookie", "Waning Snads Run"). They are typos, not extra challenges.
+- Totals: 80 challenges, 70 needed for 100 % (IGN-CH, IGN-100), the same as the research and the game's 100 % screen.
+
+### Gangs and Illegal Operations (counts only; names stay in the spoilers files)
+
+- IGN-IO covers Chapters 1 and 2: 12 operations in its table, 14 with the page's contents list.
+- 5 research operations that were single-source gain IGN as a second source. 0 differ in spelling only. 1 IGN operation conflicts with research row 10 (the M7 question in § 3, still open). 2 matches differ in area.
+- Operations two-source: 9 of 39 before, 14 now, 25 single-source (row 10 among them).
+- Totals: IGN-100 says 39 Illegal Operations, the research's 39. IGN-MAP shows 40 markers: the 39 plus the Ultimate Edition operation.
+- Per gang (IGN-MAP): 8 of 9 gang counts agree. PTT Youngin$ shows 3 against the research's 2, which is the 2 counted plus the Ultimate Edition operation.
+- Gang names: IGN-MAP's labels match the research names. It writes "The Guardia Brothers" with "The" (PP-GO and IGN now agree on "The"), "Final Chapter" without "MC", and "Criminals" for Other Criminals, so "Other Criminals" stays single-source as a label. Gang names two-source: 8 of 9, unchanged.
+
+### Robberies
+
+- IGN has no page that names robbery locations. The 139 single-source locations stay single-source; two-source locations stay 32 of 171.
+- IGN-MAP marker counts agree with the research totals: Convenience Store 72, Liquor Store 14, Pawn Shop 15, Payday Loans 7, jewelry 20 (Low-End 12, High-End 8), banks 22 (Bank 14, Big Bank 8: RB-MO's 14 small and 8 vault split, and the 8 vaults).
+- **Fast Food: 21** on IGN-MAP. With PP-FF's 21 the listed count is two-source, so the Stick Ups tile sum is 72 + 14 + 21 = 107. Whether the tile itself tracks 23 (PP-RT) still needs § 4 A; IGN's markers carry no names, so the two candidates in § 2.3 stay single-source.
+- ATM (Towable): 127 on IGN-MAP, the same as GB's map layer. Still a map count, not the ATMs tile total.
+- Stick Ups 91 vs 107: IGN gives no total ("dozens"), so § 2.4 stays open.
+- IGN-100's 100 % lines against the game's 100 % screen: Bank Jobs 22, Payday Loan Jobs 7, Smash 'n' Grabs 34, Vaults 8 and Illegal Operations 39 agree. IGN slips, the game stands: Stick Ups "at least 100" (game need 50), Marked Bills Fenced $100,000 (game $250,000), Vehicles Fenced $200,000 in its table but $100,000 in its text (game $200,000).
+
+### Garages: open conflict
+
+- **Purchasable garages: 17 (IGN-MAP "Purchasable Garage") vs 8 (research: PP-GA, VGC-PR, GR-TR). Open, waiting on my game screens.** IGN-MAP also shows 4 markers labeled "Garage". Not picked here. The Vice City Real Estate app's list or Map > Vehicles > Garages settles it.
+
+### Counts after the IGN check
+
+| List | Total | Two-source before IGN | Two-source now | One source to two | Single-source | Unnamed | Open conflicts |
+|---|---|---|---|---|---|---|---|
+| Challenges | 80 | 80 | 80 | 0 | 0 | 0 | 0 (2 name splits held 3 to 1 group) |
+| Gang names | 9 | 8 | 8 | 0 | 1 (Other Criminals) | 0 | 0 |
+| Illegal Operations | 39 (+1 Ultimate) | 9 | 14 | 5 | 25 | 0 | 1 (row 10) |
+| Robbery locations | 171 | 32 | 32 | 0 | 139 | ATMs, plus 2 if fast food is 23 | fast food tile 21 vs 23, Stick Ups 91 vs 107 |
+| Purchasable garages | 8 vs 17 (open) | count two-source (8) | count in conflict | 0 | 8 names (VGC-G only) | 0 | 1 (17 vs 8) |
+
+**Re-shoot changes:** § 4 D now has "The Guardia Brothers" from two sources. § 4 E stays optional unless IGN-CH and GR-CH are counted apart. New item: the purchasable garage count (17 vs 8).

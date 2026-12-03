@@ -259,3 +259,52 @@ How it works: a tile names its animal only once found. Select a found tile and t
 3. **Tab placement.** Names can be confirmed while the tab still rests on PowerPyx + GTABase (one family), now backed by 10 photo tile positions. Accept PowerPyx's tab for confirmed names, or require a game screen per tab? My recommendation: accept, given the tile match.
 4. **Juvenile American Alligator:** do not add an item until a game screen shows it. Recommend wait.
 5. **Other tab:** GTABase now states the tab for all 23 directly. Accept as single-source tab placement (recommend yes), with each name still needing a tile or a second source.
+
+## IGN check (03.12.2026)
+
+**Source and ruling.** IGN's GTA 6 wiki, read from my own browser saves of the pages (02.12.2026). Nothing was fetched: IGN's robots.txt blocks AI crawlers. My ruling (03.12.2026): IGN counts as an independent press source under § 9 ("a game screen, or two independent press sources per item"). Caveat, kept with the ruling: where PowerPyx (PP) and GTABase (GB) differ, IGN sides with GB 6 times in 7, so IGN may draw on GB in places. Names were compared by script, folded for case, punctuation, apostrophes and accents.
+
+| Key | URL | Page date |
+|---|---|---|
+| IGN-AN | https://www.ign.com/wikis/gta-6/Animals | updated 24.11.2026 |
+| IGN-100 | https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide | updated 25.11.2026 |
+
+IGN-AN holds a full table of 255 rows, each with a name and a tab.
+
+### What IGN confirms
+
+- 255 = 255, and every tab total matches: Hunting 61, Fishing 35, Mammals 18, Cats & Dogs 34, Reptiles & Amphibians 6, Birds 60, Aquatic 18, Other 23.
+- Every research name sits in the same tab on IGN. 251 match exactly; 4 differ in spelling only:
+
+  | Research (PP) | IGN | Display spelling to use |
+  |---|---|---|
+  | Balinse (PP typo) | Balinese | Balinese |
+  | Herring Gull | American Herring Gull | tile call (IGN's mutated variant is "Mutated American Herring Gull") |
+  | Portuguese Man O'War | Portuguese Man O' War | Portuguese Man O' War |
+  | Snowbird Raccoon | Snowbird Racoon (IGN typo) | Snowbird Raccoon |
+
+- Independence: IGN's row order follows the same in-game order as PP (which the photo tiles back at 10 positions), so order proves nothing. IGN avoids PP's typo "Balinse", has a typo of its own ("Racoon"), and its descriptions read like the in-game compendium text, not copied guide prose. It passes the brief's copy test.
+- 100 %: 100 animals needed (IGN-100), the game's need.
+
+### Round 3 conflicts that IGN bears on
+
+- **Tab placement (§ 2, conflict 4):** IGN puts Mottled Duck and Green Iguana in Hunting, with PP and against OL-A, and agrees with the research's tab for the dolphins. Two sources for PP's tabs now.
+- **GF-Z names (conflict 3):** IGN writes Chimpanzee, Yellow-Crested Cockatoo and Indian Peacock, with PP and against GF-Z. The PP spellings now have two sources.
+- **Juvenile American Alligator and Red Junglefowl (conflicts 1 and 2):** neither is among IGN's 255. No item added.
+- **Seed verdicts:** IGN lists Rock Pigeon (backs Pigeon → Rock Pigeon). Great white shark, Beaver and Loggerhead sea turtle are not in IGN's 255 either.
+
+### Counts after the IGN check
+
+| Tab | Total | Two-source before IGN | Two-source now | One source to two | Single-source | Unnamed | Open conflicts |
+|---|---|---|---|---|---|---|---|
+| Hunting | 61 | 31 | 61 | 30 | 0 | 0 | 0 |
+| Fishing | 35 | 7 | 35 | 28 | 0 | 0 | 0 |
+| Mammals | 18 | 6 | 18 | 12 | 0 | 0 | 0 |
+| Cats & Dogs | 34 | 4 | 34 | 30 | 0 | 0 | 0 (Balinese spelling) |
+| Reptiles & Amphibians | 6 | 0 | 6 | 6 | 0 | 0 | 0 |
+| Birds | 60 | 28 | 60 | 32 | 0 | 0 | 1 (Herring Gull vs American Herring Gull, tile call) |
+| Aquatic | 18 | 3 | 18 | 15 | 0 | 0 | 0 (Man O' War spelling) |
+| Other | 23 | 5 | 23 | 18 | 0 | 0 | 0 (Raccoon spelling) |
+| **All** | **255** | **84** | **255** | **171** | **0** | **0** | **1** |
+
+**Re-shoot changes:** names no longer need tiles for § 9. Still useful: the Herring Gull tile (full name), and the Juvenile American Alligator and Red Junglefowl checks in § 4. § 5, call 3 (accept PP's tabs) is now backed by IGN as well.

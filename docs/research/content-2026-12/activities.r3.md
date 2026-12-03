@@ -202,3 +202,70 @@ Grouped by screen. Stunt and drone names only appear once a spot is discovered, 
 - Knife Flights: 0 to 40 two-source. Stunt Jumps: 7 to 9. Drone trials: 0 to 42.
 - GB's stunt jump map now matches PP's names except Thundergolf (the "LTF Airfield" entry is now "Southpoint Airfield").
 - No new patch content: 01.003.000 (30.11) is still the latest as of 02.12.
+
+## IGN check (03.12.2026)
+
+**Source and ruling.** IGN's GTA 6 wiki and interactive map, read from my own browser saves of the pages (02.12.2026). Nothing was fetched: IGN's robots.txt blocks AI crawlers. My ruling (03.12.2026): IGN counts as an independent press source under § 9 ("a game screen, or two independent press sources per item"). Caveat, kept with the ruling: where PowerPyx (PP) and GTABase (GB) differ, IGN sides with GB 6 times in 7 (Thundergolf, Balsero Overpass North, Leonida Power and Light, RON Gas - Balsero, Ajax Gym / Lawton Theater and Aurum Condominiums; only Tisha-Wocka goes PP's way), so IGN may draw on GB in places. Names were compared by script, folded for case, punctuation, apostrophes and accents, with IGN's "Stunt Jump", "Base Jump" and "Knife Flight" suffixes stripped.
+
+| Key | URL | Page date |
+|---|---|---|
+| IGN-SJ | https://www.ign.com/wikis/gta-6/Stunt_Jumps | updated 23.11.2026 |
+| IGN-UTB | https://www.ign.com/wikis/gta-6/Under_the_Bridge | updated 01.12.2026 |
+| IGN-KF | https://www.ign.com/wikis/gta-6/Knife_Flights | updated 30.11.2026 |
+| IGN-BJ | https://www.ign.com/wikis/gta-6/BASE_Jumps | updated 22.11.2026 |
+| IGN-ACT | https://www.ign.com/wikis/gta-6/Activities | updated 19.11.2026 |
+| IGN-100 | https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide | updated 25.11.2026 |
+| IGN-MAP | https://www.ign.com/maps/gta-6/leonida | marker counts per type, no names |
+
+**Independence evidence for the stunt lists.** IGN groups the bridges in its own batches of 25; only 36 of 202 fall in the same number range as PP's order, about what chance gives. It avoids GB's "Tish-Wocka" and PP's "Thundergulf", writes its own location and challenge text for every jump, and its stunt jump county split differs from PP's.
+
+### Stunts (397: 130 / 202 / 40 / 25)
+
+- Totals: 397 stunts, 300 needed (IGN-100). IGN-MAP: 130 / 202 / 40 / 25. Both equal the research.
+- **Stunt Jumps (130).** IGN names 129 (its text and county table say 130). 128 match exactly. #80: IGN "Thundergolf", with GB, GG and both drone sources, against PP's "Thundergulf": four sources for Thundergolf. #86 The Hog House (PP + GB) is not on IGN, and IGN has no other name in its place, so #86 stays single-source. Two-source: 9 before, 129 now (120 of the 121 single-source names gain IGN; the 9 already confirmed now have three sources).
+- **Stunt jump county split, new conflict.** IGN's county table against PP's sets:
+
+  | County | IGN | Research (PP) |
+  |---|---|---|
+  | Vice-Dale County | 53 | 55 |
+  | Mariana County | 16 | 17 |
+  | Leonard County | 13 | 13 |
+  | Kelly County | 29 | 29 |
+  | Lummox County | 19 | 16 |
+
+  IGN gives no county per jump, so the three jumps that move can't be identified from IGN.
+- **Under the Bridges (202).** 202 = 202. 198 match exactly. 3 differ in spelling only, all in GB's spelling: #52 "Leonida Power and Light", #56 "RON Gas - Balsero", #84 "Ajax Gym / Lawton Theater". #48: IGN "Balsero Overpass North", with GB, against PP's "South" (IGN's other Balsero bridges are West, Central and East, so North fills PP's South slot): two sources for North. #45: IGN "Tisha-Wocka Flea Market West", with PP, against GB's "Tish-Wocka". Two-source: 0 before, 202 now.
+- **Knife Flights (40).** 40 = 40. 39 match exactly. #12: IGN "Aurum Condominiums", with GG-kf and GB, against PP's "Aurium": three sources for Aurum (GB and IGN may share a source, see the caveat). All 40 were two-source already; IGN is a third source. IGN writes "Dock of the Bay Condominiums Knife Flights" in the plural, a slip.
+- **Base Jumps (25).** 25 = 25, all exact. Two-source: 0 before, 25 now.
+
+### Races: open conflict
+
+- **Races: 39 (IGN) vs 40 (research). Open, waiting on my game screens.** IGN-ACT and IGN-100 say 39 races. IGN-100's per-venue counts: Hit 'N' Run VC 9, Animal Crackers 8, Thrillbilly Mud Club 8, Boone Speedway 2, Ambrosia Raceway 2 (all equal the research) and Gellhorn Raceway 10 (research 11, with the Rallycross Loop from GG and GVG). IGN-MAP shows the same venue counts plus one separate "Racing Introduction" marker. TW also has 39. Not picked here. The race tiles under Progress > Activities settle it.
+- IGN names no single race on the pages saved, so the race name statuses in § 2.1 do not change.
+- Venue spellings: IGN writes "Hit 'N' Run VC" (100 % guide; its map says "Hit 'n' Run VC") and "Gellhorn Raceway", the GB forms.
+
+### Other activity totals (IGN-100, IGN-ACT, IGN-MAP)
+
+- Race Challenges: 13, 10 golds needed. Agree.
+- Shooting Ranges: 12 courses at Rodgers Ranch & Shooting Range and Griffin Shooting Range, 42 golds needed. Agree. IGN gives no tier labels, so the Griffin tier conflict in § 2.3 stays.
+- Top Fun Drones: 42 time trials, all 42 needed. Agree. No trial names on the saved pages.
+- Basketball hoops: 100, 90 needed (map 100). Agree.
+- Pool: 7 opponents, 5 needed; 17 tables (map 17). Agree.
+- Golf: IGN-MAP has 3 mini-golf courses and 2 golf courses, the research's 3 and 2. IGN-100 names the 100 % line "Golf Locations Played" and says to play both full golf courses; the game's line reads "MINI GOLF LOCATIONS PLAYED" (need 2). IGN slip; the game stands.
+- Games: 4, all needed. IGN-100 names Bang For Your Buck, Street Trash 3: Dezombifier, Tenebrae Lux and Time Jackers: Rewind. "Bang For Your Buck" now has PP and IGN against PS-tr's "for". "Time Jackers: Rewind" (IGN, with a colon) against "Time Jackers Rewind" (PS-tr, PP-vg) is a new spelling split. "Street Trash 3: Dezombifier" is GB's form; the game poster reads "Street Trash III".
+- Bret's Target Decks: 15, all needed. Agree. IGN names no deck, so decks 4 to 15 stay single-source.
+
+### Counts after the IGN check
+
+| List | Total | Two-source before IGN | Two-source now | One source to two | Single-source | Unnamed | Open conflicts |
+|---|---|---|---|---|---|---|---|
+| Stunt Jumps | 130 | 9 | 129 | 120 | 1 (#86 The Hog House) | 0 | 1 (county split) |
+| Under the Bridges | 202 | 0 | 202 | 202 | 0 | 0 | 0 |
+| Knife Flights | 40 | 40 | 40 | 0 | 0 | 0 | 0 |
+| Base Jumps | 25 | 0 | 25 | 25 | 0 | 0 | 0 |
+| Races | 40 (IGN 39) | 40 | 40 | 0 | 0 | 0 | 1 (39 vs 40) |
+| Race Challenges | 13 | 13 | 13 | 0 | 0 | 0 | 0 |
+| Top Fun Drones | 42 | 42 | 42 | 0 | 0 | 0 | 0 (spellings in § 2.5) |
+| Bret's Target Decks | 15 | 3 | 3 | 0 | 12 | 0 | 0 |
+
+**Re-shoot changes:** Under the Bridges and Base Jumps leave the re-shoot list. Stunt Jumps keep two items: #86 The Hog House, and the region breakdown under Progress > Activities > Stunts (settles the county split). Races keep the venue tiles (39 vs 40).

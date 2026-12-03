@@ -214,3 +214,51 @@ Nothing is single-source under the brief's rule. These settle the spelling split
 2. **Which variants total to show.** Recommendation: 130, my game's number, with Duval Signature ES9, Caminos Signature K17, Eris Fresh DSG and Jack Sheepe H&L .38 flagged "Ultimate Edition". A Standard player's total stays unknown (126 or 127 or 130).
 3. **Hawk & Little Morgan:** ship it in Guns 53 with an Ultimate flag (GR-W, ATH-W, PS-U), or leave the flag off until a Standard screen exists.
 4. **Character-named variants** (now also DWNPLY's, Brian's, Russo's and Martha's): same call as round 2 item 9. None names a mission or plot point, so they stay in the main file.
+
+## IGN check (03.12.2026)
+
+**Source and ruling.** IGN's GTA 6 wiki, read from my own browser saves of the pages (02.12.2026). Nothing was fetched: IGN's robots.txt blocks AI crawlers. My ruling (03.12.2026): IGN counts as an independent press source under § 9 ("a game screen, or two independent press sources per item"). Caveat, kept with the ruling: where PowerPyx (PP) and GTABase (GB) differ, IGN sides with GB 6 times in 7, so IGN may draw on GB in places. Names were compared by script, folded for case, punctuation, apostrophes and accents. AllThingsHow (ATH) counts as independent under my 02.12 call to count the new sites.
+
+| Key | URL | Page date |
+|---|---|---|
+| IGN-W | https://www.ign.com/wikis/gta-6/Weapons | updated 01.12.2026 |
+| IGN-COL | https://www.ign.com/wikis/gta-6/Collectibles_and_Collections | updated 19.11.2026 |
+| IGN-100 | https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide | updated 25.11.2026 |
+
+IGN-W's checklist holds 212 rows: 123 tagged as unique variants, 67 base weapons and 22 "Fully Modded" rows.
+
+### Totals
+
+- 53 guns (16 sidearms, 37 longarms), 9 melee, 4 explosives (IGN-W). Agree.
+- **Variants total: IGN 127 + 2 Ultimate (= 129) vs research 130 including 4 Ultimate. Open, not picked.** IGN-W's intro, IGN-COL and IGN-100 say "130" variants; IGN-W's variants section says "127 ... plus an extra two if you purchased the Ultimate Edition". DET-V gives the same "127 plus Ultimate" count, and IGN-W's variant list belongs to DET-V's group (below), so IGN's 127 is not a separate reading. The game shows 130 on my Ultimate save; a Standard Edition counter is still unpublished (§ 3, item 1).
+- 100 %: 50 weapons needed (IGN-100), the game's need.
+
+### Variants (130): IGN-W and DET-V are one source
+
+- **Copy test.** IGN-W carries every one of DET-V's own slips: "1992" for 1922 on all 9 Duke variants (and "Duke 1992" for the base gun), "Brontasaurus Bat", "Throttler Vero", "Dazzler DQ-9", "Bae-Lux's W-10", "Iron & Oak WCR-1", "Black Eagle Import Kalinga" without ".50", and the base gun Deever Tech GLR40 tagged as a variant. With the shared "127 plus Ultimate" count, IGN-W's variant list and DET-V count as one source. Which copied which is unknown.
+- **Names.** Of the research's 130, IGN names 124: 109 exactly, 1 in spelling only (Iron & Oak WCR-1) and 14 in DET-V's spellings (the 9 Duke "1992" variants, Brontasaurus Bat, Throttler Vero, Dazzler DQ-9, Bae-Lux's W-10, Black Eagle Import Kalinga). 2 of the exact names (Donnie's Knife, Cursed Knife) sit under melee weapons instead of variants. Missing on IGN: Mahi Nipper .38 (a game name), Pocketblast DSG, Nightmare KZ-59, Shack Attack W-14, Bae-Luxe's Bat, Candy Suxxx Bat. IGN has no variant the research lacks; its one extra row is the base Deever Tech GLR40.
+- **Effect.** Variants stay 130 of 130 two-source on PP/GB plus ATH, with DET-V/IGN as a third group on 124. IGN moves no name from one source to two.
+- **The 7 ATH-dependent names** (strict tier in § 2): DWNPLY's K17, Brian's 1922 and Russo's 1922 are on IGN, but inside the DET-V group, so no new vote. Donnie's Knife and Cursed Knife are on IGN and not on DET-V, so they are IGN's own entries: without ATH they would still have GB-U and IGN. Pocketblast DSG and Candy Suxxx Bat are not on IGN. The strict tier drops from 7 to 5.
+- **Spelling splits in § 2, unchanged:** Iron & Oak WCR1 (PP-W, ATH) vs WCR-1 (GB-U, DET-V/IGN), and Black Eagle Import Kalinga .50 (PP-W, ATH) vs Kalinga (GB-U, DET-V/IGN). The DET-V forms "1992", "Brontasaurus", "Vero", "DQ-9" and "Bae-Lux's" gain no independent vote.
+
+### Guns, Melee, Explosives
+
+- **Guns (53):** IGN names all 53 (52 among its base rows, plus the Deever Tech GLR40 in its variant rows). It writes "Vom Feuer" (with GB-W and ATH-W, against PP-W and GR-W's "VOM") and "AdB" (with ATH-W, against PP-W and GR-W's "ADB"). Both splits stay for the game tiles; IGN's base list may share DET-V's source, as its "Duke 1992" suggests.
+- **Melee (9):** IGN's melee list follows GR-W, not the Progress tiles. It has Brass Knuckles and Switchblade (tiles), Baseball Bat in its text, GR-W's knives and Baton (Hunting, Bushcraft, EDC, Diving, Combat and Survival Knife), and two knife variants. It lacks Hammer, Golf Club, Knife, Heavy-Duty Blade, Wrench and Pool Cue. No status changes; § 3, item 6 (keep GR-W's knives and Baton out of Melee) stands.
+- **Explosives (4):** Flash Grenade, Frag Grenade, Molotov, Sticky Bomb, all exact. A third source for all 4.
+
+### Equipment (12)
+
+- IGN has no equipment list (IGN-W only says Ammu-Nation sells "Equipment"). 12 of 12 stay two-source: Binoculars by the game, the other 11 by PP-E and GR-E.
+
+### Counts after the IGN check
+
+| List | Total | Two-source before IGN | Two-source now | One source to two | Single-source | Unnamed | Open conflicts |
+|---|---|---|---|---|---|---|---|
+| Guns | 53 | 53 | 53 | 0 | 0 | 0 | 0 (VOM/Vom and ADB/AdB casing, for the tiles) |
+| Melee | 9 | 9 | 9 | 0 | 0 | 0 | 0 |
+| Explosives | 4 | 4 | 4 | 0 | 0 | 0 | 0 |
+| Variants | 130 (IGN 127 + 2) | 130 | 130 | 0 | 0 | 0 | 1 (total) + 2 spelling splits |
+| Equipment | 12 | 12 | 12 | 0 | 0 | 0 | 0 |
+
+**Re-shoot changes:** none. IGN settles no tile read in § 4.

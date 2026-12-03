@@ -401,3 +401,110 @@ Locked tiles show no name (reconciled.md), so each shot only settles items I hav
 5. **18 MF-only card names and 5 MM-only watches:** ship as `single-source` now, or hold until a re-shoot?
 6. **Sunken Treasure rename:** the game has Kenton's Treasures as its own Collections tab, while the seed keeps it under Exploration. Move the item, or rename in place?
 7. **Exploration tiles for edition-gated content:** Wyman's Cars is an Exploration tile only on the Ultimate Edition. How should the tracker show an edition-only tile?
+
+## IGN check (03.12.2026)
+
+**Source and ruling.** IGN's GTA 6 wiki and interactive map, read from my own browser saves of the pages (02.12.2026). Nothing was fetched: IGN's robots.txt blocks AI crawlers. My ruling (03.12.2026): IGN counts as an independent press source under § 9 ("a game screen, or two independent press sources per item"). Caveat, kept with the ruling: where PowerPyx (PP) and GTABase (GB) differ, IGN sides with GB 6 times in 7, so IGN may draw on GB in places. Names were compared by script, folded for case, punctuation, apostrophes and accents.
+
+| Key | URL | Page date |
+|---|---|---|
+| IGN-COL | https://www.ign.com/wikis/gta-6/Collectibles_and_Collections | updated 19.11.2026 |
+| IGN-KT | https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures | updated 01.12.2026 |
+| IGN-CC | https://www.ign.com/wikis/gta-6/Collectible_Cards | updated 19.11.2026 |
+| IGN-WK | https://www.ign.com/wikis/gta-6/WAiNK_Locations | updated 19.11.2026 |
+| IGN-AH | https://www.ign.com/wikis/gta-6/Ahol_Street_Art | updated 19.11.2026 |
+| IGN-1010 | https://www.ign.com/wikis/gta-6/1010_Murals | updated 26.11.2026 |
+| IGN-BS | https://www.ign.com/wikis/gta-6/Book_Swaps | updated 22.11.2026 |
+| IGN-ST | https://www.ign.com/wikis/gta-6/Discovered_Styles | updated 01.12.2026 |
+| IGN-WY | https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive) | updated 24.11.2026 |
+| IGN-100 | https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide | updated 25.11.2026 |
+| IGN-MAP | https://www.ign.com/maps/gta-6/leonida | marker counts per type, no names |
+
+### Kenton's Treasures: open conflict
+
+- **Total: 36 / 45 (IGN text / IGN treasure page and map) vs 41 (research). Open, waiting on my game screens.** What each number covers:
+  - IGN-COL (19.11.2026): the story wreck (doubloons only) plus 6 other locations holding 36 treasures. 36 equals the research's 41 without Belpoint Strait's 5.
+  - IGN-KT (01.12.2026): "45 of Kenton's Treasures ... across 8 Dive Sites". Its list is the research's 41 treasures in the same 7 sets, plus 4 rows for the story wreck ("Gold Doubloons", "Gold Doubloon 2" to "4").
+  - IGN-MAP: 45 Kenton's Treasure markers, 8 Shipwreck markers, 99 Gold Doubloon markers.
+  - Research: 41 treasures in 7 sets. The story wreck holds 10 doubloons (game: "DOUBLOONS FOUND 10 / 10") and is not a set.
+  - Not picked here. Progress > Collections > Kenton's Treasures (tile count, then each tile's "x / N") settles it.
+- Names: all 41 research treasures are on IGN-KT, each in the same set. 40 match exactly. "Sierra Santa Bell" (IGN) against "Santa Sierra Bell" (PP-KEN, PS-UW) is a spelling split; the research form keeps its two sources. IGN spells the set names with accents ("Nuestra Señora de la Ética Laxa"), like the game's tile 1.
+- Sets needed for 100 %: 5 (IGN-100, the game). IGN-100 calls them "5 Kenton treasure sets, one for each of the shipwrecks off Key Lento"; the research has 7 sets with 5 needed.
+- Doubloons found outside the story wreck are tracked under Progress > Contacts > Kenton Rees, sold count up to 99 (IGN-COL); IGN-MAP has 99 Gold Doubloon markers. Meteorites are tracked there too (IGN-MAP: 304 markers) and carry no 100 % weight. Neither is a Collections tile.
+
+### Collectible Cards (480)
+
+- 480 cards in 18 sets, 15 sets needed (IGN-COL, IGN-100). IGN-CC's set table sums to 481 because it gives Los Santos Corkers 25 cards. IGN-MAP gives Corkers 24, and all 18 of its set counts equal the research's set totals (sum 480). The 25 is a slip in IGN's table.
+- IGN names no single card: the card names sit on per-set pages that were not saved. The 27 open slots stay open. Two-source cards: 453 of 480, unchanged.
+- IGN set names, for search words only (the research's names stand): Liberty Swingers, Ed Universe, Delights, Jack of Hearts, Nine1Nine, B.A.M. Backyard Wrestling, Legends of Ratface (no "The"), Vice City Club de Futbol.
+
+### WAiNK Locations (108)
+
+- Totals: 108 = Landmarks 31, Curiosities 35, Sculptures 23, Peewees Billboards 4, No Flusher Tags 15 (IGN-WK, IGN-COL, IGN-MAP), 100 needed (IGN-100). All equal the research.
+- IGN-WK's text names 6 scans, each in the research's group: IAA's Friend of Freedom and Gellhorn Fun Fair (Landmarks), Derelict Spy Vessel and Mermaid Display (Curiosities), Gimme All Your Oil and Blanco Memorial (Sculptures). 5 match exactly; "IAA's Friend of Freedom" against the research's "IAA's Friends of Freedom" is a spelling split. IGN files Derelict Spy Vessel as a Curiosity, with PP and against MF-W's landmark call.
+- The full name lists sit on IGN subpages that were not saved. Two-source names stay 93 of 93 named; the 15 No Flusher tags stay unnamed (IGN calls them "NoFlusher Tags" and names none).
+
+### AHOL Street Art (112)
+
+- **Total settled at 112, and all 11 type counts are now two-source.** IGN-COL and IGN-AH say 112 pieces in 11 categories, IGN-AH's checklist holds 112 pieces, and IGN-MAP's 11 type counts equal PP's: Mattresses 10, Tires 8, Wheels 9, Fridges 9, Armchairs 7, TVs 8, Containers 15, Cones 13, Buckets 11, Pallets 13, Chairs 9. This settles 112 against GB's 113 (PP family) and MF's 114 pins (a pin count).
+- IGN uses the same 11 type names, as "Geographies of Trash - Mattresses" and so on, so the type names are two-source too.
+- Pieces: IGN labels each one "<type> <number> - <area>" (for example "Mattress 72 - Tequesta"), with 112 different numbers. No other source has these labels, and nothing shows the game uses them. The 112 pieces stay unnamed.
+
+### 1010 Murals (5)
+
+- 5 = 5, all exact: Loophole Architecture, Extraction Service, Compliance Theater, Privatized Pains Socialized Gains, You Signed the Terms & Conditions. Already confirmed (PP, BB-1010, T4G-1010); IGN is a fourth source.
+- IGN-1010: the murals are not needed for 100 %; all five unlock a custom-painted '95 Grotti Cheetah "known as the 1010 Cheetah" and a garage (see `vehicles.r3.md`).
+
+### Book Swaps (7)
+
+- IGN-BS names all 7 books, in its own numbering (Book Swap 1 Watson Bay to Book Swap 7 Capri). Each book sits in the same area as in PP-BS, but IGN's order for swaps 4 to 6 differs from PP's, and its location text is its own. MF and T4G copy PP's list; IGN does not.
+- 5 match exactly: The Wizard's Ruin: Loud Clap of the Night, Killer Prom, Outback Gas Junkie, Humanity vs Space, Goodnight, Dollface, Goodnight.
+- 2 differ: "Thighlander: A Tale of True Scotsman" (IGN) against "Scotsmen" (PP-BS; the Meow Library blog, not counted, also has "Scotsmen"), and "Badlands Revenge" (IGN) against PP's "Badlands Revenge: Ride Like Hell". The main titles are two-source; "Scotsman" vs "Scotsmen" and the subtitle are open.
+- Two-source: 1 before, 7 now (6 move from one source to two).
+
+### Discovered Styles (79)
+
+- Totals: 79 styles, 70 needed (IGN-COL, IGN-100). IGN-ST lists 13 Jason, 15 Lucia, 17 tattoos and 34 watches = 79. IGN-MAP has 34 watch markers.
+- **IGN-ST and MM look like one source for the style names.** IGN shares three of MM's odd forms ("Walrus Mustache", "Green-Red Triangle Buzz Cut", "Humantee") and MM's unhyphenated "Orange Purple Neon Cat Eye". It differs from MM on "Blue Smoky" and on the watch models (below). Under the brief's copy test I count IGN-ST with MM for Jason, Lucia and tattoo names.
+- **Jason (13):** 11 match the research (9 exact; Cowboy Horseshoe Mustache and Light Blonde Wavy Spikes in the spellings settled in § 2.7). 2 conflicts, both held: #5 "Green-Red Triangle Buzz Cut" (IGN, MM) against "Green & Red Shards Buzz Cut" (PP, PS, BB-J), and #7 "Walrus Mustache" (IGN, MM) against "Hipster Mustache" (PP, PS). Three sources against one group each.
+- **Lucia (15):** all 15 match: 10 exact, plus 80s Pop Shimmer, Orange Purple Neon Cat Eye (no hyphen), Sunset Blush and Lilac-Brown 90s Beachy Waves. IGN writes "Blue Smoky" with PS, so the word order is now PS and IGN against PP, MM ("Smokey Blue") and BB-L ("Smoky Blue").
+- **Tattoos (17):** 16 match, in the spellings § 2.7 settled (The Tower Tarot & The High Priestess Tarot, Men from Mars & Women From Venus, The Bridge to Enlightenment, Circles of Hell Skull, Home Street Home). 1 spelling split: "Humantee & Seductive Mermaid" (IGN, MM) against "Humanatee" (PP, BB-T).
+- **Luxury Watches (34).** IGN-ST names 34 watches by model, nickname and finish (for example "Crowex Ambassador - Diamonds & Gold"). Model counts against PP: Ark Royal Ashore 7 = 7 (one of IGN's is "Commodore"), Ashore Chronograph 2 = 2, Octane 5 = 5, Submerge 2 = 2, Alcazar 1 = 1, Argonaut 4 = 4, Quantum 3 against 2, Ambassador 6 against 5, Haute Grandeur 4 against 1. So IGN's 5 entries beyond PP's 29 are 3 Haute Grandeur, 1 Quantum and 1 Ambassador. MM's 5 were 3 Haute Grandeur and 2 Quantum. IGN's watch counts differ from MM's, so it is not a copy here: 4 of PP's 5 unnamed slots now have two sources (3 Haute Grandeur, 1 Quantum), and the 5th is a conflict (Quantum per MM, Ambassador per IGN).
+- IGN joins MM on "Ark Royal Ashore Chronograph" against PP's "Chrono", and drops "B&G" on 8 of its 12 Ark Royal entries. One IGN watch entry adds the same story-spoiler name as MM (see `collections.r3.spoilers.md`).
+
+### Wyman's Cars (5, Ultimate Edition)
+
+- 5 cars (IGN-COL, IGN-WY): '67 Transgressor, '70 Riata, '64 Mamba GT, Reynolds Kit Car, and a fifth that IGN names "Born Free Deviant" (the Standout name; PS-WYM and PP-WYM write '72 Deviant). Scan counts 3 / 3 / 4 / 5 = the research; IGN-MAP's 15 "Wyman's Untowables" markers are those 15 scans. Already confirmed; IGN is a third source.
+- IGN-WY names the first project car the "Dominator Buggy" (research: '67 Dominator Buggy) and puts the tracker under Progress > Collections > Exploration.
+
+### Other Exploration totals
+
+- Underwater Discoveries 33, all needed (IGN-COL, IGN-100, IGN-MAP). Agree. No names on the saved pages.
+- Magazines, Books & Comics: 27 (IGN-COL). Agree. IGN-100's "30 Magazines" is the game's need line (30), not a total. IGN-MAP's 39 "Magazine, Book, or Comic" markers are map pins. Two-source names stay 24 of 27.
+- Cocaine Flamingos: 125, 100 needed (IGN-COL, IGN-100, IGN-MAP). Agree. No names.
+- Unique Playlists: 2 needed; IGN-COL describes 4 posters for a podcast series and 1 for a hidden radio station, the research's 5 posters. IGN-MAP shows 7 markers.
+- **Meditation spots: 11 (IGN-MAP) vs 10 (research). Open, waiting on my game screens.** Both give 18 meditations (IGN-COL "18 meditation locations"; IGN-100 "18 Meditation Spots", 15 needed). Not picked here. Exploration > Meditations settles it.
+- Exploration tiles: IGN-COL says the tab has "8 sub-categories (9 if you purchased the Ultimate Edition)", but its own list holds 7 plus Wyman's Cars = 8. My Ultimate save shows 8 tiles (game), which matches IGN's list and § 4's inference (tiles 7 and 8 are Discovered Styles and Wyman's Cars, order unknown). IGN's count sentence is off by one.
+
+### Counts after the IGN check
+
+| List | Total | Two-source before IGN | Two-source now | One source to two | Single-source | Unnamed | Open conflicts |
+|---|---|---|---|---|---|---|---|
+| Kenton's Treasures | 41 (IGN 36 / 45) | 41 | 41 | 0 | 0 | 0 | 1 (total) |
+| Collectible Cards | 480 | 453 | 453 | 0 | 18 | 0 | 9 (Right Wing, unchanged) |
+| WAiNK named (Landmarks, Curiosities, Sculptures, Peewees) | 93 | 93 | 93 | 0 | 0 | 0 | 0 |
+| No Flusher Tags | 15 | 0 | 0 | 0 | 0 | 15 | 0 |
+| AHOL Street Art | 112 (11 types) | 0 | total and 11 type counts | type names | 0 | 112 pieces | 0 |
+| 1010 Murals | 5 | 5 | 5 | 0 | 0 | 0 | 0 |
+| Book Swaps | 7 | 1 | 7 | 6 | 0 | 0 | 0 (2 spelling splits) |
+| Jason's Magazine Styles | 13 | 13 | 13 | 0 | 0 | 0 | 2 (#5, #7; held 3 to 1 group) |
+| Lucia's Magazine Styles | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| Magazine Tattoos | 17 | 17 | 17 | 0 | 0 | 0 | 0 |
+| Luxury Watches | 34 | 29 | 33 | 4 | 0 | 0 | 1 (5th extra: Quantum or Ambassador) |
+| Wyman's Cars | 5 | 5 | 5 | 0 | 0 | 0 | 0 |
+| Underwater Discoveries | 33 | 33 | 33 | 0 | 0 | 0 | 0 |
+| Magazines, Books & Comics | 27 | 24 | 24 | 0 | 3 | 0 | 0 |
+| Meditation spots | 10 (IGN map 11) | 10 | 10 | 0 | 0 | 0 | 1 (10 vs 11) |
+| Cocaine Flamingos | 125 | 0 | 0 | 0 | 0 | 125 | 0 |
+
+**Re-shoot changes:** Book Swaps in the world now only need "Scotsman" vs "Scotsmen" and the "Ride Like Hell" subtitle. The AHOL type tiles are optional (112 is two-source). Watches: read the Quantum and Ambassador entries I own (settles the 5th extra). Kenton's Treasures and Exploration > Meditations stay, for the open totals.

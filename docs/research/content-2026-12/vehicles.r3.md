@@ -263,3 +263,50 @@ Casing (APOC, Mer-Can, JoBuilt, FAN-E, SuperVolito, LAZER) cannot be settled fro
 5. **Place types.** Should places/businesses gain Pay 'n' Sprays (19), Mod Shops (14) and the 8 buyable garages as items, or none? None is a Progress list.
 6. **Police variants** (10 seed items): fold into the base model, or drop.
 7. **Edition and pack marks** (for the edition session, not proposed here): 4 base models and 9 Standouts marked Ultimate by ATH, '55 Vapid Stanier marked Vintage Vice City Pack, plus the two Ultimate mod shops and their names (§ 3c).
+
+## IGN check (03.12.2026)
+
+**Source and ruling.** IGN's GTA 6 wiki and interactive map, read from my own browser saves of the pages (02.12.2026). Nothing was fetched: IGN's robots.txt blocks AI crawlers. My ruling (03.12.2026): IGN counts as an independent press source under § 9 ("a game screen, or two independent press sources per item"). Caveat, kept with the ruling: where PowerPyx (PP) and GTABase (GB) differ, IGN sides with GB 6 times in 7, so IGN may draw on GB in places. Names were compared by script, folded for case, punctuation, apostrophes and accents.
+
+| Key | URL | Page date |
+|---|---|---|
+| IGN-V | https://www.ign.com/wikis/gta-6/Vehicles | updated 30.11.2026 |
+| IGN-1010 | https://www.ign.com/wikis/gta-6/1010_Murals | updated 26.11.2026 |
+| IGN-WY | https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive) | updated 24.11.2026 |
+| IGN-COL | https://www.ign.com/wikis/gta-6/Collectibles_and_Collections | updated 19.11.2026 |
+| IGN-100 | https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide | updated 25.11.2026 |
+| IGN-MAP | https://www.ign.com/maps/gta-6/leonida | marker counts per type, no names |
+
+### Base models (277)
+
+- Total 277 and all 18 class totals match the research (PP, ATH-V, G).
+- IGN-V's checklist has 193 entries, 192 of them named. Every named entry matches a research base name: 181 directly and 11 by spelling (the make dropped, "Stainer", "Bison 900 (Lifted)", "Ambulance 90s" for the Interstate Ambulance). No IGN name falls outside the research list.
+- IGN covers cars and the service classes only. Bikes, Watercraft and Aircraft have 0 entries ("still in progress"); those classes stay two-source on PP and ATH-V, with no IGN vote.
+- **Both round 3 conflicts settle on ATH-V's side:** '20 Declasse Impaler (not '29) and '97 Interstate Benson (not '95), two sources each against PP. '32 Vapid Golfer gets IGN as its second source. Base list: 277 of 277 two-source.
+- Seed vehicles with no released match: still 35. IGN has none of them. Its near names ('65 Buccaneer, '69 Gauntlet Custom, Windsor Drop, Landstalker XL, Granger, Lowline, Montagne) are other base models already in the list.
+- 100 %: 200 base models needed (IGN-100), the game's need.
+
+### Standout (25 sets; game 280, sources 281)
+
+- IGN-V's headline, IGN-COL and IGN-100 say 281 Standouts in 25 categories. IGN-V's own 25 set totals sum to 280 and match the research set by set, including Street Racer 16 (the game's number; the 17th is the GTA+ car).
+- **1010 Cheetah settled:** IGN-1010 calls the mural reward "a custom-painted '95 Grotti Cheetah, known as the 1010 Cheetah". With ATH's "1010 Cheetah" that is two sources against GB-DB's "Grotti Cheetah 1010". Standout names: 281 of 281 two-source (280 plus the GTA+ car).
+- IGN-WY names Wyman's fifth car "Born Free Deviant" (Patriot, already confirmed) and the first project car "Dominator Buggy". IGN-MAP's 15 "Wyman's Untowables" markers are the 3 + 3 + 4 + 5 wreck scans.
+- IGN-MAP's 85 "Standout Vehicle" markers are map pins, not a total.
+
+### Places in § 3b
+
+- **Pay 'n' Spray 19:** IGN-MAP 19, with ATH-PNS. Unchanged, confirmed.
+- **Mod Shops 14:** IGN-MAP 14. The count moves from single-source (GB/PP family) to two-source. Shop names: no IGN list.
+- **Purchasable garages: 17 (IGN-MAP "Purchasable Garage") vs 8 (VGC-G; GB-DB list page "8 you buy"). Open, waiting on my game screens.** IGN-MAP also shows 4 "Garage" markers (GB-DB: 4 the story gives). Not picked here. The Vice City Real Estate app's list or Map > Vehicles > Garages settles it.
+
+### Counts after the IGN check
+
+| List | Total | Two-source before IGN | Two-source now | One source to two | Single-source | Unnamed | Open conflicts |
+|---|---|---|---|---|---|---|---|
+| Base models | 277 | 274 | 277 | 1 ('32 Vapid Golfer) | 0 | 0 | 0 (Impaler and Benson settled) |
+| Standout | 281 (game 280 + 1 GTA+) | 280 | 281 | 0 | 0 | 0 | 0 (1010 Cheetah settled) |
+| Mod Shops (count) | 14 | count single-source | count two-source | the count | names not compared | 0 | 0 |
+| Pay 'n' Spray | 19 | 19 (count) | 19 (count) | 0 | 0 | 0 | 0 |
+| Purchasable garages | 8 vs 17 | count two-source (8) | count in conflict | 0 | 8 names (VGC-G only) | 0 | 1 (17 vs 8) |
+
+**Re-shoot changes:** the Impaler, Interstate Benson, Utility Vehicles tile 4 and 1010 Cheetah items in § 4 are now optional confirmations. New item: the purchasable garage count (17 vs 8).
