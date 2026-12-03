@@ -2631,6 +2631,42 @@ html:has(.search-row) {
 	margin-bottom: var(--space-2);
 }
 
+/* The edition dialog's radio group (edition spec §6). The fieldset's UA box is reset as for the
+   group chips; each option is a full-width 44 px row, so the whole row takes the tap. */
+.edition-options {
+	display: grid;
+	gap: var(--space-2);
+	min-inline-size: 0;
+	margin: var(--space-3) 0 var(--space-2);
+	padding: 0;
+	border: 0;
+}
+
+.modal .edition-option {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: var(--tap);
+	margin: 0;
+	padding: 0 var(--space-3);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--bg);
+	cursor: pointer;
+}
+
+.modal .edition-option:has(:checked) {
+	border-color: var(--accent);
+}
+
+.edition-option input {
+	width: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	accent-color: var(--accent);
+}
+
 .deleted-list {
 	list-style: none;
 	margin: 0 0 var(--space-3);

@@ -1,5 +1,6 @@
 import { type ChangeEvent, type RefObject, useEffect, useMemo, useRef, useState } from "react"
 import { type Locale, seedLabel, seedLang, translator } from "../i18n"
+import type { Edition } from "../model/edition"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
 import { openingView } from "../model/savedView"
@@ -28,6 +29,7 @@ import {
 import { CategoryNav } from "./tracker/CategoryNav"
 import { DeleteDialog } from "./tracker/DeleteDialog"
 import { DeletedDialog } from "./tracker/DeletedDialog"
+import { EditionDialog } from "./tracker/EditionDialog"
 import { hashItemId, hashTarget, openAncestors } from "./tracker/hash"
 import { ImportDialog } from "./tracker/ImportDialog"
 import { ItemList } from "./tracker/ItemList"
@@ -197,7 +199,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const unspoken = useRef(false)
 	// From launch on the hub is the dashboard, so Overall links there (dashboard spec §4).
 	const [hubHref] = useState(() => (hubPhase(new Date()) === "after" ? `/${locale}/` : undefined))
-	const [dialog, setDialog] = useState<"new" | "rename" | "delete" | "deleted" | null>(null)
+	const [dialog, setDialog] = useState<"new" | "rename" | "edition" | "delete" | "deleted" | null>(
+		null
+	)
 	// Bumped per opening: the NameDialog keys on this alone, so its field resets on each opening
 	// but the element is not remounted while it is closing (which would skip the focus return).
 	const [opening, setOpening] = useState(0)
@@ -221,7 +225,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	useEffect(() => {
 		if (shownProfile.current === state.profileId) return
 		shownProfile.current = state.profileId
-		if (dialog === "rename" || dialog === "delete") setDialog(null)
+		if (dialog === "rename" || dialog === "edition" || dialog === "delete") setDialog(null)
 		if (tracker.getState().pendingImport) tracker.cancelImport()
 	}, [state.profileId, dialog, tracker])
 
@@ -261,7 +265,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		box.closest(".item")?.scrollIntoView({ block: "start", behavior: "instant" })
 	}
 
-	function openDialog(kind: "new" | "rename" | "delete" | "deleted") {
+	function openDialog(kind: "new" | "rename" | "edition" | "delete" | "deleted") {
+		// An old import or tick error would show under the radios of the edition dialog.
+		if (kind === "edition") tracker.clearError()
 		setOpening((n) => n + 1)
 		setDialog(kind)
 	}
@@ -374,6 +380,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (dialog === "rename" && current) await tracker.renameProfile(current.id, name)
 		else await tracker.createProfile(name)
 		if (!tracker.getState().error) setDialog(null)
+	}
+
+	// Focus goes back to the menu button through the dialog's returnTo; the status line says
+	// what the list now shows (edition spec §6). False keeps the dialog open on its error.
+	async function saveEdition(edition: Edition): Promise<boolean> {
+		await tracker.setEdition(edition)
+		if (tracker.getState().error) return false
+		setDialog(null)
+		search.resnapshot()
+		live.say(t(edition === "standard" ? "edition.showingStandard" : "edition.showingUltimate"))
+		return true
 	}
 
 	function deleteCurrent() {
@@ -564,7 +581,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const recent = recentFinds(state.items, state.records)
 	const error = state.error ? t(`tracker.errors.${state.error}`) : ""
 	const nameError = state.error === "name" ? error : ""
-	const pageError = state.error === "name" ? "" : error
+	// A failed edition write shows in its dialog, which stays open; the page line would sit behind it.
+	const editionError = dialog === "edition" ? error : ""
+	const pageError = state.error === "name" || dialog === "edition" ? "" : error
 
 	const dexHref = `/${locale}/dex/`
 	// Seed names and descriptions are English only, so a non-English page marks them as such.
@@ -647,6 +666,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							onSwitch={tracker.switchProfile}
 							onNew={() => openDialog("new")}
 							onRename={() => openDialog("rename")}
+							onEdition={() => openDialog("edition")}
 							onExport={exportNow}
 							onImport={() => fileInput.current?.click()}
 							onDelete={() => openDialog("delete")}
@@ -753,6 +773,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				t={t}
 				onSave={saveName}
 				onCancel={closeDialog}
+			/>
+			<EditionDialog
+				key={`edition-${opening}`}
+				open={dialog === "edition"}
+				current={state.edition}
+				error={editionError}
+				t={t}
+				onSave={saveEdition}
+				onCancel={closeDialog}
+				returnTo={menuButton}
+				nameLang={itemLang}
 			/>
 			<DeleteDialog
 				open={dialog === "delete"}

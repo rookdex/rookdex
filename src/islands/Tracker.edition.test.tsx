@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeEach, describe, expect, it } from "vitest"
+import { IDBObjectStore } from "fake-indexeddb"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { createProfile, listProfiles, softDeleteProfile } from "../model/profiles"
 import type { SeedItem } from "../model/schema"
 import { openStore } from "../model/store"
-import { installSeed, renderReady, resetBrowser } from "../test/tracker-fixtures"
+import { installSeed, openMenu, renderReady, resetBrowser } from "../test/tracker-fixtures"
 import { Tracker } from "./Tracker"
 
 const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
@@ -95,5 +97,129 @@ describe("The Ultimate Edition label (edition spec §6)", () => {
 		fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ultimate" } })
 		await waitFor(() => expect(screen.queryByRole("checkbox", { name: "Alpha" })).toBeNull())
 		expect(screen.getByRole("checkbox", { name: "Cheetah" })).toBeTruthy()
+	})
+})
+
+const menuButton = () => screen.getByRole("button", { name: "Profile: Player 1" })
+async function openEditionDialog() {
+	openMenu()
+	fireEvent.click(screen.getByRole("menuitem", { name: "Edition" }))
+	return screen.findByRole("dialog", { name: "Which edition do you own?" })
+}
+
+describe("The edition dialog (edition spec §6)", () => {
+	afterEach(() => vi.restoreAllMocks())
+
+	it("opens from the profile menu with a named radio group and nothing checked", async () => {
+		await seedProfile()
+		await ready()
+		const dialog = await openEditionDialog()
+		const group = within(dialog).getByRole("group", { name: "Which edition do you own?" })
+		const radios = within(group).getAllByRole("radio")
+		expect(radios.map((r) => (r as HTMLInputElement).checked)).toEqual([false, false])
+		expect(within(group).getByLabelText("Standard Edition")).toBeTruthy()
+		expect(within(group).getByLabelText("Ultimate Edition")).toBeTruthy()
+	})
+
+	it("checks the saved edition when the profile has one", async () => {
+		await seedProfile("ultimate")
+		await ready()
+		const dialog = await openEditionDialog()
+		expect((within(dialog).getByLabelText("Ultimate Edition") as HTMLInputElement).checked).toBe(
+			true
+		)
+	})
+
+	it("Save with nothing checked shows the error, tied to the group, and focuses the first radio", async () => {
+		await seedProfile()
+		await ready()
+		const dialog = await openEditionDialog()
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		const error = await within(dialog).findByText("Choose an edition.")
+		const group = within(dialog).getByRole("group")
+		expect(group.getAttribute("aria-describedby")).toBe(error.id)
+		expect((dialog as HTMLDialogElement).open).toBe(true)
+		expect(document.activeElement).toBe(within(dialog).getByLabelText("Standard Edition"))
+	})
+
+	it("Save writes the edition, closes, announces and returns focus to the menu button", async () => {
+		await seedProfile()
+		await ready()
+		const dialog = await openEditionDialog()
+		fireEvent.click(within(dialog).getByLabelText("Standard Edition"))
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		await waitFor(() => expect(document.getElementById("item-vehicles/cheetah")).toBeNull())
+		await waitFor(() => expect((dialog as HTMLDialogElement).open).toBe(false))
+		expect(document.activeElement).toBe(menuButton())
+		expect(screen.getByRole("status").textContent).toBe("Showing items for the Standard Edition")
+	})
+
+	it("a failed write keeps the dialog open with the storage text and focuses the first radio", async () => {
+		await seedProfile()
+		await ready()
+		const dialog = await openEditionDialog()
+		vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(() => {
+			throw new DOMException("blocked", "UnknownError")
+		})
+		const ultimate = within(dialog).getByLabelText("Ultimate Edition")
+		fireEvent.click(ultimate)
+		ultimate.focus()
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		expect(
+			await within(dialog).findByText("Saving failed. Your browser may be blocking storage.")
+		).toBeTruthy()
+		expect((dialog as HTMLDialogElement).open).toBe(true)
+		expect(document.activeElement).toBe(within(dialog).getByLabelText("Standard Edition"))
+	})
+
+	it("keeps a tick through Standard and back to Ultimate", async () => {
+		await seedProfile("ultimate")
+		await ready()
+		const box = document.getElementById("item-vehicles/cheetah") as HTMLInputElement
+		fireEvent.click(box)
+		await waitFor(() => expect(box).toBeChecked())
+		let dialog = await openEditionDialog()
+		fireEvent.click(within(dialog).getByLabelText("Standard Edition"))
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		await waitFor(() => expect(document.getElementById("item-vehicles/cheetah")).toBeNull())
+		dialog = await openEditionDialog()
+		fireEvent.click(within(dialog).getByLabelText("Ultimate Edition"))
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		await waitFor(() =>
+			expect(document.getElementById("item-vehicles/cheetah") as HTMLInputElement).toBeChecked()
+		)
+	})
+
+	it("opens with both alerts empty after an earlier import error (A9)", async () => {
+		await seedProfile()
+		const { container } = await ready()
+		const input = container.querySelector<HTMLInputElement>(
+			'input[type="file"]'
+		) as HTMLInputElement
+		const file = new File(["{not json"], "bad.json", { type: "application/json" })
+		fireEvent.change(input, { target: { files: [file] } })
+		await screen.findByText("That file is damaged and can't be read.")
+		const dialog = await openEditionDialog()
+		await waitFor(() =>
+			expect(within(dialog).queryByText("That file is damaged and can't be read.")).toBeNull()
+		)
+		const alerts = dialog.querySelectorAll('[role="alert"]')
+		expect(alerts).toHaveLength(2)
+		for (const alert of alerts) expect(alert.textContent).toBe("")
+	})
+
+	it("closes when the shown profile changes under it (R-C)", async () => {
+		await seedProfile()
+		const seeded = await openStore(indexedDB)
+		await createProfile(seeded, "Dad", new Date("2026-09-02T00:00:00.000Z"), () => "p2")
+		seeded.close()
+		await ready()
+		const dialog = await openEditionDialog()
+		const db = await openStore(indexedDB)
+		const [shown] = await listProfiles(db)
+		await softDeleteProfile(db, shown.id, new Date())
+		db.close()
+		document.dispatchEvent(new Event("visibilitychange"))
+		await waitFor(() => expect((dialog as HTMLDialogElement).open).toBe(false))
 	})
 })
