@@ -447,7 +447,7 @@ The game came out on 19.11.2026. Three research rounds (01.12 and 02.12, notes i
 `docs/research/content-2026-12/` on the research branch) checked each pre-launch guess against the
 game's Progress menu, its 100 % list and the guide sites.
 
-### Retired (8)
+### Retired (5)
 
 None of these is in the game's Progress menu or on its 100 % list, and no patch up to 30.11 adds
 one. They stay in the seed with `retired: true`, so the ids never come back as something else.
@@ -459,9 +459,21 @@ one. They stay in the seed with `retired: true`, so the ids never come back as s
 | collectibles/spaceship-parts | Spaceship Parts | in no full collectible list |
 | collectibles/letter-scraps | Letter Scraps | in no full collectible list |
 | collectibles/hidden-packages | Hidden Packages | in no full collectible list |
-| vehicles/vehicle-garages | Vehicle Garages | a place type on the game's map, not a vehicle |
-| vehicles/vehicle-customization | Vehicle Customization Shops | a place type on the game's map, not a vehicle |
-| vehicles/pay-n-spray | Pay 'n' Spray | a place type on the game's map, not a vehicle |
+
+### Moved to Places (3)
+
+These are real, but they are place types on the game's map, not vehicles. Each entry moved from
+`vehicles/service.json` to `places/businesses.json` with its id kept, so a tick on it stays. The old
+name stays as a search alias.
+
+| Id | Was | Now | Sources |
+|---|---|---|---|
+| vehicles/pay-n-spray | Pay 'n' Spray, expected | Pay 'n' Sprays, confirmed | the game's map (Vehicles); AllThingsHow; IGN's map (19 each) |
+| vehicles/vehicle-customization | Vehicle Customization Shops, expected | Mod Shops, confirmed | the game's map (Vehicles) and Progress cards; GTABase's and IGN's maps (14 each) |
+| vehicles/vehicle-garages | Vehicle Garages, expected | Garages, confirmed | the game's map (Vehicles, Personal, Robberies); VGC |
+
+How many garages can be bought is still open (VGC says 8, IGN's map marks 17), so the Garages card
+gives no number yet.
 
 ### Renamed (1)
 

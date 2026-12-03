@@ -114,9 +114,6 @@ describe("Settings page (spec §7)", () => {
 				"collectibles/sea-races",
 				"collectibles/spaceship-parts",
 				"collectibles/time-trials",
-				"vehicles/pay-n-spray",
-				"vehicles/vehicle-customization",
-				"vehicles/vehicle-garages",
 			])
 			const row = doc.querySelector<HTMLElement>("[data-removed-row]")
 			expect(doc.querySelector("[data-backup-row]")?.nextElementSibling).toBe(row)

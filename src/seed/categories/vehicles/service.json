@@ -5,42 +5,6 @@
 	"sort": "name",
 	"items": [
 		{
-			"id": "vehicles/vehicle-garages",
-			"name": "Vehicle Garages",
-			"status": "expected",
-			"retired": true,
-			"precedent": "GTA V",
-			"description": "Purchasable garage properties across Leonida for storing multiple personal vehicles beyond starting capacity, with some garages including a weapon locker and a stolen-goods deposit.",
-			"sources": [
-				{
-					"url": "https://www.gtabase.com/articles/gta-6/gta-6-previews-recap-all-new-gameplay-features-revealed",
-					"title": "GTA 6 Previews Roundup - All New Gameplay Features Revealed - GTABase"
-				},
-				{
-					"url": "https://www.gtabase.com/grand-theft-auto-v/properties/",
-					"title": "GTA 5 Story Mode Properties Guide: All Businesses, Safehouses & Garages - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vehicle-customization",
-			"name": "Vehicle Customization Shops",
-			"status": "expected",
-			"retired": true,
-			"precedent": "GTA V",
-			"description": "Multiple specialized mod shops across Leonida, each offering a different set of upgrades such as liveries, engines, brakes, suspension and wheels, similar to GTA V's Los Santos Customs.",
-			"sources": [
-				{
-					"url": "https://www.gtabase.com/articles/gta-6/gta-6-previews-recap-all-new-gameplay-features-revealed",
-					"title": "GTA 6 Previews Roundup - All New Gameplay Features Revealed - GTABase"
-				},
-				{
-					"url": "https://www.gtabase.com/grand-theft-auto-v/properties/story-mode/los-santos-customs",
-					"title": "Los Santos Customs (Blaine County) - GTA 5 Story Property - GTABase"
-				}
-			]
-		},
-		{
 			"id": "vehicles/rideout-customs",
 			"name": "Rideout Customs",
 			"status": "confirmed",
@@ -634,24 +598,6 @@
 				{
 					"url": "https://www.gtabase.com/vehicles/gta-6/rental-shuttle-bus",
 					"title": "Rental Shuttle Bus - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/pay-n-spray",
-			"name": "Pay 'n' Spray",
-			"status": "expected",
-			"retired": true,
-			"precedent": "GTA Vice City",
-			"description": "The respray shop from GTA Vice City returns, according to press previews. It repaints cars to shake off the police, repairs them, assesses their value and registers stolen cars.",
-			"sources": [
-				{
-					"url": "https://www.gtabase.com/articles/gta-6/gta-6-previews-recap-all-new-gameplay-features-revealed",
-					"title": "GTA 6 Previews Roundup - All New Gameplay Features Revealed - GTABase"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-vice-city/vehicles/",
-					"title": "GTA Vice City Cars List, Stats & Vehicles Database - GTABase"
 				}
 			]
 		}
