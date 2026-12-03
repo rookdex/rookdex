@@ -295,11 +295,26 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// After "Change edition" shows a linked item that was hidden, the arrival steps run for it.
 	// Set when saving, run once the dialog has given focus back to the menu button.
 	const arriveAfterSave = useRef(false)
-	function arriveAfterDialog() {
-		if (!arriveAfterSave.current) return
-		arriveAfterSave.current = false
-		const box = hashTarget(window.location.hash, document)
-		if (box) arriveAt(box)
+	// NVDA walk 03.12: written while the modal was still open, the line changed in a region the
+	// modal made inert, and the screen reader went straight to the focused menu button. It is
+	// written once the dialog has closed and focus has landed, so it is spoken after the focus.
+	const savedEdition = useRef<Edition | undefined>(undefined)
+	function afterEditionDialog() {
+		const edition = savedEdition.current
+		savedEdition.current = undefined
+		if (arriveAfterSave.current) {
+			arriveAfterSave.current = false
+			const box = hashTarget(window.location.hash, document)
+			if (box) arriveAt(box)
+		}
+		if (!edition) return
+		live.say(
+			<Named
+				text={t("edition.showing", { edition: NAME_SLOT })}
+				name={t(`edition.${edition}`)}
+				lang={itemLang}
+			/>
+		)
 	}
 
 	// The Last found row (spec §5.3). The card scrolls, not the checkbox: the checkbox sits 22 px
@@ -431,7 +446,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (!tracker.getState().error) setDialog(null)
 	}
 
-	// Focus goes back to the menu button through the dialog's returnTo; the status line says
+	// Focus goes back to the menu button through the dialog's returnTo; the status line then says
 	// what the list now shows (edition spec §6). False keeps the dialog open on its error.
 	async function saveEdition(edition: Edition): Promise<boolean> {
 		await tracker.setEdition(edition)
@@ -440,15 +455,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		// dialog has returned focus, so focus ends on the item and not on the menu button.
 		arriveAfterSave.current =
 			hiddenArrival !== undefined && !hiddenByEdition(allItems, hiddenArrival.id, edition)
+		savedEdition.current = edition
 		setDialog(null)
 		search.resnapshot()
-		live.say(
-			<Named
-				text={t("edition.showing", { edition: NAME_SLOT })}
-				name={t(`edition.${edition}`)}
-				lang={itemLang}
-			/>
-		)
 		return true
 	}
 
@@ -877,7 +886,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				onSave={saveEdition}
 				onCancel={closeDialog}
 				returnTo={menuButton}
-				onReturned={arriveAfterDialog}
+				onReturned={afterEditionDialog}
 				nameLang={itemLang}
 			/>
 			<DeleteDialog
