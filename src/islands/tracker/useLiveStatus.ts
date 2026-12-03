@@ -1,20 +1,20 @@
-import { useEffect, useRef, useState } from "react"
+import { type ReactNode, useEffect, useRef, useState } from "react"
 import { SETTLE_MS } from "../../model/search"
 
 export { SETTLE_MS }
 
 export interface LiveStatus {
-	message: string
+	message: ReactNode
 	/** Writes now; anything pending is dropped. */
-	say(text: string): void
+	say(text: ReactNode): void
 	/** Writes after SETTLE_MS, replacing anything pending. */
-	sayLater(text: string): void
+	sayLater(text: ReactNode): void
 	cancel(): void
 }
 
 /** The text of the tracker's one polite status region. The last event wins. */
 export function useLiveStatus(): LiveStatus {
-	const [message, setMessage] = useState("")
+	const [message, setMessage] = useState<ReactNode>("")
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
 	useEffect(() => () => clearTimeout(timer.current), [])

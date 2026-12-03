@@ -248,7 +248,14 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			const box = hashTarget(window.location.hash, document)
 			if (!box) {
 				const hidden = hiddenByEdition(allItems, arrival ?? "", tracker.getState().edition)
-				if (hidden) live.say(t("edition.hiddenItem", { name: hidden.name }))
+				if (hidden)
+					live.say(
+						<Named
+							text={t("edition.hiddenItem", { name: NAME_SLOT })}
+							name={hidden.name}
+							lang={itemLang}
+						/>
+					)
 				return
 			}
 			openAncestors(box)
@@ -396,7 +403,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (tracker.getState().error) return false
 		setDialog(null)
 		search.resnapshot()
-		live.say(t(edition === "standard" ? "edition.showingStandard" : "edition.showingUltimate"))
+		live.say(
+			<Named
+				text={t("edition.showing", { edition: NAME_SLOT })}
+				name={t(`edition.${edition}`)}
+				lang={itemLang}
+			/>
+		)
 		return true
 	}
 
@@ -745,7 +758,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					{/* Not a live region: it shows with the list, and choosing is one tap away. */}
 					{showEditionNudge && (
 						<p className="hint edition-nudge">
-							<span>{t("edition.nudge")}</span>{" "}
+							<span>
+								<Named
+									text={t("edition.nudge", { edition: NAME_SLOT })}
+									name={t("edition.ultimate")}
+									lang={itemLang}
+								/>
+							</span>{" "}
 							<button type="button" onClick={() => openDialog("edition")}>
 								{t("edition.choose")}
 							</button>
