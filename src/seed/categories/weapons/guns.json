@@ -1,0 +1,356 @@
+{
+	"group": "guns",
+	"order": 1,
+	"total": 53,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-weapons/",
+			"title": "GTA 6 All Weapons"
+		},
+		{
+			"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+			"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+		},
+		{
+			"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-weapons/",
+			"title": "All GTA 6 guns and weapons"
+		}
+	],
+	"items": [
+		{
+			"id": "weapons/scorpio-nipper-38",
+			"name": "Scorpio Nipper .38",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Weapons", "Guns"]
+				}
+			]
+		},
+		{
+			"id": "weapons/klose-k17",
+			"name": "Klose K17",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/duke-1922",
+			"name": "Duke 1922",
+			"status": "confirmed",
+			"aliases": ["Duke Arms 1922"],
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-es9",
+			"name": "Girardi ES9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-es18",
+			"name": "Girardi ES18",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/klose-k17-mcd",
+			"name": "Klose K17 MCD",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/schlamm-drx",
+			"name": "Schlamm DRX",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fairview-kalinga-50",
+			"name": "Fairview Kalinga .50",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hawk-little-38",
+			"name": "Hawk & Little .38",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/duke-mustang-357",
+			"name": "Duke Mustang .357",
+			"status": "confirmed",
+			"aliases": ["Duke Arms Mustang .357"],
+			"sources": []
+		},
+		{
+			"id": "weapons/wortham-wcr1",
+			"name": "Wortham WCR1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/scorpio-akulus",
+			"name": "Scorpio Akulus",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/vom-feuer-vf5",
+			"name": "Vom Feuer VF5",
+			"status": "confirmed",
+			"aliases": ["VOM Feuer VF5"],
+			"sources": []
+		},
+		{
+			"id": "weapons/wortham-w-10",
+			"name": "Wortham W-10",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/zhang-wu-type-9",
+			"name": "Zhang Wu Type 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/deever-tech-dsg",
+			"name": "Deever Tech DSG",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/vom-feuer-vf5c",
+			"name": "Vom Feuer VF5C",
+			"status": "confirmed",
+			"aliases": ["VOM Feuer VF5C"],
+			"sources": []
+		},
+		{
+			"id": "weapons/schlamm-dw-9",
+			"name": "Schlamm DW-9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/bzi-vatra",
+			"name": "BZI Vatra",
+			"status": "confirmed",
+			"aliases": ["DZI Vatra"],
+			"sources": []
+		},
+		{
+			"id": "weapons/adb-pd-90",
+			"name": "ADB PD-90",
+			"status": "confirmed",
+			"aliases": ["AdB PD-90"],
+			"sources": []
+		},
+		{
+			"id": "weapons/mason-keen-longshot",
+			"name": "Mason & Keen Longshot",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fortune-son-moreland-850",
+			"name": "Fortune & Son Moreland 850",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-verro",
+			"name": "Girardi Verro",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-az1200",
+			"name": "Girardi AZ1200",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fortune-son-gorse-425",
+			"name": "Fortune & Son Gorse 425",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/shrewsbury-drifter",
+			"name": "Shrewsbury Drifter",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/shrewsbury-hobo",
+			"name": "Shrewsbury Hobo",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/mason-keen-shortstraw",
+			"name": "Mason & Keen Shortstraw",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/goodwin-comshot-12",
+			"name": "Goodwin Comshot 12",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-super400",
+			"name": "Girardi Super400",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/kozlov-kvga-12",
+			"name": "Kozlov KVGA-12",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/kozlov-kz-59",
+			"name": "Kozlov KZ-59",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hillinger-heathen",
+			"name": "Hillinger Heathen",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/duke-556",
+			"name": "Duke 556",
+			"status": "confirmed",
+			"aliases": ["Duke Arms 556"],
+			"sources": []
+		},
+		{
+			"id": "weapons/kozlov-hind",
+			"name": "Kozlov Hind",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/vom-feuer-vf-g1",
+			"name": "Vom Feuer VF-G1",
+			"status": "confirmed",
+			"aliases": ["VOM Feuer VF-G1"],
+			"sources": []
+		},
+		{
+			"id": "weapons/adb-fra",
+			"name": "ADB FRA",
+			"status": "confirmed",
+			"aliases": ["AdB FRA"],
+			"sources": []
+		},
+		{
+			"id": "weapons/wortham-w-22",
+			"name": "Wortham W-22",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hillinger-m306",
+			"name": "Hillinger M306",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hawk-little-mediator",
+			"name": "Hawk & Little Mediator",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/wortham-w-14",
+			"name": "Wortham W-14",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hillinger-m306-tmr",
+			"name": "Hillinger M306 TMR",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fairview-ff-sr",
+			"name": "Fairview FF-SR",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/shrewsbury-sm-69",
+			"name": "Shrewsbury SM-69",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/shrewsbury-sms-01",
+			"name": "Shrewsbury SMS-01",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fortune-son-laird-350",
+			"name": "Fortune & Son Laird 350",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fairview-ff-50",
+			"name": "Fairview FF-50",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/goodwin-lmg-6",
+			"name": "Goodwin LMG 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/adb-m350",
+			"name": "ADB M350",
+			"status": "confirmed",
+			"aliases": ["AdB M350"],
+			"sources": []
+		},
+		{
+			"id": "weapons/hillinger-boomer",
+			"name": "Hillinger Boomer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/deever-tech-glr40",
+			"name": "Deever Tech GLR40",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hauners-h-at",
+			"name": "Hauners H-AT",
+			"status": "confirmed",
+			"aliases": ["Haunser H-AT"],
+			"sources": []
+		},
+		{
+			"id": "weapons/hawk-little-morgan",
+			"name": "Hawk & Little Morgan",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}

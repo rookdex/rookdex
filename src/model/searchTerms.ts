@@ -8,6 +8,7 @@ const CHALLENGE = ["challenge", "challenges", "utfordring", "utfordringer"]
 // Every vehicle group carries the category word, so "vehicle" finds cars and boats, not only the
 // Vehicle challenges.
 const VEHICLE = ["vehicle", "vehicles", "kjøretøy"]
+const WEAPON = ["weapon", "weapons", "våpen"]
 
 export const SEARCH_TERMS: SearchTerms = {
 	cars: [...VEHICLE, "car", "cars", "bil", "biler"],
@@ -101,6 +102,11 @@ export const SEARCH_TERMS: SearchTerms = {
 	survival: [...CHALLENGE, "survival", "survivalist", "overlevelse"],
 	vehicle: [...CHALLENGE, ...VEHICLE],
 	equipment: ["equipment", "gear", "tool", "tools", "utstyr", "verktøy"],
+	// Weapons' tabs. Each carries the category word, so "weapon" and "våpen" find all four.
+	guns: [...WEAPON, "gun", "guns", "firearm", "firearms", "skytevåpen", "pistol", "rifle", "gevær"],
+	melee: [...WEAPON, "melee", "nærkamp", "nærkampvåpen"],
+	explosives: [...WEAPON, "explosive", "explosives", "grenade", "eksplosiv", "eksplosiver"],
+	variants: [...WEAPON, "variant", "variants", "unique weapon", "varianter", "unikt våpen"],
 	neighborhoods: ["neighborhood", "neighborhoods", "district", "bydel", "bydeler"],
 }
 
