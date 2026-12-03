@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest"
 import { axe } from "vitest-axe"
 import { createProfile } from "../model/profiles"
 import { setDone } from "../model/progress"
@@ -8,6 +8,7 @@ import { openStore } from "../model/store"
 import { renderReady, resetBrowser } from "../test/tracker-fixtures"
 import { BACKUP_KEY } from "./seenFlag"
 import { HINT_KEY, Tracker } from "./Tracker"
+import { SETTLE_MS, SPEECH_MS_PER_CHAR } from "./tracker/useLiveStatus"
 
 // jsdom's File may lack text(); the island only needs size + text().
 if (typeof File.prototype.text !== "function") {
@@ -487,7 +488,6 @@ describe("persistence hint", () => {
 	const HINT =
 		"This browser may clear saved progress after a week without a visit. Install Rookdex or export your profile to keep it safe."
 	// The hint waits 70 ms per character of the line before it (useLiveStatus).
-	const SLOW = { timeout: 4000 }
 
 	// Every text the status line holds, in order (empty lines left out).
 	function recordStatus(): string[] {
@@ -498,6 +498,39 @@ describe("persistence hint", () => {
 			if (text !== "" && text !== said.at(-1)) said.push(text)
 		}).observe(region, { childList: true, characterData: true, subtree: true })
 		return said
+	}
+
+	// The status line waits on a simulated clock in these tests. The store's own writes still run
+	// on real time (fake-indexeddb schedules with setImmediate), so each round lets them go on,
+	// then moves the clock 100 ms. A wait is bounded by rounds, not by real time: a busy machine
+	// makes a test slower, never wrong. The order of the lines comes from the hook's rules.
+	const realSetTimeout = globalThis.setTimeout
+	// The tracker loads on real time; the clock is simulated from then on.
+	async function readyOnClock() {
+		const view = await ready()
+		// A timer the load left on the real clock can still be cleared once the fake one is in.
+		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"], shouldClearNativeTimers: true })
+		return view
+	}
+	afterEach(() => {
+		vi.useRealTimers()
+	})
+	async function round() {
+		await act(() => new Promise((resolve) => realSetTimeout(resolve, 0)))
+		await act(() => vi.advanceTimersByTimeAsync(100))
+	}
+	async function elapse(ms: number) {
+		for (let waited = 0; waited < ms; waited += 100) await round()
+	}
+	async function until<T>(check: () => T, rounds = 100): Promise<T> {
+		for (let n = 0; ; n++) {
+			try {
+				return check()
+			} catch (error) {
+				if (n >= rounds) throw error
+			}
+			await round()
+		}
 	}
 
 	// persist() answers when the test says so (a browser prompt still open).
@@ -517,84 +550,91 @@ describe("persistence hint", () => {
 
 	it("is said after the count when persist() answers during the tick", async () => {
 		stubPersist(false)
-		await ready()
+		await readyOnClock()
 		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2", HINT]), SLOW)
+		await until(() => expect(said).toEqual(["Animals: 1 of 2", HINT]))
 		expect(within(screen.getByRole("status")).queryByRole("button")).toBeNull()
 	})
 
 	it("is said after the count when persist() answers after the tick was said", async () => {
 		const answer = deferPersist()
-		await ready()
+		await readyOnClock()
 		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2"]))
+		await until(() => expect(said).toEqual(["Animals: 1 of 2"]))
 		answer(false)
-		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2", HINT]), SLOW)
+		await until(() => expect(said).toEqual(["Animals: 1 of 2", HINT]))
 	})
 
 	it("waits for every overlapping tick to be said", async () => {
 		stubPersist(false)
-		await ready()
+		await readyOnClock()
 		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
 		fireEvent.click(screen.getByRole("checkbox", { name: "Pelican" }))
-		await waitFor(() => expect(said.at(-1)).toBe(HINT), SLOW)
+		await until(() => expect(said.at(-1)).toBe(HINT))
 		expect(said.slice(-2)).toEqual(["Animals: 2 of 2", HINT])
 	})
 
 	it("is said after an import's result when the import is the first write", async () => {
 		stubPersist(false)
-		const { container } = await ready()
+		const { container } = await readyOnClock()
 		const said = recordStatus()
 		pickFile(container, dadExport)
-		const dialog = await screen.findByRole("dialog", { name: "Import Dad into Player 1?" })
+		const dialog = await until(() =>
+			screen.getByRole("dialog", { name: "Import Dad into Player 1?" })
+		)
 		fireEvent.click(within(dialog).getByRole("button", { name: "Import into Player 1" }))
-		await waitFor(() => expect(said).toEqual(["Imported 1 item into Player 1.", HINT]), SLOW)
+		await until(() => expect(said).toEqual(["Imported 1 item into Player 1.", HINT]))
 	})
 
+	// The hint's quiet wait (from when persist() answers and queues it) runs out halfway through
+	// the search result's wait, so only the pending-write check keeps the hint back.
 	it("waits for a pending search result", async () => {
 		const answer = deferPersist()
-		await ready()
+		await readyOnClock()
 		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2"]))
-		fireEvent.change(screen.getByRole("searchbox"), { target: { value: "peli" } })
+		await until(() => expect(said).toEqual(["Animals: 1 of 2"]))
 		answer(false)
-		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2", "1 result", HINT]), SLOW)
+		await until(() => screen.getByRole("button", { name: "Got it" }))
+		const quiet = Math.max(SETTLE_MS, "Animals: 1 of 2".length * SPEECH_MS_PER_CHAR)
+		await elapse(quiet - SETTLE_MS / 2)
+		fireEvent.change(screen.getByRole("searchbox"), { target: { value: "peli" } })
+		await until(() => expect(said).toEqual(["Animals: 1 of 2", "1 result", HINT]))
 	})
 
 	it("is said once: a later tick says only its count", async () => {
 		stubPersist(false)
-		await ready()
+		await readyOnClock()
 		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said.at(-1)).toBe(HINT), SLOW)
+		await until(() => expect(said.at(-1)).toBe(HINT))
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said.at(-1)).toBe("Animals: 0 of 2"))
-		await new Promise((resolve) => setTimeout(resolve, 1500))
+		await until(() => expect(said.at(-1)).toBe("Animals: 0 of 2"))
+		await elapse(3000)
 		expect(said.filter((text) => text === HINT)).toHaveLength(1)
 		expect(said.at(-1)).toBe("Animals: 0 of 2")
 	})
 
 	it("is never said when Got it comes first", async () => {
 		stubPersist(false)
-		await ready()
+		await readyOnClock()
 		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		fireEvent.click(await screen.findByRole("button", { name: "Got it" }))
-		await new Promise((resolve) => setTimeout(resolve, 1500))
+		fireEvent.click(await until(() => screen.getByRole("button", { name: "Got it" })))
+		await elapse(3000)
 		expect(said).toEqual(["Animals: 1 of 2"])
 	})
 
 	it("leaves the status line on Got it once said", async () => {
 		stubPersist(false)
-		await ready()
+		await readyOnClock()
 		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said.at(-1)).toBe(HINT), SLOW)
+		await until(() => expect(said.at(-1)).toBe(HINT))
 		fireEvent.click(screen.getByRole("button", { name: "Got it" }))
-		await waitFor(() => expect(screen.getByRole("status").textContent).toBe(""))
+		await until(() => expect(screen.getByRole("status").textContent).toBe(""))
 	})
 })
