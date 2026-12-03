@@ -188,9 +188,16 @@ export function resetBrowser(): void {
 	installSeed()
 }
 
-/** Renders the island and waits until the store has loaded and the list is interactive. */
+/**
+ * Renders the island and waits until the store has loaded and the list is interactive. Two waits,
+ * each with its own time limit: the store first, then the cards. Cards wait for the store and then
+ * for their text (edition plan A5), so a single wait would have to cover both.
+ */
 export async function renderReady(ui: ReactElement, name = "American alligator") {
 	const view = render(ui)
+	await waitFor(() =>
+		expect(view.container.querySelector(".tracker")).toHaveAttribute("aria-busy", "false")
+	)
 	const box = await screen.findByRole("checkbox", { name })
 	await waitFor(() => expect(box).toBeEnabled())
 	return view
