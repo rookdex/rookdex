@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { axe } from "vitest-axe"
 import { createProfile } from "../model/profiles"
 import { setDone } from "../model/progress"
@@ -456,6 +456,36 @@ describe("persistence hint", () => {
 		return said
 	}
 
+	// The status line's waits on a simulated clock. The store's own writes still run on real
+	// time (fake-indexeddb schedules with setImmediate), so each round lets them go on, then moves
+	// the clock 100 ms. A wait is bounded by rounds, not by real time: a busy machine makes a test
+	// slower, never wrong. The order of the lines comes from the hook's rules, not the clock.
+	const realSetTimeout = globalThis.setTimeout
+	function simulateTimers() {
+		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+	}
+	afterEach(() => {
+		vi.useRealTimers()
+	})
+	async function round() {
+		await new Promise((resolve) => realSetTimeout(resolve, 0))
+		await act(() => vi.advanceTimersByTimeAsync(100))
+	}
+	async function elapse(ms: number) {
+		for (let waited = 0; waited < ms; waited += 100) await round()
+	}
+	async function until(check: () => void, rounds = 100) {
+		for (let n = 0; ; n++) {
+			try {
+				check()
+				return
+			} catch (error) {
+				if (n >= rounds) throw error
+			}
+			await round()
+		}
+	}
+
 	// persist() answers when the test says so (a browser prompt still open).
 	function deferPersist(): (granted: boolean) => void {
 		let answer: (granted: boolean) => void = () => {}
@@ -514,22 +544,24 @@ describe("persistence hint", () => {
 		const answer = deferPersist()
 		await ready()
 		const said = recordStatus()
+		simulateTimers()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2"]))
+		await until(() => expect(said).toEqual(["Animals: 1 of 2"]))
 		fireEvent.change(screen.getByRole("searchbox"), { target: { value: "peli" } })
 		answer(false)
-		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2", "1 result", HINT]), SLOW)
+		await until(() => expect(said).toEqual(["Animals: 1 of 2", "1 result", HINT]))
 	})
 
 	it("is said once: a later tick says only its count", async () => {
 		stubPersist(false)
 		await ready()
 		const said = recordStatus()
+		simulateTimers()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said.at(-1)).toBe(HINT), SLOW)
+		await until(() => expect(said.at(-1)).toBe(HINT))
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(said.at(-1)).toBe("Animals: 0 of 2"))
-		await new Promise((resolve) => setTimeout(resolve, 1500))
+		await until(() => expect(said.at(-1)).toBe("Animals: 0 of 2"))
+		await elapse(3000)
 		expect(said.filter((text) => text === HINT)).toHaveLength(1)
 		expect(said.at(-1)).toBe("Animals: 0 of 2")
 	})
