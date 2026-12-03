@@ -459,7 +459,18 @@ describe("persistence hint", () => {
 		expect(document.activeElement).toBe(menu)
 	})
 
-	it("leaves focus where it is when a click on Got it did not focus it (Safari)", async () => {
+	it("moves focus the same way when a click left it on <body> (Safari)", async () => {
+		stubPersist(false)
+		await readyWithTitleSlot()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		const gotIt = await screen.findByRole("button", { name: "Got it" })
+		;(document.activeElement as HTMLElement | null)?.blur()
+		expect(document.activeElement).toBe(document.body)
+		fireEvent.click(gotIt)
+		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Profile: Player 1" }))
+	})
+
+	it("leaves focus on another control where it is", async () => {
 		stubPersist(false)
 		await readyWithTitleSlot()
 		const box = screen.getByRole("checkbox", { name: "American alligator" })
