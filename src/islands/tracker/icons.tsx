@@ -117,6 +117,16 @@ export function EquipmentIcon() {
 	)
 }
 
+/** A crosshair: the game's Weapons tile. */
+export function WeaponsIcon() {
+	return (
+		<svg {...common} aria-hidden="true">
+			<circle cx="12" cy="12" r="7" />
+			<path d="M12 2v6M12 16v6M2 12h6M16 12h6" />
+		</svg>
+	)
+}
+
 export function CollectionsIcon() {
 	return (
 		<svg {...common} aria-hidden="true">
@@ -153,6 +163,7 @@ const byCategory: Record<string, () => ReactElement> = {
 	equipment: EquipmentIcon,
 	places: PlacesIcon,
 	vehicles: VehiclesIcon,
+	weapons: WeaponsIcon,
 }
 
 /** The icon for a category id. An id a future seed adds gets the All icon until it has its own;

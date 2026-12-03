@@ -20,6 +20,7 @@ import {
 	PlacesIcon,
 	PlayIcon,
 	VehiclesIcon,
+	WeaponsIcon,
 } from "./icons"
 
 describe("categoryIcon (tracker refresh spec §4.2)", () => {
@@ -38,6 +39,7 @@ describe("categoryIcon (tracker refresh spec §4.2)", () => {
 		expect(categoryIcon("places")).toBe(PlacesIcon)
 		expect(categoryIcon("challenges")).toBe(ChallengesIcon)
 		expect(categoryIcon("equipment")).toBe(EquipmentIcon)
+		expect(categoryIcon("weapons")).toBe(WeaponsIcon)
 	})
 
 	it("keeps the Activities icon apart from the Report flag on every row", () => {

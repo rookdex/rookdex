@@ -1,0 +1,1140 @@
+{
+	"group": "variants",
+	"order": 4,
+	"total": 126,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-weapons/",
+			"title": "GTA 6 All Weapons"
+		},
+		{
+			"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+			"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+		},
+		{
+			"url": "https://www.gtabase.com/gta-6/map/?feature=unique-weapon",
+			"title": "All GTA 6 Unique Weapon Locations | Interactive Map"
+		}
+	],
+	"sets": [
+		{
+			"id": "handguns"
+		},
+		{
+			"id": "smgs"
+		},
+		{
+			"id": "shotguns"
+		},
+		{
+			"id": "assault-rifles"
+		},
+		{
+			"id": "tactical-rifles"
+		},
+		{
+			"id": "sniper-rifles"
+		},
+		{
+			"id": "lmgs"
+		},
+		{
+			"id": "melee"
+		}
+	],
+	"items": [
+		{
+			"id": "weapons/mahi-nipper-38",
+			"set": "handguns",
+			"name": "Mahi Nipper .38",
+			"status": "confirmed",
+			"description": "A variant of the Scorpio Nipper .38.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Weapons", "Variants"]
+				}
+			]
+		},
+		{
+			"id": "weapons/low-point-nipper-38",
+			"set": "handguns",
+			"name": "Low Point Nipper .38",
+			"status": "confirmed",
+			"description": "A variant of the Scorpio Nipper .38.",
+			"sources": []
+		},
+		{
+			"id": "weapons/assassin-nipper-38",
+			"set": "handguns",
+			"name": "Assassin Nipper .38",
+			"status": "confirmed",
+			"description": "A variant of the Scorpio Nipper .38.",
+			"sources": []
+		},
+		{
+			"id": "weapons/turnt-nipper-38",
+			"set": "handguns",
+			"name": "Turnt Nipper .38",
+			"status": "confirmed",
+			"description": "A variant of the Scorpio Nipper .38.",
+			"sources": []
+		},
+		{
+			"id": "weapons/zodiac-nipper-38",
+			"set": "handguns",
+			"name": "Zodiac Nipper .38",
+			"status": "confirmed",
+			"description": "A variant of the Scorpio Nipper .38.",
+			"sources": []
+		},
+		{
+			"id": "weapons/gils-kalinga-50",
+			"set": "handguns",
+			"name": "Gil's Kalinga .50",
+			"status": "confirmed",
+			"description": "A variant of the Fairview Kalinga .50.",
+			"sources": []
+		},
+		{
+			"id": "weapons/convict-kalinga-50",
+			"set": "handguns",
+			"name": "Convict Kalinga .50",
+			"status": "confirmed",
+			"description": "A variant of the Fairview Kalinga .50.",
+			"sources": []
+		},
+		{
+			"id": "weapons/black-eagle-import-kalinga-50",
+			"set": "handguns",
+			"name": "Black Eagle Import Kalinga .50",
+			"status": "confirmed",
+			"aliases": ["Black Eagle Import Kalinga"],
+			"description": "A variant of the Fairview Kalinga .50.",
+			"sources": []
+		},
+		{
+			"id": "weapons/sand-storm-es9",
+			"set": "handguns",
+			"name": "Sand Storm ES9",
+			"status": "confirmed",
+			"description": "A variant of the Girardi ES9.",
+			"sources": []
+		},
+		{
+			"id": "weapons/the-guardian-es18",
+			"set": "handguns",
+			"name": "The Guardian ES18",
+			"status": "confirmed",
+			"description": "A variant of the Girardi ES18.",
+			"sources": []
+		},
+		{
+			"id": "weapons/quarter-mile-es9",
+			"set": "handguns",
+			"name": "Quarter Mile ES9",
+			"status": "confirmed",
+			"description": "A variant of the Girardi ES9.",
+			"sources": []
+		},
+		{
+			"id": "weapons/nite-raptor-k17",
+			"set": "handguns",
+			"name": "Nite Raptor K17",
+			"status": "confirmed",
+			"description": "A variant of the Klose K17.",
+			"sources": []
+		},
+		{
+			"id": "weapons/stoner-k17-mcd",
+			"set": "handguns",
+			"name": "Stoner K17 MCD",
+			"status": "confirmed",
+			"description": "A variant of the Klose K17 MCD.",
+			"sources": []
+		},
+		{
+			"id": "weapons/dumpster-k17-mcd",
+			"set": "handguns",
+			"name": "Dumpster K17 MCD",
+			"status": "confirmed",
+			"description": "A variant of the Klose K17 MCD.",
+			"sources": []
+		},
+		{
+			"id": "weapons/ejs-k17",
+			"set": "handguns",
+			"name": "EJ's K17",
+			"status": "confirmed",
+			"description": "A variant of the Klose K17.",
+			"sources": []
+		},
+		{
+			"id": "weapons/ptt-youngin-k17",
+			"set": "handguns",
+			"name": "PTT Youngin$ K17",
+			"status": "confirmed",
+			"aliases": ["PTT Younin$ K17"],
+			"description": "A variant of the Klose K17.",
+			"sources": []
+		},
+		{
+			"id": "weapons/san4san-k17",
+			"set": "handguns",
+			"name": "San4San K17",
+			"status": "confirmed",
+			"description": "A variant of the Klose K17.",
+			"sources": []
+		},
+		{
+			"id": "weapons/dwnplys-k17",
+			"set": "handguns",
+			"name": "DWNPLY's K17",
+			"status": "confirmed",
+			"description": "A variant of the Klose K17.",
+			"sources": []
+		},
+		{
+			"id": "weapons/the-silver-1922",
+			"set": "handguns",
+			"name": "The Silver 1922",
+			"status": "confirmed",
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/rauls-1922",
+			"set": "handguns",
+			"name": "Raul's 1922",
+			"status": "confirmed",
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/russos-1922",
+			"set": "handguns",
+			"name": "Russo's 1922",
+			"status": "confirmed",
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/deadringer-1922",
+			"set": "handguns",
+			"name": "Deadringer 1922",
+			"status": "confirmed",
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/money-bag-1922",
+			"set": "handguns",
+			"name": "Money Bag 1922",
+			"status": "confirmed",
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/marthas-1922",
+			"set": "handguns",
+			"name": "Martha's 1922",
+			"status": "confirmed",
+			"aliases": ["Martha's 1922 Pistol"],
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/brainwasher-1922",
+			"set": "handguns",
+			"name": "Brainwasher 1922",
+			"status": "confirmed",
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/brians-1922",
+			"set": "handguns",
+			"name": "Brian's 1922",
+			"status": "confirmed",
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/montys-1922",
+			"set": "handguns",
+			"name": "Monty's 1922",
+			"status": "confirmed",
+			"description": "A variant of the Duke 1922.",
+			"sources": []
+		},
+		{
+			"id": "weapons/rogue-alpha-drx",
+			"set": "handguns",
+			"name": "Rogue Alpha DRX",
+			"status": "confirmed",
+			"description": "A variant of the Schlamm DRX.",
+			"sources": []
+		},
+		{
+			"id": "weapons/the-patriarch-drx",
+			"set": "handguns",
+			"name": "The Patriarch DRX",
+			"status": "confirmed",
+			"description": "A variant of the Schlamm DRX.",
+			"sources": []
+		},
+		{
+			"id": "weapons/jack-sheepe-h-l-38",
+			"set": "handguns",
+			"name": "Jack Sheepe H&L .38",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"description": "A variant of the Hawk & Little .38.",
+			"sources": [
+				{
+					"url": "https://www.gtabase.com/gta-6/weapons/jack-sheepe-h-l-38",
+					"title": "GTABase: Jack Sheepe H&L .38"
+				},
+				{
+					"url": "https://detonated.com/gta-6-weapon-variant-locations",
+					"title": "Detonated: GTA 6 weapon variant locations"
+				}
+			]
+		},
+		{
+			"id": "weapons/donnies-h-l-38",
+			"set": "handguns",
+			"name": "Donnie's H&L .38",
+			"status": "confirmed",
+			"description": "A variant of the Hawk & Little .38.",
+			"sources": []
+		},
+		{
+			"id": "weapons/lyles-h-l-38",
+			"set": "handguns",
+			"name": "Lyle's H&L .38",
+			"status": "confirmed",
+			"description": "A variant of the Hawk & Little .38.",
+			"sources": []
+		},
+		{
+			"id": "weapons/ride-free-h-l-38",
+			"set": "handguns",
+			"name": "Ride Free H&L .38",
+			"status": "confirmed",
+			"description": "A variant of the Hawk & Little .38.",
+			"sources": []
+		},
+		{
+			"id": "weapons/cargo-h-l-38",
+			"set": "handguns",
+			"name": "Cargo H&L .38",
+			"status": "confirmed",
+			"description": "A variant of the Hawk & Little .38.",
+			"sources": []
+		},
+		{
+			"id": "weapons/iron-oak-wcr1",
+			"set": "handguns",
+			"name": "Iron & Oak WCR1",
+			"status": "confirmed",
+			"aliases": ["Iron & Oak WCR-1"],
+			"description": "A variant of the Wortham WCR1.",
+			"sources": []
+		},
+		{
+			"id": "weapons/swamp-bait-akulus",
+			"set": "handguns",
+			"name": "Swamp Bait Akulus",
+			"status": "confirmed",
+			"description": "A variant of the Scorpio Akulus.",
+			"sources": []
+		},
+		{
+			"id": "weapons/kingfishers-akulus",
+			"set": "handguns",
+			"name": "Kingfishers Akulus",
+			"status": "confirmed",
+			"description": "A variant of the Scorpio Akulus.",
+			"sources": []
+		},
+		{
+			"id": "weapons/honky-tonk-mustang-357",
+			"set": "handguns",
+			"name": "Honky Tonk Mustang .357",
+			"status": "confirmed",
+			"description": "A variant of the Duke Mustang .357.",
+			"sources": []
+		},
+		{
+			"id": "weapons/couch-potato-mustang-357",
+			"set": "handguns",
+			"name": "Couch Potato Mustang .357",
+			"status": "confirmed",
+			"description": "A variant of the Duke Mustang .357.",
+			"sources": []
+		},
+		{
+			"id": "weapons/dazzler-dw-9",
+			"set": "smgs",
+			"name": "Dazzler DW-9",
+			"status": "confirmed",
+			"description": "A variant of the Schlamm DW-9.",
+			"sources": []
+		},
+		{
+			"id": "weapons/furry-dw-9",
+			"set": "smgs",
+			"name": "Furry DW-9",
+			"status": "confirmed",
+			"description": "A variant of the Schlamm DW-9.",
+			"sources": []
+		},
+		{
+			"id": "weapons/crabshack-vf5",
+			"set": "smgs",
+			"name": "Crabshack VF5",
+			"status": "confirmed",
+			"description": "A variant of the Vom Feuer VF5.",
+			"sources": []
+		},
+		{
+			"id": "weapons/midlife-crisis-vf5",
+			"set": "smgs",
+			"name": "Midlife Crisis VF5",
+			"status": "confirmed",
+			"description": "A variant of the Vom Feuer VF5.",
+			"sources": []
+		},
+		{
+			"id": "weapons/scrapper-vf5c",
+			"set": "smgs",
+			"name": "Scrapper VF5C",
+			"status": "confirmed",
+			"description": "A variant of the Vom Feuer VF5C.",
+			"sources": []
+		},
+		{
+			"id": "weapons/guardia-brothers-vf5",
+			"set": "smgs",
+			"name": "Guardia Brothers VF5",
+			"status": "confirmed",
+			"description": "A variant of the Vom Feuer VF5.",
+			"sources": []
+		},
+		{
+			"id": "weapons/spangled-vatra",
+			"set": "smgs",
+			"name": "Spangled Vatra",
+			"status": "confirmed",
+			"aliases": ["Sprangled Vatra"],
+			"description": "A variant of the BZI Vatra.",
+			"sources": []
+		},
+		{
+			"id": "weapons/double-cross-vatra",
+			"set": "smgs",
+			"name": "Double Cross Vatra",
+			"status": "confirmed",
+			"description": "A variant of the BZI Vatra.",
+			"sources": []
+		},
+		{
+			"id": "weapons/chronic-vatra",
+			"set": "smgs",
+			"name": "Chronic Vatra",
+			"status": "confirmed",
+			"description": "A variant of the BZI Vatra.",
+			"sources": []
+		},
+		{
+			"id": "weapons/kolt-associates-vatra",
+			"set": "smgs",
+			"name": "Kolt & Associates Vatra",
+			"status": "confirmed",
+			"description": "A variant of the BZI Vatra.",
+			"sources": []
+		},
+		{
+			"id": "weapons/neon-sunset-type-9",
+			"set": "smgs",
+			"name": "Neon Sunset Type 9",
+			"status": "confirmed",
+			"description": "A variant of the Zhang Wu Type 9.",
+			"sources": []
+		},
+		{
+			"id": "weapons/marabunta-grande-type-9",
+			"set": "smgs",
+			"name": "Marabunta Grande Type 9",
+			"status": "confirmed",
+			"description": "A variant of the Zhang Wu Type 9.",
+			"sources": []
+		},
+		{
+			"id": "weapons/conspiracist-type-9",
+			"set": "smgs",
+			"name": "Conspiracist Type 9",
+			"status": "confirmed",
+			"description": "A variant of the Zhang Wu Type 9.",
+			"sources": []
+		},
+		{
+			"id": "weapons/moneymaker-w-10",
+			"set": "smgs",
+			"name": "Moneymaker W-10",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-10.",
+			"sources": []
+		},
+		{
+			"id": "weapons/roxys-w-10",
+			"set": "smgs",
+			"name": "Roxy's W-10",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-10.",
+			"sources": []
+		},
+		{
+			"id": "weapons/bae-luxes-w-10",
+			"set": "smgs",
+			"name": "Bae-Luxe's W-10",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-10.",
+			"sources": []
+		},
+		{
+			"id": "weapons/tyrones-w-10",
+			"set": "smgs",
+			"name": "Tyrone's W-10",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-10.",
+			"sources": []
+		},
+		{
+			"id": "weapons/little-friend-w-10",
+			"set": "smgs",
+			"name": "Little Friend W-10",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-10.",
+			"sources": []
+		},
+		{
+			"id": "weapons/chromium-w-10",
+			"set": "smgs",
+			"name": "Chromium W-10",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-10.",
+			"sources": []
+		},
+		{
+			"id": "weapons/pocketblast-dsg",
+			"set": "smgs",
+			"name": "Pocketblast DSG",
+			"status": "confirmed",
+			"description": "A variant of the Deever Tech DSG.",
+			"sources": []
+		},
+		{
+			"id": "weapons/final-chapter-kvga-12",
+			"set": "shotguns",
+			"name": "Final Chapter KVGA-12",
+			"status": "confirmed",
+			"description": "A variant of the Kozlov KVGA-12.",
+			"sources": []
+		},
+		{
+			"id": "weapons/unpacked-comshot-12",
+			"set": "shotguns",
+			"name": "Unpacked Comshot 12",
+			"status": "confirmed",
+			"description": "A variant of the Goodwin Comshot 12.",
+			"sources": []
+		},
+		{
+			"id": "weapons/hellspawn-comshot-12",
+			"set": "shotguns",
+			"name": "Hellspawn Comshot 12",
+			"status": "confirmed",
+			"description": "A variant of the Goodwin Comshot 12.",
+			"sources": []
+		},
+		{
+			"id": "weapons/woodhatch-longshot",
+			"set": "shotguns",
+			"name": "Woodhatch Longshot",
+			"status": "confirmed",
+			"description": "A variant of the Mason & Keen Longshot.",
+			"sources": []
+		},
+		{
+			"id": "weapons/final-chapter-shortstraw",
+			"set": "shotguns",
+			"name": "Final Chapter Shortstraw",
+			"status": "confirmed",
+			"description": "A variant of the Mason & Keen Shortstraw.",
+			"sources": []
+		},
+		{
+			"id": "weapons/watcher-pro-moreland-850",
+			"set": "shotguns",
+			"name": "Watcher Pro Moreland 850",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Moreland 850.",
+			"sources": []
+		},
+		{
+			"id": "weapons/basher-gorse-425",
+			"set": "shotguns",
+			"name": "Basher Gorse 425",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Gorse 425.",
+			"sources": []
+		},
+		{
+			"id": "weapons/gutterball-moreland-850",
+			"set": "shotguns",
+			"name": "Gutterball Moreland 850",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Moreland 850.",
+			"sources": []
+		},
+		{
+			"id": "weapons/cpd-moreland-850",
+			"set": "shotguns",
+			"name": "CPD Moreland 850",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Moreland 850.",
+			"sources": []
+		},
+		{
+			"id": "weapons/smuggler-gorse-425",
+			"set": "shotguns",
+			"name": "Smuggler Gorse 425",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Gorse 425.",
+			"sources": []
+		},
+		{
+			"id": "weapons/san4san-gorse-425",
+			"set": "shotguns",
+			"name": "San4San Gorse 425",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Gorse 425.",
+			"sources": []
+		},
+		{
+			"id": "weapons/bruiser-super400",
+			"set": "shotguns",
+			"name": "Bruiser Super400",
+			"status": "confirmed",
+			"description": "A variant of the Girardi Super400.",
+			"sources": []
+		},
+		{
+			"id": "weapons/hostile-super400",
+			"set": "shotguns",
+			"name": "Hostile Super400",
+			"status": "confirmed",
+			"description": "A variant of the Girardi Super400.",
+			"sources": []
+		},
+		{
+			"id": "weapons/darknite-drifter",
+			"set": "shotguns",
+			"name": "Darknite Drifter",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury Drifter.",
+			"sources": []
+		},
+		{
+			"id": "weapons/backdoor-hobo",
+			"set": "shotguns",
+			"name": "Backdoor Hobo",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury Hobo.",
+			"sources": []
+		},
+		{
+			"id": "weapons/dirty-drifter",
+			"set": "shotguns",
+			"name": "Dirty Drifter",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury Drifter.",
+			"sources": []
+		},
+		{
+			"id": "weapons/marabunta-grande-hobo",
+			"set": "shotguns",
+			"name": "Marabunta Grande Hobo",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury Hobo.",
+			"sources": []
+		},
+		{
+			"id": "weapons/nitepower-az1200",
+			"set": "shotguns",
+			"name": "Nitepower AZ1200",
+			"status": "confirmed",
+			"description": "A variant of the Girardi AZ1200.",
+			"sources": []
+		},
+		{
+			"id": "weapons/throttler-verro",
+			"set": "shotguns",
+			"name": "Throttler Verro",
+			"status": "confirmed",
+			"description": "A variant of the Girardi Verro.",
+			"sources": []
+		},
+		{
+			"id": "weapons/nightmare-kz-59",
+			"set": "assault-rifles",
+			"name": "Nightmare KZ-59",
+			"status": "confirmed",
+			"description": "A variant of the Kozlov KZ-59.",
+			"sources": []
+		},
+		{
+			"id": "weapons/little-cuba-hind",
+			"set": "assault-rifles",
+			"name": "Little Cuba Hind",
+			"status": "confirmed",
+			"description": "A variant of the Kozlov Hind.",
+			"sources": []
+		},
+		{
+			"id": "weapons/drug-mule-kz-59",
+			"set": "assault-rifles",
+			"name": "Drug Mule KZ-59",
+			"status": "confirmed",
+			"description": "A variant of the Kozlov KZ-59.",
+			"sources": []
+		},
+		{
+			"id": "weapons/marabunta-grande-kz-59",
+			"set": "assault-rifles",
+			"name": "Marabunta Grande KZ-59",
+			"status": "confirmed",
+			"description": "A variant of the Kozlov KZ-59.",
+			"sources": []
+		},
+		{
+			"id": "weapons/san4san-kz-59",
+			"set": "assault-rifles",
+			"name": "San4San KZ-59",
+			"status": "confirmed",
+			"description": "A variant of the Kozlov KZ-59.",
+			"sources": []
+		},
+		{
+			"id": "weapons/petes-kz-59",
+			"set": "assault-rifles",
+			"name": "Pete's KZ-59",
+			"status": "confirmed",
+			"description": "A variant of the Kozlov KZ-59.",
+			"sources": []
+		},
+		{
+			"id": "weapons/guardia-brothers-fra",
+			"set": "assault-rifles",
+			"name": "Guardia Brothers FRA",
+			"status": "confirmed",
+			"description": "A variant of the ADB FRA.",
+			"sources": []
+		},
+		{
+			"id": "weapons/la-polilla-negra-kz-59",
+			"set": "assault-rifles",
+			"name": "La Polilla Negra KZ-59",
+			"status": "confirmed",
+			"description": "A variant of the Kozlov KZ-59.",
+			"sources": []
+		},
+		{
+			"id": "weapons/city-heathen",
+			"set": "assault-rifles",
+			"name": "Vice City Heathen",
+			"status": "confirmed",
+			"description": "A variant of the Hillinger Heathen.",
+			"sources": []
+		},
+		{
+			"id": "weapons/kingpin-heathen",
+			"set": "assault-rifles",
+			"name": "Kingpin Heathen",
+			"status": "confirmed",
+			"description": "A variant of the Hillinger Heathen.",
+			"sources": []
+		},
+		{
+			"id": "weapons/star-spangled-556",
+			"set": "assault-rifles",
+			"name": "Star Spangled 556",
+			"status": "confirmed",
+			"aliases": ["Star Sprangled 556"],
+			"description": "A variant of the Duke 556.",
+			"sources": []
+		},
+		{
+			"id": "weapons/rauls-cqb-556",
+			"set": "assault-rifles",
+			"name": "Raul's CQB 556",
+			"status": "confirmed",
+			"description": "A variant of the Duke 556.",
+			"sources": []
+		},
+		{
+			"id": "weapons/rauls-heist-556",
+			"set": "assault-rifles",
+			"name": "Raul's Heist 556",
+			"status": "confirmed",
+			"description": "A variant of the Duke 556.",
+			"sources": []
+		},
+		{
+			"id": "weapons/cockroach-xtreme-556",
+			"set": "assault-rifles",
+			"name": "Cockroach Xtreme 556",
+			"status": "confirmed",
+			"description": "A variant of the Duke 556.",
+			"sources": []
+		},
+		{
+			"id": "weapons/cold-war-556",
+			"set": "assault-rifles",
+			"name": "Cold War 556",
+			"status": "confirmed",
+			"description": "A variant of the Duke 556.",
+			"sources": []
+		},
+		{
+			"id": "weapons/clunker-556",
+			"set": "assault-rifles",
+			"name": "Clunker 556",
+			"status": "confirmed",
+			"description": "A variant of the Duke 556.",
+			"sources": []
+		},
+		{
+			"id": "weapons/kolt-associates-556",
+			"set": "assault-rifles",
+			"name": "Kolt & Associates 556",
+			"status": "confirmed",
+			"description": "A variant of the Duke 556.",
+			"sources": []
+		},
+		{
+			"id": "weapons/grx-556",
+			"set": "assault-rifles",
+			"name": "GRX 556",
+			"status": "confirmed",
+			"description": "A variant of the Duke 556.",
+			"sources": []
+		},
+		{
+			"id": "weapons/la-polilla-negra-vf-g1",
+			"set": "assault-rifles",
+			"name": "La Polilla Negra VF-G1",
+			"status": "confirmed",
+			"description": "A variant of the Vom Feuer VF-G1.",
+			"sources": []
+		},
+		{
+			"id": "weapons/franciscos-lmg-6",
+			"set": "lmgs",
+			"name": "Francisco's LMG 6",
+			"status": "confirmed",
+			"description": "A variant of the Goodwin LMG 6.",
+			"sources": []
+		},
+		{
+			"id": "weapons/mercenary-lmg-6",
+			"set": "lmgs",
+			"name": "Mercenary LMG 6",
+			"status": "confirmed",
+			"description": "A variant of the Goodwin LMG 6.",
+			"sources": []
+		},
+		{
+			"id": "weapons/fincredible-laird-350",
+			"set": "sniper-rifles",
+			"name": "Fincredible Laird 350",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Laird 350.",
+			"sources": []
+		},
+		{
+			"id": "weapons/mister-mangrove-laird-350",
+			"set": "sniper-rifles",
+			"name": "Mister Mangrove Laird 350",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Laird 350.",
+			"sources": []
+		},
+		{
+			"id": "weapons/twins-laird-350",
+			"set": "sniper-rifles",
+			"name": "Twin's Laird 350",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Laird 350.",
+			"sources": []
+		},
+		{
+			"id": "weapons/hunters-laird-350",
+			"set": "sniper-rifles",
+			"name": "Hunter's Laird 350",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Laird 350.",
+			"sources": []
+		},
+		{
+			"id": "weapons/kingfishers-laird-350",
+			"set": "sniper-rifles",
+			"name": "Kingfishers Laird 350",
+			"status": "confirmed",
+			"description": "A variant of the Fortune & Son Laird 350.",
+			"sources": []
+		},
+		{
+			"id": "weapons/firebreak-sm-69",
+			"set": "sniper-rifles",
+			"name": "Firebreak SM-69",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury SM-69.",
+			"sources": []
+		},
+		{
+			"id": "weapons/iaa-sms-01",
+			"set": "sniper-rifles",
+			"name": "IAA SMS-01",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury SMS-01.",
+			"sources": []
+		},
+		{
+			"id": "weapons/gun-nut-sms-01",
+			"set": "sniper-rifles",
+			"name": "Gun Nut SMS-01",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury SMS-01.",
+			"sources": []
+		},
+		{
+			"id": "weapons/cruel-huntsmans-sm-69",
+			"set": "sniper-rifles",
+			"name": "Cruel Huntsman's SM-69",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury SM-69.",
+			"sources": []
+		},
+		{
+			"id": "weapons/fib-sm-69",
+			"set": "sniper-rifles",
+			"name": "FIB SM-69",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury SM-69.",
+			"sources": []
+		},
+		{
+			"id": "weapons/killtelligence-sm-69",
+			"set": "sniper-rifles",
+			"name": "Killtelligence SM-69",
+			"status": "confirmed",
+			"description": "A variant of the Shrewsbury SM-69.",
+			"sources": []
+		},
+		{
+			"id": "weapons/internal-affairs-ff-sr",
+			"set": "sniper-rifles",
+			"name": "Internal Affairs FF-SR",
+			"status": "confirmed",
+			"description": "A variant of the Fairview FF-SR.",
+			"sources": []
+		},
+		{
+			"id": "weapons/island-poacher-ff-50",
+			"set": "sniper-rifles",
+			"name": "Island Poacher FF-50",
+			"status": "confirmed",
+			"description": "A variant of the Fairview FF-50.",
+			"sources": []
+		},
+		{
+			"id": "weapons/mossy-mediator",
+			"set": "tactical-rifles",
+			"name": "Mossy Mediator",
+			"status": "confirmed",
+			"description": "A variant of the Hawk & Little Mediator.",
+			"sources": []
+		},
+		{
+			"id": "weapons/black-eagle-import-m306-tmr",
+			"set": "tactical-rifles",
+			"name": "Black Eagle Import M306 TMR",
+			"status": "confirmed",
+			"description": "A variant of the Hillinger M306 TMR.",
+			"sources": []
+		},
+		{
+			"id": "weapons/redneck-w-22",
+			"set": "tactical-rifles",
+			"name": "Redneck W-22",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-22.",
+			"sources": []
+		},
+		{
+			"id": "weapons/kingfishers-w-22",
+			"set": "tactical-rifles",
+			"name": "Kingfishers W-22",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-22.",
+			"sources": []
+		},
+		{
+			"id": "weapons/shack-attack-w-14",
+			"set": "tactical-rifles",
+			"name": "Shack Attack W-14",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-14.",
+			"sources": []
+		},
+		{
+			"id": "weapons/copperheads-w-14",
+			"set": "tactical-rifles",
+			"name": "Copperheads W-14",
+			"status": "confirmed",
+			"description": "A variant of the Wortham W-14.",
+			"sources": []
+		},
+		{
+			"id": "weapons/buntosaurus-bat",
+			"set": "melee",
+			"name": "Buntosaurus Bat",
+			"status": "confirmed",
+			"description": "A variant of the Baseball Bat.",
+			"sources": []
+		},
+		{
+			"id": "weapons/bae-luxes-bat",
+			"set": "melee",
+			"name": "Bae-Luxe's Bat",
+			"status": "confirmed",
+			"description": "A variant of the Baseball Bat.",
+			"sources": []
+		},
+		{
+			"id": "weapons/candy-suxxx-bat",
+			"set": "melee",
+			"name": "Candy Suxxx Bat",
+			"status": "confirmed",
+			"description": "A variant of the Baseball Bat.",
+			"sources": []
+		},
+		{
+			"id": "weapons/soldiers-combat-knife",
+			"set": "melee",
+			"name": "Soldier's Combat Knife",
+			"status": "confirmed",
+			"description": "A variant of the Knife.",
+			"sources": []
+		},
+		{
+			"id": "weapons/explorers-knife",
+			"set": "melee",
+			"name": "Explorer's Knife",
+			"status": "confirmed",
+			"description": "A variant of the Knife.",
+			"sources": []
+		},
+		{
+			"id": "weapons/shark-knife",
+			"set": "melee",
+			"name": "Shark Knife",
+			"status": "confirmed",
+			"description": "A variant of the Knife.",
+			"sources": []
+		},
+		{
+			"id": "weapons/donnies-knife",
+			"set": "melee",
+			"name": "Donnie's Knife",
+			"status": "confirmed",
+			"description": "A variant of the Knife.",
+			"sources": []
+		},
+		{
+			"id": "weapons/cursed-knife",
+			"set": "melee",
+			"name": "Cursed Knife",
+			"status": "confirmed",
+			"description": "A variant of the Knife.",
+			"sources": []
+		},
+		{
+			"id": "weapons/tallaloko-knife",
+			"set": "melee",
+			"name": "Tallaloko Knife",
+			"status": "confirmed",
+			"description": "A variant of the Knife.",
+			"sources": []
+		},
+		{
+			"id": "weapons/duval-signature-es9",
+			"set": "handguns",
+			"name": "Duval Signature ES9",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"description": "A variant of the Girardi ES9.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+					"title": "PowerPyx: GTA 6 Ultimate Edition rewards"
+				}
+			]
+		},
+		{
+			"id": "weapons/caminos-signature-k17",
+			"set": "handguns",
+			"name": "Caminos Signature K17",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"aliases": ["Caminos Signature K17 Pistol"],
+			"description": "A variant of the Klose K17.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+					"title": "PowerPyx: GTA 6 Ultimate Edition rewards"
+				},
+				{
+					"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+					"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+				}
+			]
+		},
+		{
+			"id": "weapons/eris-fresh-dsg",
+			"set": "smgs",
+			"name": "Eris Fresh DSG",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"description": "A variant of the Deever Tech DSG.",
+			"sources": [
+				{
+					"url": "https://www.gtabase.com/gta-6/weapons/eris-fresh-dsg",
+					"title": "GTABase: Eris Fresh DSG"
+				},
+				{
+					"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+					"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+				}
+			]
+		}
+	]
+}

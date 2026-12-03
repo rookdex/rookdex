@@ -1,0 +1,439 @@
+{
+	"group": "guns",
+	"order": 1,
+	"total": 52,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-weapons/",
+			"title": "GTA 6 All Weapons"
+		},
+		{
+			"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+			"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+		},
+		{
+			"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-weapons/",
+			"title": "All GTA 6 guns and weapons"
+		}
+	],
+	"sets": [
+		{
+			"id": "handguns"
+		},
+		{
+			"id": "smgs"
+		},
+		{
+			"id": "shotguns"
+		},
+		{
+			"id": "assault-rifles"
+		},
+		{
+			"id": "tactical-rifles"
+		},
+		{
+			"id": "sniper-rifles"
+		},
+		{
+			"id": "lmgs"
+		},
+		{
+			"id": "launchers"
+		}
+	],
+	"items": [
+		{
+			"id": "weapons/scorpio-nipper-38",
+			"set": "handguns",
+			"name": "Scorpio Nipper .38",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Weapons", "Guns"]
+				}
+			]
+		},
+		{
+			"id": "weapons/klose-k17",
+			"set": "handguns",
+			"name": "Klose K17",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/duke-1922",
+			"set": "handguns",
+			"name": "Duke 1922",
+			"status": "confirmed",
+			"aliases": ["Duke Arms 1922"],
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-es9",
+			"set": "handguns",
+			"name": "Girardi ES9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-es18",
+			"set": "handguns",
+			"name": "Girardi ES18",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/klose-k17-mcd",
+			"set": "handguns",
+			"name": "Klose K17 MCD",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/schlamm-drx",
+			"set": "handguns",
+			"name": "Schlamm DRX",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fairview-kalinga-50",
+			"set": "handguns",
+			"name": "Fairview Kalinga .50",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hawk-little-38",
+			"set": "handguns",
+			"name": "Hawk & Little .38",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/duke-mustang-357",
+			"set": "handguns",
+			"name": "Duke Mustang .357",
+			"status": "confirmed",
+			"aliases": ["Duke Arms Mustang .357"],
+			"sources": []
+		},
+		{
+			"id": "weapons/wortham-wcr1",
+			"set": "handguns",
+			"name": "Wortham WCR1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/scorpio-akulus",
+			"set": "handguns",
+			"name": "Scorpio Akulus",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/vom-feuer-vf5",
+			"set": "smgs",
+			"name": "Vom Feuer VF5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/wortham-w-10",
+			"set": "smgs",
+			"name": "Wortham W-10",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/zhang-wu-type-9",
+			"set": "smgs",
+			"name": "Zhang Wu Type 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/deever-tech-dsg",
+			"set": "smgs",
+			"name": "Deever Tech DSG",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/vom-feuer-vf5c",
+			"set": "smgs",
+			"name": "Vom Feuer VF5C",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/schlamm-dw-9",
+			"set": "smgs",
+			"name": "Schlamm DW-9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/bzi-vatra",
+			"set": "smgs",
+			"name": "BZI Vatra",
+			"status": "confirmed",
+			"aliases": ["DZI Vatra"],
+			"sources": []
+		},
+		{
+			"id": "weapons/adb-pd-90",
+			"set": "smgs",
+			"name": "ADB PD-90",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/mason-keen-longshot",
+			"set": "shotguns",
+			"name": "Mason & Keen Longshot",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fortune-son-moreland-850",
+			"set": "shotguns",
+			"name": "Fortune & Son Moreland 850",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-verro",
+			"set": "shotguns",
+			"name": "Girardi Verro",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-az1200",
+			"set": "shotguns",
+			"name": "Girardi AZ1200",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fortune-son-gorse-425",
+			"set": "shotguns",
+			"name": "Fortune & Son Gorse 425",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/shrewsbury-drifter",
+			"set": "shotguns",
+			"name": "Shrewsbury Drifter",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/shrewsbury-hobo",
+			"set": "shotguns",
+			"name": "Shrewsbury Hobo",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/mason-keen-shortstraw",
+			"set": "shotguns",
+			"name": "Mason & Keen Shortstraw",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/goodwin-comshot-12",
+			"set": "shotguns",
+			"name": "Goodwin Comshot 12",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/girardi-super400",
+			"set": "shotguns",
+			"name": "Girardi Super400",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/kozlov-kvga-12",
+			"set": "shotguns",
+			"name": "Kozlov KVGA-12",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/kozlov-kz-59",
+			"set": "assault-rifles",
+			"name": "Kozlov KZ-59",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hillinger-heathen",
+			"set": "assault-rifles",
+			"name": "Hillinger Heathen",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/duke-556",
+			"set": "assault-rifles",
+			"name": "Duke 556",
+			"status": "confirmed",
+			"aliases": ["Duke Arms 556"],
+			"sources": []
+		},
+		{
+			"id": "weapons/kozlov-hind",
+			"set": "assault-rifles",
+			"name": "Kozlov Hind",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/vom-feuer-vf-g1",
+			"set": "assault-rifles",
+			"name": "Vom Feuer VF-G1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/adb-fra",
+			"set": "assault-rifles",
+			"name": "ADB FRA",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/wortham-w-22",
+			"set": "tactical-rifles",
+			"name": "Wortham W-22",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hillinger-m306",
+			"set": "tactical-rifles",
+			"name": "Hillinger M306",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hawk-little-mediator",
+			"set": "tactical-rifles",
+			"name": "Hawk & Little Mediator",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/wortham-w-14",
+			"set": "tactical-rifles",
+			"name": "Wortham W-14",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hillinger-m306-tmr",
+			"set": "tactical-rifles",
+			"name": "Hillinger M306 TMR",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fairview-ff-sr",
+			"set": "sniper-rifles",
+			"name": "Fairview FF-SR",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/shrewsbury-sm-69",
+			"set": "sniper-rifles",
+			"name": "Shrewsbury SM-69",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/shrewsbury-sms-01",
+			"set": "sniper-rifles",
+			"name": "Shrewsbury SMS-01",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fortune-son-laird-350",
+			"set": "sniper-rifles",
+			"name": "Fortune & Son Laird 350",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/fairview-ff-50",
+			"set": "sniper-rifles",
+			"name": "Fairview FF-50",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/goodwin-lmg-6",
+			"set": "lmgs",
+			"name": "Goodwin LMG 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/adb-m350",
+			"set": "lmgs",
+			"name": "ADB M350",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hillinger-boomer",
+			"set": "launchers",
+			"name": "Hillinger Boomer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/deever-tech-glr40",
+			"set": "launchers",
+			"name": "Deever Tech GLR40",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hauners-h-at",
+			"set": "launchers",
+			"name": "Hauners H-AT",
+			"status": "confirmed",
+			"aliases": ["Haunser H-AT"],
+			"sources": []
+		},
+		{
+			"id": "weapons/hawk-little-morgan",
+			"set": "handguns",
+			"name": "Hawk & Little Morgan",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+					"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-weapons/",
+					"title": "All GTA 6 guns and weapons"
+				}
+			]
+		}
+	]
+}

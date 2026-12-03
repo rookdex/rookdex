@@ -1,0 +1,78 @@
+{
+	"group": "melee",
+	"order": 2,
+	"total": 9,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-weapons/",
+			"title": "GTA 6 All Weapons"
+		},
+		{
+			"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+			"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+		}
+	],
+	"items": [
+		{
+			"id": "weapons/baseball-bat",
+			"name": "Baseball Bat",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Weapons", "Melee"]
+				}
+			]
+		},
+		{
+			"id": "weapons/brass-knuckles",
+			"name": "Brass Knuckles",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/hammer",
+			"name": "Hammer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/golf-club",
+			"name": "Golf Club",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/knife",
+			"name": "Knife",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/heavy-duty-blade",
+			"name": "Heavy-Duty Blade",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/wrench",
+			"name": "Wrench",
+			"status": "confirmed",
+			"aliases": ["Pipe Wrench"],
+			"sources": []
+		},
+		{
+			"id": "weapons/pool-cue",
+			"name": "Pool Cue",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "weapons/switchblade",
+			"name": "Switchblade",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}
