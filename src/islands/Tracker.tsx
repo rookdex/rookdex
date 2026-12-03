@@ -191,25 +191,16 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		else if (live.message !== "" && live.message === lastNotice.current) live.say("")
 		lastNotice.current = notice
 	}, [notice])
-	// The persistence hint shows after the first write (phase 1b spec §5), most often a tick whose
-	// count the status line is saying. A region added with its text in it is not spoken, and the
-	// tracker keeps one status region, so the hint joins that line after the count. Whichever
-	// lands first, the count or the hint, the line ends up saying both, once.
-	const hintSpoken = useRef(false)
-	const ticking = useRef(false)
-	const lastTick = useRef("")
-	function withHint(text: string): string {
-		if (!tracker.getState().persistHint || hintSpoken.current) return text
-		hintSpoken.current = true
-		const hint = t("tracker.persistHint")
-		if (!text) return hint
-		return text.endsWith(".") ? `${text} ${hint}` : `${text}. ${hint}`
-	}
+	// The persistence hint shows after the first write (phase 1b spec §5). A region added with its
+	// text in it is not spoken, and the tracker keeps one status region, so the hint goes through
+	// that line once it is quiet: after the tick's count, an import's result or a search result,
+	// never in place of one.
+	const hintQueued = useRef(false)
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `live` is a new object each render; only the hint showing should speak
 	useEffect(() => {
-		if (!state.persistHint || hintSpoken.current || ticking.current) return
-		const count = live.message !== "" && live.message === lastTick.current ? live.message : ""
-		live.say(withHint(count))
+		if (!state.persistHint || hintQueued.current) return
+		hintQueued.current = true
+		live.sayWhenQuiet(t("tracker.persistHint"))
 	}, [state.persistHint])
 	const searchField = useRef<HTMLInputElement>(null)
 	// A non-empty query was typed while the list could not be described yet.
@@ -411,6 +402,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	function dismissHint() {
 		writeFlag(HINT_KEY)
 		tracker.dismissPersistHint()
+		// Dismissed before it was said: never said. Said already: gone from the status line too, so
+		// browse mode does not find a notice the reader put away.
+		live.dropQueued()
+		if (live.message === t("tracker.persistHint")) live.say("")
 	}
 
 	// The text that stands in for the list when it is empty (spec §4). "elsewhere" has none: the
@@ -535,46 +530,48 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		live.cancel()
 		setImportNote("")
 		const before = tracker.getState().announcement
-		ticking.current = true
+		// Held until the count is said, so a hint queued by this write waits for it (one per tick, so
+		// overlapping ticks all finish first).
+		const release = live.hold()
 		try {
 			await (done ? tracker.tick(id) : tracker.untick(id))
+			const after = tracker.getState().announcement
+			if (!after || after === before) return
+			let text = t("tracker.announce", {
+				category: seedLabel(t, "category", after.category),
+				done: after.done,
+				total: after.total,
+			})
+			const log = readBackupLog()
+			if (done && !nudge && backupDue(log)) {
+				setNudge(log)
+				text = `${text}. ${nudgeText(log)}`
+			} else if (nudge) {
+				// Shown already: it keeps the count current, and leaves once the count is below the
+				// line (an untick, or a backup or Not now in another window).
+				showNudge(backupDue(log) ? log : null)
+			}
+			live.say(text)
 		} finally {
-			ticking.current = false
+			release()
 		}
-		const after = tracker.getState().announcement
-		if (!after || after === before) {
-			const hint = withHint("")
-			if (hint) live.say(hint)
-			return
-		}
-		let text = t("tracker.announce", {
-			category: seedLabel(t, "category", after.category),
-			done: after.done,
-			total: after.total,
-		})
-		const log = readBackupLog()
-		if (done && !nudge && backupDue(log)) {
-			setNudge(log)
-			text = `${text}. ${nudgeText(log)}`
-		} else if (nudge) {
-			// Shown already: it keeps the count current, and leaves once the count is below the
-			// line (an untick, or a backup or Not now in another window).
-			showNudge(backupDue(log) ? log : null)
-		}
-		lastTick.current = text
-		live.say(withHint(text))
 	}
 
 	async function confirmImport(target: "current" | "new" | "all") {
-		const results = await tracker.confirmImport(target)
-		search.resnapshot()
-		if (!results) return
-		const text = importText(results)
-		setImportNote(text)
-		live.say(text)
-		// The import can bring ticks newer than the last backup; the reminder is shown, not spoken,
-		// so it does not cut off the import's own line.
-		checkNudge.current({ speak: false, recount: true })
+		const release = live.hold()
+		try {
+			const results = await tracker.confirmImport(target)
+			search.resnapshot()
+			if (!results) return
+			const text = importText(results)
+			setImportNote(text)
+			live.say(text)
+			// The import can bring ticks newer than the last backup; the reminder is shown, not
+			// spoken, so it does not cut off the import's own line.
+			checkNudge.current({ speak: false, recount: true })
+		} finally {
+			release()
+		}
 	}
 
 	// A restore keeps the current profile, but the list can change under a new snapshot (F16).

@@ -423,22 +423,25 @@ describe("persistence hint", () => {
 	})
 
 	// NVDA walk 03.12: a status region added with its text already in it is not spoken. The hint
-	// goes through the tracker's one status line, after the tick's count.
+	// goes through the tracker's one status line on its own, once that line is quiet, so it never
+	// replaces a count, an import result or a search result before it is heard.
 	const HINT =
 		"This browser may clear saved progress after a week without a visit. Install Rookdex or export your profile to keep it safe."
+	const SLOW = { timeout: 2000 }
 
-	it("is said after the count when persist() answers during the tick", async () => {
-		stubPersist(false)
-		await ready()
-		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await screen.findByRole("button", { name: "Got it" })
-		await waitFor(() =>
-			expect(screen.getByRole("status").textContent).toBe(`Animals: 1 of 2. ${HINT}`)
-		)
-		expect(within(screen.getByRole("status")).queryByRole("button")).toBeNull()
-	})
+	// Every text the status line holds, in order (empty lines left out).
+	function recordStatus(): string[] {
+		const region = screen.getByRole("status")
+		const said: string[] = []
+		new MutationObserver(() => {
+			const text = region.textContent ?? ""
+			if (text !== "" && text !== said.at(-1)) said.push(text)
+		}).observe(region, { childList: true, characterData: true, subtree: true })
+		return said
+	}
 
-	it("is added to the count when persist() answers after the tick was said", async () => {
+	// persist() answers when the test says so (a browser prompt still open).
+	function deferPersist(): (granted: boolean) => void {
 		let answer: (granted: boolean) => void = () => {}
 		Object.defineProperty(navigator, "storage", {
 			value: {
@@ -449,24 +452,89 @@ describe("persistence hint", () => {
 			},
 			configurable: true,
 		})
+		return (granted) => answer(granted)
+	}
+
+	it("is said after the count when persist() answers during the tick", async () => {
+		stubPersist(false)
 		await ready()
+		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Animals: 1 of 2"))
+		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2", HINT]), SLOW)
+		expect(within(screen.getByRole("status")).queryByRole("button")).toBeNull()
+	})
+
+	it("is said after the count when persist() answers after the tick was said", async () => {
+		const answer = deferPersist()
+		await ready()
+		const said = recordStatus()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2"]))
 		answer(false)
-		await screen.findByRole("button", { name: "Got it" })
-		await waitFor(() =>
-			expect(screen.getByRole("status").textContent).toBe(`Animals: 1 of 2. ${HINT}`)
-		)
+		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2", HINT]), SLOW)
+	})
+
+	it("waits for every overlapping tick to be said", async () => {
+		stubPersist(false)
+		await ready()
+		const said = recordStatus()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		fireEvent.click(screen.getByRole("checkbox", { name: "Pelican" }))
+		await waitFor(() => expect(said.at(-1)).toBe(HINT), SLOW)
+		expect(said.slice(-2)).toEqual(["Animals: 2 of 2", HINT])
+	})
+
+	it("is said after an import's result when the import is the first write", async () => {
+		stubPersist(false)
+		const { container } = await ready()
+		const said = recordStatus()
+		pickFile(container, dadExport)
+		const dialog = await screen.findByRole("dialog", { name: "Import Dad into Player 1?" })
+		fireEvent.click(within(dialog).getByRole("button", { name: "Import into Player 1" }))
+		await waitFor(() => expect(said).toEqual(["Imported 1 item into Player 1.", HINT]), SLOW)
+	})
+
+	it("waits for a pending search result", async () => {
+		const answer = deferPersist()
+		await ready()
+		const said = recordStatus()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2"]))
+		fireEvent.change(screen.getByRole("searchbox"), { target: { value: "peli" } })
+		answer(false)
+		await waitFor(() => expect(said).toEqual(["Animals: 1 of 2", "1 result", HINT]), SLOW)
 	})
 
 	it("is said once: a later tick says only its count", async () => {
 		stubPersist(false)
 		await ready()
+		const said = recordStatus()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() =>
-			expect(screen.getByRole("status").textContent).toBe(`Animals: 1 of 2. ${HINT}`)
-		)
+		await waitFor(() => expect(said.at(-1)).toBe(HINT), SLOW)
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Animals: 0 of 2"))
+		await waitFor(() => expect(said.at(-1)).toBe("Animals: 0 of 2"))
+		await new Promise((resolve) => setTimeout(resolve, 700))
+		expect(said.filter((text) => text === HINT)).toHaveLength(1)
+		expect(said.at(-1)).toBe("Animals: 0 of 2")
+	})
+
+	it("is never said when Got it comes first", async () => {
+		stubPersist(false)
+		await ready()
+		const said = recordStatus()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		fireEvent.click(await screen.findByRole("button", { name: "Got it" }))
+		await new Promise((resolve) => setTimeout(resolve, 700))
+		expect(said).toEqual(["Animals: 1 of 2"])
+	})
+
+	it("leaves the status line on Got it once said", async () => {
+		stubPersist(false)
+		await ready()
+		const said = recordStatus()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		await waitFor(() => expect(said.at(-1)).toBe(HINT), SLOW)
+		fireEvent.click(screen.getByRole("button", { name: "Got it" }))
+		await waitFor(() => expect(screen.getByRole("status").textContent).toBe(""))
 	})
 })
