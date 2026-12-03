@@ -7,6 +7,7 @@
 			"id": "collectibles/time-trials",
 			"name": "Time Trials",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA V",
 			"description": "A set of timed vehicle and stunt-plane courses in GTA V, an optional extra not required for 100% completion; press coverage expects time trials to return in GTA 6.",
 			"sources": [
@@ -66,6 +67,7 @@
 			"id": "collectibles/sea-races",
 			"name": "Sea Races",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA V",
 			"description": "Four races on Seashark jet skis in GTA V, with a top-three finish in each needed for 100% completion. Press coverage expects sea races to return in GTA 6.",
 			"sources": [

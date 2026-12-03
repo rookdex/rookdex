@@ -24,7 +24,7 @@ if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
 const { t, displayName } = translator(locale as Locale)
 // Read at render, so tests can stub it. A local build has no sha and shows "dev".
 const sha = process.env.GITHUB_SHA
-// Spec §6: the script tells the active profile about ticks on these. Empty while nothing is retired.
+// Spec §6: the script tells the active profile about ticks on these. Lists every retired item, ticked or not.
 const retired = retiredItems(seedItems)
 const prepaint = settingsPrepaintScript()
 Astro.csp?.insertScriptHash(scriptHash(prepaint))
