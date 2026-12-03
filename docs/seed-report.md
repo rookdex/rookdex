@@ -483,7 +483,7 @@ gives no number yet.
 
 The old name stays as a search alias. The id stays, so a tick on it is kept.
 
-### Marked Ultimate Edition (16)
+### Marked Ultimate Edition (18)
 
 The edition change marks 13 items `edition: "ultimate"`. Find Cars for Wyman (id
 `collectibles/classic-car-collection`) was renamed from Classic Car Collection in the same
@@ -491,8 +491,10 @@ change, the same way as Kenton's Treasures above: the old name is an alias and t
 Paradise Garage is left unmarked: only rockstargames.com/VI/editions names it, and an item needs
 a second source before it is marked.
 
-The Weapons category marks three more: the signature variants Duval Signature ES9, Caminos
-Signature K17 and Eris Fresh DSG. The Variants total drops from 130 (my Ultimate screen) to 127,
-the Standard count. Two stay unmarked until the sources agree: Jack Sheepe H&L .38 (two guides
-say Ultimate only; a third lists it with the store variants and says nothing on editions) and the base Hawk & Little Morgan
-(tagged Ultimate by two guides, while another implies anyone can buy it).
+The Weapons category marks five more. Four are variants: the signature variants Duval Signature
+ES9, Caminos Signature K17 and Eris Fresh DSG, and Jack Sheepe H&L .38 (two guides say it is sold
+only at Biff's Gun Supply on Ultimate; a third lists it with the store variants and says nothing
+on editions). The fifth is the base Hawk & Little Morgan revolver: two guides tag it Ultimate,
+while another implies anyone can buy it. I marked it on the two tags; a Standard player's Guns
+tab would settle it. The totals are the Standard counts: Variants 126 (130 on my Ultimate
+screen) and Guns 52 (53).

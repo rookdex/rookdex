@@ -1,7 +1,7 @@
 {
 	"group": "variants",
 	"order": 4,
-	"total": 127,
+	"total": 126,
 	"sort": "file",
 	"sources": [
 		{
@@ -233,8 +233,18 @@
 			"id": "weapons/jack-sheepe-h-l-38",
 			"name": "Jack Sheepe H&L .38",
 			"status": "confirmed",
+			"edition": "ultimate",
 			"description": "A variant of the Hawk & Little .38.",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://www.gtabase.com/gta-6/weapons/jack-sheepe-h-l-38",
+					"title": "GTABase: Jack Sheepe H&L .38"
+				},
+				{
+					"url": "https://detonated.com/gta-6-weapon-variant-locations",
+					"title": "Detonated: GTA 6 weapon variant locations"
+				}
+			]
 		},
 		{
 			"id": "weapons/donnies-h-l-38",

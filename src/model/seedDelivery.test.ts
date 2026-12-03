@@ -201,6 +201,8 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 		"weapons/duval-signature-es9",
 		"weapons/caminos-signature-k17",
 		"weapons/eris-fresh-dsg",
+		"weapons/jack-sheepe-h-l-38",
+		"weapons/hawk-little-morgan",
 	]
 
 	it("marks exactly the rows that passed the two-source test, and they stay uncounted", () => {
@@ -215,8 +217,8 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 	})
 
 	it("drops each category's countable count by exactly its marked items (R2)", () => {
-		// The 16 rows in `marked` by category: collections 1, places 6, vehicles 6, weapons 3.
-		const drop: Record<string, number> = { collections: 1, places: 6, vehicles: 6, weapons: 3 }
+		// The 18 rows in `marked` by category: collections 1, places 6, vehicles 6, weapons 5.
+		const drop: Record<string, number> = { collections: 1, places: 6, vehicles: 6, weapons: 5 }
 		const countsFalse = new Set(
 			seedGroups.filter((g) => !g.counts).map((g) => `${g.category}/${g.id}`)
 		)

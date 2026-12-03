@@ -1,7 +1,7 @@
 {
 	"group": "guns",
 	"order": 1,
-	"total": 53,
+	"total": 52,
 	"sort": "file",
 	"sources": [
 		{
@@ -344,7 +344,17 @@
 			"id": "weapons/hawk-little-morgan",
 			"name": "Hawk & Little Morgan",
 			"status": "confirmed",
-			"sources": []
+			"edition": "ultimate",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-how-many-weapons-guns-melee-explosives-variants/",
+					"title": "How Many Weapons Are in GTA 6? 66 on the Weapons Page, Plus 130 Variants"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-weapons/",
+					"title": "All GTA 6 guns and weapons"
+				}
+			]
 		}
 	]
 }
