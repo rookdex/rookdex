@@ -142,6 +142,19 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 		expect(majors.length).toBeGreaterThanOrEqual(6)
 		expect(new Set(majors).size).toBe(1)
 	})
+
+	// Dependabot's cooldown has no semver keys for Actions (docs: dependabot-options-reference,
+	// "cooldown"), and an entry with one is rejected. Ward's template test guards the same rule.
+	it("keeps the semver cooldown keys out of the Actions entry in dependabot.yml", () => {
+		const blocks = read(".github/dependabot.yml")
+			.split(/^ {2}- package-ecosystem: /m)
+			.slice(1)
+		const actions = blocks.find((block) => block.startsWith("github-actions"))
+		const npm = blocks.find((block) => block.startsWith("npm"))
+		expect(actions).toBeDefined()
+		expect(actions).not.toMatch(/semver-(major|minor|patch)-days/)
+		expect(npm).toMatch(/^ {4}cooldown:\r?\n {6}semver-major-days: 21\r?$/m)
+	})
 })
 
 interface ManifestIcon {
