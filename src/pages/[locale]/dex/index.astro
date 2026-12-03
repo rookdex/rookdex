@@ -179,7 +179,7 @@ const itemLang = seedLang(locale)
 	}
 
 	/* From 1600 px main widens with the card pages (Base cardsWide): every 20rem adds a result
-	   column, and the five tiles go three across, then all in one row from 1920 px. */
+	   column, and the six tiles go three across, then all in one row from 1920 px. */
 	@media (min-width: 1600px) {
 		.dex-results {
 			grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
@@ -192,7 +192,7 @@ const itemLang = seedLang(locale)
 
 	@media (min-width: 1920px) {
 		.dex-index {
-			grid-template-columns: repeat(5, minmax(0, 1fr));
+			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}
 	}
 

@@ -5,10 +5,14 @@
 import { normalize, type SearchTerms } from "./search"
 
 const CHALLENGE = ["challenge", "challenges", "utfordring", "utfordringer"]
+// Every vehicle group carries the category word, so "vehicle" finds cars and boats, not only the
+// Vehicle challenges.
+const VEHICLE = ["vehicle", "vehicles", "kjøretøy"]
 
 export const SEARCH_TERMS: SearchTerms = {
-	cars: ["car", "cars", "bil", "biler"],
+	cars: [...VEHICLE, "car", "cars", "bil", "biler"],
 	bikes: [
+		...VEHICLE,
 		"bike",
 		"bikes",
 		"motorcycle",
@@ -22,8 +26,9 @@ export const SEARCH_TERMS: SearchTerms = {
 		"sykler",
 		"mc",
 	],
-	watercraft: ["watercraft", "boat", "boats", "båt", "båter"],
+	watercraft: [...VEHICLE, "watercraft", "boat", "boats", "båt", "båter"],
 	aircraft: [
+		...VEHICLE,
 		"aircraft",
 		"plane",
 		"planes",
@@ -36,7 +41,7 @@ export const SEARCH_TERMS: SearchTerms = {
 	],
 	// Only the group's own name. The old Emergency, Commercial and Service words (police, politi,
 	// bus, verksted) would match every item after the merge, so they live per item in ITEM_TERMS.
-	service: ["service", "services", "tjeneste", "tjenester", "tjenestekjøretøy"],
+	service: [...VEHICLE, "service", "services", "tjeneste", "tjenester", "tjenestekjøretøy"],
 	mammals: ["mammal", "mammals", "animal", "animals", "pattedyr", "dyr"],
 	"reptiles-amphibians": [
 		"reptiles & amphibians",
@@ -78,18 +83,7 @@ export const SEARCH_TERMS: SearchTerms = {
 		"skjult gjenstand",
 		"skjulte gjenstander",
 	],
-	racing: [
-		"racing",
-		"race",
-		"races",
-		"time trial",
-		"løp",
-		"tidsløp",
-		"challenge",
-		"challenges",
-		"utfordring",
-		"utfordringer",
-	],
+	racing: ["racing", "race", "races", "time trial", "løp", "tidsløp"],
 	stunts: ["stunt", "stunts", "jump", "base jump", "hopp"],
 	cities: ["city", "cities", "by", "byer"],
 	keys: ["keys", "island", "islands", "øy", "øyer"],
@@ -105,7 +99,7 @@ export const SEARCH_TERMS: SearchTerms = {
 	shopping: [...CHALLENGE, "shopping"],
 	sports: [...CHALLENGE, "sports", "sport", "idrett"],
 	survival: [...CHALLENGE, "survival", "survivalist", "overlevelse"],
-	vehicle: [...CHALLENGE, "vehicle", "kjøretøy"],
+	vehicle: [...CHALLENGE, ...VEHICLE],
 	neighborhoods: ["neighborhood", "neighborhoods", "district", "bydel", "bydeler"],
 }
 

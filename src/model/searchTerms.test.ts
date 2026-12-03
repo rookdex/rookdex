@@ -43,6 +43,18 @@ describe("search terms (spec §3.2)", () => {
 		expect(searchFields(collectible, SEARCH_TERMS, {})).toContain("hidden")
 	})
 
+	it("keep the challenge words on Challenges and give the vehicle words to every vehicle", () => {
+		const fields = (category: string) =>
+			seedItems
+				.filter((item) => item.category === category)
+				.map((item) => searchFields(item, SEARCH_TERMS, {}))
+		for (const words of fields("activities")) expect(words).not.toContain("challenge")
+		for (const words of fields("vehicles")) {
+			expect(words).toContain("vehicle")
+			expect(words).toContain("kjøretøy")
+		}
+	})
+
 	it("report a group with no entry and an entry missing a label", () => {
 		const labels = {
 			en: { boats: "Boats", bikes: "Bikes" },
