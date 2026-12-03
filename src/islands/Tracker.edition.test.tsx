@@ -165,7 +165,9 @@ describe("The edition dialog (edition spec §6)", () => {
 		await waitFor(() => expect(document.getElementById("item-vehicles/cheetah")).toBeNull())
 		await waitFor(() => expect((dialog as HTMLDialogElement).open).toBe(false))
 		expect(document.activeElement).toBe(menuButton())
-		expect(screen.getByRole("status").textContent).toBe("Showing items for the Standard Edition")
+		await waitFor(() =>
+			expect(screen.getByRole("status").textContent).toBe("Showing items for the Standard Edition")
+		)
 	})
 
 	// NVDA walk 03.12: written while the modal was open, the line changed in a region the modal
@@ -185,6 +187,9 @@ describe("The edition dialog (edition spec §6)", () => {
 		).observe(region, { childList: true, characterData: true, subtree: true })
 		fireEvent.click(within(dialog).getByLabelText("Standard Edition"))
 		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		await waitFor(() => expect(dialog.open).toBe(false))
+		// Not in the same moment as the focus move, which NVDA's focus speech cuts off.
+		expect(region.textContent).not.toBe("Showing items for the Standard Edition")
 		await waitFor(() => expect(region.textContent).toBe("Showing items for the Standard Edition"))
 		const first = seen.find((entry) => entry.text.startsWith("Showing"))
 		expect(first?.open).toBe(false)
@@ -201,6 +206,7 @@ describe("The edition dialog (edition spec §6)", () => {
 		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
 		await waitFor(() => expect((dialog as HTMLDialogElement).open).toBe(false))
 		const region = screen.getByRole("status")
+		await waitFor(() => expect(region.textContent).toBe("Showing items for the Standard Edition"))
 		const nodes = (root: Node): Node[] => [...root.childNodes].flatMap((n) => [n, ...nodes(n)])
 		const before = nodes(region)
 		expect(before.length).toBeGreaterThan(0)

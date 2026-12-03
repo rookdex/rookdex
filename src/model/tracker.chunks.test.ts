@@ -101,8 +101,11 @@ describe("chunk loading (spec §5)", () => {
 		const ultimateOnly: TrackItem[] = [{ ...items[0], edition: "ultimate" }, items[1]]
 		const tracker = make(loadChunk, [], { items: ultimateOnly })
 		void tracker.init()
-		await flush()
+		// setEdition needs the open store; one timer tick was not always enough when this test ran
+		// first in its file.
+		await vi.waitFor(() => expect(tracker.getState().profiles.length).toBeGreaterThan(0))
 		await tracker.setEdition("standard")
+		expect(tracker.getState().error).toBeUndefined()
 		release("animals")
 		await flush()
 		// Vehicles holds no Standard item, but reveal() still waits for its chunk.

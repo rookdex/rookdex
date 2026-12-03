@@ -313,7 +313,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const arriveAfterSave = useRef(false)
 	// NVDA walk 03.12: written while the modal was still open, the line changed in a region the
 	// modal made inert, and the screen reader went straight to the focused menu button. It is
-	// written once the dialog has closed and focus has landed, so it is spoken after the focus.
+	// written once the dialog has closed and focus has landed. Written at the same moment as the
+	// focus move, NVDA's focus speech still cut it off (second NVDA walk 03.12), so it follows
+	// SETTLE_MS later and is queued after the menu button is read.
 	const savedEdition = useRef<Edition | undefined>(undefined)
 	function afterEditionDialog() {
 		const edition = savedEdition.current
@@ -324,7 +326,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			if (box) arriveAt(box)
 		}
 		if (!edition) return
-		live.say(
+		live.sayLater(
 			<Named
 				text={t("edition.showing", { edition: NAME_SLOT })}
 				name={t(`edition.${edition}`)}
