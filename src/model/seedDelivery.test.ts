@@ -212,6 +212,7 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 	})
 
 	it("drops each category's countable count by exactly its marked items (R2)", () => {
+		// The 13 rows in `marked` by category: collections 1, places 6, vehicles 6.
 		const drop: Record<string, number> = { collections: 1, places: 6, vehicles: 6 }
 		const countsFalse = new Set(
 			seedGroups.filter((g) => !g.counts).map((g) => `${g.category}/${g.id}`)

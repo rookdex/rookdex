@@ -22,7 +22,7 @@ export function shown(items: TrackItem[]): TrackItem[] {
 	return items.filter((item) => !item.retired)
 }
 
-/** What counts toward a total: not retired, not in a `counts: false` group, and not an edition item unless the profile owns that edition (edition spec ง5). */
+/** What counts toward a total: not retired, not in a `counts: false` group, and not an edition item unless the profile owns that edition (edition spec ยง5). */
 export function countable(items: TrackItem[]): TrackItem[] {
 	return items.filter((item) => !item.retired && !item.uncounted)
 }
