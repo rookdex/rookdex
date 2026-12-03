@@ -494,5 +494,5 @@ a second source before it is marked.
 The Weapons category marks three more: the signature variants Duval Signature ES9, Caminos
 Signature K17 and Eris Fresh DSG. The Variants total drops from 130 (my Ultimate screen) to 127,
 the Standard count. Two stay unmarked until the sources agree: Jack Sheepe H&L .38 (two guides
-say Ultimate only, a third lists it as a normal store variant) and the base Hawk & Little Morgan
+say Ultimate only; a third lists it with the store variants and says nothing on editions) and the base Hawk & Little Morgan
 (tagged Ultimate by two guides, while another implies anyone can buy it).

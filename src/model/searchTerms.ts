@@ -104,8 +104,9 @@ export const SEARCH_TERMS: SearchTerms = {
 	equipment: ["equipment", "gear", "tool", "tools", "utstyr", "verktøy"],
 	// Weapons' tabs. Each carries the category word, so "weapon" and "våpen" find all four. Type
 	// words like "pistol", "rifle" or "grenade" stay off: a group word matches every item in the
-	// group, and the seed has no per-gun type to key them on.
-	guns: [...WEAPON, "gun", "guns", "firearm", "firearms", "skytevåpen"],
+	// group, and the seed has no per-gun type to key them on. "firearm" stays off too: search
+	// matches inside words, so "fire" would list every gun next to the fire truck.
+	guns: [...WEAPON, "gun", "guns", "skytevåpen"],
 	melee: [...WEAPON, "melee", "nærkamp", "nærkampvåpen"],
 	explosives: [...WEAPON, "explosive", "explosives", "eksplosiv", "eksplosiver"],
 	variants: [...WEAPON, "variant", "variants", "unique weapon", "varianter", "unikt våpen"],
