@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { memo, useCallback, useLayoutEffect, useRef, useState } from "react"
 import type { Translate } from "../../i18n"
 import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
@@ -43,6 +43,8 @@ interface Props {
 	dexHref: string
 	/** "en" on a page that is not English: seed text stays English. */
 	itemLang?: "en"
+	/** How many cards to render, in list order (`useFill`); the rest follow in later renders. */
+	limit: number
 	t: Translate
 }
 
@@ -66,8 +68,21 @@ export function ItemList({
 	onToggleGroup,
 	dexHref,
 	itemLang,
+	limit,
 	t,
 }: Props) {
+	// The tracker passes new functions on every render. The rows get stable ones that call the
+	// latest, so a tick or a new slice re-renders only the rows whose own props changed. A row
+	// re-renders for its own props alone, so it assumes `t` is fixed for the page (one locale).
+	const latest = useRef({ onToggle, t })
+	useLayoutEffect(() => {
+		latest.current = { onToggle, t }
+	})
+	const rowToggle = useCallback(
+		(id: string, done: boolean) => latest.current.onToggle(id, done),
+		[]
+	)
+	const rowT = useCallback<Translate>((key, vars) => latest.current.t(key, vars), [])
 	const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set())
 	const [closedFor, setClosedFor] = useState(query)
 	if (closedFor !== query) {
@@ -96,9 +111,23 @@ export function ItemList({
 	const countText = (count: Count = none) =>
 		t("tracker.count", { done: count.done, total: count.total })
 
+	// Cards still to render in this pass. The list is cut after the `limit`th card, and a category
+	// or group with no card before the cut waits for a later slice, heading and all. A category with
+	// a chip row always renders its title and chips, cards or not, so a chip press during the fill
+	// never unmounts the chip that has focus (R17); only its cards wait. Such a row past the cut
+	// moves down as earlier cards fill in. The maps below run in list order, so each call takes the
+	// next cards.
+	let left = limit
+	const take = (list: TrackItem[]) => {
+		const kept = list.slice(0, Math.max(left, 0))
+		left -= kept.length
+		return kept
+	}
+
 	return (
 		<div className="item-list">
 			{sections.map((category) => {
+				if (left <= 0 && !chips.has(category)) return null
 				const Icon = categoryIcon(category)
 				const chipRow = chips.get(category)
 				return (
@@ -124,12 +153,17 @@ export function ItemList({
 								t={t}
 							/>
 						)}
-						{withCards.has(category) && (
+						{withCards.has(category) && left > 0 && (
 							<div className="item-groups">
 								{[...groupItems(live.filter((item) => item.category === category))].map(
 									([group, groupList]) => {
 										const meta = groupMeta.get(groupKey(category, group))
 										const groupCount = groupCounts[groupKey(category, group)]
+										const parts = setSections(groupList, meta?.sets ?? []).flatMap((section) => {
+											const kept = take(section.items)
+											return kept.length > 0 ? [{ ...section, items: kept }] : []
+										})
+										if (parts.length === 0) return null
 										return (
 											<section
 												key={group}
@@ -142,7 +176,7 @@ export function ItemList({
 													<span className="group-count">{countText(groupCount)}</span>
 													{listedText(listedNote(groupCount?.total ?? 0, meta?.total))}
 												</div>
-												{setSections(groupList, meta?.sets ?? []).map((section) => {
+												{parts.map((section) => {
 													const rows = (
 														<ul key={section.set ? undefined : "loose"}>
 															{section.items.map((item) => (
@@ -152,10 +186,10 @@ export function ItemList({
 																	done={records[item.id]?.done ?? false}
 																	disabled={disabled}
 																	groupName={groupLabel(group)}
-																	onToggle={onToggle}
+																	onToggle={rowToggle}
 																	dexHref={dexHref}
 																	itemLang={itemLang}
-																	t={t}
+																	t={rowT}
 																/>
 															))}
 														</ul>
@@ -217,8 +251,18 @@ interface RowProps {
  * The icon-lead card (tracker refresh spec §5.1). The label's ::after covers the card, so a tap
  * anywhere toggles the one real checkbox; the footer icons sit above that layer. When the clamp
  * cuts the description, a chevron in the footer opens the full text in a panel over the card.
+ * Memoized: a tick or a new slice re-renders only the cards whose own props changed.
  */
-function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang, t }: RowProps) {
+const ItemRow = memo(function ItemRow({
+	item,
+	done,
+	disabled,
+	groupName,
+	onToggle,
+	dexHref,
+	itemLang,
+	t,
+}: RowProps) {
 	const cardRef = useRef<HTMLLIElement>(null)
 	const descRef = useRef<HTMLParagraphElement>(null)
 	const panelRef = useRef<HTMLDivElement>(null)
@@ -346,4 +390,4 @@ function ItemRow({ item, done, disabled, groupName, onToggle, dexHref, itemLang,
 			)}
 		</li>
 	)
-}
+})
