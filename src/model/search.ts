@@ -9,7 +9,8 @@ export { normalize }
 /** Group id, or item id, to search words in both languages (searchTerms.ts). */
 export type SearchTerms = Readonly<Record<string, readonly string[]>>
 
-/** The text a query searches for one item: its name, its aliases, its group's words and its own
+/** The text a query searches for one item: its name, its aliases, its group's words (a
+ *  "category/group" entry before a bare group id, for group ids two categories share) and its own
  *  words. One list for the tracker and the Dex, so both answer a query the same way. */
 export function searchFields(
 	item: TrackItem,
@@ -19,7 +20,7 @@ export function searchFields(
 	return [
 		item.name,
 		...(item.aliases ?? []),
-		...(terms[item.group] ?? []),
+		...(terms[`${item.category}/${item.group}`] ?? terms[item.group] ?? []),
 		...(itemTerms[item.id] ?? []),
 	]
 }

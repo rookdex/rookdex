@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import { axe } from "vitest-axe"
 import { type Locale, translator } from "../../i18n"
-import { CategoryNav } from "./CategoryNav"
+import { CategoryNav, tileColumns } from "./CategoryNav"
 
 const categories = [
 	{ id: "vehicles", label: "Vehicles", done: 40, total: 148 },
@@ -104,5 +104,21 @@ describe("CategoryNav tiles (tracker refresh spec §4.1)", () => {
 		expect(screen.queryByRole("link")).toBeNull()
 		expect(container.querySelectorAll("li")).toHaveLength(categories.length + 1)
 		expect(await axe(container)).toHaveNoViolations()
+	})
+})
+
+describe("tileColumns (category model spec §7)", () => {
+	it("never leaves a category tile alone in a row from 768 px", () => {
+		for (let count = 2; count <= 12; count++) {
+			const columns = tileColumns(count)
+			expect(count % columns, `${count} categories in ${columns} columns`).not.toBe(1)
+			expect(columns).toBeLessThanOrEqual(5)
+		}
+	})
+
+	it("keeps five in one row and splits six into two rows of three", () => {
+		expect(tileColumns(5)).toBe(5)
+		expect(tileColumns(6)).toBe(3)
+		expect(tileColumns(11)).toBe(4)
 	})
 })

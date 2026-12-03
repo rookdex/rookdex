@@ -1,0 +1,97 @@
+{
+	"group": "fitness",
+	"order": 4,
+	"total": 10,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+			"title": "GTA 6 All Challenges Guide"
+		},
+		{
+			"url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+			"title": "All GTA 6 Challenges"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Challenges",
+			"title": "All GTA 6 Challenges - GTA 6 Guide - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "challenges/gym-member",
+			"name": "Gym Member",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Challenges", "Fitness"]
+				}
+			]
+		},
+		{
+			"id": "challenges/foot-travel",
+			"name": "Foot Travel",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/pro-cyclist",
+			"name": "Pro Cyclist",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/pro-swimmer",
+			"name": "Pro Swimmer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/balanced-workout",
+			"name": "Balanced Workout",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/strength-regime",
+			"name": "Strength Regime",
+			"status": "confirmed",
+			"aliases": ["Muscle Regime"],
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-challenges-list/",
+					"title": "GTA 6 Challenges List: All 80 Goals Across Eight Categories"
+				},
+				{
+					"url": "https://etalongame.com/en/gta-6-all-challenges/",
+					"title": "GTA 6 All 80 Challenges and How to Complete Them"
+				}
+			]
+		},
+		{
+			"id": "challenges/cardio-regime",
+			"name": "Cardio Regime",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/waning-sands-run",
+			"name": "Waning Sands Run",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/tequesta-swim",
+			"name": "Tequesta Swim",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/southwind-cycle",
+			"name": "Southwind Cycle",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}

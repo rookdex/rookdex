@@ -1,0 +1,87 @@
+{
+	"group": "sports",
+	"order": 6,
+	"total": 10,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+			"title": "GTA 6 All Challenges Guide"
+		},
+		{
+			"url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+			"title": "All GTA 6 Challenges"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Challenges",
+			"title": "All GTA 6 Challenges - GTA 6 Guide - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "challenges/basketball-rookie",
+			"name": "Basketball Rookie",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Challenges", "Sports"]
+				}
+			]
+		},
+		{
+			"id": "challenges/golf-rookie",
+			"name": "Golf Rookie",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/basketball-streak",
+			"name": "Basketball Streak",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/pool-streak",
+			"name": "Pool Streak",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/basketball-tour",
+			"name": "Basketball Tour",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/golf-pro",
+			"name": "Golf Pro",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/triple-bank",
+			"name": "Triple Bank",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/basketball-pro",
+			"name": "Basketball Pro",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/8-ball-break",
+			"name": "8-Ball Break",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "challenges/double-hole-in-one",
+			"name": "Double Hole in One",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}
