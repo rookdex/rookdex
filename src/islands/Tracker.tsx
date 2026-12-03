@@ -191,6 +191,26 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		else if (live.message !== "" && live.message === lastNotice.current) live.say("")
 		lastNotice.current = notice
 	}, [notice])
+	// The persistence hint shows after the first write (phase 1b spec §5), most often a tick whose
+	// count the status line is saying. A region added with its text in it is not spoken, and the
+	// tracker keeps one status region, so the hint joins that line after the count. Whichever
+	// lands first, the count or the hint, the line ends up saying both, once.
+	const hintSpoken = useRef(false)
+	const ticking = useRef(false)
+	const lastTick = useRef("")
+	function withHint(text: string): string {
+		if (!tracker.getState().persistHint || hintSpoken.current) return text
+		hintSpoken.current = true
+		const hint = t("tracker.persistHint")
+		if (!text) return hint
+		return text.endsWith(".") ? `${text} ${hint}` : `${text}. ${hint}`
+	}
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `live` is a new object each render; only the hint showing should speak
+	useEffect(() => {
+		if (!state.persistHint || hintSpoken.current || ticking.current) return
+		const count = live.message !== "" && live.message === lastTick.current ? live.message : ""
+		live.say(withHint(count))
+	}, [state.persistHint])
 	const searchField = useRef<HTMLInputElement>(null)
 	// A non-empty query was typed while the list could not be described yet.
 	const unspoken = useRef(false)
@@ -515,9 +535,18 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		live.cancel()
 		setImportNote("")
 		const before = tracker.getState().announcement
-		await (done ? tracker.tick(id) : tracker.untick(id))
+		ticking.current = true
+		try {
+			await (done ? tracker.tick(id) : tracker.untick(id))
+		} finally {
+			ticking.current = false
+		}
 		const after = tracker.getState().announcement
-		if (!after || after === before) return
+		if (!after || after === before) {
+			const hint = withHint("")
+			if (hint) live.say(hint)
+			return
+		}
 		let text = t("tracker.announce", {
 			category: seedLabel(t, "category", after.category),
 			done: after.done,
@@ -532,7 +561,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			// line (an untick, or a backup or Not now in another window).
 			showNudge(backupDue(log) ? log : null)
 		}
-		live.say(text)
+		lastTick.current = text
+		live.say(withHint(text))
 	}
 
 	async function confirmImport(target: "current" | "new" | "all") {
@@ -615,8 +645,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				onToggleHideFound={toggleHideFound}
 				t={t}
 			/>
+			{/* Not a live region: one added with its text in it is not spoken. The status line says it. */}
 			{state.persistHint && (
-				<p className="hint" role="status">
+				<p className="hint">
 					{t("tracker.persistHint")}{" "}
 					<button type="button" onClick={dismissHint}>
 						{t("tracker.dismiss")}

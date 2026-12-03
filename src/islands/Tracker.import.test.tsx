@@ -415,9 +415,58 @@ describe("persistence hint", () => {
 		stubPersist(false)
 		await ready()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		const hint = await screen.findByText(/Install Rookdex or export your profile/)
-		fireEvent.click(within(hint).getByRole("button", { name: "Got it" }))
-		expect(screen.queryByText(/Install Rookdex/)).not.toBeInTheDocument()
+		fireEvent.click(await screen.findByRole("button", { name: "Got it" }))
+		// The visible notice goes; the status line keeps its last message, as it does for any other.
+		expect(screen.queryByRole("button", { name: "Got it" })).toBeNull()
+		expect(document.querySelector(".hint")).toBeNull()
 		expect(localStorage.getItem(HINT_KEY)).toBe("1")
+	})
+
+	// NVDA walk 03.12: a status region added with its text already in it is not spoken. The hint
+	// goes through the tracker's one status line, after the tick's count.
+	const HINT =
+		"This browser may clear saved progress after a week without a visit. Install Rookdex or export your profile to keep it safe."
+
+	it("is said after the count when persist() answers during the tick", async () => {
+		stubPersist(false)
+		await ready()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		await screen.findByRole("button", { name: "Got it" })
+		await waitFor(() =>
+			expect(screen.getByRole("status").textContent).toBe(`Animals: 1 of 2. ${HINT}`)
+		)
+		expect(within(screen.getByRole("status")).queryByRole("button")).toBeNull()
+	})
+
+	it("is added to the count when persist() answers after the tick was said", async () => {
+		let answer: (granted: boolean) => void = () => {}
+		Object.defineProperty(navigator, "storage", {
+			value: {
+				persist: () =>
+					new Promise<boolean>((resolve) => {
+						answer = resolve
+					}),
+			},
+			configurable: true,
+		})
+		await ready()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Animals: 1 of 2"))
+		answer(false)
+		await screen.findByRole("button", { name: "Got it" })
+		await waitFor(() =>
+			expect(screen.getByRole("status").textContent).toBe(`Animals: 1 of 2. ${HINT}`)
+		)
+	})
+
+	it("is said once: a later tick says only its count", async () => {
+		stubPersist(false)
+		await ready()
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		await waitFor(() =>
+			expect(screen.getByRole("status").textContent).toBe(`Animals: 1 of 2. ${HINT}`)
+		)
+		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
+		await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Animals: 0 of 2"))
 	})
 })
