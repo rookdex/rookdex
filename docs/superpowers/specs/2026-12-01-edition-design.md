@@ -2,7 +2,7 @@
 
 Written 01.12.2026 from the edition brainstorm (same day). GTA VI sells a Standard and an Ultimate Edition. Some things in the game exist only on the Ultimate Edition: bonus vehicles, Wyman's car questline, a set of businesses and mod shops, a garage and three signature weapon variants. Today Rookdex shows them like any other item, so a Standard owner can spend an evening hunting for a car their copy never spawns. This spec marks every Ultimate item and lets each profile say which edition its player owns.
 
-It replaces § 8.5 of the category model spec (`2026-11-25-category-model-design.md`), which said edition items never count. That rule gives an Ultimate owner the wrong total: my Ultimate copy counts 130 weapon variants, three of them Ultimate-only, where the Standard count is most likely 127.
+It replaces § 8.5 of the category model spec (`2026-11-25-category-model-design.md`), which said edition items never count. That rule gives an Ultimate owner the wrong total: my Ultimate copy counts 130 weapon variants, four of them Ultimate-only, where the Standard count is 126.
 
 ## 1. What I agreed to
 
@@ -53,7 +53,7 @@ The PR re-checks each row against `docs/research/content-2026-12/vehicles.md` an
 
 - A group's or set's `total` in the seed is the **Standard** count. The build keeps marking edition items `uncounted` (§ 5), so the existing total check (`totalErrors` in `seedBuild.ts`) already compares the Standard items with the Standard total and stays as it is.
 - The Ultimate total is the Standard total plus that group's or set's Ultimate items that are not retired. It is computed on the client (§ 5), never stored.
-- **A number read off my own screens is an Ultimate number.** Before it goes in the seed, the group's Ultimate items are subtracted. The same holds for a 100 % checklist line's `need` once that view ships. The research already does this for weapon variants: 130 on my screen, 127 in the seed.
+- **A number read off my own screens is an Ultimate number.** Before it goes in the seed, the group's Ultimate items are subtracted. The same holds for a 100 % checklist line's `need` once that view ships. The Weapons PR does this for weapon variants (130 on my screen, 126 in the seed) and guns (53 and 52).
 - Of the groups in § 2's table, only cars (157), bikes (29), watercraft (28) and service (47) have a total today; exploration, businesses and landmarks have none. The PR checks for each of the four whether its total came from an Ultimate screen and subtracts the marked items if it did. Where the origin is unclear, the PR says so in its body and leaves the total.
 
 ## 4. Profile and backup
@@ -133,14 +133,14 @@ All new keys exist in `en.json` and `nb.json`.
 ## 9. Delivery
 
 1. **This PR:** the build and delivery changes (`edition` in `TrackItem` and `indexItem`, the two checks), the `forEdition` seam, profile and backup version 3 with every reader in § 4, the label, the dialog, the nudge line, the hidden-item line, the search term, the marked items with their descriptions, and the totals left as they are, and tests. It also brings stale text up to date: category spec § 8.5 and its "not edition-only" line in § 3 point here, and the comments at `sets.ts` and `ItemList.tsx` that call edition items uncounted for good say what § 5 says. Players with no choice see the labels and the nudge. Their category counts drop by the marked items (§ 1), and the release notes say so.
-2. **Content PRs** mark their own Ultimate items as they land: the three signature weapon variants (Duval Signature ES9, Caminos Signature K17, Eris Fresh DSG), Jason's and Lucia's Morgan revolvers once placed, and Wyman's five cars if they become items of their own.
+2. **Content PRs** mark their own Ultimate items as they land: four weapon variants (the signature Duval Signature ES9, Caminos Signature K17 and Eris Fresh DSG, plus Jack Sheepe H&L .38), the base Hawk & Little Morgan, and Wyman's five cars if they become items of their own.
 
 The PR runs `/code-review xhigh`, since it changes the backup format.
 
 ## 10. Open points
 
 - **Vehicle totals.** It is not known whether the class totals on my Ultimate screens include the bonus vehicles. Only a Standard owner's Progress screen settles it. Until then § 3's "origin unclear" rule applies.
-- **Base Hawk & Little Morgan.** One source tags the base revolver "Ultimate Edition Unlock", another implies anyone can buy it. It stays unmarked until two sources agree.
+- **Base Hawk & Little Morgan.** Two guides tag the base revolver Ultimate (AllThingsHow, GamesRadar), another implies anyone can buy it. The Weapons PR marks it on the two tags (my call, 03.12.2026). No variant list has a Morgan variant, so the guides' "Morgan revolvers for Jason and Lucia" most likely name this one gun in both lockers. A Standard player's Guns tab would settle it.
 - **Paradise Garage.** Only Push Square names it, as the garage that holds the Dominator Buggy. Rockstar's Editions page and Red Bull do not, and the GamesRadar page could not be read. Unmarked until a second source names it as Ultimate content.
 - **Bonus vehicle models on Standard.** Press calls the Cheetah, the Dominator Buggy, the Enduro and the Kayak Ultimate bonuses. If a later source shows the same model spawning on a Standard copy, the mark comes off.
 

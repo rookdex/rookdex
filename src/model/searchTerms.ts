@@ -105,7 +105,9 @@ export const SEARCH_TERMS: SearchTerms = {
 	// Weapons' tabs. Each carries the category word, so "weapon" and "våpen" find all four. Type
 	// words like "pistol", "rifle" or "grenade" stay off: a group word matches every item in the
 	// group, and the seed has no per-gun type to key them on. "firearm" stays off too: search
-	// matches inside words, so "fire" would list every gun next to the fire truck.
+	// matches inside words, so "fire" would list every gun next to the fire truck. Melee keeps its
+	// nb label "Nærkamp", so "kamp" finds the melee weapons next to the Combat challenges; close
+	// combat is a fair match there.
 	guns: [...WEAPON, "gun", "guns", "skytevåpen"],
 	melee: [...WEAPON, "melee", "nærkamp", "nærkampvåpen"],
 	explosives: [...WEAPON, "explosive", "explosives", "eksplosiv", "eksplosiver"],
