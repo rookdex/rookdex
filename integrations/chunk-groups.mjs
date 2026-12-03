@@ -48,11 +48,23 @@ const srcModules = (paths) =>
 	)
 
 /**
- * Two small files stay on their own: Astro's React renderer is an entry, which Rolldown keeps as a
- * file, and grouping Vite's preload helper into app measured no faster in Lighthouse.
+ * Vite's helper for dynamic imports, a virtual module. Only the tracker, the hub and Settings import
+ * it, and all three load app, so in app it costs no page a byte. On its own it was the fourth file
+ * in the tracker's longest request chain (page, Tracker, useTracker, helper). Once the tracker page
+ * preloaded its data chunks, that chain decided the largest paint: in app, Lighthouse gave 2.87 s
+ * on five runs out of five, against 3.01 s on two runs out of five with the helper on its own.
  */
+export const preloadHelper = /^\0vite\/preload-helper\.js$/
+
+/** Astro's React renderer stays a small file of its own: it is an entry, which Rolldown keeps. */
 export const chunkGroups = [
 	// React and its DOM renderer, loaded together by every island page.
 	{ name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
-	...sourceGroups.map(({ name, modules }) => ({ name, test: srcModules(modules) })),
+	...sourceGroups.map(({ name, modules }) => {
+		const test = srcModules(modules)
+		return {
+			name,
+			test: name === "app" ? new RegExp(`${test.source}|${preloadHelper.source}`) : test,
+		}
+	}),
 ]

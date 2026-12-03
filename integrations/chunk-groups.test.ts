@@ -66,6 +66,14 @@ describe("chunk groups", () => {
 			expect(test.test(id), id).toBe(false)
 	})
 
+	it("puts Vite's preload helper in app and in no other group", () => {
+		const helper = "\0vite/preload-helper.js"
+		expect(testOf("app").test(helper)).toBe(true)
+		for (const { name, test } of chunkGroups.filter((group) => group.name !== "app"))
+			expect(test.test(helper), name).toBe(false)
+		expect(testOf("app").test("/repo/src/vite/preload-helper.js")).toBe(false)
+	})
+
 	it("imports at runtime only from the module's own group or an earlier one", () => {
 		// The bundler pulls a grouped module's imports into its group, so a React import would put
 		// React on every content page. Type-only imports leave no code behind.
