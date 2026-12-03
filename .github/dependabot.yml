@@ -18,13 +18,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+  # Dependabot can't tell a major apart for Actions and rejects the semver cooldown keys here, so
+  # this block keeps its default wait of 3 days for every update (as Ward's template does).
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
-    cooldown:
-      semver-major-days: 21
     groups:
       ward:
         patterns:
