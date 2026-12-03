@@ -91,4 +91,9 @@ describe("Hub page", () => {
 		expect(preload?.getAttribute("href")).toBe(seedIndexFile.url)
 		expect(preload?.getAttribute("crossorigin")).toBe("anonymous")
 	})
+
+	it("preloads no category chunk: the dashboard needs only the index", async () => {
+		const doc = await hubDoc("en")
+		expect(doc.querySelectorAll('link[rel="preload"][as="fetch"]')).toHaveLength(1)
+	})
 })

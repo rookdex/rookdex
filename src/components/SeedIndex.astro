@@ -3,9 +3,23 @@
 // hashed file /data/seed-index.<hash>.json. The preload starts it while the HTML parses, and
 // crossorigin="anonymous" matches the island's same-origin fetch(), so the browser reuses it.
 // The data block is data and never runs, so it needs no CSP hash. jsonLd escapes "<".
-import { seedIndexFile } from "../model/seedDelivered"
+//
+// With `chunks`, every category chunk is preloaded too. The tracker's cards and its edition line
+// wait for them, and without the preload their fetches start only once React has run: one more
+// round trip before the largest paint (LCP 3.06 s against 2.87 s in Lighthouse). The service
+// worker precaches every chunk on the first visit anyway, so the preload adds no bytes. A saved
+// view of fewer categories leaves the rest unused, and the browser only warns about that.
+import { seedIndex, seedIndexFile } from "../model/seedDelivered"
 import { jsonLd } from "../model/seo"
+
+interface Props {
+	chunks?: boolean
+}
+
+const { chunks = false } = Astro.props
+const chunkUrls = chunks ? seedIndex.categories.map((category) => category.chunk) : []
 ---
 
 <link rel="preload" href={seedIndexFile.url} as="fetch" crossorigin="anonymous" />
+{chunkUrls.map((url) => <link rel="preload" href={url} as="fetch" crossorigin="anonymous" />)}
 <script type="application/json" id="seed-index" is:inline set:html={jsonLd({ url: seedIndexFile.url })}></script>
