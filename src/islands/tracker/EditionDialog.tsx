@@ -73,7 +73,9 @@ export function EditionDialog({
 									setMissing(false)
 								}}
 							/>
-							<span lang={nameLang}>{t(`edition.${edition}`)}</span>
+							<span className="edition-name" lang={nameLang}>
+								{t(`edition.${edition}`)}
+							</span>
 						</label>
 					))}
 				</fieldset>

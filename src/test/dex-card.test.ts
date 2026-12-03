@@ -58,9 +58,8 @@ describe("DexCard", () => {
 	it("adds the Ultimate Edition label after the status, English on nb (edition spec §6)", async () => {
 		const marked = { ...base, edition: "ultimate" as const, uncounted: true as const }
 		const en = await card(marked)
-		expect(en.querySelector("p.status")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
-			"Confirmed · Ultimate Edition"
-		)
+		// Exact text, one space on each side of the dot, so a screen reader and the layout agree.
+		expect(en.querySelector("p.status")?.textContent).toBe("Confirmed · Ultimate Edition")
 		const nb = await card(marked, "nb")
 		expect(nb.querySelector("p.status .edition [lang]")?.getAttribute("lang")).toBe("en")
 		const plain = await card(base)
