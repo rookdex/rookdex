@@ -1,6 +1,16 @@
-import { type ChangeEvent, type RefObject, useEffect, useMemo, useRef, useState } from "react"
+import {
+	type ChangeEvent,
+	Fragment,
+	type ReactNode,
+	type RefObject,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react"
 import { flushSync } from "react-dom"
 import { type Locale, seedLabel, seedLang, translator } from "../i18n"
+import { type Edition, hiddenByEdition } from "../model/edition"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
 import { openingView } from "../model/savedView"
@@ -13,6 +23,7 @@ import type { ImportResult } from "../model/transfer"
 import { downloadJson } from "../scripts/download"
 import { buildTracker } from "./buildTracker"
 import { IndexGate } from "./IndexGate"
+import { NAME_SLOT, Named } from "./Named"
 import {
 	BACKUP_REMINDER_TICKS,
 	type BackupLog,
@@ -29,6 +40,7 @@ import {
 import { CategoryNav } from "./tracker/CategoryNav"
 import { DeleteDialog } from "./tracker/DeleteDialog"
 import { DeletedDialog } from "./tracker/DeletedDialog"
+import { EditionDialog } from "./tracker/EditionDialog"
 import { hashItemId, hashTarget, openAncestors } from "./tracker/hash"
 import { ImportDialog } from "./tracker/ImportDialog"
 import { ItemList } from "./tracker/ItemList"
@@ -78,6 +90,19 @@ function markCard(box: HTMLElement) {
 	if (!card) return
 	card.setAttribute("data-arrived", "")
 	box.addEventListener("blur", () => card.removeAttribute("data-arrived"), { once: true })
+}
+
+// The arrival steps for a linked item: open what holds it, mark the card, focus the checkbox and
+// center it. Never throws into React: a browser without scrollIntoView options still got the focus.
+function arriveAt(box: HTMLElement) {
+	try {
+		openAncestors(box)
+		markCard(box)
+		box.focus({ preventScroll: true, focusVisible: true })
+		box.scrollIntoView({ block: "center" })
+	} catch {
+		// See above.
+	}
 }
 
 // A reader's own move. Not `scroll`: a programmatic scroll fires it too.
@@ -133,23 +158,25 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const { t, plural } = translator(locale)
 	// Read once: the filters, search and scroll the tracker opens with (saved view or the URL).
 	const [startView] = useState(() => openingView(window.location, readTrackerView()))
+	// Every item in the index, before the edition seam.
+	const [allItems] = useState(() => indexItems(index))
 	const [tracker] = useState(() => {
-		const items = indexItems(index)
-		const selected = parseShow(startView.search, categoryIds(items))
+		const selected = parseShow(startView.search, categoryIds(allItems))
 		return buildTracker(t("profile.defaultName"), index, {
 			selected,
-			groups: parseGroups(startView.search, chipGroups(items, selected)),
+			groups: parseGroups(startView.search, chipGroups(allItems, selected)),
 			chunks: true,
 		})
 	})
-	// The index never changes within a view, so the sets and totals are read once.
-	const [groupMeta] = useState(
+	const state = useTrackerState(tracker)
+	// The headers after the edition seam: an Ultimate profile's totals include its Ultimate items.
+	const groupMeta = useMemo(
 		() =>
 			new Map(
-				index.groups.map((g) => [groupKey(g.category, g.id), { sets: g.sets, total: g.total }])
-			)
+				state.seedGroups.map((g) => [groupKey(g.category, g.id), { sets: g.sets, total: g.total }])
+			),
+		[state.seedGroups]
 	)
-	const state = useTrackerState(tracker)
 	// Cards render once their text is in, so no card grows under the reader (data delivery plan).
 	const chunkView = listChunks(state)
 	useShowParam(state.selected)
@@ -232,7 +259,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const searchField = useRef<HTMLInputElement>(null)
 	// From launch on the hub is the dashboard, so Overall links there (dashboard spec §4).
 	const [hubHref] = useState(() => (hubPhase(new Date()) === "after" ? `/${locale}/` : undefined))
-	const [dialog, setDialog] = useState<"new" | "rename" | "delete" | "deleted" | null>(null)
+	const [dialog, setDialog] = useState<"new" | "rename" | "edition" | "delete" | "deleted" | null>(
+		null
+	)
 	// Bumped per opening: the NameDialog keys on this alone, so its field resets on each opening
 	// but the element is not remounted while it is closing (which would skip the focus return).
 	const [opening, setOpening] = useState(0)
@@ -256,7 +285,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	useEffect(() => {
 		if (shownProfile.current === state.profileId) return
 		shownProfile.current = state.profileId
-		if (dialog === "rename" || dialog === "delete") setDialog(null)
+		if (dialog === "rename" || dialog === "edition" || dialog === "delete") setDialog(null)
 		if (tracker.getState().pendingImport) tracker.cancelImport()
 	}, [state.profileId, dialog, tracker])
 
@@ -269,6 +298,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// jumps to the item under them. A target in a slice not yet in renders every card first; once
 	// every card is in, a target still missing is a hash for an item the list does not show.
 	const arrived = useRef(false)
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs once, when the list is ready (the `arrived` ref); `live` is a new object each render
 	useEffect(() => {
 		if (!dataReady || arrived.current) return
 		if (arrival === undefined) {
@@ -281,16 +311,59 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 			return
 		}
 		arrived.current = true
-		if (moved.current || !box) return
+		if (moved.current) return
 		try {
-			openAncestors(box)
-			markCard(box)
-			box.focus({ preventScroll: true, focusVisible: true })
-			box.scrollIntoView({ block: "center" })
+			if (box) return arriveAt(box)
+			// Every card is in and the target is missing: say why when the edition hides it (spec §6).
+			const hidden = hiddenByEdition(allItems, arrival ?? "", tracker.getState().edition)
+			if (hidden) live.say(hiddenLine(hidden.name))
 		} catch {
-			// A browser without scrollIntoView options still got the focus.
+			// A hash the page cannot read leaves the page as it is.
 		}
 	}, [dataReady, arrival, fill.full, fill.all, moved])
+
+	// Spec §6: why a linked item is hidden. The item and both edition names are English words, so
+	// each carries its own lang on a non-English page. The visible line and the status region share it.
+	function hiddenLine(name: string): ReactNode {
+		return (
+			<Named
+				text={t("edition.hiddenItem", {
+					name: NAME_SLOT,
+					ultimate: NAME_SLOT,
+					standard: NAME_SLOT,
+				})}
+				name={[name, t("edition.ultimate"), t("edition.standardShort")]}
+				lang={itemLang}
+			/>
+		)
+	}
+
+	// After "Change edition" shows a linked item that was hidden, the arrival steps run for it.
+	// Set when saving, run once the dialog has given focus back to the menu button.
+	const arriveAfterSave = useRef(false)
+	// NVDA walk 03.12: written while the modal was still open, the line changed in a region the
+	// modal made inert, and the screen reader went straight to the focused menu button. It is
+	// written once the dialog has closed and focus has landed. Written at the same moment as the
+	// focus move, NVDA's focus speech still cut it off (second NVDA walk 03.12), so it follows
+	// SETTLE_MS later and is queued after the menu button is read.
+	const savedEdition = useRef<Edition | undefined>(undefined)
+	function afterEditionDialog() {
+		const edition = savedEdition.current
+		savedEdition.current = undefined
+		if (arriveAfterSave.current) {
+			arriveAfterSave.current = false
+			const box = hashTarget(window.location.hash, document)
+			if (box) arriveAt(box)
+		}
+		if (!edition) return
+		live.sayLater(
+			<Named
+				text={t("edition.showing", { edition: NAME_SLOT })}
+				name={t(`edition.${edition}`)}
+				lang={itemLang}
+			/>
+		)
+	}
 
 	// The Last found row (spec §5.3). The card scrolls, not the checkbox: the checkbox sits 22 px
 	// below the card's top, so a focus scroll would tuck the card under the sticky search row.
@@ -306,7 +379,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		box.closest(".item")?.scrollIntoView({ block: "start", behavior: "instant" })
 	}
 
-	function openDialog(kind: "new" | "rename" | "delete" | "deleted") {
+	function openDialog(kind: "new" | "rename" | "edition" | "delete" | "deleted") {
+		// An old import or tick error would show under the radios of the edition dialog.
+		if (kind === "edition") tracker.clearError()
 		setOpening((n) => n + 1)
 		setDialog(kind)
 	}
@@ -419,6 +494,21 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (dialog === "rename" && current) await tracker.renameProfile(current.id, name)
 		else await tracker.createProfile(name)
 		if (!tracker.getState().error) setDialog(null)
+	}
+
+	// Focus goes back to the menu button through the dialog's returnTo; the status line then says
+	// what the list now shows (edition spec §6). False keeps the dialog open on its error.
+	async function saveEdition(edition: Edition): Promise<boolean> {
+		await tracker.setEdition(edition)
+		if (tracker.getState().error) return false
+		// A hidden item the page was opened on is shown now: it gets the arrival steps once the
+		// dialog has returned focus, so focus ends on the item and not on the menu button.
+		arriveAfterSave.current =
+			hiddenArrival !== undefined && !hiddenByEdition(allItems, hiddenArrival.id, edition)
+		savedEdition.current = edition
+		setDialog(null)
+		search.resnapshot()
+		return true
 	}
 
 	function deleteCurrent() {
@@ -624,7 +714,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const recent = recentFinds(state.items, state.records)
 	const error = state.error ? t(`tracker.errors.${state.error}`) : ""
 	const nameError = state.error === "name" ? error : ""
-	const pageError = state.error === "name" ? "" : error
+	// A failed edition write shows in its dialog, which stays open; the page line would sit behind it.
+	const editionError = dialog === "edition" ? error : ""
+	const pageError = state.error === "name" || dialog === "edition" ? "" : error
 
 	const dexHref = `/${locale}/dex/`
 	// Seed names and descriptions are English only, so a non-English page marks them as such.
@@ -632,6 +724,18 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const { view } = search
 	const chips = chipGroups(state.items, state.selected)
 	const shownChips = new Map([...chips].filter(([id]) => revealed.has(id)))
+	// Spec §6: a profile with no choice and an Ultimate item in a category on screen is asked, until
+	// it chooses. It reads categories, not search results, so typing never moves the list.
+	const showEditionNudge =
+		dataReady &&
+		current !== undefined &&
+		state.edition === undefined &&
+		state.items.some(
+			(item) => item.edition === "ultimate" && !item.retired && revealed.has(item.category)
+		)
+	// Spec §6: a Dex or Sources link to an item this profile's edition hides.
+	const hiddenArrival =
+		dataReady && arrival ? hiddenByEdition(allItems, arrival, state.edition) : undefined
 	// I9: no empty-state text while a needed chunk is on its way or has failed. The notice speaks then.
 	const listSettled = chunkView.settled && chunkView.failed.length === 0
 	const empty = emptyState({ ...view, visible: shownCards }, search.query)
@@ -704,6 +808,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							onSwitch={tracker.switchProfile}
 							onNew={() => openDialog("new")}
 							onRename={() => openDialog("rename")}
+							onEdition={() => openDialog("edition")}
 							onExport={exportNow}
 							onImport={() => fileInput.current?.click()}
 							onDelete={() => openDialog("delete")}
@@ -746,6 +851,29 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 									</button>
 								</>
 							)}
+						</p>
+					)}
+					{hiddenArrival && (
+						<p className="hint edition-hidden">
+							<span>{hiddenLine(hiddenArrival.name)}</span>{" "}
+							<button type="button" onClick={() => openDialog("edition")}>
+								{t("edition.change")}
+							</button>
+						</p>
+					)}
+					{/* Not a live region: it shows with the list, and choosing is one tap away. */}
+					{showEditionNudge && (
+						<p className="hint edition-nudge">
+							<span>
+								<Named
+									text={t("edition.nudge", { edition: NAME_SLOT })}
+									name={t("edition.ultimate")}
+									lang={itemLang}
+								/>
+							</span>{" "}
+							<button type="button" onClick={() => openDialog("edition")}>
+								{t("edition.choose")}
+							</button>
 						</p>
 					)}
 					{showList && (
@@ -792,7 +920,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				/>
 			</div>
 			<p className="visually-hidden" role="status" aria-live="polite">
-				{live.message}
+				<Fragment key={live.key}>{live.message}</Fragment>
 			</p>
 			{importNote && <p className="tracker-note">{importNote}</p>}
 			<p className="tracker-alert" role="alert">
@@ -811,6 +939,18 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				t={t}
 				onSave={saveName}
 				onCancel={closeDialog}
+			/>
+			<EditionDialog
+				key={`edition-${opening}`}
+				open={dialog === "edition"}
+				current={state.edition}
+				error={editionError}
+				t={t}
+				onSave={saveEdition}
+				onCancel={closeDialog}
+				returnTo={menuButton}
+				onReturned={afterEditionDialog}
+				nameLang={itemLang}
 			/>
 			<DeleteDialog
 				open={dialog === "delete"}

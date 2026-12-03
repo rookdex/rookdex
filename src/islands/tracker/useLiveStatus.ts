@@ -1,14 +1,18 @@
-import { useEffect, useRef, useState } from "react"
+import { isValidElement, type ReactNode, useEffect, useRef, useState } from "react"
 import { SETTLE_MS } from "../../model/search"
 
 export { SETTLE_MS }
 
 export interface LiveStatus {
-	message: string
+	message: ReactNode
+	/** New on every write. Key the region's content on it: a message built from parts (a name in
+	 * its own span or text node) is then new nodes, and a screen reader reads all of it, not only
+	 * the part React would otherwise patch. */
+	key: number
 	/** Writes now; anything pending is dropped. */
-	say(text: string): void
+	say(text: ReactNode): void
 	/** Writes after SETTLE_MS, replacing anything pending. */
-	sayLater(text: string): void
+	sayLater(text: ReactNode): void
 	cancel(): void
 	/**
 	 * Writes once the line has been quiet long enough to speak what it holds, so it never cuts off
@@ -33,16 +37,31 @@ export interface LiveStatus {
 export const SPEECH_MS_PER_CHAR = 70
 
 /**
+ * About how many characters a message speaks. A message built from parts (`Named`) counts the
+ * strings in its props, which is close enough to time the wait after it.
+ */
+function spokenLength(node: ReactNode): number {
+	if (typeof node === "string" || typeof node === "number") return String(node).length
+	if (Array.isArray(node)) return node.reduce<number>((n, part) => n + spokenLength(part), 0)
+	if (isValidElement(node)) {
+		const props = node.props as Record<string, ReactNode>
+		return Object.values(props).reduce<number>((n, value) => n + spokenLength(value), 0)
+	}
+	return 0
+}
+
+/**
  * The text of the tracker's one polite status region. The last event wins. `busy` reports other
  * reasons a queued text must wait (a result not yet describable, a modal open over the region).
  */
 export function useLiveStatus(busy: () => boolean = () => false): LiveStatus {
-	const [message, setMessage] = useState("")
+	const [message, setText] = useState<ReactNode>("")
+	const [key, setKey] = useState(0)
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 	const queued = useRef<string | null>(null)
 	const quiet = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 	const holds = useRef(0)
-	const last = useRef("")
+	const last = useRef<ReactNode>("")
 	const unmounted = useRef(false)
 	const isBusy = useRef(busy)
 	isBusy.current = busy
@@ -56,6 +75,11 @@ export function useLiveStatus(busy: () => boolean = () => false): LiveStatus {
 		}
 	}, [])
 
+	function setMessage(text: ReactNode) {
+		setText(text)
+		setKey((n) => n + 1)
+	}
+
 	function cancel() {
 		clearTimeout(timer.current)
 		timer.current = undefined
@@ -67,7 +91,7 @@ export function useLiveStatus(busy: () => boolean = () => false): LiveStatus {
 		clearTimeout(quiet.current)
 		quiet.current = undefined
 		if (queued.current === null || unmounted.current) return
-		const wait = Math.max(SETTLE_MS, last.current.length * SPEECH_MS_PER_CHAR)
+		const wait = Math.max(SETTLE_MS, spokenLength(last.current) * SPEECH_MS_PER_CHAR)
 		quiet.current = setTimeout(() => {
 			quiet.current = undefined
 			if (queued.current === null || timer.current !== undefined || holds.current > 0) return
@@ -81,7 +105,7 @@ export function useLiveStatus(busy: () => boolean = () => false): LiveStatus {
 		}, wait)
 	}
 
-	function write(text: string) {
+	function write(text: ReactNode) {
 		setMessage(text)
 		last.current = text
 		armQuiet()
@@ -89,6 +113,7 @@ export function useLiveStatus(busy: () => boolean = () => false): LiveStatus {
 
 	return {
 		message,
+		key,
 		say(text) {
 			cancel()
 			write(text)

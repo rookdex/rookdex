@@ -5,9 +5,10 @@
 	"items": [
 		{
 			"id": "collectibles/classic-car-collection",
-			"name": "Classic Car Collection",
+			"name": "Find Cars for Wyman",
 			"status": "confirmed",
-			"description": "Wyman's Ultimate Edition commission: track down abandoned classic and work-in-progress project cars and their parts around Leonida, then have mechanic Wyman restore them into drivable vehicles.",
+			"edition": "ultimate",
+			"description": "Wyman's commission: track down abandoned classic and work-in-progress project cars and their parts around Leonida, then have mechanic Wyman restore them into drivable vehicles.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -16,8 +17,17 @@
 				{
 					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-pre-orders-officially-open-at-midnight-local-time-rockstar-confirms-and-heres-whats-in-the-ultimate-edition/",
 					"title": "GTA 6 pre-orders open, and here's what's in the Ultimate Edition"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
-			]
+			],
+			"aliases": ["Classic Car Collection"]
 		},
 		{
 			"id": "collectibles/spaceship-parts",

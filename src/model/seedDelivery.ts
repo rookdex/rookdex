@@ -51,6 +51,7 @@ function indexItem(item: SeedItem): IndexItem {
 	if (item.aliases !== undefined) out.aliases = item.aliases
 	if (item.retired) out.retired = true
 	if (item.uncounted) out.uncounted = true
+	if (item.edition !== undefined) out.edition = item.edition
 	return out
 }
 

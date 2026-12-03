@@ -44,7 +44,7 @@ export interface DashboardProps {
 	trackerHref: string
 	dexHref: string
 	/** Writes one line to the hub's status region. Markup, so a seed name can carry its lang. The
-	 *  tracker's useLiveStatus stays string-only: none of its lines names a seed item. */
+	 *  The tracker's useLiveStatus takes markup too, for the same reason. */
 	announce: (message: ReactNode) => void
 	/** Categories in the skeleton while the seed index loads: the hub's own rows, so the skeleton
 	 *  it showed before the dashboard loaded keeps its height (pre-flight I1). */

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest"
 import type { SeedItem } from "./schema"
-import { emptyState, foundIds, matches, matchesNormalized, normalize, searchView } from "./search"
+import {
+	emptyState,
+	foundIds,
+	matches,
+	matchesNormalized,
+	normalize,
+	searchFields,
+	searchView,
+} from "./search"
 import { ITEM_TERMS, SEARCH_TERMS } from "./searchTerms"
 import type { Records } from "./stats"
 
@@ -310,5 +318,19 @@ describe("matchesNormalized (Dex search, rows normalized on the server)", () => 
 
 	it("does not normalize the fields again", () => {
 		expect(matchesNormalized("tulip", ["TULIP"])).toBe(false)
+	})
+})
+
+describe("searchFields and editions (edition spec §7)", () => {
+	const base = {
+		id: "vehicles/cheetah",
+		category: "vehicles",
+		group: "cars",
+		name: "Cheetah",
+		status: "confirmed" as const,
+	}
+	it("adds 'ultimate' for an Ultimate item, and nothing for any other", () => {
+		expect(searchFields({ ...base, edition: "ultimate" }, {}, {})).toContain("ultimate")
+		expect(searchFields(base, {}, {})).not.toContain("ultimate")
 	})
 })

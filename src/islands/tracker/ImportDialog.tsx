@@ -10,7 +10,7 @@ interface Props {
 	t: Translate
 	onInto: () => void
 	onCreate: () => void
-	/** A version 2 backup: every profile in the file. */
+	/** A version 2 or 3 backup: every profile in the file. */
 	onRestore: () => void
 	onCancel: () => void
 	/** The menu button: this dialog opens after the file picker, so the opener cannot be inferred. */
@@ -38,7 +38,7 @@ export function ImportDialog({
 			onClose={onCancel}
 			returnTo={returnTo}
 		>
-			{file?.version === 2 ? (
+			{file && file.version !== 1 ? (
 				<>
 					<h2 id="import-title">
 						{t("profile.restoreTitle", { date: dottedDate(new Date(file.exported_at)) })}

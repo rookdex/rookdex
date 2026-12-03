@@ -1,22 +1,26 @@
-import { IDBFactory } from "fake-indexeddb"
-import { describe, expect, it, vi } from "vitest"
+import { IDBFactory, IDBObjectStore } from "fake-indexeddb"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import type { ChunkOutcome } from "./chunks"
+import { findsByDay, nextGroups } from "./dashboard"
 import { MAX_IMPORT_BYTES } from "./limits"
+import { createProfile, setProfileEdition } from "./profiles"
 import { listRecords } from "./progress"
 import { openingView } from "./savedView"
-import type { SeedItem } from "./schema"
+import type { Profile, SeedItem } from "./schema"
 import { countItems } from "./stats"
-import { openStore, type Store } from "./store"
+import { openStore, type Store, type StoreName } from "./store"
 import {
 	chipGroups,
 	createTracker,
 	groupParam,
+	listChunks,
 	parseGroups,
 	parseShow,
 	showParam,
 	type TrackerDeps,
 	viewParams,
 } from "./tracker"
-import { buildBackup, buildExport } from "./transfer"
+import { buildExport } from "./transfer"
 
 describe("onTick (backup reminder)", () => {
 	it("moves +1 or -1 only when an item's done state changes", async () => {
@@ -370,6 +374,12 @@ describe("export and import", () => {
 		await tracker.createProfile("Dad")
 		expect((await tracker.exportProfile())?.complete).toBe(false)
 	})
+	it("is not complete once the profile has an edition, which a version 1 file drops", async () => {
+		const { tracker } = make({ now: clock() })
+		await tracker.init()
+		await tracker.setEdition("ultimate")
+		expect((await tracker.exportProfile())?.complete).toBe(false)
+	})
 	it("rejects oversized and invalid files in words the view can map", async () => {
 		const { tracker } = make()
 		await tracker.init()
@@ -379,7 +389,7 @@ describe("export and import", () => {
 		expect(tracker.getState().error).toBe("not-json")
 		await tracker.readImport(fileOf(JSON.stringify({ version: 1 })))
 		expect(tracker.getState().error).toBe("not-export")
-		await tracker.readImport(fileOf(JSON.stringify({ version: 3 })))
+		await tracker.readImport(fileOf(JSON.stringify({ version: 4 })))
 		expect(tracker.getState().error).toBe("newer-version")
 		expect(tracker.getState().pendingImport).toBeUndefined()
 	})
@@ -427,13 +437,15 @@ describe("export and import", () => {
 			updated_at: now().toISOString(),
 			origin: "manual" as const,
 		})
-		const { file } = buildBackup(
-			[
+		// Written by hand so one test still restores a version 2 file through confirmImport.
+		const file = {
+			version: 2,
+			exported_at: now().toISOString(),
+			profiles: [
 				{ name: "Player 1", records: [record("wildlife/a")] },
 				{ name: "Dad", records: [record("wildlife/b"), record("vehicles/c")] },
 			],
-			now()
-		)
+		}
 		await tracker.readImport(fileOf(JSON.stringify(file)))
 		expect(tracker.getState().pendingImport?.version).toBe(2)
 		const results = await tracker.confirmImport("all")
@@ -454,7 +466,7 @@ describe("export and import", () => {
 		const result = await tracker.exportAll()
 		expect(result?.filename).toBe("rookdex-backup-2026-09-16.json")
 		const file = JSON.parse(result?.json ?? "")
-		expect(file.version).toBe(2)
+		expect(file.version).toBe(3)
 		expect(file.profiles.map((p: { name: string }) => p.name)).toEqual(["Player 1", "Dad"])
 		expect(file.profiles[0].records).toHaveLength(1)
 	})
@@ -797,4 +809,305 @@ it("chipGroups gives a counts: false group its chip, and the group adds 0 to the
 	]
 	expect(chipGroups(items, ["animals"]).get("animals")).toEqual(["birds", "mammals"])
 	expect(countItems(items, {}).total).toBe(1)
+})
+
+describe("edition seam (edition spec §5)", () => {
+	const base = { category: "vehicles", status: "confirmed" as const, sources: [src] }
+	const editionItems: SeedItem[] = [
+		{ ...base, id: "vehicles/alpha", group: "cars", name: "Alpha" },
+		{ ...base, id: "vehicles/beta", group: "cars", name: "Beta" },
+		{
+			...base,
+			id: "vehicles/bonus",
+			group: "extras",
+			name: "Bonus",
+			edition: "ultimate",
+			uncounted: true,
+		},
+	]
+	const seedGroups = [
+		{ category: "vehicles", id: "cars", total: 5, sets: [] },
+		{ category: "vehicles", id: "extras", total: 2, sets: [] },
+	]
+	const ids = () => getIds(tracker().getState().items)
+	let current: ReturnType<typeof make> | undefined
+	const tracker = () => {
+		if (!current) throw new Error("no tracker")
+		return current.tracker
+	}
+	const getIds = (list: { id: string }[]) => list.map((i) => i.id)
+	const start = async (overrides: Partial<TrackerDeps> = {}) => {
+		current = make({ items: editionItems, seedGroups, ...overrides })
+		await current.tracker.init()
+		return current.tracker
+	}
+
+	afterEach(() => {
+		vi.restoreAllMocks()
+		current = undefined
+	})
+
+	it("shows every item, Ultimate ones uncounted, while the profile has not chosen", async () => {
+		const t = await start()
+		expect(t.getState().edition).toBeUndefined()
+		expect(ids()).toEqual(["vehicles/alpha", "vehicles/beta", "vehicles/bonus"])
+		expect(countItems(t.getState().items, {}).total).toBe(2)
+		expect(t.getState().seedGroups).toEqual(seedGroups)
+	})
+
+	it("Standard hides Ultimate items and saves the choice on the profile", async () => {
+		const t = await start()
+		await t.setEdition("standard")
+		expect(ids()).toEqual(["vehicles/alpha", "vehicles/beta"])
+		const profile = t.getState().profiles.find((p) => p.id === t.getState().profileId)
+		expect(profile?.edition).toBe("standard")
+		const reopened = await openStore(current?.factory as IDBFactory)
+		expect((await reopened.getAll<{ edition?: string }>("profiles"))[0].edition).toBe("standard")
+	})
+
+	it("Ultimate counts Ultimate items and raises their group's total", async () => {
+		const t = await start()
+		await t.setEdition("ultimate")
+		expect(countItems(t.getState().items, {}).total).toBe(3)
+		expect(t.getState().seedGroups.find((g) => g.id === "extras")?.total).toBe(3)
+		expect(t.getState().seedGroups.find((g) => g.id === "cars")?.total).toBe(5)
+	})
+
+	it("keeps a tick through Standard and back", async () => {
+		const t = await start()
+		await t.setEdition("ultimate")
+		await t.tick("vehicles/bonus")
+		await t.setEdition("standard")
+		expect(t.getState().records["vehicles/bonus"]?.done).toBe(true)
+		await t.setEdition("ultimate")
+		expect(countItems(t.getState().items, t.getState().records).done).toBe(1)
+	})
+
+	it("Standard keeps Ultimate items out of What's next and finds by day (spec §11)", async () => {
+		const t = await start()
+		const next = () =>
+			nextGroups(t.getState().items, t.getState().records, 5).flatMap((g) =>
+				g.items.map((i) => i.id)
+			)
+		await t.setEdition("ultimate")
+		expect(next()).toContain("vehicles/bonus")
+		await t.setEdition("standard")
+		expect(next()).not.toContain("vehicles/bonus")
+		await t.setEdition("ultimate")
+		await t.tick("vehicles/bonus")
+		await t.setEdition("standard")
+		const { items, records } = t.getState()
+		const today = "2026-09-16" // now() in this file
+		expect(findsByDay(items, records, today, 1)).toEqual([{ day: today, count: 0 }])
+	})
+
+	it("announces a tick over the items after the seam", async () => {
+		const t = await start()
+		await t.setEdition("ultimate")
+		await t.tick("vehicles/alpha")
+		expect(t.getState().announcement).toEqual({ category: "vehicles", done: 1, total: 3 })
+		await t.setEdition("standard")
+		await t.tick("vehicles/beta")
+		expect(t.getState().announcement).toEqual({ category: "vehicles", done: 2, total: 2 })
+	})
+
+	it("boots a Standard profile without a pressed chip whose group is gone", async () => {
+		const factory = new IDBFactory()
+		const db = await openStore(factory)
+		const profile = await createProfile(db, "Player 1", now(), () => "standard-player")
+		await setProfileEdition(db, profile.id, "standard")
+		db.close()
+		const t = await start({
+			openStore: () => openStore(factory),
+			selected: ["vehicles"],
+			groups: ["vehicles/extras"],
+		})
+		expect(t.getState().edition).toBe("standard")
+		expect(t.getState().groups).toEqual([])
+	})
+
+	it("Standard drops a pressed chip whose group is gone", async () => {
+		const t = await start({ selected: ["vehicles"], groups: ["vehicles/extras"] })
+		expect(t.getState().groups).toEqual(["vehicles/extras"])
+		await t.setEdition("standard")
+		expect(t.getState().groups).toEqual([])
+		expect(chipGroups(t.getState().items, ["vehicles"]).get("vehicles")).toBeUndefined()
+	})
+
+	it("a failed write keeps the edition as it was and reports storage", async () => {
+		const t = await start()
+		vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(() => {
+			throw new DOMException("blocked", "UnknownError")
+		})
+		await t.setEdition("standard")
+		expect(t.getState().error).toBe("storage")
+		expect(t.getState().edition).toBeUndefined()
+		expect(ids()).toContain("vehicles/bonus")
+	})
+
+	it("switching profiles applies the new profile's edition", async () => {
+		const t = await start()
+		await t.setEdition("standard")
+		const first = t.getState().profileId
+		await t.createProfile("Ultimate player")
+		await t.setEdition("ultimate")
+		expect(ids()).toContain("vehicles/bonus")
+		expect(t.getState().seedGroups.find((g) => g.id === "extras")?.total).toBe(3)
+		await t.switchProfile(first)
+		expect(t.getState().edition).toBe("standard")
+		expect(ids()).not.toContain("vehicles/bonus")
+		expect(t.getState().seedGroups.find((g) => g.id === "extras")?.total).toBe(2)
+		expect(chipGroups(t.getState().items, ["vehicles"]).get("vehicles") ?? []).not.toContain(
+			"extras"
+		)
+	})
+
+	it("a chunk that lands later keeps Ultimate items hidden for Standard", async () => {
+		let land: (value: { ok: true; text: Record<string, { description: string }> }) => void =
+			() => {}
+		const loadChunk = vi.fn(
+			() =>
+				new Promise<{ ok: true; text: Record<string, { description: string }> }>((r) => (land = r))
+		)
+		const t = await start({ loadChunk })
+		await t.setEdition("standard")
+		land({
+			ok: true,
+			text: {
+				"vehicles/bonus": { description: "Bonus text." },
+				"vehicles/alpha": { description: "Alpha text." },
+			},
+		})
+		await vi.waitFor(() => expect(t.getState().chunks.vehicles).toBe("ready"))
+		expect(ids()).toEqual(["vehicles/alpha", "vehicles/beta"])
+		expect(t.getState().items[0].description).toBe("Alpha text.")
+		await t.setEdition("ultimate")
+		expect(t.getState().items.find((i) => i.id === "vehicles/bonus")?.description).toBe(
+			"Bonus text."
+		)
+	})
+
+	it("refresh picks up an edition set in another tab", async () => {
+		const t = await start()
+		const other = await openStore(current?.factory as IDBFactory)
+		await setProfileEdition(other, t.getState().profileId, "standard")
+		await t.refresh()
+		expect(t.getState().edition).toBe("standard")
+		expect(ids()).not.toContain("vehicles/bonus")
+	})
+
+	it("a restored backup applies the file's edition to the shown profile", async () => {
+		const t = await start()
+		const name = t.getState().profiles[0].name
+		const file = JSON.stringify({
+			version: 3,
+			exported_at: now().toISOString(),
+			profiles: [{ name, edition: "standard", records: [] }],
+		})
+		await t.readImport({ size: file.length, text: async () => file })
+		await t.confirmImport("all")
+		expect(t.getState().edition).toBe("standard")
+		expect(ids()).not.toContain("vehicles/bonus")
+	})
+
+	it("an edition this build does not know acts as no choice (A4)", async () => {
+		const t = await start()
+		await t.setEdition("standard")
+		const other = await openStore(current?.factory as IDBFactory)
+		const [stored] = await other.getAll<Profile>("profiles")
+		await other.put("profiles", { ...stored, edition: "deluxe" })
+		await t.refresh()
+		expect(t.getState().edition).toBeUndefined()
+		expect(ids()).toEqual(["vehicles/alpha", "vehicles/beta", "vehicles/bonus"])
+		expect(countItems(t.getState().items, {}).total).toBe(2)
+	})
+
+	it("shows no card until the store is ready, so Standard never flashes Ultimate cards (A5)", async () => {
+		const factory = new IDBFactory()
+		const db = await openStore(factory)
+		const profile = await createProfile(db, "Player 1", now(), () => "standard-player")
+		await setProfileEdition(db, profile.id, "standard")
+		db.close()
+		let open: () => void = () => {}
+		const gate = new Promise<void>((resolve) => {
+			open = resolve
+		})
+		const loadChunk = vi.fn(async () => ({ ok: true as const, text: {} }))
+		current = make({
+			items: editionItems,
+			seedGroups,
+			loadChunk,
+			openStore: async () => {
+				await gate
+				return openStore(factory)
+			},
+		})
+		const booting = current.tracker.init()
+		await vi.waitFor(() => expect(tracker().getState().chunks.vehicles).toBe("ready"))
+		expect(tracker().getState().status).toBe("loading")
+		expect(tracker().getState().revealed).toEqual([])
+		// The landed chunk is held back, so the list keeps its reserve and is not settled: no
+		// empty state ("No match") can show or be spoken before the store is ready.
+		expect(listChunks(tracker().getState())).toMatchObject({ settled: false, reserve: true })
+		open()
+		await booting
+		expect(tracker().getState().revealed).toEqual(["vehicles"])
+		expect(listChunks(tracker().getState())).toMatchObject({ settled: true, reserve: false })
+		expect(ids()).toEqual(["vehicles/alpha", "vehicles/beta"])
+	})
+
+	it("a chunk that lands while a profile is read keeps its text", async () => {
+		// The records read of a profile switch is held, then released together with the chunk, which
+		// lands `delay` microtasks later. From there on everything runs in microtasks, so for every
+		// offset up to 12 the chunk lands at a fixed point, one of them between the profile read
+		// and the state it sets.
+		for (let delay = 0; delay <= 12; delay++) {
+			let land = () => {}
+			const loadChunk = vi.fn(
+				() =>
+					new Promise<ChunkOutcome>((resolve) => {
+						land = () =>
+							resolve({ ok: true, text: { "vehicles/alpha": { description: "Alpha text." } } })
+					})
+			)
+			let gate: Promise<void> | undefined
+			let held = false
+			const factory = new IDBFactory()
+			current = make({
+				items: editionItems,
+				seedGroups,
+				loadChunk,
+				openStore: async () => {
+					const db = await openStore(factory)
+					const getAll = (async (name: StoreName, index?: string, query?: IDBValidKey) => {
+						const rows = await db.getAll(name, index, query)
+						if (gate && name === "progress") {
+							held = true
+							await gate
+						}
+						return rows
+					}) as Store["getAll"]
+					return { ...db, getAll }
+				},
+			})
+			const t = current.tracker
+			await t.init()
+			let open = () => {}
+			gate = new Promise<void>((resolve) => {
+				open = resolve
+			})
+			const creating = t.createProfile("Dad")
+			await vi.waitFor(() => expect(held).toBe(true))
+			// The profiles read beside it lands too, so only microtasks are left.
+			await new Promise((resolve) => setTimeout(resolve, 20))
+			open()
+			void (async () => {
+				for (let i = 0; i < delay; i++) await Promise.resolve()
+				land()
+			})()
+			await creating
+			await vi.waitFor(() => expect(t.getState().chunks.vehicles).toBe("ready"))
+			expect(t.getState().items[0].description, `delay ${delay}`).toBe("Alpha text.")
+		}
+	})
 })

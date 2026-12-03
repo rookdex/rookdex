@@ -69,7 +69,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
 - **`sort: name | file`.** `name` sorts numbers by value and ignores a leading model year ("1955 ", "'70 " or "’70 ") and leading punctuation, so "'70 Vapid Ganado" and "1955 Vapid Stanier" sort under V and "Hoop 10" comes after "Hoop 9". `file` keeps the order in the file (card numbers, chapter order).
 - **Sets fold.** In the tracker and the Dex, each set is a native `details` element, open by default. Its `summary` holds the set name as an `h4`, "n of N" and a progress bar marked `aria-hidden="true"` (the text carries the value). There are no set chips. If the NVDA pass shows the `h4` is not reachable with H inside `summary`, the fallback is `h4 > button[aria-expanded]`.
 - **Nothing hides inside a closed set.** A hash target (`#item-<id>`, `hashTarget()` in `src/islands/tracker/hash.ts`), a Dex `#<id>` or a `?line=` filter opens every ancestor `details` before focus and scroll. While a search is active, sets with a match are open and sets without one are hidden.
-- **What counts as listed:** only countable items (not retired, not `counts: false`, not edition-only). A set is complete only when listed equals its total and every item is ticked.
+- **What counts as listed:** only countable items (not retired, not `counts: false`, not edition-only; replaced by the edition spec, `2026-12-01-edition-design.md`). A set is complete only when listed equals its total and every item is ticked.
 
 ## 4. The 100 % view
 
@@ -161,6 +161,8 @@ These replace the unused `location` field. There is no x/y: coordinates and a `p
 `spoiler: story | gate`. `story` is plot content, `gate` is when or how something unlocks. Until the spoiler switch ships, `story` items are not seeded and every `gate` text sits behind a disclosure. The same field exists on checklist lines and on groups.
 
 ### 8.5 Edition
+
+Replaced by the edition spec (`2026-12-01-edition-design.md`).
 
 `edition: ultimate | plus`, for edition-only items such as Wyman's Cars. These items do not count unless the line says so.
 

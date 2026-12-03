@@ -23,6 +23,7 @@ export function buildTracker(
 	return createTracker({
 		openStore: () => openStore(indexedDB),
 		items: indexItems(index),
+		seedGroups: index.groups,
 		loadChunk: options.chunks
 			? createChunkLoader(index, (url, init) => fetch(url, init))
 			: undefined,

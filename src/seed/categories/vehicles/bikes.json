@@ -40,7 +40,8 @@
 			"id": "vehicles/dinka-enduro",
 			"name": "Dinka Enduro",
 			"status": "confirmed",
-			"description": "An off-road motorcycle in an Army fatigue livery, kept at Jason's safehouse. An Ultimate Edition bonus vehicle.",
+			"edition": "ultimate",
+			"description": "An off-road motorcycle in an Army fatigue livery, kept at Jason's safehouse.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -57,6 +58,14 @@
 				{
 					"url": "https://www.pcgamer.com/gta-6-cars-list/",
 					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
 			]
 		},

@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react"
+import { createElement } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { SETTLE_MS, SPEECH_MS_PER_CHAR, useLiveStatus } from "./useLiveStatus"
+
+function Parts({ text, name }: { text: string; name: string }) {
+	return `${text} ${name}`
+}
 
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => vi.useRealTimers())
@@ -42,6 +47,21 @@ describe("useLiveStatus (tracker search spec §5)", () => {
 		act(() => result.current.cancel())
 		act(() => vi.advanceTimersByTime(1000))
 		expect(result.current.message).toBe("")
+	})
+
+	it("gives every write a new key, so the region's content is new nodes each time", () => {
+		const { result } = renderHook(() => useLiveStatus())
+		const first = result.current.key
+		act(() => result.current.say("Showing items for the Standard Edition"))
+		const second = result.current.key
+		expect(second).not.toBe(first)
+		act(() => result.current.sayLater("1 result"))
+		expect(result.current.key).toBe(second)
+		act(() => vi.advanceTimersByTime(SETTLE_MS))
+		expect(result.current.key).not.toBe(second)
+		const third = result.current.key
+		act(() => result.current.cancel())
+		expect(result.current.key).toBe(third)
 	})
 
 	it("writes a queued text once the last line has had time to be spoken", () => {
@@ -135,6 +155,17 @@ describe("useLiveStatus (tracker search spec §5)", () => {
 		act(() => result.current.say("Animals: 1 of 2"))
 		act(() => result.current.withdraw("hint"))
 		expect(result.current.message).toBe("Animals: 1 of 2")
+	})
+
+	it("times the wait after a message built from parts by the strings it holds", () => {
+		const { result } = renderHook(() => useLiveStatus())
+		// 10 + 10 characters of props at 70 ms each.
+		act(() => result.current.say(createElement(Parts, { text: "0123456789", name: "abcdefghij" })))
+		act(() => result.current.sayWhenQuiet("hint"))
+		act(() => vi.advanceTimersByTime(1399))
+		expect(result.current.message).not.toBe("hint")
+		act(() => vi.advanceTimersByTime(1))
+		expect(result.current.message).toBe("hint")
 	})
 
 	it("leaves no timer behind after unmount", () => {

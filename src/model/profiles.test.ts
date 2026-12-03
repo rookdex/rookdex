@@ -10,6 +10,7 @@ import {
 	purgeDeleted,
 	renameProfile,
 	restoreProfile,
+	setProfileEdition,
 	softDeleteProfile,
 } from "./profiles"
 import { openStore } from "./store"
@@ -91,5 +92,20 @@ describe("purgeDeleted", () => {
 		expect((await listProfiles(store)).map((p) => p.id)).toEqual([recent.id])
 		expect(await store.getAll("progress", "profile_id", old.id)).toEqual([])
 		expect(await store.getAll("progress", "profile_id", recent.id)).toHaveLength(1)
+	})
+})
+
+describe("setProfileEdition (edition spec §4)", () => {
+	it("writes the edition and keeps every other field", async () => {
+		const store = await openStore(new IDBFactory())
+		const created = await createProfile(
+			store,
+			"Malin",
+			new Date("2026-12-01T10:00:00.000Z"),
+			() => "p1"
+		)
+		await setProfileEdition(store, "p1", "ultimate")
+		const [after] = await listProfiles(store)
+		expect(after).toEqual({ ...created, edition: "ultimate" })
 	})
 })

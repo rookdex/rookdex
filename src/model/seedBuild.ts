@@ -196,6 +196,10 @@ function buildItem(
 		}
 		return { ...location, link: { ...location.link, tier } }
 	})
+	// The tracker clears an Ultimate item's uncounted for an Ultimate profile, which is only safe
+	// while edition items never sit in a counts: false group (edition spec §5, §8).
+	if (!counts && input.edition)
+		errors.push(`${id}: an edition item cannot sit in a counts: false group (edition spec §8)`)
 	if (errors.length > 0) return { errors }
 	// Built from the rest, so the untiered sources, tips and locations never reach a SeedItem.
 	const { sources: _sources, tips: _tips, locations: _locations, ...rest } = input
@@ -220,6 +224,8 @@ function extrasErrors(category: string, group: string, input: ItemInput): string
 		errors.push(`${id}: story spoilers wait for the Hide spoilers switch (spec §8.4)`)
 	if (input.spoiler === "gate")
 		errors.push(`${id}: gate spoilers wait for their disclosure (spec §8.4)`)
+	if (input.edition === "plus")
+		errors.push(`${id}: plus items wait for their tier's spec (edition spec §8)`)
 	input.tips?.forEach((tip, index) => {
 		if (tip.spoiler === "story")
 			errors.push(

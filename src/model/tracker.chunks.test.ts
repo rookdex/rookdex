@@ -51,12 +51,14 @@ describe("chunk loading (spec §5)", () => {
 	it("loads every chunk under All and merges the text when it lands", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk)
-		void tracker.init()
+		const booting = tracker.init()
 		expect(calls(loadChunk)).toEqual(["vehicles", "animals"])
 		expect(listChunks(tracker.getState()).settled).toBe(false)
 		release("vehicles")
 		release("animals")
 		await flush()
+		// Cards wait for the store too (edition plan A5).
+		await booting
 		expect(listChunks(tracker.getState())).toEqual({
 			settled: true,
 			pending: [],
@@ -82,10 +84,34 @@ describe("chunk loading (spec §5)", () => {
 	it("loads only the pressed category, and the next one when it is pressed", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk, ["animals"])
-		void tracker.init()
+		const booting = tracker.init()
 		expect(calls(loadChunk)).toEqual(["animals"])
 		tracker.selectCategories(["vehicles"])
 		expect(calls(loadChunk)).toEqual(["animals", "vehicles"])
+		expect(listChunks(tracker.getState()).pending).toEqual(["vehicles"])
+		release("vehicles")
+		await flush()
+		// Landed text settles the list once the store is ready (edition plan A5).
+		await booting
+		expect(listChunks(tracker.getState()).settled).toBe(true)
+	})
+
+	it("under All, a category the edition hides entirely still holds the list until its chunk lands", async () => {
+		const { loadChunk, release } = staged()
+		const ultimateOnly: TrackItem[] = [{ ...items[0], edition: "ultimate" }, items[1]]
+		const tracker = make(loadChunk, [], { items: ultimateOnly })
+		void tracker.init()
+		// setEdition needs the open store; one timer tick was not always enough when this test ran
+		// first in its file.
+		await vi.waitFor(() => expect(tracker.getState().profiles.length).toBeGreaterThan(0))
+		await tracker.setEdition("standard")
+		expect(tracker.getState().error).toBeUndefined()
+		release("animals")
+		await flush()
+		// Vehicles holds no Standard item, but reveal() still waits for its chunk.
+		expect(tracker.getState().items.map((i) => i.category)).toEqual(["animals"])
+		expect(tracker.getState().chunks.vehicles).toBe("loading")
+		expect(listChunks(tracker.getState()).settled).toBe(false)
 		expect(listChunks(tracker.getState()).pending).toEqual(["vehicles"])
 		release("vehicles")
 		await flush()
@@ -95,10 +121,12 @@ describe("chunk loading (spec §5)", () => {
 	it("a slow chunk for a category no longer pressed never holds up the pressed one", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk, ["vehicles"])
-		void tracker.init()
+		const booting = tracker.init()
 		tracker.selectCategories(["animals"])
 		release("animals")
 		await flush()
+		// Landed text settles the list once the store is ready (edition plan A5).
+		await booting
 		expect(listChunks(tracker.getState()).settled).toBe(true)
 		release("vehicles")
 		await flush()
@@ -117,7 +145,8 @@ describe("chunk loading (spec §5)", () => {
 			.mockResolvedValueOnce({ ok: false, reason: "stale" })
 			.mockResolvedValue(texts.vehicles)
 		const tracker = make(loadChunk)
-		void tracker.init()
+		// Cards wait for the store too (edition plan A5).
+		await tracker.init()
 		await flush()
 		expect(listChunks(tracker.getState())).toEqual({
 			settled: true,
@@ -249,7 +278,7 @@ describe("background loading and retries (amendment 5)", () => {
 				return () => {}
 			},
 		})
-		void tracker.init()
+		const booting = tracker.init()
 		expect(listChunks(tracker.getState()).reserve).toBe(true)
 		outcomes[0]({ ok: false, reason: "offline" })
 		await flush()
@@ -259,6 +288,8 @@ describe("background loading and retries (amendment 5)", () => {
 		expect(listChunks(tracker.getState())).toMatchObject({ settled: false, reserve: false })
 		outcomes[1](texts.vehicles)
 		await flush()
+		// Cards wait for the store too (edition plan A5).
+		await booting
 		expect(listChunks(tracker.getState())).toMatchObject({
 			settled: true,
 			reserve: false,
@@ -284,7 +315,8 @@ describe("list order on arrival (ruling 9)", () => {
 	it("on All, shows a later category only once every earlier one has landed or failed", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk)
-		void tracker.init()
+		// Ready first: cards wait for the store too (edition plan A5). The chunks stay held.
+		await tracker.init()
 		release("animals")
 		await flush()
 		expect(tracker.getState().revealed).toEqual([])
@@ -296,7 +328,8 @@ describe("list order on arrival (ruling 9)", () => {
 	it("hides a shown category while an earlier pressed one is still loading (plan ruling 9)", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk, ["animals"])
-		void tracker.init()
+		// Ready first: cards wait for the store too (edition plan A5). The chunks stay held.
+		await tracker.init()
 		release("animals")
 		await flush()
 		expect(tracker.getState().revealed).toEqual(["animals"])
@@ -315,7 +348,8 @@ describe("list order on arrival (ruling 9)", () => {
 	it("on All after ?show=, holds the shown category until every earlier one is in (plan ruling 9)", async () => {
 		const { loadChunk, release } = staged()
 		const tracker = make(loadChunk, ["animals"])
-		void tracker.init()
+		// Ready first: cards wait for the store too (edition plan A5). The chunks stay held.
+		await tracker.init()
 		release("animals")
 		await flush()
 		expect(calls(loadChunk)).toEqual(["animals", "vehicles"])
@@ -340,7 +374,8 @@ describe("list order on arrival (ruling 9)", () => {
 			(category: string) => new Promise<ChunkOutcome>((resolve) => outcomes.set(category, resolve))
 		)
 		const tracker = make(loadChunk, ["animals"])
-		void tracker.init()
+		// Ready first: cards wait for the store too (edition plan A5). The chunks stay held.
+		await tracker.init()
 		outcomes.get("animals")?.(texts.animals)
 		await flush()
 		tracker.selectCategories([])
@@ -369,7 +404,8 @@ describe("list order on arrival (ruling 9)", () => {
 				return () => {}
 			},
 		})
-		void tracker.init()
+		// Cards wait for the store too (edition plan A5).
+		await tracker.init()
 		await flush()
 		expect(tracker.getState().revealed).toEqual(["animals"])
 		online()
@@ -383,7 +419,8 @@ describe("list order on arrival (ruling 9)", () => {
 				category === "vehicles" ? { ok: false, reason: "offline" } : texts[category]
 		)
 		const tracker = make(loadChunk)
-		void tracker.init()
+		// Cards wait for the store too (edition plan A5).
+		await tracker.init()
 		await flush()
 		expect(tracker.getState().revealed).toEqual(["animals"])
 	})

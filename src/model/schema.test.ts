@@ -1,11 +1,13 @@
 import { z } from "astro/zod"
 import { describe, expect, it } from "vitest"
+import { EDITIONS } from "./edition"
 import {
 	categoriesFileSchema,
 	exportFileSchema,
 	groupFileSchema,
 	itemInputSchema,
 	MAX_RECORDS,
+	profileEditionSchema,
 	progressRecordSchema,
 	rumourInputSchema,
 	sourceInputSchema,
@@ -205,5 +207,11 @@ describe("exportFileSchema", () => {
 			item_id: `wildlife/item-${i}`,
 		}))
 		expect(exportFileSchema.safeParse({ ...file, records: many }).success).toBe(false)
+	})
+})
+
+describe("profileEditionSchema", () => {
+	it("accepts exactly the editions edition.ts lists", () => {
+		expect(profileEditionSchema.options).toEqual([...EDITIONS])
 	})
 })

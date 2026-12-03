@@ -207,7 +207,8 @@ export function ItemList({
 														>
 															<summary>
 																<h4>{setLabel(section.set.id)}</h4>
-																{/* A set of uncounted items only (editions) has nothing to count. */}
+																{/* A set whose items are all uncounted (Ultimate items for a profile with
+																    no choice) has nothing to count. */}
 																{count.total > 0 && (
 																	<>
 																		<span className="set-count">{countText(count)}</span>
@@ -271,6 +272,8 @@ const ItemRow = memo(function ItemRow({
 	const shown = usePanel(panelRef, cardRef, cut) || cut
 	// The seed id has exactly one slash (schema), so it is unique as a DOM id as it stands.
 	const inputId = `item-${item.id}`
+	const ultimate = item.edition === "ultimate"
+	const editionId = `edition-${item.id}`
 	const panelId = `more-${item.id}`
 	const Icon = categoryIcon(item.category)
 	// Worded as on the Dex card. The precedent is a game title, English like the seed, so it
@@ -287,6 +290,7 @@ const ItemRow = memo(function ItemRow({
 				type="checkbox"
 				checked={done}
 				disabled={disabled}
+				aria-describedby={ultimate ? editionId : undefined}
 				onChange={(event) => onToggle(item.id, event.target.checked)}
 			/>
 			<div className="item-main">
@@ -299,7 +303,18 @@ const ItemRow = memo(function ItemRow({
 					</label>
 					<span className="item-meta">
 						<span className="item-dot" data-status={item.status} />
-						<span className="item-tier">{tier}</span> · {groupName}
+						<span className="item-tier">{tier}</span>
+						{ultimate && (
+							<>
+								{" · "}
+								{/* The product name; English on every page (edition spec §6). */}
+								<span id={editionId} className="item-edition" lang={itemLang}>
+									{t("edition.ultimate")}
+								</span>
+							</>
+						)}
+						{" · "}
+						{groupName}
 					</span>
 				</div>
 			</div>

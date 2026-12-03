@@ -27,6 +27,41 @@ function setup() {
 }
 
 describe("ProfileMenu", () => {
+	it("lists Edition between Rename and Export when onEdition is given", () => {
+		const onEdition = vi.fn()
+		const { onSwitch, ...handlers } = {
+			onSwitch: vi.fn(),
+			onNew: vi.fn(),
+			onRename: vi.fn(),
+			onExport: vi.fn(),
+			onImport: vi.fn(),
+			onDelete: vi.fn(),
+			onDeleted: vi.fn(),
+		}
+		render(
+			<ProfileMenu
+				profiles={profiles}
+				current={profiles[0]}
+				onSwitch={onSwitch}
+				onEdition={onEdition}
+				t={translator("en").t}
+				{...handlers}
+			/>
+		)
+		fireEvent.click(screen.getByRole("button", { name: "Profile: Player 1" }))
+		expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+			"New profile",
+			"Rename",
+			"Edition",
+			"Export",
+			"Import",
+			"Delete",
+			"Deleted profiles",
+		])
+		fireEvent.click(screen.getByRole("menuitem", { name: "Edition" }))
+		expect(onEdition).toHaveBeenCalledOnce()
+	})
+
 	it("is a menu button that opens, moves focus in, and closes on Escape returning focus", () => {
 		setup()
 		const trigger = screen.getByRole("button", { name: "Profile: Player 1" })

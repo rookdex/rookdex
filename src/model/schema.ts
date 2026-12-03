@@ -145,11 +145,15 @@ export const progressRecordSchema = z.strictObject({
 	origin: z.literal("manual"),
 })
 
+/** What a profile owns (edition spec §4). Absent means the player has not chosen yet. */
+export const profileEditionSchema = z.enum(["standard", "ultimate"])
+
 export const profileSchema = z.strictObject({
 	id: z.string().min(1),
 	name: z.string().trim().min(1).max(TEXT.profileName),
 	created_at: z.iso.datetime(),
 	deleted_at: z.iso.datetime().optional(),
+	edition: profileEditionSchema.optional(),
 })
 
 const profileNameSchema = z.string().trim().min(1).max(TEXT.profileName)
@@ -162,8 +166,9 @@ export const exportFileV1Schema = z.strictObject({
 	records: z.array(progressRecordSchema).max(MAX_RECORDS),
 })
 
-/** Version 2: every profile, from Back up in Settings. MAX_RECORDS caps the whole file. */
-export const backupFileSchema = z
+/** Version 2: every profile, from Back up in Settings before editions. Still read unchanged, and
+ *  strict: an edition in a version 2 file makes it not a Rookdex file. MAX_RECORDS caps the file. */
+export const backupFileV2Schema = z
 	.strictObject({
 		version: z.literal(2),
 		exported_at: z.iso.datetime(),
@@ -174,8 +179,27 @@ export const backupFileSchema = z
 	})
 	.refine((file) => recordCount(file.profiles) <= MAX_RECORDS, { message: "too many records" })
 
+/** Version 3: every profile with its edition, from Back up in Settings (edition spec §4). */
+export const backupFileSchema = z
+	.strictObject({
+		version: z.literal(3),
+		exported_at: z.iso.datetime(),
+		profiles: z
+			.array(
+				z.strictObject({
+					name: profileNameSchema,
+					edition: profileEditionSchema.optional(),
+					records: z.array(progressRecordSchema),
+				})
+			)
+			.min(1)
+			.max(MAX_BACKUP_PROFILES),
+	})
+	.refine((file) => recordCount(file.profiles) <= MAX_RECORDS, { message: "too many records" })
+
 export const exportFileSchema = z.discriminatedUnion("version", [
 	exportFileV1Schema,
+	backupFileV2Schema,
 	backupFileSchema,
 ])
 
@@ -209,7 +233,8 @@ export interface ItemLocation {
 	link?: Source
 }
 /** An item after the build: category and group from its file, sources tiered and joined with the
- *  header's, `uncounted` when its group has `counts: false` or it is edition-only. */
+ *  header's, `uncounted` when its group has `counts: false` or it is an edition item. The tracker
+ *  counts an Ultimate item again for an Ultimate profile (edition spec §5). */
 export type SeedItem = Omit<ItemInput, "sources" | "tips" | "locations"> & {
 	category: string
 	group: string
@@ -225,6 +250,7 @@ export type Fact = z.infer<typeof factSchema>
 export type ProgressRecord = z.infer<typeof progressRecordSchema>
 export type Profile = z.infer<typeof profileSchema>
 export type ExportFileV1 = z.infer<typeof exportFileV1Schema>
+export type BackupFileV2 = z.infer<typeof backupFileV2Schema>
 export type BackupFile = z.infer<typeof backupFileSchema>
 export type ExportFile = z.infer<typeof exportFileSchema>
 export type Allowlist = z.infer<typeof allowlistSchema>

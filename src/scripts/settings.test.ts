@@ -588,7 +588,7 @@ describe("wireBackupRows", () => {
 		await vi.waitFor(() => expect(page.download).toHaveBeenCalled(), { timeout: 3000 })
 		const [filename, json] = page.download.mock.calls[0]
 		expect(filename).toBe(`rookdex-backup-${now.toISOString().slice(0, 10)}.json`)
-		expect(JSON.parse(json)).toMatchObject({ version: 2, profiles: [{ name: "Malin" }] })
+		expect(JSON.parse(json)).toMatchObject({ version: 3, profiles: [{ name: "Malin" }] })
 		expect(page.log().ticks).toBe(0)
 		expect(page.date()).toBe("12.11.2026")
 		expect(page.status()).toBe(`Backup saved as ${filename}.`)

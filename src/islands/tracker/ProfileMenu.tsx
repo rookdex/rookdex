@@ -19,6 +19,7 @@ interface Props {
 	// (dashboard spec §4). Each one given becomes a menu item.
 	onNew?: () => void
 	onRename?: () => void
+	onEdition?: () => void
 	onExport?: () => void
 	onImport?: () => void
 	onDelete?: () => void
@@ -121,6 +122,7 @@ export function ProfileMenu({
 	onSwitch,
 	onNew,
 	onRename,
+	onEdition,
 	onExport,
 	onImport,
 	onDelete,
@@ -200,6 +202,7 @@ export function ProfileMenu({
 		[
 			[t("profile.new"), onNew],
 			[t("profile.rename"), onRename],
+			[t("profile.edition"), onEdition],
 			[t("profile.export"), onExport],
 			[t("profile.import"), onImport],
 			[t("profile.delete"), onDelete],
