@@ -69,7 +69,7 @@ checklist system (properties, garages, stunt jumps) that named GTA 6 specificall
 
 | id | name | status | sources |
 |---|---|---|---|
-| collectibles/classic-car-collection | Classic Car Collection | confirmed | rockstargames.com/VI/editions; GamesRadar |
+| collectibles/classic-car-collection | Find Cars for Wyman (alias Classic Car Collection) | confirmed | rockstargames.com/VI/editions; GamesRadar; Push Square; Red Bull |
 | collectibles/spaceship-parts | Spaceship Parts | expected (GTA V) | GTABase (x2) |
 | collectibles/letter-scraps | Letter Scraps | expected (GTA V) | GTABase (x2) |
 | collectibles/stunt-jumps | Stunt Jumps | expected (GTA V) | GTABase; GamesRadar |
@@ -482,3 +482,11 @@ gives no number yet.
 | collectibles/sunken-treasure | Sunken Treasure, expected (GTA Online) | Kenton's Treasures, confirmed | PowerPyx; Push Square (the name is also on the game's own screen) |
 
 The old name stays as a search alias. The id stays, so a tick on it is kept.
+
+### Marked Ultimate Edition (13)
+
+The edition change marks 13 items `edition: "ultimate"`. Find Cars for Wyman (id
+`collectibles/classic-car-collection`) was renamed from Classic Car Collection in the same
+change, the same way as Kenton's Treasures above: the old name is an alias and the id stays.
+Paradise Garage is left unmarked: only rockstargames.com/VI/editions names it, and an item needs
+a second source before it is marked.
