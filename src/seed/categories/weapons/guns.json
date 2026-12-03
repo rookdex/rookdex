@@ -101,7 +101,6 @@
 			"id": "weapons/vom-feuer-vf5",
 			"name": "Vom Feuer VF5",
 			"status": "confirmed",
-			"aliases": ["VOM Feuer VF5"],
 			"sources": []
 		},
 		{
@@ -126,7 +125,6 @@
 			"id": "weapons/vom-feuer-vf5c",
 			"name": "Vom Feuer VF5C",
 			"status": "confirmed",
-			"aliases": ["VOM Feuer VF5C"],
 			"sources": []
 		},
 		{
@@ -146,7 +144,6 @@
 			"id": "weapons/adb-pd-90",
 			"name": "ADB PD-90",
 			"status": "confirmed",
-			"aliases": ["AdB PD-90"],
 			"sources": []
 		},
 		{
@@ -244,14 +241,12 @@
 			"id": "weapons/vom-feuer-vf-g1",
 			"name": "Vom Feuer VF-G1",
 			"status": "confirmed",
-			"aliases": ["VOM Feuer VF-G1"],
 			"sources": []
 		},
 		{
 			"id": "weapons/adb-fra",
 			"name": "ADB FRA",
 			"status": "confirmed",
-			"aliases": ["AdB FRA"],
 			"sources": []
 		},
 		{
@@ -324,7 +319,6 @@
 			"id": "weapons/adb-m350",
 			"name": "ADB M350",
 			"status": "confirmed",
-			"aliases": ["AdB M350"],
 			"sources": []
 		},
 		{

@@ -105,7 +105,6 @@
 			"id": "weapons/nite-raptor-k17",
 			"name": "Nite Raptor K17",
 			"status": "confirmed",
-			"aliases": ["NITE Raptor K17"],
 			"description": "A variant of the Klose K17.",
 			"sources": []
 		},

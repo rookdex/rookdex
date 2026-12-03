@@ -102,10 +102,12 @@ export const SEARCH_TERMS: SearchTerms = {
 	survival: [...CHALLENGE, "survival", "survivalist", "overlevelse"],
 	vehicle: [...CHALLENGE, ...VEHICLE],
 	equipment: ["equipment", "gear", "tool", "tools", "utstyr", "verktøy"],
-	// Weapons' tabs. Each carries the category word, so "weapon" and "våpen" find all four.
-	guns: [...WEAPON, "gun", "guns", "firearm", "firearms", "skytevåpen", "pistol", "rifle", "gevær"],
+	// Weapons' tabs. Each carries the category word, so "weapon" and "våpen" find all four. Type
+	// words like "pistol", "rifle" or "grenade" stay off: a group word matches every item in the
+	// group, and the seed has no per-gun type to key them on.
+	guns: [...WEAPON, "gun", "guns", "firearm", "firearms", "skytevåpen"],
 	melee: [...WEAPON, "melee", "nærkamp", "nærkampvåpen"],
-	explosives: [...WEAPON, "explosive", "explosives", "grenade", "eksplosiv", "eksplosiver"],
+	explosives: [...WEAPON, "explosive", "explosives", "eksplosiv", "eksplosiver"],
 	variants: [...WEAPON, "variant", "variants", "unique weapon", "varianter", "unikt våpen"],
 	neighborhoods: ["neighborhood", "neighborhoods", "district", "bydel", "bydeler"],
 }
