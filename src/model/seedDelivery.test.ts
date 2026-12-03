@@ -96,7 +96,7 @@ describe("buildChunks", () => {
 })
 
 describe("buildIndex edition (edition spec §5)", () => {
-	it("carries an item's edition into the index, beside uncounted (edition spec §5)", () => {
+	it("carries an item's edition into the index, beside uncounted", () => {
 		const built = buildSeed(validInput())
 		const index = buildIndex(built, buildChunks(built.items))
 		const heron = index.groups.flatMap((g) => g.items).find((item) => item.id === "animals/heron")

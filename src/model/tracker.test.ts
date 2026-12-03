@@ -905,6 +905,21 @@ describe("edition seam (edition spec §5)", () => {
 		expect(t.getState().announcement).toEqual({ category: "vehicles", done: 2, total: 2 })
 	})
 
+	it("boots a Standard profile without a pressed chip whose group is gone", async () => {
+		const factory = new IDBFactory()
+		const db = await openStore(factory)
+		const profile = await createProfile(db, "Player 1", now(), () => "standard-player")
+		await setProfileEdition(db, profile.id, "standard")
+		db.close()
+		const t = await start({
+			openStore: () => openStore(factory),
+			selected: ["vehicles"],
+			groups: ["vehicles/extras"],
+		})
+		expect(t.getState().edition).toBe("standard")
+		expect(t.getState().groups).toEqual([])
+	})
+
 	it("Standard drops a pressed chip whose group is gone", async () => {
 		const t = await start({ selected: ["vehicles"], groups: ["vehicles/extras"] })
 		expect(t.getState().groups).toEqual(["vehicles/extras"])
@@ -931,9 +946,14 @@ describe("edition seam (edition spec §5)", () => {
 		await t.createProfile("Ultimate player")
 		await t.setEdition("ultimate")
 		expect(ids()).toContain("vehicles/bonus")
+		expect(t.getState().seedGroups.find((g) => g.id === "extras")?.total).toBe(3)
 		await t.switchProfile(first)
 		expect(t.getState().edition).toBe("standard")
 		expect(ids()).not.toContain("vehicles/bonus")
+		expect(t.getState().seedGroups.find((g) => g.id === "extras")?.total).toBe(2)
+		expect(chipGroups(t.getState().items, ["vehicles"]).get("vehicles") ?? []).not.toContain(
+			"extras"
+		)
 	})
 
 	it("a chunk that lands later keeps Ultimate items hidden for Standard", async () => {

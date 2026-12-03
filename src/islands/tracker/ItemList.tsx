@@ -173,7 +173,8 @@ export function ItemList({
 														>
 															<summary>
 																<h4>{setLabel(section.set.id)}</h4>
-																{/* A set whose items are all uncounted (Ultimate items for a profile with no choice) has nothing to count. */}
+																{/* A set whose items are all uncounted (Ultimate items for a profile with
+																    no choice) has nothing to count. */}
 																{count.total > 0 && (
 																	<>
 																		<span className="set-count">{countText(count)}</span>

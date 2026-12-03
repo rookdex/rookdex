@@ -40,7 +40,6 @@ The phrase "Ultimate Edition" leaves the description of every marked item, since
 | places/businesses | `places/stock-305-clothing-store` | open only on Ultimate |
 | places/businesses | `places/electric-fang-tattoo-parlor` | open only on Ultimate |
 | places/businesses | `places/one-eyed-willies-mod-shop` | open only on Ultimate |
-| places/landmarks | `places/paradise-garage` | Ultimate garage (failed the two-source test, see § 10) |
 | vehicles/cars | `vehicles/grotti-cheetah-95` | Ultimate bonus vehicle |
 | vehicles/cars | `vehicles/vapid-dominator-67-buggy` | Ultimate bonus vehicle |
 | vehicles/bikes | `vehicles/dinka-enduro` | Ultimate bonus vehicle |

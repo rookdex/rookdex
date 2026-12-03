@@ -77,6 +77,12 @@ describe("The Ultimate Edition label (edition spec §6)", () => {
 		expect(document.getElementById("edition-vehicles/cheetah")?.getAttribute("lang")).toBe("en")
 	})
 
+	it("leaves the label without lang on an English page", async () => {
+		await seedProfile()
+		await ready()
+		expect(document.getElementById("edition-vehicles/cheetah")?.hasAttribute("lang")).toBe(false)
+	})
+
 	it("counts Standard for a profile with no choice: Listed 2 of 3", async () => {
 		await seedProfile()
 		await ready()
@@ -162,7 +168,7 @@ describe("The edition dialog (edition spec §6)", () => {
 		expect(screen.getByRole("status").textContent).toBe("Showing items for the Standard Edition")
 	})
 
-	it("a failed write keeps the dialog open with the storage text and focuses the first radio", async () => {
+	it("a failed write keeps the dialog open with the storage text and focuses the checked radio", async () => {
 		await seedProfile()
 		await ready()
 		const dialog = await openEditionDialog()
@@ -177,7 +183,31 @@ describe("The edition dialog (edition spec §6)", () => {
 			await within(dialog).findByText("Saving failed. Your browser may be blocking storage.")
 		).toBeTruthy()
 		expect((dialog as HTMLDialogElement).open).toBe(true)
-		expect(document.activeElement).toBe(within(dialog).getByLabelText("Standard Edition"))
+		expect(document.activeElement).toBe(within(dialog).getByLabelText("Ultimate Edition"))
+	})
+
+	it("marks both edition names as English on a Norwegian page", async () => {
+		await seedProfile()
+		await renderReady(<Tracker locale="nb" />, "Alpha")
+		openMenu("Profil: Player 1")
+		fireEvent.click(screen.getByRole("menuitem", { name: "Utgave" }))
+		const dialog = await screen.findByRole("dialog", { name: "Hvilken utgave har du?" })
+		const names = [...dialog.querySelectorAll(".edition-option span")]
+		expect(names.map((n) => n.getAttribute("lang"))).toEqual(["en", "en"])
+	})
+
+	it("says the showing line with the product name as English on a Norwegian page", async () => {
+		await seedProfile()
+		await renderReady(<Tracker locale="nb" />, "Alpha")
+		openMenu("Profil: Player 1")
+		fireEvent.click(screen.getByRole("menuitem", { name: "Utgave" }))
+		const dialog = await screen.findByRole("dialog", { name: "Hvilken utgave har du?" })
+		fireEvent.click(within(dialog).getByLabelText("Standard Edition"))
+		fireEvent.click(within(dialog).getByRole("button", { name: "Lagre" }))
+		await waitFor(() => expect(screen.getByRole("status").textContent).not.toBe(""))
+		expect(screen.getByRole("status").innerHTML).toBe(
+			'Viser ting for <span lang="en">Standard Edition</span>'
+		)
 	})
 
 	it("keeps a tick through Standard and back to Ultimate", async () => {
@@ -269,9 +299,18 @@ describe("The nudge line (edition spec §6)", () => {
 		await waitFor(() => expect(document.activeElement).toBe(menuButton()))
 		expect(within(groupHead()).getByText("Listed 3 of 4")).toBeTruthy()
 	})
+
+	it("marks the product name as English on a Norwegian page", async () => {
+		await seedProfile()
+		await renderReady(<Tracker locale="nb" />, "Alpha")
+		const line = document.querySelector(".edition-nudge span") as HTMLElement
+		expect(line.textContent).toBe("Noen ting her krever Ultimate Edition.")
+		expect(line.querySelector('span[lang="en"]')?.textContent).toBe("Ultimate Edition")
+	})
 })
 
 describe("A link to a hidden item (edition spec §6)", () => {
+	afterEach(() => window.history.replaceState(null, "", "/"))
 	const sentence = "Cheetah needs the Ultimate Edition. This profile is set to Standard."
 
 	it("says why for a Standard profile, in the visible line and the status region, and offers the dialog", async () => {
@@ -300,6 +339,10 @@ describe("A link to a hidden item (edition spec §6)", () => {
 		})
 		expect(line.textContent).toContain("krever Ultimate Edition")
 		expect(line.querySelector('span[lang="en"]')?.textContent).toBe("Cheetah")
+		// The status region speaks the name as English too.
+		await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Cheetah"))
+		const spoken = screen.getByRole("status").querySelector('span[lang="en"]')
+		expect(spoken?.textContent).toBe("Cheetah")
 	})
 
 	it("stays away for a profile with no choice, which shows the item", async () => {
@@ -308,5 +351,6 @@ describe("A link to a hidden item (edition spec §6)", () => {
 		await ready()
 		expect(document.querySelector(".edition-hidden")).toBeNull()
 		expect(screen.queryByText(/This profile is set to Standard/)).toBeNull()
+		expect(screen.getByRole("status").textContent).toBe("")
 	})
 })

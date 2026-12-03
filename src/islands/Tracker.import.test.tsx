@@ -134,6 +134,20 @@ describe("import feedback", () => {
 		await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(reason))
 	})
 
+	it("opens the restore dialog for a version 3 backup, not the single-profile one", async () => {
+		const { container } = await ready()
+		pickFile(
+			container,
+			JSON.stringify({
+				version: 3,
+				exported_at: "2026-11-12T10:00:00.000Z",
+				profiles: [{ name: "Dad", edition: "standard", records: [] }],
+			})
+		)
+		await screen.findByRole("dialog", { name: "Restore the backup from 12.11.2026?" })
+		expect(screen.queryByRole("dialog", { name: /^Import / })).not.toBeInTheDocument()
+	})
+
 	it("restores every profile from a backup file", async () => {
 		const backup = JSON.stringify({
 			version: 2,

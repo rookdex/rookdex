@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { type EditionGroup, forEdition, hiddenByEdition, isEdition } from "./edition"
-import { listedNote } from "./sets"
+import { listedNote, perSet, setKey } from "./sets"
 import { countable } from "./stats"
 import type { TrackItem } from "./trackItems"
 
@@ -66,6 +66,7 @@ describe("forEdition (edition spec §5)", () => {
 	it("removes a set made only of Ultimate items for Standard", () => {
 		const view = forEdition(items, groups, "standard")
 		expect(view.items.some((i) => i.set === "bonus")).toBe(false)
+		expect(perSet(view.items, {})[setKey("vehicles", "cars", "bonus")]).toBeUndefined()
 	})
 
 	it("counts Ultimate items for Ultimate and raises group and set totals by the live ones", () => {
