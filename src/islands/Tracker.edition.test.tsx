@@ -300,6 +300,16 @@ describe("The nudge line (edition spec §6)", () => {
 		expect(within(groupHead()).getByText("Listed 3 of 4")).toBeTruthy()
 	})
 
+	it("stays away when the only Ultimate item in a category is retired", async () => {
+		installSeed(
+			[car("alpha", "Alpha"), car("gone", "Gone", { edition: "ultimate", retired: true })],
+			{}
+		)
+		await seedProfile()
+		await ready()
+		expect(screen.queryByText(NUDGE)).toBeNull()
+	})
+
 	it("marks the product name as English on a Norwegian page", async () => {
 		await seedProfile()
 		await renderReady(<Tracker locale="nb" />, "Alpha")
@@ -337,12 +347,36 @@ describe("A link to a hidden item (edition spec §6)", () => {
 			expect(found).toBeTruthy()
 			return found as HTMLElement
 		})
-		expect(line.textContent).toContain("krever Ultimate Edition")
-		expect(line.querySelector('span[lang="en"]')?.textContent).toBe("Cheetah")
-		// The status region speaks the name as English too.
+		expect(line.querySelector("span")?.textContent).toBe(
+			"Cheetah krever Ultimate Edition. Denne profilen er satt til Standard."
+		)
+		// The item name and both edition names are English words in a Norwegian sentence.
+		const english = (el: Element) =>
+			[...el.querySelectorAll('span[lang="en"]')].map((s) => s.textContent)
+		expect(english(line)).toEqual(["Cheetah", "Ultimate Edition", "Standard"])
+		// The status region speaks them as English too.
 		await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Cheetah"))
-		const spoken = screen.getByRole("status").querySelector('span[lang="en"]')
-		expect(spoken?.textContent).toBe("Cheetah")
+		expect(english(screen.getByRole("status"))).toEqual(["Cheetah", "Ultimate Edition", "Standard"])
+	})
+
+	it("focuses the item after Change edition shows it", async () => {
+		window.history.replaceState(null, "", "/en/tracker/#item-vehicles/cheetah")
+		await seedProfile("standard")
+		await ready()
+		const line = await waitFor(() => {
+			const found = document.querySelector(".edition-hidden")
+			expect(found).toBeTruthy()
+			return found as HTMLElement
+		})
+		fireEvent.click(within(line).getByRole("button", { name: "Change edition" }))
+		const dialog = await screen.findByRole("dialog", { name: "Which edition do you own?" })
+		fireEvent.click(within(dialog).getByLabelText("Ultimate Edition"))
+		fireEvent.click(within(dialog).getByRole("button", { name: "Save" }))
+		await waitFor(() => expect(document.getElementById("item-vehicles/cheetah")).not.toBeNull())
+		await waitFor(() =>
+			expect(document.activeElement).toBe(document.getElementById("item-vehicles/cheetah"))
+		)
+		expect(document.querySelector(".edition-hidden")).toBeNull()
 	})
 
 	it("stays away for a profile with no choice, which shows the item", async () => {

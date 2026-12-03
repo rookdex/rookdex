@@ -11,13 +11,15 @@ interface Props {
 	 * `body` focused depending on the browser.
 	 */
 	returnTo?: RefObject<HTMLElement | null>
+	/** Runs after focus has returned, for a caller that moves focus on from there. */
+	onReturned?: () => void
 }
 
 /**
  * Native <dialog>. showModal() traps focus and makes the page inert, Escape fires `close`,
  * and focus returns to `returnTo` or to whatever was focused when the dialog opened.
  */
-export function Modal({ open, labelledBy, onClose, children, returnTo }: Props) {
+export function Modal({ open, labelledBy, onClose, children, returnTo, onReturned }: Props) {
 	const ref = useRef<HTMLDialogElement>(null)
 	const opener = useRef<HTMLElement | null>(null)
 
@@ -35,6 +37,7 @@ export function Modal({ open, labelledBy, onClose, children, returnTo }: Props) 
 	function handleClose() {
 		onClose()
 		;(returnTo?.current ?? opener.current)?.focus()
+		onReturned?.()
 	}
 
 	return (

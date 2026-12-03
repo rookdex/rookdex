@@ -15,6 +15,8 @@ interface Props {
 	onCancel: () => void
 	/** The profile menu button. The nudge's button that may open this dialog is gone after Save. */
 	returnTo: RefObject<HTMLElement | null>
+	/** Runs after focus has gone back to `returnTo`, so it can move focus on. */
+	onReturned?: () => void
 	/** "en" on a non-English page: the edition names are product names (edition spec §6). */
 	nameLang?: "en"
 }
@@ -28,6 +30,7 @@ export function EditionDialog({
 	onSave,
 	onCancel,
 	returnTo,
+	onReturned,
 	nameLang,
 }: Props) {
 	const [choice, setChoice] = useState<Edition | undefined>(current)
@@ -43,7 +46,13 @@ export function EditionDialog({
 		)?.focus()
 	}
 	return (
-		<Modal open={open} labelledBy="edition-title" onClose={onCancel} returnTo={returnTo}>
+		<Modal
+			open={open}
+			labelledBy="edition-title"
+			onClose={onCancel}
+			returnTo={returnTo}
+			onReturned={onReturned}
+		>
 			<form
 				onSubmit={async (event) => {
 					event.preventDefault()

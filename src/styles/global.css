@@ -1404,7 +1404,9 @@ p {
 	outline: none;
 }
 
-.tracker-results > .chunk-notice {
+.tracker-results > .chunk-notice,
+.tracker-results > .edition-hidden,
+.tracker-results > .edition-nudge {
 	margin-block-end: var(--space-4);
 }
 

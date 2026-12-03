@@ -1,4 +1,12 @@
-import { type ChangeEvent, type RefObject, useEffect, useMemo, useRef, useState } from "react"
+import {
+	type ChangeEvent,
+	type ReactNode,
+	type RefObject,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react"
 import { type Locale, seedLabel, seedLang, translator } from "../i18n"
 import { type Edition, hiddenByEdition } from "../model/edition"
 import { hubPhase } from "../model/launch"
@@ -79,6 +87,19 @@ function markCard(box: HTMLElement) {
 	if (!card) return
 	card.setAttribute("data-arrived", "")
 	box.addEventListener("blur", () => card.removeAttribute("data-arrived"), { once: true })
+}
+
+// The arrival steps for a linked item: open what holds it, mark the card, focus the checkbox and
+// centre it. Never throws into React: a browser without scrollIntoView options still got the focus.
+function arriveAt(box: HTMLElement) {
+	try {
+		openAncestors(box)
+		markCard(box)
+		box.focus({ preventScroll: true, focusVisible: true })
+		box.scrollIntoView({ block: "center" })
+	} catch {
+		// See above.
+	}
 }
 
 // A reader's own move. Not `scroll`: a programmatic scroll fires it too.
@@ -246,26 +267,39 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (moved.current) return
 		try {
 			const box = hashTarget(window.location.hash, document)
-			if (!box) {
-				const hidden = hiddenByEdition(allItems, arrival ?? "", tracker.getState().edition)
-				if (hidden)
-					live.say(
-						<Named
-							text={t("edition.hiddenItem", { name: NAME_SLOT })}
-							name={hidden.name}
-							lang={itemLang}
-						/>
-					)
-				return
-			}
-			openAncestors(box)
-			markCard(box)
-			box.focus({ preventScroll: true, focusVisible: true })
-			box.scrollIntoView({ block: "center" })
+			if (box) return arriveAt(box)
+			const hidden = hiddenByEdition(allItems, arrival ?? "", tracker.getState().edition)
+			if (hidden) live.say(hiddenLine(hidden.name))
 		} catch {
-			// A browser without scrollIntoView options still got the focus.
+			// A hash the page cannot read leaves the page as it is.
 		}
 	}, [listReady, moved])
+
+	// Spec §6: why a linked item is hidden. The item and both edition names are English words, so
+	// each carries its own lang on a non-English page. The visible line and the status region share it.
+	function hiddenLine(name: string): ReactNode {
+		return (
+			<Named
+				text={t("edition.hiddenItem", {
+					name: NAME_SLOT,
+					ultimate: NAME_SLOT,
+					standard: NAME_SLOT,
+				})}
+				name={[name, t("edition.ultimate"), t("edition.standardShort")]}
+				lang={itemLang}
+			/>
+		)
+	}
+
+	// After "Change edition" shows a linked item that was hidden, the arrival steps run for it.
+	// Set when saving, run once the dialog has given focus back to the menu button.
+	const arriveAfterSave = useRef(false)
+	function arriveAfterDialog() {
+		if (!arriveAfterSave.current) return
+		arriveAfterSave.current = false
+		const box = hashTarget(window.location.hash, document)
+		if (box) arriveAt(box)
+	}
 
 	// The Last found row (spec §5.3). The card scrolls, not the checkbox: the checkbox sits 22 px
 	// below the card's top, so a focus scroll would tuck the card under the sticky search row.
@@ -401,6 +435,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	async function saveEdition(edition: Edition): Promise<boolean> {
 		await tracker.setEdition(edition)
 		if (tracker.getState().error) return false
+		// A hidden item the page was opened on is shown now: it gets the arrival steps once the
+		// dialog has returned focus, so focus ends on the item and not on the menu button.
+		arriveAfterSave.current =
+			hiddenArrival !== undefined && !hiddenByEdition(allItems, hiddenArrival.id, edition)
 		setDialog(null)
 		search.resnapshot()
 		live.say(
@@ -621,7 +659,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		listReady &&
 		current !== undefined &&
 		state.edition === undefined &&
-		state.items.some((item) => item.edition === "ultimate" && revealed.has(item.category))
+		state.items.some(
+			(item) => item.edition === "ultimate" && !item.retired && revealed.has(item.category)
+		)
 	// Spec §6: a Dex or Sources link to an item this profile's edition hides.
 	const hiddenArrival =
 		listReady && arrival ? hiddenByEdition(allItems, arrival, state.edition) : undefined
@@ -743,13 +783,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					)}
 					{hiddenArrival && (
 						<p className="hint edition-hidden">
-							<span>
-								<Named
-									text={t("edition.hiddenItem", { name: NAME_SLOT })}
-									name={hiddenArrival.name}
-									lang={itemLang}
-								/>
-							</span>{" "}
+							<span>{hiddenLine(hiddenArrival.name)}</span>{" "}
 							<button type="button" onClick={() => openDialog("edition")}>
 								{t("edition.change")}
 							</button>
@@ -842,6 +876,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				onSave={saveEdition}
 				onCancel={closeDialog}
 				returnTo={menuButton}
+				onReturned={arriveAfterDialog}
 				nameLang={itemLang}
 			/>
 			<DeleteDialog
