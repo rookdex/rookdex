@@ -16,8 +16,11 @@ export interface LiveStatus {
 	 * push it back.
 	 */
 	sayWhenQuiet(text: string): void
-	/** Drops a text still waiting for quiet. */
-	dropQueued(): void
+	/**
+	 * Takes a text back: drops it if it is still waiting for quiet, and empties the line if it holds
+	 * it. A pending `sayLater` is kept, so a result typed just before is still said.
+	 */
+	withdraw(text: string): void
 	/** Marks a write in flight (a tick, an import) until the returned release is called. */
 	hold(): () => void
 }
@@ -107,9 +110,15 @@ export function useLiveStatus(busy: () => boolean = () => false): LiveStatus {
 			queued.current = text
 			armQuiet()
 		},
-		dropQueued() {
-			queued.current = null
-			armQuiet()
+		withdraw(text) {
+			if (queued.current === text) {
+				queued.current = null
+				armQuiet()
+			}
+			if (last.current === text) {
+				setMessage("")
+				last.current = ""
+			}
 		},
 		hold() {
 			holds.current += 1

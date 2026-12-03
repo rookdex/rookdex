@@ -171,10 +171,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	}, [listReady, startView.scroll, moved])
 	// A non-empty query was typed while the list could not be described yet.
 	const unspoken = useRef(false)
-	// The storage hint waits while a typed query is not yet described, and while a modal makes the
-	// region behind it inert.
+	// The storage hint waits while a typed query is not yet described, and while one of the
+	// tracker's modals makes the region behind it inert.
 	const live = useLiveStatus(
-		() => unspoken.current || document.querySelector("dialog[open]") !== null
+		() => unspoken.current || document.querySelector(".tracker dialog[open]") !== null
 	)
 	// One message for every chunk that failed (spec §5): stale wins, because Reload fixes it.
 	const notice = (() => {
@@ -409,8 +409,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		tracker.dismissPersistHint()
 		// Dismissed before it was said: never said. Said already: gone from the status line too, so
 		// browse mode does not find a notice the reader put away.
-		live.dropQueued()
-		if (live.message === t("tracker.persistHint")) live.say("")
+		live.withdraw(t("tracker.persistHint"))
 	}
 
 	// The text that stands in for the list when it is empty (spec §4). "elsewhere" has none: the

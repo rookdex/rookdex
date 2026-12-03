@@ -415,8 +415,9 @@ describe("persistence hint", () => {
 		stubPersist(false)
 		await ready()
 		fireEvent.click(screen.getByRole("checkbox", { name: "American alligator" }))
-		fireEvent.click(await screen.findByRole("button", { name: "Got it" }))
-		// The visible notice goes; the status line keeps its last message, as it does for any other.
+		const hint = await screen.findByText(/Install Rookdex or export your profile/)
+		fireEvent.click(within(hint).getByRole("button", { name: "Got it" }))
+		// The visible notice goes.
 		expect(screen.queryByRole("button", { name: "Got it" })).toBeNull()
 		expect(document.querySelector(".hint")).toBeNull()
 		expect(localStorage.getItem(HINT_KEY)).toBe("1")

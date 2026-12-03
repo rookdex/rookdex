@@ -110,12 +110,31 @@ describe("useLiveStatus (tracker search spec §5)", () => {
 		expect(result.current.message).toBe("hint")
 	})
 
-	it("drops a queued text", () => {
+	it("withdraws a queued text before it is written", () => {
 		const { result } = renderHook(() => useLiveStatus())
 		act(() => result.current.sayWhenQuiet("hint"))
-		act(() => result.current.dropQueued())
+		act(() => result.current.withdraw("hint"))
 		act(() => vi.advanceTimersByTime(1000))
 		expect(result.current.message).toBe("")
+	})
+
+	it("withdraws a written text and keeps a pending result", () => {
+		const { result } = renderHook(() => useLiveStatus())
+		act(() => result.current.sayWhenQuiet("hint"))
+		act(() => vi.advanceTimersByTime(500))
+		expect(result.current.message).toBe("hint")
+		act(() => result.current.sayLater("1 result"))
+		act(() => result.current.withdraw("hint"))
+		expect(result.current.message).toBe("")
+		act(() => vi.advanceTimersByTime(500))
+		expect(result.current.message).toBe("1 result")
+	})
+
+	it("leaves another line alone on withdraw", () => {
+		const { result } = renderHook(() => useLiveStatus())
+		act(() => result.current.say("Animals: 1 of 2"))
+		act(() => result.current.withdraw("hint"))
+		expect(result.current.message).toBe("Animals: 1 of 2")
 	})
 
 	it("leaves no timer behind after unmount", () => {
