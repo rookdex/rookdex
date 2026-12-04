@@ -20,7 +20,7 @@
 		"id": "rumours/pc-release-timing",
 		"name": "GTA 6 on PC by March 2027",
 		"claim_key": "pc-release-q1-2027",
-		"summary": "GamesBeat, citing four unnamed industry sources, reports that the PC version will launch in the first three months of 2027, sooner than PC Gamer's own estimate of late 2027; Rockstar has not announced a PC version or commented on the report.",
+		"summary": "GamesBeat, citing four unnamed industry sources, reports that the PC version will launch in the first three months of 2027, sooner than PC Gamer's own estimate of late 2027. Take-Two's takedown notices of 1 December mention its own coming PC release, but no date has been announced.",
 		"added": "2026-10-13",
 		"sources": [
 			{
@@ -34,6 +34,10 @@
 			{
 				"url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-pc-release-date/",
 				"title": "When might the GTA 6 PC release date be?"
+			},
+			{
+				"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-pc-commercial-release-mentioned-by-take-two-as-it-justifies-taking-down-over-7-000-unofficial-projects-trying-to-beat-rockstar-to-the-punch/",
+				"title": "GTA 6 PC \"commercial release\" mentioned by Take-Two as it justifies taking down over 7,000 unofficial projects"
 			}
 		]
 	},
@@ -58,12 +62,16 @@
 		"id": "rumours/launch-weekend-sales",
 		"name": "45 Million Sold by Launch Weekend, Says Estimate",
 		"claim_key": "launch-weekend-sales-estimate",
-		"summary": "Analytics firm Alinea estimates that 44.9 million copies had sold by the end of launch weekend, about three in four on PS5, and that over 40 million people played on Sunday 22 November. Rockstar and Take-Two have only shared sales up to launch day.",
+		"summary": "Analytics firm Alinea estimates that 44.9 million copies had sold by the end of launch weekend, about three in four on PS5. In early December it put revenue above $5 billion, 76% of it from PS5. Rockstar and Take-Two have only shared sales up to launch day.",
 		"added": "2026-11-27",
 		"sources": [
 			{
 				"url": "https://rockstarintel.com/updated-gta-vi-sales-count-is-staggering-45-million-sold-during-launch-weekend/",
 				"title": "Updated GTA VI Sales Count Is Staggering, 45 Million Sold During Launch Weekend"
+			},
+			{
+				"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-surpasses-usd5-billion-in-revenue-analyst-says-with-nearly-80-percent-of-rockstars-earnings-coming-from-ps5-alone-as-xbox-sales-steadily-decrease/",
+				"title": "GTA 6 surpasses $5 billion in revenue, analyst says"
 			}
 		]
 	}
