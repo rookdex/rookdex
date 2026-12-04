@@ -679,3 +679,62 @@ items in Settings.
 | wildlife/great-white-shark | Great white shark | no Progress entry; the Aquatic sharks are Blacktip, Bull, Great Hammerhead, Nurse and Tiger |
 | wildlife/beaver | Beaver | no Progress entry |
 | wildlife/loggerhead-sea-turtle | Loggerhead sea turtle | no Progress entry; the only sea turtle is the Green Sea Turtle |
+
+### Activities from the Progress menu, 04.12.2026
+
+Activities now follows the game's Progress › Activities menu: one group per tab in the game's
+order, and one set per tile. Every race, challenge, gold medal, stunt and drone trial is its own
+item, 665 in all.
+
+| Group (tab) | Sets (tiles) | Items | Names from | § 9 |
+|---|---|---|---|---|
+| Sports | Hunting 15, Mini golf 3, Golf 2, Basketball 100, Pool 7 | 127 | PowerPyx; Push Square; GamesRadar; IGN | two sources for every count; 21 names rest on one guide (below) |
+| Racing | Hit 'N' Run VC 9, Animal Crackers 8, Gellhorn International Raceway 11, Boone Speedway 2, Ambrosia Raceway 2, Thrillbilly Mud Club 8 | 40 | gta.guide; IGN | two sources, all 40 |
+| Race Challenges | none | 13 | PowerPyx; gta.guide; my game screen for Gellhorn Raceway Trial | two sources, all 13 |
+| Shooting Ranges | 12 courses: 6 at Rodgers Ranch with 4 tiers, 6 at Griffin with 3 | 42 | PowerPyx; gta.guide; Push Square | two sources, all 42 |
+| Games | none | 4 | my game screen for 2; Push Square; PowerPyx | two sources, all 4 |
+| Stunts | Stunt Jumps 130, Under the Bridges 202, Knife Flights 40, Base Jumps 25 | 397 | PowerPyx; IGN; gta.guide | two sources, 396 of 397 |
+| Top Fun Drones | 14 locations with 3 trials each | 42 | PowerPyx; gta.guide | two sources, all 42 |
+
+- **Sports:** the Fishing tile counts fish species, which Animals › Fishing already lists, so it has
+  no items here. Bret's 15 Target Decks sit under Hunting. The three mini golf courses share one set
+  and the two full-size courses another, since only mini golf is on the 100 % list. The game names no
+  basketball hoop, so they are Basketball Hoop 1 to 100.
+- **Racing:** Gellhorn's 11th race is the Rallycross Loop (gta.guide; IGN writes Rally Cross Loop,
+  now an alias). The Introduction lap that opens the venue is not a race. The venue is spelled
+  Hit 'N' Run VC, as GTABase, gta.guide and IGN write it, over PowerPyx's Hit 'N Run VC. Gellhorn
+  International Raceway is the name in the game's Race Challenge text; "Gellhorn Raceway" is a search
+  word. Both ovals and both figure 8s carry their venue in the name.
+- **Shooting Ranges:** one item per course and tier, with the course as the set (category model
+  spec § 2). For Griffin's Maze, Compound and Villa courses the guides disagree on the tier names
+  (Beginner, Intermediate, Master or Intermediate, Advanced, Master), so those nine items read
+  Tier 1 to Tier 3 and each description gives both readings.
+- **Stunts:** all 202 bridges, 40 knife flights and 25 base jumps match IGN's checklists letter for
+  letter, and 129 of the 130 stunt jumps do. Where the guides spell a name differently, the spelling
+  with two sources wins: Thundergolf (Thundergulf is an alias), Aurum Condominiums (Aurium is an
+  alias), Balsero Overpass North, Leonida Power and Light, RON Gas - Balsero and Ajax Gym / Lawton
+  Theater. The stunt sets are the game's four tiles, not counties: the guides split the stunt jumps
+  by county differently.
+- **Top Fun Drones:** every tile was locked on my screens, so the 14 locations are listed A to Z.
+  Trials keep their unlock order. Ivory Tower (two sources) is used over Ivory Towers, Macalister
+  Gold Mine as the stunt jump and bridge of the same name spell it, and the location Moreau
+  (PowerPyx: Moreau Sawmill, a search word).
+- **One guide only (22 names):** Bret's decks 4 to 15, six of the seven pool opponents (the venues
+  are known, but one guide alone puts an opponent there), the Dino Golf Challenge, the two
+  full-size golf courses and the stunt jump The Hog House. Each says so in its description. The
+  second source on these items backs the count, not the name.
+- **Order:** guide lists sort A to Z (Stunts, Games). Lists whose order is the game's keep it: deck
+  order, tiers, the race series and the Race Challenges tiles.
+
+**Retired (4).** Each was a pre-launch guess for a whole venue or tile, which is now a set of real
+items. Their names are now search words of that set, so "street races" still finds the Hit 'N' Run
+VC races. A tick on one shows under Removed items in Settings.
+
+| Id | Name | Now |
+|---|---|---|
+| collectibles/street-races | Street Races | the Hit 'N' Run VC set (9 races) |
+| collectibles/off-road-races | Off-Road Races | the Animal Crackers set (8 races) |
+| collectibles/stunt-jumps | Stunt Jumps | the Stunt Jumps set (130) |
+| collectibles/base-jumps | Base Jumps | the Base Jumps set (25) |
+
+**New:** 665 ids. gta.guide joins the press allowlist.
