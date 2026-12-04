@@ -2,30 +2,100 @@
 	"group": "watercraft",
 	"order": 3,
 	"total": 28,
-	"sort": "name",
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-watercraft-boats/",
+			"title": "GTA 6 All Watercraft (Boats)"
+		},
+		{
+			"url": "https://allthings.how/gta-6-how-many-vehicles-cars/",
+			"title": "How Many Vehicles Are in GTA 6? All 277 Base Vehicles Plus 281 Standouts"
+		}
+	],
 	"items": [
 		{
-			"id": "vehicles/marquis",
-			"name": "Marquis",
+			"id": "vehicles/airgator-airboat-09",
+			"name": "Airgator Airboat 09",
 			"status": "confirmed",
-			"description": "A cabin cruiser returning from GTA V, previously owned by Michael De Santa, rendered with an updated paint job and blue stripes. Seen at the start of Trailer 2.",
 			"sources": [
 				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://rockstarintel.com/gta-6-trailer-2-might-feature-gta-v-story-easter-egg/",
-					"title": "GTA 6 Trailer 2 Might Feature GTA V Story Easter Egg - RockstarINTEL"
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Watercraft"]
 				}
 			]
+		},
+		{
+			"id": "vehicles/seashark-azure",
+			"name": "Seashark Azure",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/blade-500",
+			"name": "Blade 500",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-cb69",
+			"name": "Calder CB69",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/clarion",
+			"name": "Clarion",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/dingus-como",
+			"name": "Dingus Como",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/rugger-cretacean",
+			"name": "Rugger Cretacean",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-dibnah",
+			"name": "Calder Dibnah",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/hulls-flatdeck",
+			"name": "Hulls Flatdeck",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/rugger-fortune",
+			"name": "Rugger Fortune",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/rugger-hemming",
+			"name": "Rugger Hemming",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/seashark-hydroblast",
+			"name": "Seashark Hydroblast",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "vehicles/crest-kayak",
 			"name": "Crest Kayak",
 			"status": "confirmed",
-			"edition": "ultimate",
-			"description": "A kayak for paddling Leonida's rivers, kept at Jason's safehouse.",
+			"description": "A kayak for paddling Leonida's rivers. The Ultimate Edition adds a bonus copy, kept at Jason's safehouse.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -50,6 +120,99 @@
 			]
 		},
 		{
+			"id": "vehicles/marquis",
+			"name": "Calder Marquis",
+			"status": "confirmed",
+			"aliases": ["Marquis"],
+			"description": "A cabin cruiser returning from GTA V, previously owned by Michael De Santa, rendered with an updated paint job and blue stripes. Seen at the start of Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://rockstarintel.com/gta-6-trailer-2-might-feature-gta-v-story-easter-egg/",
+					"title": "GTA 6 Trailer 2 Might Feature GTA V Story Easter Egg - RockstarINTEL"
+				}
+			]
+		},
+		{
+			"id": "vehicles/dingus-nepa",
+			"name": "Dingus Nepa",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/hulls-pontoon",
+			"name": "Hulls Pontoon",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/lure-predator-l20s",
+			"name": "Lure Predator L20S",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/lure-predator-l35p",
+			"name": "Lure Predator L35P",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/rugger-rhode",
+			"name": "Rugger Rhode",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/bombora-s23-ccs",
+			"name": "Bombora S23 CCS",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Watercraft"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/hulls-sea-enchantress",
+			"name": "Hulls Sea Enchantress",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/seashark-sedna",
+			"name": "Seashark Sedna",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-shasa",
+			"name": "Calder Shasa",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-speeder",
+			"name": "Speeder 700 GT",
+			"status": "confirmed",
+			"aliases": ["Pegassi Speeder"],
+			"description": "A speedboat styled after the classic Italian runabout. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/speeder",
+					"title": "Pegassi Speeder - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
 			"id": "vehicles/shitzu-squalo",
 			"name": "Shitzu Squalo",
 			"status": "confirmed",
@@ -70,25 +233,28 @@
 			]
 		},
 		{
-			"id": "vehicles/pegassi-speeder",
-			"name": "Pegassi Speeder",
+			"id": "vehicles/nagasaki-tao",
+			"name": "Nagasaki Tao",
 			"status": "confirmed",
-			"description": "A speedboat styled after the classic Italian runabout. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/speeder",
-					"title": "Pegassi Speeder - GTA 6 Vehicle - GTABase"
-				}
-			]
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-torlan",
+			"name": "Calder Torlan",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-yakuruna",
+			"name": "Calder Yakuruna",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "vehicles/shitzu-tropic",
 			"name": "Shitzu Tropic",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A cabin cruiser styled after the Sea Ray Sundancer. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -105,6 +271,7 @@
 			"id": "vehicles/nagasaki-dinghy",
 			"name": "Nagasaki Dinghy",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A rigid inflatable boat. Seen in Trailer 2.",
 			"sources": [
 				{
@@ -121,6 +288,7 @@
 			"id": "vehicles/speedophile-seashark",
 			"name": "Speedophile Seashark",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A jet ski styled after the Sea-Doo RXT. Seen in Trailer 2.",
 			"sources": [
 				{

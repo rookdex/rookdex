@@ -2,39 +2,41 @@
 	"group": "aircraft",
 	"order": 4,
 	"total": 16,
-	"sort": "name",
-	"items": [
+	"sort": "file",
+	"sources": [
 		{
-			"id": "vehicles/buckingham-luxor",
-			"name": "Buckingham Luxor",
-			"status": "confirmed",
-			"description": "A private jet styled after the Learjet 45. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/luxor",
-					"title": "Buckingham Luxor - GTA 6 Vehicle - GTABase"
-				}
-			]
+			"url": "https://www.powerpyx.com/gta-6-all-aircraft/",
+			"title": "GTA 6 All Aircraft"
 		},
 		{
-			"id": "vehicles/buckingham-valkyrie",
-			"name": "Buckingham Valkyrie",
+			"url": "https://allthings.how/gta-6-how-many-vehicles-cars/",
+			"title": "How Many Vehicles Are in GTA 6? All 277 Base Vehicles Plus 281 Standouts"
+		}
+	],
+	"items": [
+		{
+			"id": "vehicles/bottcher-015a",
+			"name": "Bottcher 015A",
 			"status": "confirmed",
-			"description": "A military helicopter styled after the Bell UH-1 Huey. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/valkyrie",
-					"title": "Buckingham Valkyrie - GTA 6 Vehicle - GTABase"
-				}
-			]
+			"sources": []
+		},
+		{
+			"id": "vehicles/bottcher-020",
+			"name": "Bottcher 020",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-300-h",
+			"name": "Lapwing 300-H",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/decker-crake",
+			"name": "Decker Crake",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "vehicles/mammoth-dodo",
@@ -53,9 +55,39 @@
 			]
 		},
 		{
-			"id": "vehicles/buckingham-nimbus",
-			"name": "Buckingham Nimbus",
+			"id": "vehicles/bottcher-duster",
+			"name": "Bottcher Duster",
 			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-mallard",
+			"name": "Lapwing Mallard",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-mammatus",
+			"name": "Lapwing Mammatus",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Aircraft"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/buckingham-maverick",
+			"name": "Buckingham Maverick",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-nimbus",
+			"name": "Lapwing Nimbus",
+			"status": "confirmed",
+			"aliases": ["Buckingham Nimbus"],
 			"description": "A business jet styled after the Cessna Citation X. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -70,8 +102,9 @@
 		},
 		{
 			"id": "vehicles/sea-sparrow",
-			"name": "Sea Sparrow",
+			"name": "Nagasaki Sea Sparrow",
 			"status": "confirmed",
+			"aliases": ["Sea Sparrow"],
 			"description": "A light helicopter styled after the Sikorsky S-300. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -81,6 +114,29 @@
 				{
 					"url": "https://www.gtabase.com/gta-6/vehicles/sea-sparrow",
 					"title": "Sea Sparrow - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/buckingham-shamal",
+			"name": "Buckingham Shamal",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/mammoth-streamer216",
+			"name": "Lapwing Streamer 216-C",
+			"status": "confirmed",
+			"aliases": ["Mammoth Streamer216"],
+			"description": "A twin-engine utility plane styled after the de Havilland Canada Twin Otter. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/streamer216",
+					"title": "Mammoth Streamer216 - GTA 6 Vehicle - GTABase"
 				}
 			]
 		},
@@ -101,9 +157,39 @@
 			]
 		},
 		{
+			"id": "vehicles/buckingham-swift",
+			"name": "Buckingham Swift",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-volatus",
+			"name": "Buckingham Volatus",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-luxor",
+			"name": "Buckingham Luxor",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A private jet styled after the Learjet 45. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/luxor",
+					"title": "Buckingham Luxor - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
 			"id": "vehicles/buckingham-police-maverick",
 			"name": "Buckingham Police Maverick",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police helicopter styled after the Eurocopter AS350. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -113,38 +199,6 @@
 				{
 					"url": "https://www.gtabase.com/gta-6/vehicles/police-maverick",
 					"title": "Police Maverick - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/nagasaki-buzzard-attack-chopper",
-			"name": "Nagasaki Buzzard Attack Chopper",
-			"status": "confirmed",
-			"description": "A light attack helicopter styled after the MD Helicopters AH-6 Little Bird. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/buzzard-attack-chopper",
-					"title": "Nagasaki Buzzard Attack Chopper - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/mammoth-streamer216",
-			"name": "Mammoth Streamer216",
-			"status": "confirmed",
-			"description": "A twin-engine utility plane styled after the de Havilland Canada Twin Otter. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/streamer216",
-					"title": "Mammoth Streamer216 - GTA 6 Vehicle - GTABase"
 				}
 			]
 		}

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import pkg from "../../package.json"
 import Settings from "../pages/[locale]/settings.astro"
@@ -106,15 +106,31 @@ describe("Settings page (spec §7)", () => {
 			const doc = await settings(locale)
 			const block = doc.getElementById("retired-items")
 			expect(block?.getAttribute("type")).toBe("application/json")
-			// The placeholders the released game never had (content research of 02.12.2026).
+			// The placeholders the released game never had (content research of 02.12.2026), and the
+			// 37 pre-launch vehicles with no Progress entry, read straight from the vehicle files.
 			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
-			expect(ids.sort()).toEqual([
-				"collectibles/hidden-packages",
-				"collectibles/letter-scraps",
-				"collectibles/sea-races",
-				"collectibles/spaceship-parts",
-				"collectibles/time-trials",
-			])
+			const retiredVehicles = readdirSync("src/seed/categories/vehicles")
+				.filter((file) => file.endsWith(".json"))
+				.flatMap((file) =>
+					(
+						JSON.parse(readFileSync(`src/seed/categories/vehicles/${file}`, "utf8")) as {
+							items: { id: string; retired?: boolean }[]
+						}
+					).items
+						.filter((item) => item.retired)
+						.map((item) => item.id)
+				)
+			expect(retiredVehicles).toHaveLength(37)
+			expect(ids.sort()).toEqual(
+				[
+					"collectibles/hidden-packages",
+					"collectibles/letter-scraps",
+					"collectibles/sea-races",
+					"collectibles/spaceship-parts",
+					"collectibles/time-trials",
+					...retiredVehicles,
+				].sort()
+			)
 			const row = doc.querySelector<HTMLElement>("[data-removed-row]")
 			expect(doc.querySelector("[data-backup-row]")?.nextElementSibling).toBe(row)
 			expect(row?.hasAttribute("hidden")).toBe(true)

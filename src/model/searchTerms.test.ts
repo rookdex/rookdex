@@ -13,6 +13,13 @@ function groupLabels(bundle: Record<string, string>): Record<string, string> {
 	)
 }
 
+// One seed item's search words, lowercased, by id.
+function fieldsOf(id: string): string[] {
+	const item = seedItems.find((i) => i.id === id)
+	if (!item) throw new Error(`no seed item ${id}`)
+	return searchFields(item, SEARCH_TERMS, ITEM_TERMS).map((word) => word.toLowerCase())
+}
+
 describe("search terms (spec §3.2)", () => {
 	it("cover every seed group with both of its labels", () => {
 		// The key searchFields reads: "category/group" when that entry exists, else the group id.
@@ -73,12 +80,75 @@ describe("search terms (spec §3.2)", () => {
 		expect(keys.filter((id) => !ids.has(id))).toEqual([])
 	})
 
-	it("give every merged service item its own type words", () => {
-		const service = seedItems.filter((item) => item.group === "service" && !item.retired)
-		expect(service.length).toBeGreaterThan(0)
-		expect(
-			service.filter((item) => (ITEM_TERMS[item.id] ?? []).length === 0).map((item) => item.id)
-		).toEqual([])
+	it("put every live car and service vehicle under its Progress class, whose words it carries", () => {
+		// The class sets hold the type words (truck, van, lastebil) the Service items once carried
+		// one by one, so an item outside a class would lose them.
+		const classed = seedItems.filter(
+			(item) =>
+				item.category === "vehicles" && ["cars", "service"].includes(item.group) && !item.retired
+		)
+		expect(classed.length).toBeGreaterThan(0)
+		expect(classed.filter((item) => item.set === undefined).map((item) => item.id)).toEqual([])
+		const vans = classed.filter((item) => item.set === "vans")
+		expect(vans.length).toBeGreaterThan(0)
+		for (const van of vans)
+			expect(searchFields(van, SEARCH_TERMS, ITEM_TERMS), van.id).toContain("varebil")
+	})
+
+	it("find a vehicle by its type outside its type's tab", () => {
+		const fields = fieldsOf
+		// Military aircraft sit in Service, and Standouts take the type of their base model.
+		expect(fields("vehicles/nagasaki-buzzard-attack-chopper")).toContain("helikopter")
+		expect(fields("vehicles/buckingham-valkyrie")).toContain("helicopter")
+		expect(fields("vehicles/buckingham-avalanche-supervolito")).toContain("helikopter")
+		expect(fields("vehicles/hulls-seacab")).toContain("båt")
+		expect(fields("vehicles/shitzu-typhoon-squalo")).toContain("boat")
+		expect(fields("vehicles/airgator-big-game-airboat")).toContain("båt")
+		expect(fields("vehicles/maibatsu-tropical-manchez")).toContain("motorsykkel")
+		expect(fields("vehicles/maibatsu-tactical-caddy")).toContain("golfbil")
+		// The old Commercial group's word, and the one truck outside the Trucks class.
+		expect(fields("vehicles/maibatsu-mule")).toContain("commercial")
+		expect(fields("vehicles/brute-stockade")).toContain("lastebil")
+		// A Standout carries its base model's type word exactly when the base is a bike, boat, aircraft
+		// or golf cart, in its own tab or in Service. The base is the item of the same make (first name
+		// word, after any year) whose model word ends the Standout's name: "Burnished Alvino" on
+		// "Principe Alvino V1".
+		const words = (name: string) =>
+			name
+				.toLowerCase()
+				.split(/[^a-z0-9]+/)
+				.filter(Boolean)
+		const TAB_TYPE: Record<string, string> = {
+			bikes: "motorsykkel",
+			watercraft: "båt",
+			aircraft: "fly",
+		}
+		const typeOf = (item: (typeof seedItems)[number]) =>
+			TAB_TYPE[item.group] ??
+			(item.group === "service"
+				? ["golfbil", "båt", "fly"].find((word) => ITEM_TERMS[item.id]?.includes(word))
+				: undefined)
+		const typedBases = seedItems.filter((i) => i.group !== "standout" && typeOf(i) !== undefined)
+		const standouts = seedItems.filter((i) => i.group === "standout")
+		const expected = standouts.flatMap((standout) => {
+			const own = words(standout.name)
+			const make = standout.id.slice("vehicles/".length).split("-")[0]
+			const base = typedBases.find((item) => {
+				const name = words(item.name)
+				const model = [name.at(-1), name.filter((word) => !/\d/.test(word)).at(-1)]
+				return (
+					name.find((word) => !/^\d+$/.test(word)) === make &&
+					model.some((word) => word !== undefined && own.includes(word))
+				)
+			})
+			return base === undefined ? [] : [[standout.id, typeOf(base)] as const]
+		})
+		const typed = standouts.filter((i) => ITEM_TERMS[i.id] !== undefined)
+		expect(expected.length).toBeGreaterThan(90)
+		expect(typed.map((i) => i.id).sort()).toEqual(expected.map(([id]) => id).sort())
+		for (const [id, word] of expected) expect(ITEM_TERMS[id], id).toContain(word)
+		expect(fields("vehicles/principe-burnished-alvino")).toContain("motorsykkel")
+		expect(fields("vehicles/grotti-preziosa-cheetah")).not.toContain("boat")
 	})
 
 	it("cover every seed set with both of its labels, under the key searchFields reads", () => {
@@ -96,11 +166,7 @@ describe("search terms (spec §3.2)", () => {
 	})
 
 	it("find guns and their variants by class word", () => {
-		const fields = (id: string) => {
-			const item = seedItems.find((i) => i.id === id)
-			if (!item) throw new Error(`no seed item ${id}`)
-			return searchFields(item, SEARCH_TERMS, ITEM_TERMS).map((word) => word.toLowerCase())
-		}
+		const fields = fieldsOf
 		expect(fields("weapons/klose-k17")).toContain("pistol")
 		expect(fields("weapons/nite-raptor-k17")).toContain("pistol")
 		expect(fields("weapons/duke-mustang-357")).toContain("revolver")

@@ -2,13 +2,599 @@
 	"group": "service",
 	"order": 5,
 	"total": 47,
-	"sort": "name",
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
+			"title": "GTA 6 All Vehicles (Cars)"
+		},
+		{
+			"url": "https://allthings.how/gta-6-how-many-vehicles-cars/",
+			"title": "How Many Vehicles Are in GTA 6? All 277 Base Vehicles Plus 281 Standouts"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Vehicles",
+			"title": "Vehicles - GTA 6 Guide - IGN"
+		}
+	],
+	"sets": [
+		{
+			"id": "trucks",
+			"total": 11
+		},
+		{
+			"id": "utility",
+			"total": 9
+		},
+		{
+			"id": "emergency",
+			"total": 7
+		},
+		{
+			"id": "military",
+			"total": 8
+		},
+		{
+			"id": "industrial",
+			"total": 6
+		},
+		{
+			"id": "transport",
+			"total": 6
+		}
+	],
 	"items": [
+		{
+			"id": "vehicles/vapid-benson",
+			"set": "trucks",
+			"name": "'97 Interstate Benson",
+			"status": "confirmed",
+			"aliases": ["Vapid Benson"],
+			"description": "A box truck styled after the International 4700. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/benson",
+					"title": "Vapid Benson - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/hvy-biff",
+			"set": "trucks",
+			"name": "Cartright Biff",
+			"status": "confirmed",
+			"aliases": ["HVY Biff"],
+			"description": "A dump truck styled after the Kenworth T800. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/biff",
+					"title": "HVY Biff - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/declasse-d7700",
+			"set": "trucks",
+			"name": "Declasse D7700",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-guardian-tx2",
+			"set": "trucks",
+			"name": "Vapid Guardian TX2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/cartright-hauler",
+			"set": "trucks",
+			"name": "Cartright Hauler",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Service", "Trucks"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/maibatsu-iota",
+			"set": "trucks",
+			"name": "Maibatsu Iota",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/jobuilt-mb2-10",
+			"set": "trucks",
+			"name": "JoBuilt MB2-10",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-mule",
+			"set": "trucks",
+			"name": "Maibatsu Mule",
+			"status": "confirmed",
+			"description": "A box truck styled after the Mitsubishi Fuso Canter. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/mule",
+					"title": "Maibatsu Mule - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/mtl-packer",
+			"set": "trucks",
+			"name": "MTL Packer",
+			"status": "confirmed",
+			"description": "A semi truck styled after the International 9000. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/packer",
+					"title": "MTL Packer - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/jobuilt-phantom",
+			"set": "trucks",
+			"name": "'81 JoBuilt Phantom Custom",
+			"status": "confirmed",
+			"aliases": ["JoBuilt Phantom"],
+			"description": "A semi truck styled after the Peterbilt 359. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/phantom",
+					"title": "JoBuilt Phantom - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/jobuilt-rubble",
+			"set": "trucks",
+			"name": "JoBuilt Rubble",
+			"status": "confirmed",
+			"description": "A dump truck styled after the Peterbilt 359. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/rubble",
+					"title": "JoBuilt Rubble - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/hvy-airtug",
+			"set": "utility",
+			"name": "HVY Airtug",
+			"status": "confirmed",
+			"description": "An airport tug styled after the Clark CT30. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/airtug",
+					"title": "Airtug - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/nagasaki-caddy",
+			"set": "utility",
+			"name": "Maibatsu Caddy",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Caddy"],
+			"description": "A golf cart. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/caddy",
+					"title": "Caddy - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/maibatsu-caddy-82",
+			"set": "utility",
+			"name": "'82 Maibatsu Caddy",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-golfer-32",
+			"set": "utility",
+			"name": "'32 Vapid Golfer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/lifta",
+			"set": "utility",
+			"name": "Lifta",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/brute-ripley",
+			"set": "utility",
+			"name": "Brute Ripley",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/brute-taco-van",
+			"set": "utility",
+			"name": "Brute Taco Van",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/th42-telehandler",
+			"set": "utility",
+			"name": "TH42 Telehandler",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/interstate-yankee-80",
+			"set": "utility",
+			"name": "'80 Interstate Yankee",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-ambulance",
+			"set": "emergency",
+			"name": "Declasse Ambulance",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Service", "Emergency Vehicles"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/brute-ambulance",
+			"set": "emergency",
+			"name": "Interstate Ambulance",
+			"status": "confirmed",
+			"aliases": ["Brute Ambulance"],
+			"description": "An ambulance styled after the Chevrolet Express cutaway ambulance. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/ambulance",
+					"title": "Interstate Ambulance - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/hauners-brigade",
+			"set": "emergency",
+			"name": "Hauners Brigade",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/mtl-pumper",
+			"set": "emergency",
+			"name": "MTL Pumper",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/dingus-garda",
+			"set": "emergency",
+			"name": "Dingus Garda",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/brute-police-riot",
+			"set": "emergency",
+			"name": "Brute Police Riot",
+			"status": "confirmed",
+			"description": "An armored police truck styled after the Lenco BearCat. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/police-riot",
+					"title": "Police Riot - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/brute-stockade",
+			"set": "emergency",
+			"name": "'99 Interstate Stockade",
+			"status": "confirmed",
+			"aliases": ["Brute Stockade"],
+			"description": "A Gruppe Sechs armored cash truck styled after the International 4700. A biker gang robs one in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/stockade",
+					"title": "Brute Stockade - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/hauners-apc",
+			"set": "military",
+			"name": "Hauners APC",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-buzzard-attack-chopper",
+			"set": "military",
+			"name": "Bottcher Buzzard",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Buzzard Attack Chopper"],
+			"description": "A light attack helicopter styled after the MD Helicopters AH-6 Little Bird. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/buzzard-attack-chopper",
+					"title": "Nagasaki Buzzard Attack Chopper - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/hauners-cargobob",
+			"set": "military",
+			"name": "Hauners Cargobob",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/hauners-p-996-lazer",
+			"set": "military",
+			"name": "Hauners P-996 Lazer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/mammoth-patriot-mil-spec",
+			"set": "military",
+			"name": "'92 Mammoth Patriot",
+			"status": "confirmed",
+			"aliases": ["Mammoth Patriot Mil-Spec"],
+			"description": "A military-style SUV styled after the Hummer H1. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/patriot-mil-spec",
+					"title": "Mammoth Patriot Mil-Spec - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/hauners-rhino-tank",
+			"set": "military",
+			"name": "Hauners Rhino Tank",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/hauners-ridgway",
+			"set": "military",
+			"name": "Hauners Ridgway",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-valkyrie",
+			"set": "military",
+			"name": "Buckingham Valkyrie",
+			"status": "confirmed",
+			"description": "A military helicopter styled after the Bell UH-1 Huey. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/valkyrie",
+					"title": "Buckingham Valkyrie - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/hvy-bulldozer",
+			"set": "industrial",
+			"name": "HVY Bulldozer",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Service", "Industrial Vehicles"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/mtl-cr5013",
+			"set": "industrial",
+			"name": "MTL CR5013",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/dump",
+			"set": "industrial",
+			"name": "Dump",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/b3000-excavator",
+			"set": "industrial",
+			"name": "B3000 Excavator",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/stanley-furrow-tc-2350",
+			"set": "industrial",
+			"name": "Stanley Furrow TC 2350",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/jack-sheepe-fieldmaster-99",
+			"set": "industrial",
+			"name": "'99 Jack Sheepe Fieldmaster",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/whiffler-airport-bus",
+			"set": "transport",
+			"name": "Whiffler Airport Bus",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/whiffler-bus",
+			"set": "transport",
+			"name": "Whiffler Bus",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Service", "Transport Vehicles"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/dashound",
+			"set": "transport",
+			"name": "Whiffler Dashound",
+			"status": "confirmed",
+			"aliases": ["Dashound"],
+			"description": "An intercity coach styled after the Greyhound bus. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/dashound",
+					"title": "Dashound - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/brute-rental-shuttle-bus",
+			"set": "transport",
+			"name": "Brute Rental Bus",
+			"status": "confirmed",
+			"aliases": ["Brute Rental Shuttle Bus"],
+			"description": "A shuttle bus styled after the Chevrolet Express. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/rental-shuttle-bus",
+					"title": "Rental Shuttle Bus - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/hulls-seacab",
+			"set": "transport",
+			"name": "Hulls Seacab",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-stanier-taxi",
+			"set": "transport",
+			"name": "Taxi",
+			"status": "confirmed",
+			"aliases": ["Vapid Stanier Taxi", "Vapid Stanier G2 Taxi"],
+			"description": "A taxi styled after the Ford Crown Victoria. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/taxi",
+					"title": "Stanier Taxi - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
 		{
 			"id": "vehicles/rideout-customs",
 			"name": "Rideout Customs",
 			"status": "confirmed",
-			"edition": "ultimate",
+			"retired": true,
 			"description": "A mod shop that turns stock vehicles into show cars with detailed interiors, custom rims and donk styling.",
 			"sources": [
 				{
@@ -33,7 +619,7 @@
 			"id": "vehicles/one-eyed-willies-mod-shop",
 			"name": "One-Eyed Willie's Mod Shop",
 			"status": "confirmed",
-			"edition": "ultimate",
+			"retired": true,
 			"description": "A mod shop in Lake Leonida that specializes in off-road modifications and hand-painted paint jobs.",
 			"sources": [
 				{
@@ -58,6 +644,7 @@
 			"id": "vehicles/declasse-granger-police",
 			"name": "Declasse Granger Police",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police SUV styled after the Chevrolet Suburban. Seen in the Launch Trailer.",
 			"sources": [
 				{
@@ -74,6 +661,7 @@
 			"id": "vehicles/dundreary-landstalker-xl-police",
 			"name": "Dundreary Landstalker XL Police",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police SUV styled after the Lincoln Navigator. Seen in An Extended Look.",
 			"sources": [
 				{
@@ -87,94 +675,10 @@
 			]
 		},
 		{
-			"id": "vehicles/brute-ambulance",
-			"name": "Interstate Ambulance",
-			"aliases": ["Brute Ambulance"],
-			"status": "confirmed",
-			"description": "An ambulance styled after the Chevrolet Express cutaway ambulance. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/ambulance",
-					"title": "Interstate Ambulance - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/brute-stockade",
-			"name": "Brute Stockade",
-			"status": "confirmed",
-			"description": "A Gruppe Sechs armored cash truck styled after the International 4700. A biker gang robs one in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/stockade",
-					"title": "Brute Stockade - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/hvy-airtug",
-			"name": "HVY Airtug",
-			"status": "confirmed",
-			"description": "An airport tug styled after the Clark CT30. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/airtug",
-					"title": "Airtug - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-benson",
-			"name": "Vapid Benson",
-			"status": "confirmed",
-			"description": "A box truck styled after the International 4700. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/benson",
-					"title": "Vapid Benson - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/hvy-biff",
-			"name": "HVY Biff",
-			"status": "confirmed",
-			"description": "A dump truck styled after the Kenworth T800. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/biff",
-					"title": "HVY Biff - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
 			"id": "vehicles/jobuilt-flatbed",
 			"name": "JoBuilt Flatbed",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A flatbed truck styled after the Freightliner Century Class. Seen in An Extended Look.",
 			"sources": [
 				{
@@ -191,6 +695,7 @@
 			"id": "vehicles/declasse-granger-taxi",
 			"name": "Declasse Granger Taxi",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A taxi styled after the Chevrolet Suburban. Seen in An Extended Look.",
 			"sources": [
 				{
@@ -207,6 +712,7 @@
 			"id": "vehicles/brute-tipper",
 			"name": "Brute Tipper",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A six-wheel dump truck styled after the Chevrolet Kodiak. Seen in An Extended Look.",
 			"sources": [
 				{
@@ -223,6 +729,7 @@
 			"id": "vehicles/brute-utility-truck",
 			"name": "Brute Utility Truck",
 			"status": "confirmed",
+			"retired": true,
 			"description": "An utility truck styled after the International 4700. Seen in An Extended Look.",
 			"sources": [
 				{
@@ -236,25 +743,10 @@
 			]
 		},
 		{
-			"id": "vehicles/nagasaki-caddy",
-			"name": "Nagasaki Caddy",
-			"status": "confirmed",
-			"description": "A golf cart. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/caddy",
-					"title": "Caddy - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
 			"id": "vehicles/vapid-stanier-le-police-cruiser",
 			"name": "Vapid Stanier LE Police Cruiser",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police cruiser styled after the Ford Crown Victoria. Seen in police chases in Trailers 1 and 2.",
 			"sources": [
 				{
@@ -275,6 +767,7 @@
 			"id": "vehicles/bravado-buffalo-police-cruiser",
 			"name": "Bravado Buffalo Police Cruiser",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police car styled after the Dodge Charger. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -295,6 +788,7 @@
 			"id": "vehicles/bravado-buffalo-stx-pursuit",
 			"name": "Bravado Buffalo STX Pursuit",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police pursuit car styled after the 2015 Dodge Charger. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -311,6 +805,7 @@
 			"id": "vehicles/bravado-gauntlet-interceptor",
 			"name": "Bravado Gauntlet Interceptor",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police interceptor styled after the Dodge Challenger SRT Demon. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -331,6 +826,7 @@
 			"id": "vehicles/vapid-lowline-police-interceptor",
 			"name": "Vapid Lowline Police Interceptor",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police sedan styled after the Ford Police Interceptor. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -347,6 +843,7 @@
 			"id": "vehicles/vapid-montagne-police",
 			"name": "Vapid Montagne Police",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police SUV styled after the Ford Explorer. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -360,113 +857,10 @@
 			]
 		},
 		{
-			"id": "vehicles/jobuilt-phantom",
-			"name": "JoBuilt Phantom",
-			"status": "confirmed",
-			"description": "A semi truck styled after the Peterbilt 359. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/phantom",
-					"title": "JoBuilt Phantom - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-speedo",
-			"name": "Vapid Speedo",
-			"status": "confirmed",
-			"description": "A van styled after the Chevrolet Express. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/speedo",
-					"title": "Vapid Speedo - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/declasse-burrito",
-			"name": "Declasse Burrito",
-			"status": "confirmed",
-			"description": "A van styled after the Chevrolet Express. Seen in Trailer 1 and An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/burrito",
-					"title": "Declasse Burrito - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/bravado-rumpo",
-			"name": "Bravado Rumpo",
-			"status": "confirmed",
-			"description": "A van styled after the Ford E-Series. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/rumpo",
-					"title": "Bravado Rumpo - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/dashound",
-			"name": "Dashound",
-			"status": "confirmed",
-			"description": "An intercity coach styled after the Greyhound bus. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/dashound",
-					"title": "Dashound - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
 			"id": "vehicles/vapid-tow-truck",
 			"name": "Vapid Tow Truck",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A tow truck styled after the 1980s International S-Series. Seen in Trailer 1 and An Extended Look.",
 			"sources": [
 				{
@@ -488,73 +882,10 @@
 			]
 		},
 		{
-			"id": "vehicles/maibatsu-mule",
-			"name": "Maibatsu Mule",
-			"status": "confirmed",
-			"description": "A box truck styled after the Mitsubishi Fuso Canter. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/mule",
-					"title": "Maibatsu Mule - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/jobuilt-rubble",
-			"name": "JoBuilt Rubble",
-			"status": "confirmed",
-			"description": "A dump truck styled after the Peterbilt 359. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/rubble",
-					"title": "JoBuilt Rubble - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-stanier-taxi",
-			"name": "Vapid Stanier Taxi",
-			"status": "confirmed",
-			"description": "A taxi styled after the Ford Crown Victoria. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/taxi",
-					"title": "Stanier Taxi - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/bravado-youga-classic",
-			"name": "Bravado Youga Classic",
-			"status": "confirmed",
-			"description": "A van styled after the second-generation Ford Econoline. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/youga-classic",
-					"title": "Bravado Youga Classic - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
 			"id": "vehicles/vapid-stanier-le-police-ghost",
 			"name": "Vapid Stanier LE Police Ghost",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A police car styled after the Ford Crown Victoria. Seen in Trailer 2.",
 			"sources": [
 				{
@@ -564,58 +895,6 @@
 				{
 					"url": "https://www.gtabase.com/vehicles/gta-6/police-ghost-stanier-le",
 					"title": "Police Ghost (Stanier LE) - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/brute-police-riot",
-			"name": "Brute Police Riot",
-			"status": "confirmed",
-			"description": "An armored police truck styled after the Lenco BearCat. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/police-riot",
-					"title": "Police Riot - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/mtl-packer",
-			"name": "MTL Packer",
-			"status": "confirmed",
-			"description": "A semi truck styled after the International 9000. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/packer",
-					"title": "MTL Packer - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/brute-rental-shuttle-bus",
-			"name": "Brute Rental Shuttle Bus",
-			"status": "confirmed",
-			"description": "A shuttle bus styled after the Chevrolet Express. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/rental-shuttle-bus",
-					"title": "Rental Shuttle Bus - GTA 6 Vehicle - GTABase"
 				}
 			]
 		}

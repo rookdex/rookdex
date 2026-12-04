@@ -1,13 +1,329 @@
 {
 	"group": "cars",
 	"order": 1,
-	"total": 157,
-	"sort": "name",
+	"total": 153,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-vehicles-cars/",
+			"title": "GTA 6 All Vehicles (Cars)"
+		},
+		{
+			"url": "https://allthings.how/gta-6-how-many-vehicles-cars/",
+			"title": "How Many Vehicles Are in GTA 6? All 277 Base Vehicles Plus 281 Standouts"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Vehicles",
+			"title": "Vehicles - GTA 6 Guide - IGN"
+		}
+	],
+	"sets": [
+		{
+			"id": "coupes",
+			"total": 18
+		},
+		{
+			"id": "muscle-cars",
+			"total": 24
+		},
+		{
+			"id": "off-road",
+			"total": 8
+		},
+		{
+			"id": "pickups",
+			"total": 17
+		},
+		{
+			"id": "sedans",
+			"total": 29
+		},
+		{
+			"id": "sports-cars",
+			"total": 12
+		},
+		{
+			"id": "supercars",
+			"total": 9
+		},
+		{
+			"id": "suvs",
+			"total": 22
+		},
+		{
+			"id": "vans",
+			"total": 14
+		}
+	],
 	"items": [
 		{
-			"id": "vehicles/declasse-tulip",
-			"name": "Declasse Tulip",
+			"id": "vehicles/declasse-akane",
+			"set": "coupes",
+			"name": "Declasse Akane",
 			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Cars", "Coupes"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/ubermacht-apoc",
+			"set": "coupes",
+			"name": "Ubermacht APOC",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/dundreary-arcturus-93",
+			"set": "coupes",
+			"name": "'93 Dundreary Arcturus",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/dinka-blista-85",
+			"set": "coupes",
+			"name": "'85 Dinka Blista",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/ubermacht-cypher",
+			"set": "coupes",
+			"name": "Ubermacht Cypher",
+			"status": "confirmed",
+			"description": "A sports coupe styled after the BMW M2. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/cypher",
+					"title": "Übermacht Cypher - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/obey-8f-drafter",
+			"set": "coupes",
+			"name": "Obey 8F Drafter",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/annis-elegy-90",
+			"set": "coupes",
+			"name": "'90 Annis Elegy",
+			"status": "confirmed",
+			"aliases": ["Annis Elegy '90"],
+			"description": "A sports car styled after the Nissan Skyline GT-R. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/elegy-retro-custom",
+					"title": "Annis Elegy '90 - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/fathom-fr36",
+			"set": "coupes",
+			"name": "Fathom FR36",
+			"status": "confirmed",
+			"description": "A sports coupe styled after the Infiniti G35. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/fr36",
+					"title": "Fathom FR36 - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/karin-futo",
+			"set": "coupes",
+			"name": "'85 Karin Futo",
+			"status": "confirmed",
+			"aliases": ["Karin Futo"],
+			"description": "A compact sports coupe styled after the Toyota AE86. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/futo",
+					"title": "Karin Futo - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-hustler-32",
+			"set": "coupes",
+			"name": "'32 Vapid Hustler",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/willard-lasso-90",
+			"set": "coupes",
+			"name": "'90 Willard Lasso",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/ascot-paragon",
+			"set": "coupes",
+			"name": "Ascot Paragon",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-penumbra",
+			"set": "coupes",
+			"name": "Maibatsu Penumbra",
+			"status": "confirmed",
+			"description": "A sports coupe styled after the Mitsubishi Eclipse. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/penumbra",
+					"title": "Maibatsu Penumbra - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/maibatsu-penumbra-ff",
+			"set": "coupes",
+			"name": "'97 Maibatsu Penumbra FF",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Penumbra FF"],
+			"description": "A sports coupe styled after the second-generation Mitsubishi Eclipse. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/penumbra-ff",
+					"title": "Maibatsu Penumbra FF - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/imponte-ruiner",
+			"set": "coupes",
+			"name": "'82 Imponte Ruiner",
+			"status": "confirmed",
+			"aliases": ["Imponte Ruiner"],
+			"description": "A muscle car styled after the Pontiac Trans Am. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/ruiner",
+					"title": "Imponte Ruiner - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/benefactor-schutzen",
+			"set": "coupes",
+			"name": "Benefactor Schutzen",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/emperor-vectre",
+			"set": "coupes",
+			"name": "Emperor Vectre",
+			"status": "confirmed",
+			"description": "A sports coupe styled after the Lexus RC F. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/vectre",
+					"title": "Emperor Vectre - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/buckingham-windsor-drop",
+			"set": "coupes",
+			"name": "Buckingham Windsor Drop",
+			"status": "confirmed",
+			"description": "A luxury convertible styled after the Rolls-Royce Dawn. Seen in the Launch Trailer.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/517572321a549a/watch-the-grand-theft-auto-vi-launch-trailer",
+					"title": "Watch the Grand Theft Auto VI Launch Trailer - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/windsor-drop",
+					"title": "Buckingham Windsor Drop - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/albany-buccaneer",
+			"set": "muscle-cars",
+			"name": "'65 Albany Buccaneer",
+			"status": "confirmed",
+			"aliases": ["Albany Buccaneer"],
+			"description": "A muscle car styled after the Buick Riviera. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/buccaneer",
+					"title": "Albany Buccaneer - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/declasse-bobcat-500-55",
+			"set": "muscle-cars",
+			"name": "'55 Declasse Bobcat 500",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-tulip",
+			"set": "muscle-cars",
+			"name": "'72 Declasse Tulip",
+			"status": "confirmed",
+			"aliases": ["Declasse Tulip"],
 			"description": "A four-door muscle car styled after a 1972 Chevrolet Chevelle Malibu, red with black stripes and a black soft-top roof. Jason and Lucia drive it in Trailer 1.",
 			"sources": [
 				{
@@ -25,57 +341,112 @@
 			]
 		},
 		{
-			"id": "vehicles/vapid-stanier",
-			"name": "1955 Vapid Stanier",
+			"id": "vehicles/vapid-chino",
+			"set": "muscle-cars",
+			"name": "'65 Dundreary Chino",
 			"status": "confirmed",
-			"description": "A 1955-styled classic sedan for cruising Shore Drive, included free with the Vintage Vice City Pack for pre-orders and purchases made before 20 November 2026, alongside a garage near Ocean Beach.",
+			"aliases": ["Vapid Chino"],
+			"description": "A lowrider styled after the 1965 Lincoln Continental. Seen in Trailer 1.",
 			"sources": [
 				{
-					"url": "https://www.rockstargames.com/VI/editions",
-					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/articles/gta-6/gta-6-editions-guide-pre-order-bonus-special-editions-content",
-					"title": "GTA 6 Editions Guide - Ultimate Edition, Pre-Order Bonus and Prices - GTABase"
+					"url": "https://www.gtabase.com/gta-6/vehicles/chino",
+					"title": "Vapid Chino - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
 				}
 			]
 		},
 		{
-			"id": "vehicles/grotti-cheetah-95",
-			"name": "1995 Grotti Cheetah",
+			"id": "vehicles/invetero-coquette-64",
+			"set": "muscle-cars",
+			"name": "'64 Invetero Coquette",
 			"status": "confirmed",
-			"edition": "ultimate",
-			"description": "A mid-1990s Grotti sports car styled after the Ferrari Testarossa, with a minimalist retro-futuristic livery.",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-dominator",
+			"set": "muscle-cars",
+			"name": "Vapid Dominator",
+			"status": "confirmed",
+			"description": "A muscle car styled after the Ford Mustang. Seen in Trailer 1.",
 			"sources": [
 				{
-					"url": "https://www.rockstargames.com/VI/editions",
-					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/cheetah-classic",
-					"title": "Grotti Cheetah '95 - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.pcgamer.com/gta-6-cars-list/",
-					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
-				},
-				{
-					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
-					"title": "Push Square: GTA 6 Ultimate Edition items"
-				},
-				{
-					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
-					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
+					"url": "https://www.gtabase.com/gta-6/vehicles/dominator",
+					"title": "Vapid Dominator - GTA 6 Vehicle - GTABase"
 				}
 			]
+		},
+		{
+			"id": "vehicles/vapid-dominator-asp",
+			"set": "muscle-cars",
+			"name": "Vapid Dominator ASP",
+			"status": "confirmed",
+			"description": "A muscle car styled after the Ford Mustang SVT Cobra R. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/dominator-asp",
+					"title": "Vapid Dominator ASP - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-dominator-gtx",
+			"set": "muscle-cars",
+			"name": "Vapid Dominator GT",
+			"status": "confirmed",
+			"aliases": ["Vapid Dominator GTX"],
+			"description": "A muscle car styled after the modern Ford Mustang. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/dominator-gtx",
+					"title": "Vapid Dominator GTX - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-dominator-65",
+			"set": "muscle-cars",
+			"name": "'65 Vapid Dominator",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-devanity-59",
+			"set": "muscle-cars",
+			"name": "'59 Albany Devanity",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "vehicles/vapid-ganado",
+			"set": "muscle-cars",
 			"name": "'70 Vapid Ganado",
-			"aliases": ["Vapid Ganado"],
 			"status": "confirmed",
+			"aliases": ["Vapid Ganado"],
 			"description": "Jason's well-worn low-riding pickup, styled after the 1970 Ford Ranchero. Seen in Trailer 2 and the key art. The Ultimate Edition adds an exclusive Retro Build.",
 			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Cars", "Muscle Cars"]
+				},
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
@@ -95,11 +466,226 @@
 			]
 		},
 		{
-			"id": "vehicles/vapid-dominator-67-buggy",
-			"name": "1967 Vapid Dominator Buggy",
+			"id": "vehicles/bravado-gauntlet-hellfire",
+			"set": "muscle-cars",
+			"name": "Bravado Gauntlet Hellfire",
+			"status": "confirmed",
+			"description": "A muscle car styled after the Dodge Challenger Demon. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/gauntlet-hellfire",
+					"title": "Bravado Gauntlet Hellfire - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pcgamer.com/gta-6-cars-list/",
+					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "vehicles/bravado-gauntlet-custom-69",
+			"set": "muscle-cars",
+			"name": "'69 Bravado Gauntlet Custom",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-hermes-50",
+			"set": "muscle-cars",
+			"name": "'50 Albany Hermes",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-manana-77",
+			"set": "muscle-cars",
+			"name": "'77 Albany Manana",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/imponte-phoenix",
+			"set": "muscle-cars",
+			"name": "'77 Imponte Phoenix",
+			"status": "confirmed",
+			"aliases": ["Imponte Phoenix"],
+			"description": "A muscle car styled after the second-generation Pontiac Firebird. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/phoenix",
+					"title": "Imponte Phoenix - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/declasse-picador-72",
+			"set": "muscle-cars",
+			"name": "'72 Declasse Picador",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-slamvan",
+			"set": "muscle-cars",
+			"name": "'56 Vapid Slamvan",
+			"status": "confirmed",
+			"aliases": ["Vapid Slamvan"],
+			"description": "A rat-rod pickup styled after the 1950s Ford F-Series. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/slamvan",
+					"title": "Vapid Slamvan - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/classique-stallion-68",
+			"set": "muscle-cars",
+			"name": "'68 Classique Stallion",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-tulip-m-100",
+			"set": "muscle-cars",
+			"name": "'78 Declasse Tulip M-100",
+			"status": "confirmed",
+			"aliases": ["Declasse Tulip M-100"],
+			"description": "A muscle car styled after a late-1970s Chevrolet Malibu, seen in bright magenta paint in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/tulip-m-100",
+					"title": "Declasse Tulip M-100 - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pcgamer.com/gta-6-cars-list/",
+					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "vehicles/declasse-vamos-74",
+			"set": "muscle-cars",
+			"name": "'74 Declasse Vamos",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-vigero-zx-convertible",
+			"set": "muscle-cars",
+			"name": "Declasse Vigero ZX Convertible",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-yosemite-67",
+			"set": "muscle-cars",
+			"name": "'67 Declasse Yosemite",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-stanier",
+			"set": "muscle-cars",
+			"name": "'55 Vapid Stanier",
+			"status": "confirmed",
+			"aliases": ["1955 Vapid Stanier"],
+			"description": "A 1955-styled classic sedan for cruising Shore Drive, included free with the Vintage Vice City Pack for pre-orders and purchases made before 20 November 2026, alongside a garage near Ocean Beach.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/VI/editions",
+					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.gtabase.com/articles/gta-6/gta-6-editions-guide-pre-order-bonus-special-editions-content",
+					"title": "GTA 6 Editions Guide - Ultimate Edition, Pre-Order Bonus and Prices - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/schyster-deviant-72",
+			"set": "muscle-cars",
+			"name": "'72 Schyster Deviant",
 			"status": "confirmed",
 			"edition": "ultimate",
-			"description": "A Mud Club off-roader styled after a lifted first-generation Ford Mustang, made for the backwoods of Mount Kalaga. Stored at the Paradise Garage in Watson Bay.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-how-many-vehicles-cars/",
+					"title": "How Many Vehicles Are in GTA 6? All 277 Base Vehicles Plus 281 Standouts"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations | Push Square"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/deviant",
+					"title": "Schyster Deviant '72 | GTA 6 Muscle Car Stats & How To Get"
+				}
+			]
+		},
+		{
+			"id": "vehicles/sirius-transgressor-67",
+			"set": "muscle-cars",
+			"name": "'67 Sirius Transgressor",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-how-many-vehicles-cars/",
+					"title": "How Many Vehicles Are in GTA 6? All 277 Base Vehicles Plus 281 Standouts"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations | Push Square"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/sirius",
+					"title": "Sirius Transgressor '67 | GTA 6 Muscle Car Stats & How To Get"
+				}
+			]
+		},
+		{
+			"id": "vehicles/bf-bandito-77",
+			"set": "off-road",
+			"name": "'77 BF Bandito",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-dominator-67-buggy",
+			"set": "off-road",
+			"name": "'67 Vapid Dominator Buggy",
+			"status": "confirmed",
+			"aliases": ["1967 Vapid Dominator Buggy"],
+			"description": "A Mud Club off-roader styled after a lifted first-generation Ford Mustang, made for the backwoods of Mount Kalaga. The Ultimate Edition adds a bonus copy stored at the Paradise Garage in Watson Bay.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -128,34 +714,41 @@
 			]
 		},
 		{
-			"id": "vehicles/buckingham-windsor-drop",
-			"name": "Buckingham Windsor Drop",
+			"id": "vehicles/mer-can-blast",
+			"set": "off-road",
+			"name": "Mer-Can Blast",
 			"status": "confirmed",
-			"description": "A luxury convertible styled after the Rolls-Royce Dawn. Seen in the Launch Trailer.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/517572321a549a/watch-the-grand-theft-auto-vi-launch-trailer",
-					"title": "Watch the Grand Theft Auto VI Launch Trailer - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/windsor-drop",
-					"title": "Buckingham Windsor Drop - GTA 6 Vehicle - GTABase"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/ubermacht-sentinel-classic",
-			"name": "Ubermacht Sentinel Classic",
+			"id": "vehicles/bf-injection-73",
+			"set": "off-road",
+			"name": "'73 BF Injection",
 			"status": "confirmed",
-			"description": "A classic sports coupe styled after the BMW E30 M3. Jason and Lucia drive it from outside their apartment in An Extended Look, with a working retractable soft top.",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-marshall",
+			"set": "off-road",
+			"name": "Vapid Marshall",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-outlaw",
+			"set": "off-road",
+			"name": "Mer-Can Outlaw",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Outlaw"],
+			"description": "A side-by-side off-roader styled after the Can-Am Maverick X3. Seen in Trailer 1.",
 			"sources": [
 				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/sentinel-classic",
-					"title": "Übermacht Sentinel Classic - GTA 6 Vehicle - GTABase"
+					"url": "https://www.gtabase.com/gta-6/vehicles/outlaw",
+					"title": "Nagasaki Outlaw - GTA 6 Vehicle - GTABase"
 				},
 				{
 					"url": "https://www.gamesradar.com/gta-6-cars/",
@@ -164,233 +757,74 @@
 			]
 		},
 		{
-			"id": "vehicles/maibatsu-penumbra-ff",
-			"name": "Maibatsu Penumbra FF",
+			"id": "vehicles/bravado-swamp-blaster",
+			"set": "off-road",
+			"name": "Bravado Swamp Blaster",
 			"status": "confirmed",
-			"description": "A sports coupe styled after the second-generation Mitsubishi Eclipse. Seen in An Extended Look.",
+			"sources": []
+		},
+		{
+			"id": "vehicles/hvy-wastelander",
+			"set": "off-road",
+			"name": "HVY Wastelander",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-bison",
+			"set": "pickups",
+			"name": "Bravado Bison",
+			"status": "confirmed",
+			"description": "A pickup truck styled after the fourth-generation Dodge Ram. Seen in Trailer 2.",
 			"sources": [
 				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Cars", "Pickups"]
 				},
 				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/penumbra-ff",
-					"title": "Maibatsu Penumbra FF - GTA 6 Vehicle - GTABase"
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/bison",
+					"title": "Bravado Bison - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
 				}
 			]
 		},
 		{
-			"id": "vehicles/progen-emerus",
-			"name": "Progen Emerus",
+			"id": "vehicles/bravado-bison-1800",
+			"set": "pickups",
+			"name": "Bravado Bison 1800",
 			"status": "confirmed",
-			"description": "A supercar styled after the McLaren Senna. Seen in An Extended Look.",
+			"description": "A pickup truck styled after the Ram 1500. Seen in Trailer 2.",
 			"sources": [
 				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/emerus",
-					"title": "Progen Emerus - GTA 6 Vehicle - GTABase"
+					"url": "https://www.gtabase.com/vehicles/gta-6/bison-ii",
+					"title": "Bravado Bison 1800 - GTA 6 Vehicle - GTABase"
 				}
 			]
 		},
 		{
-			"id": "vehicles/karin-feroci",
-			"name": "Karin Feroci",
+			"id": "vehicles/bravado-bison-3800",
+			"set": "pickups",
+			"name": "Bravado Bison 3800",
 			"status": "confirmed",
-			"description": "A sedan styled after the first-generation Lexus GS 300. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/feroci",
-					"title": "Karin Feroci - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/fathom-fr36",
-			"name": "Fathom FR36",
-			"status": "confirmed",
-			"description": "A sports coupe styled after the Infiniti G35. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/fr36",
-					"title": "Fathom FR36 - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/pegassi-infernus-classic",
-			"name": "Pegassi Infernus Classic",
-			"status": "confirmed",
-			"description": "A classic supercar styled after the Lamborghini Diablo. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/infernus-classic",
-					"title": "Pegassi Infernus Classic - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/grotti-itali-rsx",
-			"name": "Grotti Itali RSX",
-			"status": "confirmed",
-			"description": "A sports car styled after the Ferrari SF90 Stradale. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/itali-rsx",
-					"title": "Grotti Itali RSX - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-lowline",
-			"name": "Vapid Lowline",
-			"status": "confirmed",
-			"description": "A sedan styled after the Ford Taurus. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/ford-taurus",
-					"title": "Vapid Lowline - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/pfister-neon",
-			"name": "Pfister Neon",
-			"status": "confirmed",
-			"description": "An electric sports car styled after the Porsche Taycan. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/neon",
-					"title": "Pfister Neon - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/mammoth-patriot-mil-spec",
-			"name": "Mammoth Patriot Mil-Spec",
-			"status": "confirmed",
-			"description": "A military-style SUV styled after the Hummer H1. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/patriot-mil-spec",
-					"title": "Mammoth Patriot Mil-Spec - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/ubermacht-rebla-gts",
-			"name": "Ubermacht Rebla GTS",
-			"status": "confirmed",
-			"description": "A SUV styled after the BMW X5. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/rebla-gts",
-					"title": "Übermacht Rebla GTS - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/canis-terminus",
-			"name": "Canis Terminus",
-			"status": "confirmed",
-			"description": "An off-road SUV styled after the Jeep Wrangler Rubicon. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/terminus",
-					"title": "Canis Terminus - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/karin-vivanite",
-			"name": "Karin Vivanite",
-			"status": "confirmed",
-			"description": "A minivan styled after the Toyota Sienna. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/vivanite",
-					"title": "Karin Vivanite - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/benefactor-xls",
-			"name": "Benefactor XLS",
-			"status": "confirmed",
-			"description": "A SUV styled after the Mercedes-Benz GL-Class. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/xls",
-					"title": "Benefactor XLS - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/ubermacht-zion-cabrio",
-			"name": "Ubermacht Zion Cabrio",
-			"status": "confirmed",
-			"description": "A convertible styled after the BMW 6 Series. Seen in An Extended Look.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
-					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/zion-cabrio",
-					"title": "Übermacht Zion Cabrio - GTA 6 Vehicle - GTABase"
-				}
-			]
+			"sources": []
 		},
 		{
 			"id": "vehicles/bravado-bison-900-95",
-			"name": "Bravado Bison 900 '95",
+			"set": "pickups",
+			"name": "'95 Bravado Bison 900",
 			"status": "confirmed",
+			"aliases": ["Bravado Bison 900 '95"],
 			"description": "A pickup truck styled after the second-generation Dodge Ram. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -404,54 +838,37 @@
 			]
 		},
 		{
-			"id": "vehicles/nagasaki-blazer",
-			"name": "Nagasaki Blazer",
+			"id": "vehicles/declasse-bobcat-xl",
+			"set": "pickups",
+			"name": "'84 Declasse Bobcat XL",
 			"status": "confirmed",
-			"description": "A quad bike styled after the Yamaha YFZ450. A gang rides several through a neighborhood in Trailer 1.",
+			"aliases": ["Declasse Bobcat XL"],
+			"description": "A pickup truck styled after the fourth-generation Chevrolet C/K. Seen in Trailer 1.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
 					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/blazer",
-					"title": "Nagasaki Blazer - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+					"url": "https://www.gtabase.com/gta-6/vehicles/bobcat-xl",
+					"title": "Declasse Bobcat XL - GTA 6 Vehicle - GTABase"
 				}
 			]
 		},
 		{
-			"id": "vehicles/albany-buccaneer",
-			"name": "Albany Buccaneer",
+			"id": "vehicles/vapid-caracara-4x4",
+			"set": "pickups",
+			"name": "Vapid Caracara 4x4",
 			"status": "confirmed",
-			"description": "A muscle car styled after the Buick Riviera. Seen in Trailer 1.",
+			"description": "An off-road pickup styled after the Ford F-150 Raptor. Jason's landlord Brian Heder owns one in Trailer 2.",
 			"sources": [
 				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/buccaneer",
-					"title": "Albany Buccaneer - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/albany-buccaneer-custom",
-			"name": "Albany Buccaneer Custom",
-			"status": "confirmed",
-			"description": "A low-riding custom muscle car styled after the Buick Riviera. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/buccaneer-custom",
-					"title": "Albany Buccaneer Custom - GTA 6 Vehicle - GTABase"
+					"url": "https://www.gtabase.com/gta-6/vehicles/caracara-4x4",
+					"title": "Vapid Caracara 4x4 - GTA 6 Vehicle - GTABase"
 				},
 				{
 					"url": "https://www.gamesradar.com/gta-6-cars/",
@@ -464,9 +881,160 @@
 			]
 		},
 		{
-			"id": "vehicles/bravado-buffalo",
-			"name": "Bravado Buffalo",
+			"id": "vehicles/karin-contender",
+			"set": "pickups",
+			"name": "Karin Contender",
 			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-montagne-pickup",
+			"set": "pickups",
+			"name": "Vapid Montagne Pickup",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-rancher",
+			"set": "pickups",
+			"name": "'86 Declasse Rancher",
+			"status": "confirmed",
+			"aliases": ["Declasse Rancher"],
+			"description": "A full-size off-roader styled after an older Chevrolet Suburban. Seen on the highway in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/rancher",
+					"title": "Declasse Rancher - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/karin-rebel-84",
+			"set": "pickups",
+			"name": "'84 Karin Rebel",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-reclaimer",
+			"set": "pickups",
+			"name": "Vapid Reclaimer",
+			"status": "confirmed",
+			"description": "A pickup truck styled after the Ford Ranger. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/reclaimer",
+					"title": "Vapid Reclaimer - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-reclaimer-70",
+			"set": "pickups",
+			"name": "'70 Vapid Reclaimer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-riata",
+			"set": "pickups",
+			"name": "Vapid Riata",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-sandking-xl",
+			"set": "pickups",
+			"name": "Vapid Sandking XL",
+			"status": "confirmed",
+			"description": "A lifted pickup styled after the Ford Super Duty. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/sandking-xl",
+					"title": "Vapid Sandking XL - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-sandking-xt",
+			"set": "pickups",
+			"name": "Vapid Sandking XT",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-walton-81",
+			"set": "pickups",
+			"name": "'81 Declasse Walton",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-yosemite-1500",
+			"set": "pickups",
+			"name": "Declasse Yosemite 1500",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/obey-animus",
+			"set": "sedans",
+			"name": "Obey Animus",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Cars", "Sedans"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/karin-asterope-gz",
+			"set": "sedans",
+			"name": "Karin Asterope GZ",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-bogan",
+			"set": "sedans",
+			"name": "Bravado Bogan",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-buffalo-07",
+			"set": "sedans",
+			"name": "'07 Bravado Buffalo",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-buffalo",
+			"set": "sedans",
+			"name": "'19 Bravado Buffalo",
+			"status": "confirmed",
+			"aliases": ["Bravado Buffalo"],
 			"description": "A sports sedan styled after the Dodge Charger. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -480,74 +1048,27 @@
 			]
 		},
 		{
-			"id": "vehicles/bravado-buffalo-stx",
-			"name": "Bravado Buffalo STX",
+			"id": "vehicles/dinka-chavos-xs",
+			"set": "sedans",
+			"name": "Dinka Chavos XS",
 			"status": "confirmed",
-			"description": "A muscle sedan styled after the 2015 Dodge Charger. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/buffalo-stx",
-					"title": "Bravado Buffalo STX - GTA 6 Vehicle - GTABase"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/vapid-caracara",
-			"name": "Vapid Caracara",
+			"id": "vehicles/albany-emperor",
+			"set": "sedans",
+			"name": "'85 Albany Emperor",
 			"status": "confirmed",
-			"description": "A six-wheeled pickup styled after the Hennessey VelociRaptor 6x6. Seen in Trailer 1.",
+			"aliases": ["Albany Emperor"],
+			"description": "A large sedan styled after the late-1970s Cadillac Sedan de Ville. Seen during an arrest scene in Trailer 2.",
 			"sources": [
 				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/caracara",
-					"title": "Vapid Caracara - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/grotti-carbonizzare",
-			"name": "Grotti Carbonizzare",
-			"status": "confirmed",
-			"description": "A sports car styled after the Ferrari 458 Italia. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/carbonizzare",
-					"title": "Grotti Carbonizzare - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				},
-				{
-					"url": "https://www.pcgamer.com/gta-6-cars-list/",
-					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-chino",
-			"name": "Vapid Chino",
-			"status": "confirmed",
-			"description": "A lowrider styled after the 1965 Lincoln Continental. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/chino",
-					"title": "Vapid Chino - GTA 6 Vehicle - GTABase"
+					"url": "https://www.gtabase.com/gta-6/vehicles/emperor",
+					"title": "Albany Emperor - GTA 6 Vehicle - GTABase"
 				},
 				{
 					"url": "https://www.gamesradar.com/gta-6-cars/",
@@ -556,179 +1077,61 @@
 			]
 		},
 		{
-			"id": "vehicles/pfister-comet-retro-custom",
-			"name": "Pfister Comet Retro Custom",
+			"id": "vehicles/karin-feroci",
+			"set": "sedans",
+			"name": "'98 Karin Feroci",
 			"status": "confirmed",
-			"description": "A widebody sports car styled after the Porsche 911 (930). Seen in Trailer 1.",
+			"aliases": ["Karin Feroci"],
+			"description": "A sedan styled after the first-generation Lexus GS 300. Seen in An Extended Look.",
 			"sources": [
 				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
 				},
 				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/comet-retro-custom",
-					"title": "Pfister Comet Retro Custom - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+					"url": "https://www.gtabase.com/gta-6/vehicles/feroci",
+					"title": "Karin Feroci - GTA 6 Vehicle - GTABase"
 				}
 			]
 		},
 		{
-			"id": "vehicles/pfister-comet-s2-cabrio",
-			"name": "Pfister Comet S2 Cabrio",
+			"id": "vehicles/bf-greta",
+			"set": "sedans",
+			"name": "BF Greta",
 			"status": "confirmed",
-			"description": "A convertible sports car styled after the Porsche 911 Turbo S Cabriolet. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/comet-s2-cabrio",
-					"title": "Pfister Comet S2 Cabrio - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				},
-				{
-					"url": "https://www.pcgamer.com/gta-6-cars-list/",
-					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/invetero-coquette-d10",
-			"name": "Invetero Coquette D10",
+			"id": "vehicles/willard-grouse-92",
+			"set": "sedans",
+			"name": "'92 Willard Grouse",
 			"status": "confirmed",
-			"description": "A sports car styled after the Chevrolet Corvette C8. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/coquette-d10",
-					"title": "Invetero Coquette D10 - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/grotti-furia",
-			"name": "Grotti Furia",
+			"id": "vehicles/declasse-impaler-80",
+			"set": "sedans",
+			"name": "'80 Declasse Impaler",
 			"status": "confirmed",
-			"description": "A supercar styled after modern Ferraris such as the SF90 Stradale. Seen racing down a highway in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/furia",
-					"title": "Grotti Furia - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				},
-				{
-					"url": "https://www.pcgamer.com/gta-6-cars-list/",
-					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/karin-futo",
-			"name": "Karin Futo",
+			"id": "vehicles/declasse-impaler-20",
+			"set": "sedans",
+			"name": "'20 Declasse Impaler",
 			"status": "confirmed",
-			"description": "A compact sports coupe styled after the Toyota AE86. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/futo",
-					"title": "Karin Futo - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/bravado-gauntlet-hellfire",
-			"name": "Bravado Gauntlet Hellfire",
+			"id": "vehicles/declasse-impaler-sz-95",
+			"set": "sedans",
+			"name": "'95 Declasse Impaler SZ",
 			"status": "confirmed",
-			"description": "A muscle car styled after the Dodge Challenger Demon. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/gauntlet-hellfire",
-					"title": "Bravado Gauntlet Hellfire - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				},
-				{
-					"url": "https://www.pcgamer.com/gta-6-cars-list/",
-					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
-				}
-			]
-		},
-		{
-			"id": "vehicles/declasse-granger-3600lx",
-			"name": "Declasse Granger 3600LX",
-			"status": "confirmed",
-			"description": "A full-size SUV styled after the Chevrolet Suburban. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/granger-3600lx",
-					"title": "Declasse Granger 3600LX - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/annis-hellion",
-			"name": "Annis Hellion",
-			"status": "confirmed",
-			"description": "An off-road SUV styled after the Nissan Patrol. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/hellion",
-					"title": "Annis Hellion - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
+			"sources": []
 		},
 		{
 			"id": "vehicles/karin-intruder",
+			"set": "sedans",
 			"name": "Karin Intruder",
 			"status": "confirmed",
 			"description": "A sedan styled after the Infiniti Q45. Seen in Trailer 1.",
@@ -748,47 +1151,49 @@
 			]
 		},
 		{
-			"id": "vehicles/vapid-liberator",
-			"name": "Vapid Liberator",
+			"id": "vehicles/ocelot-jugular",
+			"set": "sedans",
+			"name": "Ocelot Jugular",
 			"status": "confirmed",
-			"description": "A monster truck styled after Bigfoot-style show trucks. Seen in the Thrillbilly Mud Club clip in Trailer 1.",
+			"description": "A sports sedan styled after the Jaguar XE SV Project 8. Seen in Trailer 1.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
 					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/liberator",
-					"title": "Vapid Liberator - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+					"url": "https://www.gtabase.com/gta-6/vehicles/jugular",
+					"title": "Ocelot Jugular - GTA 6 Vehicle - GTABase"
 				}
 			]
 		},
 		{
-			"id": "vehicles/nagasaki-outlaw",
-			"name": "Nagasaki Outlaw",
+			"id": "vehicles/vapid-lowline",
+			"set": "sedans",
+			"name": "Vapid Lowline",
 			"status": "confirmed",
-			"description": "A side-by-side off-roader styled after the Can-Am Maverick X3. Seen in Trailer 1.",
+			"description": "A sedan styled after the Ford Taurus. Seen in An Extended Look.",
 			"sources": [
 				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
 				},
 				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/outlaw",
-					"title": "Nagasaki Outlaw - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+					"url": "https://www.gtabase.com/vehicles/gta-6/ford-taurus",
+					"title": "Vapid Lowline - GTA 6 Vehicle - GTABase"
 				}
 			]
+		},
+		{
+			"id": "vehicles/declasse-parkland-71",
+			"set": "sedans",
+			"name": "'71 Declasse Parkland",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "vehicles/schyster-pmp-700",
+			"set": "sedans",
 			"name": "Schyster PMP 700",
 			"status": "confirmed",
 			"description": "A sedan styled after the Chrysler 300. Seen in Trailer 1.",
@@ -813,6 +1218,7 @@
 		},
 		{
 			"id": "vehicles/albany-primo",
+			"set": "sedans",
 			"name": "Albany Primo",
 			"status": "confirmed",
 			"description": "A sedan styled after the late-1980s Pontiac Bonneville. Seen in Trailer 1.",
@@ -832,73 +1238,53 @@
 			]
 		},
 		{
-			"id": "vehicles/imponte-ruiner",
-			"name": "Imponte Ruiner",
+			"id": "vehicles/coil-raiden",
+			"set": "sedans",
+			"name": "Coil Raiden",
 			"status": "confirmed",
-			"description": "A muscle car styled after the Pontiac Trans Am. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/ruiner",
-					"title": "Imponte Ruiner - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/vapid-sandking-xl",
-			"name": "Vapid Sandking XL",
+			"id": "vehicles/benefactor-schafter-s",
+			"set": "sedans",
+			"name": "Benefactor Schafter S",
 			"status": "confirmed",
-			"description": "A lifted pickup styled after the Ford Super Duty. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/sandking-xl",
-					"title": "Vapid Sandking XL - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/benefactor-schafter-v12",
-			"name": "Benefactor Schafter V12",
+			"id": "vehicles/vapid-stanier-98",
+			"set": "sedans",
+			"name": "'98 Vapid Stanier",
 			"status": "confirmed",
-			"description": "A luxury sedan styled after the Brabus E V12. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/schafter-v12",
-					"title": "Benefactor Schafter V12 - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				},
-				{
-					"url": "https://www.pcgamer.com/gta-6-cars-list/",
-					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
-				}
-			]
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-stanier-g2",
+			"set": "sedans",
+			"name": "Vapid Stanier G2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/dinka-sugoi",
+			"set": "sedans",
+			"name": "Dinka Sugoi",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/sirius-sungrazer-61",
+			"set": "sedans",
+			"name": "'61 Sirius Sungrazer",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "vehicles/obey-tailgater",
-			"name": "Obey Tailgater",
+			"set": "sedans",
+			"name": "Obey Tailgater S",
 			"status": "confirmed",
+			"aliases": ["Obey Tailgater"],
 			"description": "A sedan styled after the Audi A6. Seen in Trailer 1.",
 			"sources": [
 				{
@@ -916,340 +1302,29 @@
 			]
 		},
 		{
-			"id": "vehicles/declasse-tulip-m-100",
-			"name": "Declasse Tulip M-100",
+			"id": "vehicles/willard-transient",
+			"set": "sedans",
+			"name": "Willard Transient",
 			"status": "confirmed",
-			"description": "A muscle car styled after a late-1970s Chevrolet Malibu, seen in bright magenta paint in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/tulip-m-100",
-					"title": "Declasse Tulip M-100 - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				},
-				{
-					"url": "https://www.pcgamer.com/gta-6-cars-list/",
-					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/pegassi-zorrusso",
-			"name": "Granforma Zorrusso",
-			"aliases": ["Pegassi Zorrusso"],
+			"id": "vehicles/albany-v-str",
+			"set": "sedans",
+			"name": "Albany V-STR",
 			"status": "confirmed",
-			"description": "A supercar styled after the Italdesign Zerouno. Seen racing down a highway with a passenger standing through the roof in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/zorrusso",
-					"title": "Granforma Zorrusso - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "vehicles/declasse-bobcat-xl",
-			"name": "Declasse Bobcat XL",
+			"id": "vehicles/schyster-woodland-85",
+			"set": "sedans",
+			"name": "'85 Schyster Woodland",
 			"status": "confirmed",
-			"description": "A pickup truck styled after the fourth-generation Chevrolet C/K. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/bobcat-xl",
-					"title": "Declasse Bobcat XL - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/ubermacht-cypher",
-			"name": "Ubermacht Cypher",
-			"status": "confirmed",
-			"description": "A sports coupe styled after the BMW M2. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/cypher",
-					"title": "Übermacht Cypher - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-dominator",
-			"name": "Vapid Dominator",
-			"status": "confirmed",
-			"description": "A muscle car styled after the Ford Mustang. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/dominator",
-					"title": "Vapid Dominator - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-dominator-asp",
-			"name": "Vapid Dominator ASP",
-			"status": "confirmed",
-			"description": "A muscle car styled after the Ford Mustang SVT Cobra R. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/dominator-asp",
-					"title": "Vapid Dominator ASP - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-dominator-gtx",
-			"name": "Vapid Dominator GTX",
-			"status": "confirmed",
-			"description": "A muscle car styled after the modern Ford Mustang. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/dominator-gtx",
-					"title": "Vapid Dominator GTX - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/benefactor-dubsta",
-			"name": "Benefactor Dubsta",
-			"status": "confirmed",
-			"description": "A luxury off-roader styled after the Mercedes-Benz G-Class. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/dubsta",
-					"title": "Benefactor Dubsta - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/annis-elegy-90",
-			"name": "Annis Elegy '90",
-			"status": "confirmed",
-			"description": "A sports car styled after the Nissan Skyline GT-R. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/elegy-retro-custom",
-					"title": "Annis Elegy '90 - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/bravado-gauntlet-classic",
-			"name": "Bravado Gauntlet Classic",
-			"status": "confirmed",
-			"description": "A muscle car styled after the first-generation Dodge Challenger. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/gauntlet-classic",
-					"title": "Bravado Gauntlet Classic - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/grotti-itali-gto",
-			"name": "Grotti Itali GTO",
-			"status": "confirmed",
-			"description": "A sports car styled after the Ferrari 812 Superfast. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/itali-gto",
-					"title": "Grotti Itali GTO - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/ocelot-jugular",
-			"name": "Ocelot Jugular",
-			"status": "confirmed",
-			"description": "A sports sedan styled after the Jaguar XE SV Project 8. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/jugular",
-					"title": "Ocelot Jugular - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/obey-omnis-e-gt",
-			"name": "Obey Omnis e-GT",
-			"status": "confirmed",
-			"description": "An electric sports sedan styled after the Audi e-tron GT. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/omnis-e-gt",
-					"title": "Obey Omnis e-GT - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-reclaimer",
-			"name": "Vapid Reclaimer",
-			"status": "confirmed",
-			"description": "A pickup truck styled after the Ford Ranger. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/reclaimer",
-					"title": "Vapid Reclaimer - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/declasse-sabre-turbo",
-			"name": "Declasse Sabre Turbo",
-			"status": "confirmed",
-			"description": "A muscle car styled after the Chevrolet Chevelle. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/sabre-turbo",
-					"title": "Declasse Sabre Turbo - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/canis-seminole-frontier",
-			"name": "Canis Seminole Frontier",
-			"status": "confirmed",
-			"description": "A SUV styled after the Jeep Cherokee (XJ). Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/seminole-frontier",
-					"title": "Canis Seminole Frontier - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-slamvan",
-			"name": "Vapid Slamvan",
-			"status": "confirmed",
-			"description": "A rat-rod pickup styled after the 1950s Ford F-Series. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/slamvan",
-					"title": "Vapid Slamvan - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/zirconium-stratum",
-			"name": "Zirconium Stratum",
-			"status": "confirmed",
-			"description": "A station wagon styled after the Honda Accord wagon. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/stratum",
-					"title": "Zirconium Stratum - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/karin-sultan",
-			"name": "Karin Sultan",
-			"status": "confirmed",
-			"description": "A sports sedan styled after the Mitsubishi Lancer Evolution. Seen in Trailer 1.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/sultan",
-					"title": "Karin Sultan - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-aleutian",
-			"name": "Vapid Aleutian",
-			"status": "confirmed",
-			"description": "A full-size SUV styled after the Ford Expedition. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/aleutian",
-					"title": "Vapid Aleutian - GTA 6 Vehicle - GTABase"
-				}
-			]
+			"sources": []
 		},
 		{
 			"id": "vehicles/bravado-banshee",
+			"set": "sports-cars",
 			"name": "Bravado Banshee",
 			"status": "confirmed",
 			"description": "A sports car styled after the Dodge Viper, in blue chrome and white. Seen in a line of sports cars outside a hotel in Trailer 2.",
@@ -1273,54 +1348,19 @@
 			]
 		},
 		{
-			"id": "vehicles/bravado-bison",
-			"name": "Bravado Bison",
+			"id": "vehicles/grotti-carbonizzare",
+			"set": "sports-cars",
+			"name": "Grotti Carbonizzare",
 			"status": "confirmed",
-			"description": "A pickup truck styled after the fourth-generation Dodge Ram. Seen in Trailer 2.",
+			"description": "A sports car styled after the Ferrari 458 Italia. Seen in Trailer 1.",
 			"sources": [
 				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
 				},
 				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/bison",
-					"title": "Bravado Bison - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/bravado-bison-1800",
-			"name": "Bravado Bison 1800",
-			"status": "confirmed",
-			"description": "A pickup truck styled after the Ram 1500. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/bison-ii",
-					"title": "Bravado Bison 1800 - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/vapid-caracara-4x4",
-			"name": "Vapid Caracara 4x4",
-			"status": "confirmed",
-			"description": "An off-road pickup styled after the Ford F-150 Raptor. Jason's landlord Brian Heder owns one in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/caracara-4x4",
-					"title": "Vapid Caracara 4x4 - GTA 6 Vehicle - GTABase"
+					"url": "https://www.gtabase.com/gta-6/vehicles/carbonizzare",
+					"title": "Grotti Carbonizzare - GTA 6 Vehicle - GTABase"
 				},
 				{
 					"url": "https://www.gamesradar.com/gta-6-cars/",
@@ -1333,7 +1373,83 @@
 			]
 		},
 		{
+			"id": "vehicles/pfister-comet-s2-cabrio",
+			"set": "sports-cars",
+			"name": "Pfister Comet S2",
+			"status": "confirmed",
+			"aliases": ["Pfister Comet S2 Cabrio"],
+			"description": "A sports car styled after the Porsche 911 Turbo S. A convertible one is seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/comet-s2-cabrio",
+					"title": "Pfister Comet S2 Cabrio - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pcgamer.com/gta-6-cars-list/",
+					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "vehicles/pfister-comet-88",
+			"set": "sports-cars",
+			"name": "'88 Pfister Comet",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/invetero-coquette",
+			"set": "sports-cars",
+			"name": "Invetero Coquette",
+			"status": "confirmed",
+			"description": "A sports car styled after the Chevrolet Corvette C7. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/coquette",
+					"title": "Invetero Coquette - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/invetero-coquette-d10",
+			"set": "sports-cars",
+			"name": "Invetero Coquette D10",
+			"status": "confirmed",
+			"description": "A sports car styled after the Chevrolet Corvette C8. Seen in Trailer 1.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Cars", "Sports Cars"]
+				},
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/coquette-d10",
+					"title": "Invetero Coquette D10 - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
 			"id": "vehicles/pfister-growler",
+			"set": "sports-cars",
 			"name": "Pfister Growler",
 			"status": "confirmed",
 			"description": "A sports car styled after the Porsche 718 Cayman. Seen in Trailer 2.",
@@ -1353,7 +1469,471 @@
 			]
 		},
 		{
+			"id": "vehicles/declasse-mamba-gt-64",
+			"set": "sports-cars",
+			"name": "'64 Declasse Mamba GT",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-neon",
+			"set": "sports-cars",
+			"name": "Pfister Neon",
+			"status": "confirmed",
+			"description": "An electric sports car styled after the Porsche Taycan. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/neon",
+					"title": "Pfister Neon - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/benefactor-schafter-v12",
+			"set": "sports-cars",
+			"name": "Benefactor Schafter V12",
+			"status": "confirmed",
+			"description": "A luxury sedan styled after the Brabus E V12. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/schafter-v12",
+					"title": "Benefactor Schafter V12 - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pcgamer.com/gta-6-cars-list/",
+					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "vehicles/ubermacht-sentinel-classic",
+			"set": "sports-cars",
+			"name": "'85 Ubermacht Sentinel",
+			"status": "confirmed",
+			"aliases": ["Ubermacht Sentinel Classic"],
+			"description": "A classic sports coupe styled after the BMW E30 M3. Jason and Lucia drive it from outside their apartment in An Extended Look, with a working retractable soft top.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/sentinel-classic",
+					"title": "Übermacht Sentinel Classic - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/karin-sultan",
+			"set": "sports-cars",
+			"name": "Emperor Sultan",
+			"status": "confirmed",
+			"aliases": ["Karin Sultan"],
+			"description": "A sports sedan styled after the Mitsubishi Lancer Evolution. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/sultan",
+					"title": "Karin Sultan - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/reynolds-kit-car",
+			"set": "sports-cars",
+			"name": "Reynolds Kit Car",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-how-many-vehicles-cars/",
+					"title": "How Many Vehicles Are in GTA 6? All 277 Base Vehicles Plus 281 Standouts"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations | Push Square"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/kellison-j4",
+					"title": "Reynolds Kit Car | GTA 6 Sports Car Stats & How To Get"
+				}
+			]
+		},
+		{
+			"id": "vehicles/grotti-cheetah-95",
+			"set": "supercars",
+			"name": "'95 Grotti Cheetah",
+			"status": "confirmed",
+			"aliases": ["1995 Grotti Cheetah"],
+			"description": "A mid-1990s Grotti sports car styled after the Ferrari Testarossa. The Ultimate Edition adds a bonus copy with a minimalist retro-futuristic livery.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/VI/editions",
+					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/cheetah-classic",
+					"title": "Grotti Cheetah '95 - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.pcgamer.com/gta-6-cars-list/",
+					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
+				}
+			]
+		},
+		{
+			"id": "vehicles/progen-emerus",
+			"set": "supercars",
+			"name": "Progen Emerus",
+			"status": "confirmed",
+			"description": "A supercar styled after the McLaren Senna. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/emerus",
+					"title": "Progen Emerus - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/grotti-furia",
+			"set": "supercars",
+			"name": "Piccia Furia",
+			"status": "confirmed",
+			"aliases": ["Grotti Furia"],
+			"description": "A supercar styled after modern Ferraris such as the SF90 Stradale. Seen racing down a highway in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/furia",
+					"title": "Grotti Furia - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pcgamer.com/gta-6-cars-list/",
+					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "vehicles/pegassi-infernus-classic",
+			"set": "supercars",
+			"name": "'96 Pegassi Infernus",
+			"status": "confirmed",
+			"aliases": ["Pegassi Infernus Classic"],
+			"description": "A classic supercar styled after the Lamborghini Diablo. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/infernus-classic",
+					"title": "Pegassi Infernus Classic - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/grotti-itali-rsx",
+			"set": "supercars",
+			"name": "Grotti Itali RSX",
+			"status": "confirmed",
+			"description": "A sports car styled after the Ferrari SF90 Stradale. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/itali-rsx",
+					"title": "Grotti Itali RSX - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/pegassi-tempesta",
+			"set": "supercars",
+			"name": "Pegassi Tempesta",
+			"status": "confirmed",
+			"description": "A supercar styled after the Lamborghini Huracán. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/tempesta",
+					"title": "Pegassi Tempesta - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/truffade-thrax",
+			"set": "supercars",
+			"name": "Truffade Thrax",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-vitello",
+			"set": "supercars",
+			"name": "Pegassi Vitello",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-zorrusso",
+			"set": "supercars",
+			"name": "Granforma Zorrusso",
+			"status": "confirmed",
+			"aliases": ["Pegassi Zorrusso"],
+			"description": "A supercar styled after the Italdesign Zerouno. Seen racing down a highway with a passenger standing through the roof in Trailer 1.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Cars", "Supercars"]
+				},
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/zorrusso",
+					"title": "Granforma Zorrusso - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-aleutian",
+			"set": "suvs",
+			"name": "Vapid Aleutian",
+			"status": "confirmed",
+			"description": "A full-size SUV styled after the Ford Expedition. Seen in Trailer 2.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Cars", "SUVs"]
+				},
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/aleutian",
+					"title": "Vapid Aleutian - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/karin-allander",
+			"set": "suvs",
+			"name": "Karin Allander",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-astron",
+			"set": "suvs",
+			"name": "Pfister Astron",
+			"status": "confirmed",
+			"description": "A SUV styled after the Porsche Macan. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/astron",
+					"title": "Pfister Astron - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/gallivanter-baller",
+			"set": "suvs",
+			"name": "Gallivanter Baller",
+			"status": "confirmed",
+			"description": "An SUV parked in the background of a motel fight in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/gallivanter-baller-st-d",
+			"set": "suvs",
+			"name": "Gallivanter Baller ST-D",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-cavalcade-xl",
+			"set": "suvs",
+			"name": "Albany Cavalcade XL",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/canis-crawler-82",
+			"set": "suvs",
+			"name": "'82 Canis Crawler",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-dorado",
+			"set": "suvs",
+			"name": "Bravado Dorado",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-dubsta",
+			"set": "suvs",
+			"name": "Benefactor Dubsta",
+			"status": "confirmed",
+			"description": "A luxury off-roader styled after the Mercedes-Benz G-Class. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/dubsta",
+					"title": "Benefactor Dubsta - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/declasse-granger",
+			"set": "suvs",
+			"name": "Declasse Granger",
+			"status": "confirmed",
+			"description": "A full-size SUV styled after the Chevrolet Suburban. Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/granger",
+					"title": "Declasse Granger - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/declasse-granger-3600lx",
+			"set": "suvs",
+			"name": "Declasse Granger 3600LX",
+			"status": "confirmed",
+			"description": "A full-size SUV styled after the Chevrolet Suburban. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/granger-3600lx",
+					"title": "Declasse Granger 3600LX - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/bravado-gresley-xt",
+			"set": "suvs",
+			"name": "Bravado Gresley XT",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/annis-hellion",
+			"set": "suvs",
+			"name": "'95 Annis Hellion",
+			"status": "confirmed",
+			"aliases": ["Annis Hellion"],
+			"description": "An off-road SUV styled after the Nissan Patrol. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/hellion",
+					"title": "Annis Hellion - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/buckingham-jubilee",
+			"set": "suvs",
+			"name": "Buckingham Jubilee",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/canis-kamacho",
+			"set": "suvs",
+			"name": "Canis Kamacho",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
 			"id": "vehicles/dundreary-landstalker-xl",
+			"set": "suvs",
 			"name": "Dundreary Landstalker XL",
 			"status": "confirmed",
 			"description": "A luxury SUV styled after the Lincoln Navigator. Seen in Trailers 1 and 2.",
@@ -1377,95 +1957,15 @@
 			]
 		},
 		{
-			"id": "vehicles/maibatsu-penumbra",
-			"name": "Maibatsu Penumbra",
+			"id": "vehicles/canis-mesa",
+			"set": "suvs",
+			"name": "Canis Mesa",
 			"status": "confirmed",
-			"description": "A sports coupe styled after the Mitsubishi Eclipse. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/penumbra",
-					"title": "Maibatsu Penumbra - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/imponte-phoenix",
-			"name": "Imponte Phoenix",
-			"status": "confirmed",
-			"description": "A muscle car styled after the second-generation Pontiac Firebird. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/phoenix",
-					"title": "Imponte Phoenix - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/pfister-astron",
-			"name": "Pfister Astron",
-			"status": "confirmed",
-			"description": "A SUV styled after the Porsche Macan. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/astron",
-					"title": "Pfister Astron - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/invetero-coquette",
-			"name": "Invetero Coquette",
-			"status": "confirmed",
-			"description": "A sports car styled after the Chevrolet Corvette C7. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/coquette",
-					"title": "Invetero Coquette - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/declasse-granger",
-			"name": "Declasse Granger",
-			"status": "confirmed",
-			"description": "A full-size SUV styled after the Chevrolet Suburban. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/granger",
-					"title": "Declasse Granger - GTA 6 Vehicle - GTABase"
-				}
-			]
+			"sources": []
 		},
 		{
 			"id": "vehicles/vapid-montagne",
+			"set": "suvs",
 			"name": "Vapid Montagne",
 			"status": "confirmed",
 			"description": "A SUV styled after the Ford Explorer. Seen in Trailer 2.",
@@ -1481,9 +1981,488 @@
 			]
 		},
 		{
+			"id": "vehicles/vapid-montagne-xl",
+			"set": "suvs",
+			"name": "Vapid Montagne XL",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/ubermacht-rebla-gts",
+			"set": "suvs",
+			"name": "Ubermacht Rebla GTS",
+			"status": "confirmed",
+			"description": "A SUV styled after the BMW X5. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/rebla-gts",
+					"title": "Übermacht Rebla GTS - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/pegassi-toros",
+			"set": "suvs",
+			"name": "Pegassi Toros",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-xls",
+			"set": "suvs",
+			"name": "Benefactor XLS",
+			"status": "confirmed",
+			"description": "A SUV styled after the Mercedes-Benz GL-Class. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/xls",
+					"title": "Benefactor XLS - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-riata-70",
+			"set": "suvs",
+			"name": "'70 Vapid Riata",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-how-many-vehicles-cars/",
+					"title": "How Many Vehicles Are in GTA 6? All 277 Base Vehicles Plus 281 Standouts"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations | Push Square"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/riata-classic",
+					"title": "Vapid Riata '70 | GTA 6 SUV Stats & How To Get"
+				}
+			]
+		},
+		{
+			"id": "vehicles/brute-boxville",
+			"set": "vans",
+			"name": "Brute Boxville",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Cars", "Vans"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/declasse-burrito",
+			"set": "vans",
+			"name": "'98 Declasse Burrito",
+			"status": "confirmed",
+			"aliases": ["Declasse Burrito"],
+			"description": "A van styled after the Chevrolet Express. Seen in Trailer 1 and An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/burrito",
+					"title": "Declasse Burrito - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/osprey-journey-78",
+			"set": "vans",
+			"name": "'78 Osprey Journey",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/willard-moocher-83",
+			"set": "vans",
+			"name": "'83 Willard Moocher",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-rumpo",
+			"set": "vans",
+			"name": "Vapid Rumpo",
+			"status": "confirmed",
+			"aliases": ["Bravado Rumpo"],
+			"description": "A van styled after the Ford E-Series. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/rumpo",
+					"title": "Bravado Rumpo - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-shifter",
+			"set": "vans",
+			"name": "Vapid Shifter",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-shuttle",
+			"set": "vans",
+			"name": "Vapid Shuttle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-sojourn",
+			"set": "vans",
+			"name": "Bravado Sojourn",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-speedo",
+			"set": "vans",
+			"name": "Vapid Speedo",
+			"status": "confirmed",
+			"description": "A van styled after the Chevrolet Express. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/speedo",
+					"title": "Vapid Speedo - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/benefactor-spritz",
+			"set": "vans",
+			"name": "Benefactor Spritz",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/willard-trotter-95",
+			"set": "vans",
+			"name": "'95 Willard Trotter",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/karin-vivanite",
+			"set": "vans",
+			"name": "Karin Vivanite",
+			"status": "confirmed",
+			"description": "A minivan styled after the Toyota Sienna. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/vivanite",
+					"title": "Karin Vivanite - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/bravado-youga-classic",
+			"set": "vans",
+			"name": "'74 Bravado Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado Youga Classic"],
+			"description": "A van styled after the second-generation Ford Econoline. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/youga-classic",
+					"title": "Bravado Youga Classic - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/bravado-youga-xl-79",
+			"set": "vans",
+			"name": "'79 Bravado Youga XL",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "vehicles/canis-terminus",
+			"name": "Canis Terminus",
+			"status": "confirmed",
+			"retired": true,
+			"description": "An off-road SUV styled after the Jeep Wrangler Rubicon. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/terminus",
+					"title": "Canis Terminus - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/ubermacht-zion-cabrio",
+			"name": "Ubermacht Zion Cabrio",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A convertible styled after the BMW 6 Series. Seen in An Extended Look.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
+					"title": "Grand Theft Auto VI: An Extended Look - Now Playing - Rockstar Newswire"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/zion-cabrio",
+					"title": "Übermacht Zion Cabrio - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/albany-buccaneer-custom",
+			"name": "Albany Buccaneer Custom",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A low-riding custom muscle car styled after the Buick Riviera. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/buccaneer-custom",
+					"title": "Albany Buccaneer Custom - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				},
+				{
+					"url": "https://www.pcgamer.com/gta-6-cars-list/",
+					"title": "GTA 6 cars and motorbikes we've spotted in the trailers and screenshots - PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "vehicles/bravado-buffalo-stx",
+			"name": "Bravado Buffalo STX",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A muscle sedan styled after the 2015 Dodge Charger. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/buffalo-stx",
+					"title": "Bravado Buffalo STX - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-caracara",
+			"name": "Vapid Caracara",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A six-wheeled pickup styled after the Hennessey VelociRaptor 6x6. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/caracara",
+					"title": "Vapid Caracara - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/pfister-comet-retro-custom",
+			"name": "Pfister Comet Retro Custom",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A widebody sports car styled after the Porsche 911 (930). Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/comet-retro-custom",
+					"title": "Pfister Comet Retro Custom - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/vapid-liberator",
+			"name": "Vapid Liberator",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A monster truck styled after Bigfoot-style show trucks. Seen in the Thrillbilly Mud Club clip in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/liberator",
+					"title": "Vapid Liberator - GTA 6 Vehicle - GTABase"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-cars/",
+					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
+				}
+			]
+		},
+		{
+			"id": "vehicles/bravado-gauntlet-classic",
+			"name": "Bravado Gauntlet Classic",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A muscle car styled after the first-generation Dodge Challenger. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/gauntlet-classic",
+					"title": "Bravado Gauntlet Classic - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/grotti-itali-gto",
+			"name": "Grotti Itali GTO",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A sports car styled after the Ferrari 812 Superfast. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/vehicles/gta-6/itali-gto",
+					"title": "Grotti Itali GTO - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/obey-omnis-e-gt",
+			"name": "Obey Omnis e-GT",
+			"status": "confirmed",
+			"retired": true,
+			"description": "An electric sports sedan styled after the Audi e-tron GT. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/omnis-e-gt",
+					"title": "Obey Omnis e-GT - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/declasse-sabre-turbo",
+			"name": "Declasse Sabre Turbo",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A muscle car styled after the Chevrolet Chevelle. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/sabre-turbo",
+					"title": "Declasse Sabre Turbo - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/canis-seminole-frontier",
+			"name": "Canis Seminole Frontier",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A SUV styled after the Jeep Cherokee (XJ). Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/seminole-frontier",
+					"title": "Canis Seminole Frontier - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
+			"id": "vehicles/zirconium-stratum",
+			"name": "Zirconium Stratum",
+			"status": "confirmed",
+			"retired": true,
+			"description": "A station wagon styled after the Honda Accord wagon. Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 - Rockstar Games (YouTube)"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/stratum",
+					"title": "Zirconium Stratum - GTA 6 Vehicle - GTABase"
+				}
+			]
+		},
+		{
 			"id": "vehicles/ubermacht-sentinel-xs",
 			"name": "Ubermacht Sentinel XS",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A sports coupe styled after the BMW M3 (E92). Seen in Trailer 2.",
 			"sources": [
 				{
@@ -1497,41 +2476,10 @@
 			]
 		},
 		{
-			"id": "vehicles/pegassi-tempesta",
-			"name": "Pegassi Tempesta",
-			"status": "confirmed",
-			"description": "A supercar styled after the Lamborghini Huracán. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/tempesta",
-					"title": "Pegassi Tempesta - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/emperor-vectre",
-			"name": "Emperor Vectre",
-			"status": "confirmed",
-			"description": "A sports coupe styled after the Lexus RC F. Seen in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/vectre",
-					"title": "Emperor Vectre - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
 			"id": "vehicles/enus-windsor",
 			"name": "Enus Windsor",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A luxury coupe styled after the Rolls-Royce Wraith. Seen in Trailer 2.",
 			"sources": [
 				{
@@ -1541,62 +2489,6 @@
 				{
 					"url": "https://www.gtabase.com/vehicles/gta-6/windsor",
 					"title": "Enus Windsor - GTA 6 Vehicle - GTABase"
-				}
-			]
-		},
-		{
-			"id": "vehicles/albany-emperor",
-			"name": "Albany Emperor",
-			"status": "confirmed",
-			"description": "A large sedan styled after the late-1970s Cadillac Sedan de Ville. Seen during an arrest scene in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/vehicles/emperor",
-					"title": "Albany Emperor - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/gallivanter-baller",
-			"name": "Gallivanter Baller",
-			"status": "confirmed",
-			"description": "An SUV parked in the background of a motel fight in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
-				}
-			]
-		},
-		{
-			"id": "vehicles/declasse-rancher",
-			"name": "Declasse Rancher",
-			"status": "confirmed",
-			"description": "An off-road SUV styled after an older Chevrolet Suburban. Seen on the highway in Trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 - Rockstar Games (YouTube)"
-				},
-				{
-					"url": "https://www.gtabase.com/vehicles/gta-6/rancher",
-					"title": "Declasse Rancher - GTA 6 Vehicle - GTABase"
-				},
-				{
-					"url": "https://www.gamesradar.com/gta-6-cars/",
-					"title": "All of the GTA 6 cars we know about so far - GamesRadar+"
 				}
 			]
 		}

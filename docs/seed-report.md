@@ -483,7 +483,70 @@ gives no number yet.
 
 The old name stays as a search alias. The id stays, so a tick on it is kept.
 
-### Marked Ultimate Edition (18)
+### Vehicles from the Progress menu, 04.12.2026
+
+The vehicle groups now follow the game's Progress menu: 277 base vehicles in Cars (157), Bikes (29),
+Watercraft (28), Aircraft (16) and Service (47), plus a new Standout group with 280 one-off vehicles.
+Cars has 9 class sets and Service 6, in the order the game shows its tiles. Standout has the game's 25
+sets. Names and order come from PowerPyx's vehicle lists and AllThingsHow's class tables, checked
+against each other. Every Standout name and set comes from AllThingsHow's Standout tables and was
+checked against GTABase's Standout map. All 277 base and 280 Standout entries match, with no misses.
+
+- **Kept:** 108 seed vehicles match a Progress entry and keep their ids, so ticks stay. 49 of them
+  take the game's name ('85 Karin Futo, Lapwing Nimbus). The old name stays as a search alias.
+- **New:** 449 ids.
+- **Standout names** use the game's tile form without the make (Preziosa Cheetah). The make is an alias.
+- **Totals** are the Standard counts (edition spec § 3): Cars 153, Standout 271, and Muscle Cars
+  24, Sports Cars 12, SUVs 22, Ultra-Luxe 17, Race Bikes 10, Mudder 5, Ripped & Shredded 12, Retro
+  18, All-Terrain 16 and Patriot 11. Each is the number on my Ultimate screens minus the items marked
+  below.
+
+**Retired (37).** 35 seed vehicles match no Progress entry: trailer sightings with no tile in the
+game, and every police variant. The other two are the vehicle copies of Rideout Customs and
+One-Eyed Willie's Mod Shop. Both shops already live in `places/businesses.json` with their own ids,
+and those keep the Ultimate mark. All 37 stay in the seed with `retired: true`.
+
+| Id | Name | Why |
+|---|---|---|
+| vehicles/buckingham-luxor | Buckingham Luxor | no Progress entry |
+| vehicles/buckingham-police-maverick | Buckingham Police Maverick | no Progress entry |
+| vehicles/pegassi-faggio | Pegassi Faggio | no Progress entry |
+| vehicles/canis-terminus | Canis Terminus | no Progress entry |
+| vehicles/ubermacht-zion-cabrio | Ubermacht Zion Cabrio | no Progress entry |
+| vehicles/albany-buccaneer-custom | Albany Buccaneer Custom | no Progress entry |
+| vehicles/bravado-buffalo-stx | Bravado Buffalo STX | no Progress entry |
+| vehicles/vapid-caracara | Vapid Caracara | no Progress entry |
+| vehicles/pfister-comet-retro-custom | Pfister Comet Retro Custom | no Progress entry |
+| vehicles/vapid-liberator | Vapid Liberator | no Progress entry |
+| vehicles/bravado-gauntlet-classic | Bravado Gauntlet Classic | no Progress entry |
+| vehicles/grotti-itali-gto | Grotti Itali GTO | no Progress entry |
+| vehicles/obey-omnis-e-gt | Obey Omnis e-GT | no Progress entry |
+| vehicles/declasse-sabre-turbo | Declasse Sabre Turbo | no Progress entry |
+| vehicles/canis-seminole-frontier | Canis Seminole Frontier | no Progress entry |
+| vehicles/zirconium-stratum | Zirconium Stratum | no Progress entry |
+| vehicles/ubermacht-sentinel-xs | Ubermacht Sentinel XS | no Progress entry |
+| vehicles/enus-windsor | Enus Windsor | no Progress entry |
+| vehicles/declasse-granger-police | Declasse Granger Police | police variant, no Progress entry |
+| vehicles/dundreary-landstalker-xl-police | Dundreary Landstalker XL Police | police variant, no Progress entry |
+| vehicles/vapid-stanier-le-police-cruiser | Vapid Stanier LE Police Cruiser | police variant, no Progress entry |
+| vehicles/bravado-buffalo-police-cruiser | Bravado Buffalo Police Cruiser | police variant, no Progress entry |
+| vehicles/bravado-buffalo-stx-pursuit | Bravado Buffalo STX Pursuit | police variant, no Progress entry |
+| vehicles/bravado-gauntlet-interceptor | Bravado Gauntlet Interceptor | police variant, no Progress entry |
+| vehicles/vapid-lowline-police-interceptor | Vapid Lowline Police Interceptor | police variant, no Progress entry |
+| vehicles/vapid-montagne-police | Vapid Montagne Police | police variant, no Progress entry |
+| vehicles/vapid-stanier-le-police-ghost | Vapid Stanier LE Police Ghost | police variant, no Progress entry |
+| vehicles/declasse-granger-taxi | Declasse Granger Taxi | no Progress entry |
+| vehicles/jobuilt-flatbed | JoBuilt Flatbed | no Progress entry |
+| vehicles/brute-tipper | Brute Tipper | no Progress entry |
+| vehicles/brute-utility-truck | Brute Utility Truck | no Progress entry |
+| vehicles/vapid-tow-truck | Vapid Tow Truck | no Progress entry |
+| vehicles/shitzu-tropic | Shitzu Tropic | no Progress entry |
+| vehicles/nagasaki-dinghy | Nagasaki Dinghy | no Progress entry |
+| vehicles/speedophile-seashark | Speedophile Seashark | no Progress entry |
+| vehicles/rideout-customs | Rideout Customs | copy of `places/rideout-customs-mod-shop` |
+| vehicles/one-eyed-willies-mod-shop | One-Eyed Willie's Mod Shop | copy of `places/one-eyed-willies-mod-shop` |
+
+### Marked Ultimate Edition (25)
 
 The edition change marks 13 items `edition: "ultimate"`. Find Cars for Wyman (id
 `collectibles/classic-car-collection`) was renamed from Classic Car Collection in the same
@@ -498,3 +561,21 @@ on editions). The fifth is the base Hawk & Little Morgan revolver: two guides ta
 while another implies anyone can buy it. I marked it on the two tags; a Standard player's Guns
 tab would settle it. The totals are the Standard counts: Variants 126 (130 on my Ultimate
 screen) and Guns 52 (53).
+
+The Vehicles change takes the mark off six of the first 13 and marks 13 vehicles, so 25 items are
+marked in all.
+
+- **Unmarked (4):** 1995 Grotti Cheetah and '72 Dinka Enduro, because the evidence points to copies
+  a Standard player can get (the Ultimate Cheetah is the Preziosa Cheetah Standout, and only Jason's
+  own Enduro is Ultimate). '67 Vapid Dominator Buggy and Crest Kayak, because no source says whether
+  a Standard copy has the base model. Edition spec § 10 tracks all four.
+- **Retired (2):** the vehicle copies of Rideout Customs and One-Eyed Willie's (above). Their Places
+  entries stay marked.
+- **Marked base models (4):** '72 Schyster Deviant, '67 Sirius Transgressor, Reynolds Kit Car and
+  '70 Vapid Riata. Wyman's Classic Car Collection, which only the Ultimate Edition has, gives each.
+- **Marked Standouts (9):** Preziosa Cheetah, Typhoon Squalo, Tropical Manchez, Wyman's '67 Dominator
+  Buggy, Axanthic Transgressor, Endurance Mamba GT, Revival Kit Car, Survivor Riata and Born Free
+  Deviant.
+
+Each mark rests on AllThingsHow's "(Ultimate Edition)" label and GTABase's unlock text. The
+'55 Vapid Stanier stays unmarked: it is a pre-order pack item in both editions.

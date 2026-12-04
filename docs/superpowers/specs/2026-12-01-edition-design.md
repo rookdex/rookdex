@@ -49,6 +49,20 @@ The phrase "Ultimate Edition" leaves the description of every marked item, since
 
 The PR re-checks each row against `docs/research/content-2026-12/vehicles.md` and the Ultimate pages keyed there (PS-U, GR-U, RB-U). A row that fails the two-source test in § 2 stays unmarked and goes to § 10.
 
+### Changed by the Vehicles PR
+
+The Vehicles PR re-ran the two-source test on the six vehicle rows above and on every vehicle in the game's Progress menu.
+
+| Change | Ids | Why |
+|---|---|---|
+| unmarked | `vehicles/grotti-cheetah-95`, `vehicles/dinka-enduro` | the Ultimate part is a version or Jason's own copy; the base model is in the world (§ 10) |
+| unmarked | `vehicles/vapid-dominator-67-buggy`, `vehicles/crest-kayak` | no source says whether a Standard copy has the base model (§ 10) |
+| retired | `vehicles/rideout-customs`, `vehicles/one-eyed-willies-mod-shop` | copies of the two Places mod shops, which stay marked |
+| marked | `vehicles/schyster-deviant-72`, `vehicles/sirius-transgressor-67`, `vehicles/reynolds-kit-car`, `vehicles/vapid-riata-70` | Wyman's Classic Car Collection, Ultimate only |
+| marked | `vehicles/grotti-preziosa-cheetah`, `vehicles/shitzu-typhoon-squalo`, `vehicles/maibatsu-tropical-manchez`, `vehicles/vapid-wymans-67-dominator-buggy`, `vehicles/sirius-axanthic-transgressor`, `vehicles/declasse-endurance-mamba-gt`, `vehicles/reynolds-revival-kit-car`, `vehicles/vapid-survivor-riata`, `vehicles/schyster-born-free-deviant` | Standouts that are one-off Ultimate rewards |
+
+A Standout that is the Ultimate version of a base model (Typhoon Squalo, Preziosa Cheetah) is marked. Its base model is marked only when it passes the two-source test on its own. The Squalo and the '95 Cheetah fail it: the world has copies. Wyman's four base cars pass it: AllThingsHow labels each base model Ultimate, and GTABase's page for each one ties it to Wyman's restorations, the Classic Car Collection that GTABase marks Ultimate Edition only. That is how § 2's version rule reads for a version with its own Progress tile.
+
 ## 3. Totals
 
 - A group's or set's `total` in the seed is the **Standard** count. The build keeps marking edition items `uncounted` (§ 5), so the existing total check (`totalErrors` in `seedBuild.ts`) already compares the Standard items with the Standard total and stays as it is.
@@ -133,16 +147,18 @@ All new keys exist in `en.json` and `nb.json`.
 ## 9. Delivery
 
 1. **This PR:** the build and delivery changes (`edition` in `TrackItem` and `indexItem`, the two checks), the `forEdition` seam, profile and backup version 3 with every reader in § 4, the label, the dialog, the nudge line, the hidden-item line, the search term, the marked items with their descriptions, and the totals left as they are, and tests. It also brings stale text up to date: category spec § 8.5 and its "not edition-only" line in § 3 point here, and the comments at `sets.ts` and `ItemList.tsx` that call edition items uncounted for good say what § 5 says. Players with no choice see the labels and the nudge. Their category counts drop by the marked items (§ 1), and the release notes say so.
-2. **Content PRs** mark their own Ultimate items as they land: four weapon variants (the signature Duval Signature ES9, Caminos Signature K17 and Eris Fresh DSG, plus Jack Sheepe H&L .38), the base Hawk & Little Morgan, and Wyman's five cars if they become items of their own.
+2. **Content PRs** mark their own Ultimate items as they land: four weapon variants (the signature Duval Signature ES9, Caminos Signature K17 and Eris Fresh DSG, plus Jack Sheepe H&L .38), the base Hawk & Little Morgan, and the Vehicles PR's 13 (Wyman's four base cars and nine one-off Ultimate Standouts, § 2).
 
 The PR runs `/code-review xhigh`, since it changes the backup format.
 
 ## 10. Open points
 
-- **Vehicle totals.** It is not known whether the class totals on my Ultimate screens include the bonus vehicles. Only a Standard owner's Progress screen settles it. Until then § 3's "origin unclear" rule applies.
+- **Vehicle totals.** The Vehicles PR takes the class totals from my Ultimate screens and subtracts the marked vehicles (§ 3): Muscle Cars 26 to 24, Sports Cars and SUVs one less each, Ultra-Luxe and Retro two less each, and Race Bikes, Mudder, Ripped & Shredded, All-Terrain and Patriot one less each. No source publishes a Standard copy's screens, so these are computed. A Standard owner's Off-Road, Watercraft and Muscle Cars tiles and the Ultra-Luxe set would confirm them.
+- **Dominator Buggy and Kayak.** The press names both as Ultimate bonuses by the base model's name, and no source says whether a Standard copy has the base model. Unmarked until a Standard owner's Off-Road or Watercraft screen shows one, or shows one missing.
+- **Deviant and Transgressor sightings.** Two GTABase user comments report a '72 Schyster Deviant and a '67 Sirius Transgressor in the world. Comments are not an allowed source and the edition of those copies is unknown. If a Standard player confirms either, the mark comes off.
 - **Base Hawk & Little Morgan.** Two guides tag the base revolver Ultimate (AllThingsHow, GamesRadar), another implies anyone can buy it. The Weapons PR marks it on the two tags (my call, 03.12.2026). No variant list has a Morgan variant, so the guides' "Morgan revolvers for Jason and Lucia" most likely name this one gun in both lockers. A Standard player's Guns tab would settle it.
 - **Paradise Garage.** Only Push Square names it, as the garage that holds the Dominator Buggy. Rockstar's Editions page and Red Bull do not, and the GamesRadar page could not be read. Unmarked until a second source names it as Ultimate content.
-- **Bonus vehicle models on Standard.** Press calls the Cheetah, the Dominator Buggy, the Enduro and the Kayak Ultimate bonuses. If a later source shows the same model spawning on a Standard copy, the mark comes off.
+- **Bonus vehicle models on Standard.** Press calls the Cheetah, the Dominator Buggy, the Enduro and the Kayak Ultimate bonuses. The Vehicles PR unmarks all four (§ 2). If a later source shows that a Standard copy cannot get one, the mark goes back on.
 
 ## 11. Testing
 
