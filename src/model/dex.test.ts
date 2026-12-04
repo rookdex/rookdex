@@ -215,7 +215,7 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 		const rows = dexSearchRows(t, urlFor, live)
 		const hits = rows.filter((row) => matches("politi", [row.search])).map((row) => row.id)
 		expect(hits).toContain("vehicles/brute-police-riot")
-		expect(hits).not.toContain("vehicles/pay-n-spray")
+		expect(hits.filter((id) => id.startsWith("places/pay-n-spray"))).toEqual([])
 	})
 
 	it("throws on a retired item", () => {

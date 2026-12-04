@@ -107,7 +107,8 @@ describe("Settings page (spec §7)", () => {
 			const block = doc.getElementById("retired-items")
 			expect(block?.getAttribute("type")).toBe("application/json")
 			// The placeholders the released game never had (content research of 02.12.2026), and the
-			// 37 pre-launch vehicles with no Progress entry, read straight from the vehicle files.
+			// 37 pre-launch vehicles with no Progress entry, read straight from the vehicle files, and the
+			// three Places umbrella items that each became a group of their own.
 			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
 			const retiredVehicles = readdirSync("src/seed/categories/vehicles")
 				.filter((file) => file.endsWith(".json"))
@@ -128,6 +129,9 @@ describe("Settings page (spec §7)", () => {
 					"collectibles/sea-races",
 					"collectibles/spaceship-parts",
 					"collectibles/time-trials",
+					"vehicles/pay-n-spray",
+					"vehicles/vehicle-customization",
+					"vehicles/vehicle-garages",
 					...retiredVehicles,
 				].sort()
 			)

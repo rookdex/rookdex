@@ -101,27 +101,6 @@
 			]
 		},
 		{
-			"id": "places/rideout-customs-mod-shop",
-			"name": "Rideout Customs Mod Shop",
-			"status": "confirmed",
-			"edition": "ultimate",
-			"description": "A mod shop for detailed interiors, exquisite rims and donk stylings.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/VI/editions",
-					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
-				},
-				{
-					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
-					"title": "Push Square: GTA 6 Ultimate Edition items"
-				},
-				{
-					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
-					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
-				}
-			]
-		},
-		{
 			"id": "places/saras-unisex-salon",
 			"name": "Sara's Unisex Salon",
 			"status": "confirmed",
@@ -185,30 +164,10 @@
 			]
 		},
 		{
-			"id": "places/one-eyed-willies-mod-shop",
-			"name": "One-Eyed Willie's Mod Shop",
-			"status": "confirmed",
-			"edition": "ultimate",
-			"description": "A mod shop in Lake Leonida for off-road modifications and hand-painted automotive art.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/VI/editions",
-					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
-				},
-				{
-					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
-					"title": "Push Square: GTA 6 Ultimate Edition items"
-				},
-				{
-					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
-					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
-				}
-			]
-		},
-		{
 			"id": "vehicles/pay-n-spray",
 			"name": "Pay 'n' Sprays",
 			"status": "confirmed",
+			"retired": true,
 			"aliases": ["Pay 'n' Spray"],
 			"description": "Respray shops, listed under Vehicles on the game's map. There are 19 across Leonida, and the Carjacking challenge ends at one.",
 			"sources": [
@@ -230,6 +189,7 @@
 			"id": "vehicles/vehicle-customization",
 			"name": "Mod Shops",
 			"status": "confirmed",
+			"retired": true,
 			"aliases": ["Vehicle Customization Shops"],
 			"description": "Shops that modify cars, listed under Vehicles on the game's map. There are 14, and each car's Progress card names the shop that specializes in it.",
 			"sources": [
@@ -255,6 +215,7 @@
 			"id": "vehicles/vehicle-garages",
 			"name": "Garages",
 			"status": "confirmed",
+			"retired": true,
 			"aliases": ["Vehicle Garages"],
 			"description": "Garages that store your vehicles, listed on the game's map under Vehicles and Personal, and under Robberies as drop-offs for stolen goods. Some are bought in the Vice City Real Estate app.",
 			"sources": [

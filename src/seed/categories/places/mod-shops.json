@@ -1,0 +1,181 @@
+{
+	"group": "mod-shops",
+	"order": 8,
+	"total": 12,
+	"sort": "name",
+	"sets": [
+		{
+			"id": "mariana-county"
+		},
+		{
+			"id": "vicedale-county"
+		},
+		{
+			"id": "leonard-county"
+		},
+		{
+			"id": "kelly-county"
+		},
+		{
+			"id": "lummox-county"
+		}
+	],
+	"sources": [
+		{
+			"kind": "game",
+			"screen": ["Map", "Vehicles"]
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-mod-shops-locations/",
+			"title": "GTA 6 All Mod Shops Locations"
+		},
+		{
+			"url": "https://outputlag.com/guides/gta-6-mod-shops-car-customization/",
+			"title": "GTA 6 Mod Shops: All 14 Locations and What Each Does | Output Lag"
+		}
+	],
+	"items": [
+		{
+			"id": "places/coastal-auto-care",
+			"set": "mariana-county",
+			"name": "Coastal Auto Care",
+			"status": "confirmed",
+			"description": "A mod shop in Key Lento, Mariana County, that specializes in retro cars.",
+			"sources": []
+		},
+		{
+			"id": "places/capri-classic",
+			"set": "mariana-county",
+			"name": "Capri Classic",
+			"status": "confirmed",
+			"description": "A mod shop in Capri, south of Tortoise Lake, that specializes in muscle cars.",
+			"sources": []
+		},
+		{
+			"id": "places/two-wheel-fury-motorsport",
+			"set": "vicedale-county",
+			"name": "Two Wheel Fury Motorsport",
+			"status": "confirmed",
+			"description": "A mod shop by Southside in Vice City that specializes in sports bikes.",
+			"sources": []
+		},
+		{
+			"id": "places/euroform-automotive",
+			"set": "vicedale-county",
+			"name": "Euroform Automotive",
+			"status": "confirmed",
+			"description": "A mod shop in Little Cuba, Vice City, that specializes in luxury cars.",
+			"sources": []
+		},
+		{
+			"id": "places/vc-auto-customs",
+			"set": "vicedale-county",
+			"name": "Vice Auto Customs",
+			"status": "confirmed",
+			"description": "A mod shop in Balsero, Vice City, that specializes in tuners.",
+			"sources": []
+		},
+		{
+			"id": "places/lowballers-customs",
+			"set": "vicedale-county",
+			"name": "Lowballers Customs",
+			"status": "confirmed",
+			"description": "A mod shop in Balsero toward Salton that specializes in lowriders.",
+			"sources": []
+		},
+		{
+			"id": "places/rideout-customs-mod-shop",
+			"set": "vicedale-county",
+			"name": "Rideout Customs",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"aliases": ["Rideout Customs Mod Shop"],
+			"description": "A mod shop in Crosstown, Vice City, for donk styling, custom rims and detailed interiors.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/VI/editions",
+					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
+				}
+			]
+		},
+		{
+			"id": "places/vc-vinyl",
+			"set": "vicedale-county",
+			"name": "Vice Vinyl",
+			"status": "confirmed",
+			"description": "A mod shop in Stockyard, Vice City, that specializes in vinyl wraps and liveries.",
+			"sources": []
+		},
+		{
+			"id": "places/stockyard-speedshop",
+			"set": "vicedale-county",
+			"name": "Stockyard Speedshop",
+			"status": "confirmed",
+			"description": "A mod shop in Stockyard, Vice City, that specializes in hot rods.",
+			"sources": []
+		},
+		{
+			"id": "places/whisler-motorsport",
+			"set": "kelly-county",
+			"name": "Whisler Motorsport",
+			"status": "confirmed",
+			"description": "A mod shop in Port Gellhorn, Kelly County, that specializes in racing cars.",
+			"sources": []
+		},
+		{
+			"id": "places/dirt-merchants",
+			"set": "kelly-county",
+			"name": "Dirt Merchants",
+			"status": "confirmed",
+			"description": "A mod shop south of Port Gellhorn that specializes in dirt bikes.",
+			"sources": []
+		},
+		{
+			"id": "places/wasteland-off-road",
+			"set": "kelly-county",
+			"name": "Wasteland Off-Road",
+			"status": "confirmed",
+			"description": "A mod shop north of Port Gellhorn that specializes in off-road cars.",
+			"sources": []
+		},
+		{
+			"id": "places/one-eyed-willies-mod-shop",
+			"set": "leonard-county",
+			"name": "One-Eyed Willie's Auto Shop",
+			"status": "confirmed",
+			"edition": "ultimate",
+			"aliases": ["One-Eyed Willie's Mod Shop"],
+			"description": "A mod shop off SR-27 in North Leonard County, north of Lake Leonida, for off-road builds and hand-painted liveries.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/VI/editions",
+					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+					"title": "Push Square: GTA 6 Ultimate Edition items"
+				},
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
+					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
+				}
+			]
+		},
+		{
+			"id": "places/ledford-motorcycle-workshop",
+			"set": "lummox-county",
+			"name": "Ledford Motorcycle Workshop",
+			"status": "confirmed",
+			"description": "A mod shop in Grayson, Lummox County, that specializes in choppers and classic American motorcycles.",
+			"sources": []
+		}
+	]
+}

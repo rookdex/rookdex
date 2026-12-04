@@ -229,12 +229,13 @@ describe("merged group words (category model spec §2)", () => {
 	it("finds each vehicle by its class or its own type words, in both languages", () => {
 		const bus = seeded("vehicles/dashound", "service", "Whiffler Dashound", "transport")
 		const van = seeded("vehicles/declasse-burrito", "cars", "'98 Declasse Burrito", "vans")
+		const shop = seeded("places/coastal-auto-care", "mod-shops", "Coastal Auto Care")
 		const cases: Record<string, SeedItem[]> = {
 			politi: [police],
 			utrykning: [police],
 			emergency: [police],
-			verksted: [spray],
-			shop: [spray],
+			verksted: [shop],
+			"mod shop": [shop],
 			lastebil: [mule],
 			truck: [mule],
 			buss: [bus],
@@ -244,7 +245,7 @@ describe("merged group words (category model spec §2)", () => {
 		}
 		for (const [query, expected] of Object.entries(cases)) {
 			const result = view({
-				items: [police, spray, mule, bus, van],
+				items: [police, spray, mule, bus, van, shop],
 				query,
 				terms: SEARCH_TERMS,
 				itemTerms: ITEM_TERMS,
