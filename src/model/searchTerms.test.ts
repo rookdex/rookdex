@@ -78,6 +78,12 @@ describe("search terms (spec §3.2)", () => {
 		expect(fieldsOf("animals/gertrude")).toContain("hund")
 		expect(fieldsOf("animals/gomez")).toContain("katt")
 		expect(fieldsOf("animals/dodo")).not.toContain("hund")
+		// The kind words the moved seed animals had in their old tabs.
+		expect(fieldsOf("wildlife/duck")).toContain("fugl")
+		expect(fieldsOf("wildlife/american-alligator")).toContain("krypdyr")
+		expect(fieldsOf("wildlife/deer")).toContain("pattedyr")
+		expect(fieldsOf("animals/cane-toad")).toContain("amfibie")
+		expect(fieldsOf("animals/dodo")).toContain("fugl")
 	})
 
 	it("report a group with no entry and an entry missing a label", () => {
