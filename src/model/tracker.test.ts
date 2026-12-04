@@ -264,7 +264,7 @@ describe("remembered view", () => {
 
 	it("the saved filters parse back to the same tiles and chips", () => {
 		const params = viewParams(["animals"], ["animals/birds"]) ?? ""
-		const { search } = openingView(bare, { params, query: "", scroll: 0 })
+		const { search } = openingView(bare, { params, query: "", scroll: 0, several: false })
 		expect(parseShow(search, ["animals", "vehicles"])).toEqual(["animals"])
 		expect(parseGroups(search, new Map([["animals", ["birds", "reptiles"]]]))).toEqual([
 			"animals/birds",
