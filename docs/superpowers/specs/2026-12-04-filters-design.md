@@ -36,9 +36,9 @@ This replaces two locked rules: "There are no set chips" (category model spec, `
 - While it is on, tiles, group chips and type chips all toggle one at a time, exactly as tiles and chips do on main today.
 - Every pressed tile shows "✓" in both modes, All included, as chips already do. The tile reserves the check's width as chips do (R19), so a press never reflows the grid. Pressed is never told by color alone.
 - Turning it off keeps whatever is shown. The next plain tap goes back to showing one.
-- The mode is not a URL param. It is held in `TrackerState.several`, and the model's pick actions take it: `selectCategories`, `toggleGroup` and the new `toggleSet` replace in normal mode and toggle in Select several.
+- The mode is not a URL param. It is held in `TrackerState.several`, and the model's tap actions take it: the new `pickCategory` (a tile tap), `toggleGroup` and the new `toggleSet` replace in normal mode and toggle in Select several. `selectCategories` keeps setting the tiles as given.
 - The mode is kept for the session with the saved view: `SavedView` gains `several: boolean`; a missing or non-boolean field reads as false, so old saved views still parse.
-- **Opening.** `openingView` returns `several`. For the saved view, or a reload with the same params, it is `saved.several`, or true when the params name more than one tile, or more than one chip or type in the same row. For a fresh link it is true only when the link names more than one in a row. The screen always matches the link.
+- **Opening.** `openingView` returns `several` as saved (off for a fresh link). The tracker then turns it on when `namesSeveral(selected, groups, sets)` holds: the params name more than one tile, or more than one chip or type in the same row. The screen always matches the link.
 
 **Accessibility.** Tiles and chips stay `button[aria-pressed]` in both modes; only what a tap does changes. The mode button's name never changes ("Select several", pressed or not). Focus stays on the tapped button after every tap. Two status lines go through the existing `role="status"` region, as Hide found does:
 
@@ -48,7 +48,7 @@ This replaces two locked rules: "There are no set chips" (category model spec, `
 ## 3. Tracker: type chips
 
 - **When the row shows.** Under each pressed group whose items have sets, and under a pressed category with exactly one group with items, when that group has sets. Under All, or under a category with no group pressed, there is none. In Select several with Cars and Service both pressed, each gets its own row.
-- **What it holds.** One chip per set, in the seed's set order, built from the seed by `chipSets(items, selected, groups): Map<groupKey, setId[]>`, beside `chipGroups` in `src/model/tracker.ts`. Each chip shows the set label (`set.<id>` in the locale files) and done/total from `perSet`, the same count the set's own header shows. Counts follow the profile's edition and ignore search and Hide found, like every other chip count.
+- **What it holds.** One chip per set, in the seed's set order, built from the seed by `chipSets(items, seedGroups, selected, groups): Map<groupKey, SetRow>`, beside `chipGroups` in `src/model/tracker.ts`. Each chip shows the set label (`set.<id>` in the locale files) and done/total from `perSet`, the same count the set's own header shows. Counts follow the profile's edition and ignore search and Hide found, like every other chip count.
 - **What a pressed type does.** Only items whose `set` matches are inside. Items in the group without a set are outside while any type is pressed. The set's `details` in the list opens if it was closed.
 - **Where it sits.** In the category block right after the group chips, outside `.item-groups`. R17 extends to it: a category with a type row keeps its title and rows when no card is left, past the fill cut too, so a focused type chip never unmounts. `ItemList` `sections` and `Tracker` `showList` count type rows like chip rows.
 - **Look.** Type chips reuse the `.group-chips` class and look exactly as the group row does on main (44 px pills, 8 px gap). Option B from the category model spec is not on main and stays out of this change. The row wraps. Standout's 25 chips wrap to several rows at 320 px. That is still far shorter than 280 cards, and it is measured in § 6.
@@ -71,7 +71,7 @@ This replaces two locked rules: "There are no set chips" (category model spec, `
 ## 5. Dex
 
 - Under each group heading (`h2#group-<id>`) whose group has sets, a row of jump links, one per set: label and item count, `href="#set-<setKey>"`, labeled "Types: {group}".
-- The row uses `ChipNav` with a new `landmark={false}` mode that renders a `ul` labeled by its group heading instead of a `nav`. Otherwise Vehicles would carry five `nav` landmarks in `main`.
+- The row uses `ChipNav` with a new `landmark={false}` mode that renders a `ul` with its own `aria-label` ("Types: {group}") instead of a `nav`. Otherwise Vehicles would carry five `nav` landmarks in `main`.
 - The target is the set's `details` (`id="set-<setKey>"`, already on the page). Dex sets render `open` and no closed state survives a load, so a jump lands on the set's summary. No script is added; the category page stays zero-JS.
 - The Dex keeps showing every item. Jumps cut the scrolling. The Dex search lives on the Dex index page only, so a search on category pages stays out of scope (§ 9).
 

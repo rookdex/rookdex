@@ -6,7 +6,8 @@ export const MAX_QUERY = 100
 
 /**
  * What the tracker saves for the session (sessionStorage), so leaving for the Dex and coming back
- * keeps it: the pressed tiles and chips as `viewParams`, the search text and the scroll position.
+ * keeps it: the pressed tiles, chips and types as `viewParams`, the search text, the scroll
+ * position and Select several.
  */
 export interface SavedView {
 	params: string
@@ -49,10 +50,10 @@ export interface OpeningView {
 
 /**
  * What the tracker opens with. A bare tracker URL (the nav tab) gets the whole saved view. A URL
- * naming the same tiles, chips and types as the saved view (a reload, or Back) keeps the saved search and
- * scroll too. A link that names other tiles or chips, or an item hash from a Sources back link,
- * starts fresh. Whatever comes back still goes through parseShow, parseGroups and parseSets, so the saved
- * params are never echoed raw.
+ * naming the same tiles, chips and types as the saved view (a reload, or Back) keeps the saved
+ * search and scroll too. A link that names other tiles, chips or types, or an item hash from a
+ * Sources back link, starts fresh. Whatever comes back still goes through parseShow, parseGroups
+ * and parseSets, so the saved params are never echoed raw.
  */
 export function openingView(
 	location: { search: string; hash: string },
