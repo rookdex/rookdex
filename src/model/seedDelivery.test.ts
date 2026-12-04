@@ -183,7 +183,10 @@ describe("the shipped seed's delivery", () => {
 
 describe("Ultimate Edition items (edition spec §2)", () => {
 	// The rows that passed the two-source test (task 9 report). Paradise Garage failed: Push Square
-	// names it only as the Dominator's garage, and neither Rockstar's page nor Red Bull names it.
+	// names it only as the Dominator's garage, and neither Rockstar's page nor Red Bull names it. The
+	// Vehicles PR re-ran the test on every vehicle: 13 pass, and the four bonus vehicles marked before
+	// (Cheetah, Dominator Buggy, Enduro, Kayak) fail it, since no two sources say a Standard copy lacks
+	// them. The vehicle copies of the two Ultimate mod shops are retired; Places keeps the marked ones.
 	const marked = [
 		"collectibles/classic-car-collection",
 		"places/ptt-youngins-illegal-goods-store",
@@ -192,12 +195,19 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 		"places/stock-305-clothing-store",
 		"places/electric-fang-tattoo-parlor",
 		"places/one-eyed-willies-mod-shop",
-		"vehicles/grotti-cheetah-95",
-		"vehicles/vapid-dominator-67-buggy",
-		"vehicles/dinka-enduro",
-		"vehicles/crest-kayak",
-		"vehicles/rideout-customs",
-		"vehicles/one-eyed-willies-mod-shop",
+		"vehicles/schyster-deviant-72",
+		"vehicles/sirius-transgressor-67",
+		"vehicles/reynolds-kit-car",
+		"vehicles/vapid-riata-70",
+		"vehicles/grotti-preziosa-cheetah",
+		"vehicles/shitzu-typhoon-squalo",
+		"vehicles/maibatsu-tropical-manchez",
+		"vehicles/vapid-wymans-67-dominator-buggy",
+		"vehicles/sirius-axanthic-transgressor",
+		"vehicles/declasse-endurance-mamba-gt",
+		"vehicles/reynolds-revival-kit-car",
+		"vehicles/vapid-survivor-riata",
+		"vehicles/schyster-born-free-deviant",
 		"weapons/duval-signature-es9",
 		"weapons/caminos-signature-k17",
 		"weapons/eris-fresh-dsg",
@@ -217,8 +227,8 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 	})
 
 	it("drops each category's countable count by exactly its marked items (R2)", () => {
-		// The 18 rows in `marked` by category: collections 1, places 6, vehicles 6, weapons 5.
-		const drop: Record<string, number> = { collections: 1, places: 6, vehicles: 6, weapons: 5 }
+		// The 25 rows in `marked` by category: collections 1, places 6, vehicles 13, weapons 5.
+		const drop: Record<string, number> = { collections: 1, places: 6, vehicles: 13, weapons: 5 }
 		const countsFalse = new Set(
 			seedGroups.filter((g) => !g.counts).map((g) => `${g.category}/${g.id}`)
 		)

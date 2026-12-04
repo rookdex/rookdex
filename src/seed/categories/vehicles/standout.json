@@ -1,0 +1,2383 @@
+{
+	"group": "standout",
+	"order": 6,
+	"total": 271,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+			"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+		},
+		{
+			"url": "https://www.gtabase.com/gta-6/map/?feature=standout-vehicle",
+			"title": "All GTA 6 Standout Vehicle Locations | Interactive Map"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Vehicles",
+			"title": "Vehicles - GTA 6 Guide - IGN"
+		}
+	],
+	"sets": [
+		{
+			"id": "ultra-luxe",
+			"total": 17
+		},
+		{
+			"id": "street-racer",
+			"total": 16
+		},
+		{
+			"id": "stock-car",
+			"total": 7
+		},
+		{
+			"id": "race-bikes",
+			"total": 10
+		},
+		{
+			"id": "demolition-derby",
+			"total": 6
+		},
+		{
+			"id": "mudder",
+			"total": 5
+		},
+		{
+			"id": "donks",
+			"total": 5
+		},
+		{
+			"id": "lowriders",
+			"total": 5
+		},
+		{
+			"id": "hot-rods",
+			"total": 10
+		},
+		{
+			"id": "ripped-shredded",
+			"total": 12
+		},
+		{
+			"id": "retro",
+			"total": 18
+		},
+		{
+			"id": "all-terrain",
+			"total": 16
+		},
+		{
+			"id": "driveshaft-famous",
+			"total": 8
+		},
+		{
+			"id": "chopper",
+			"total": 7
+		},
+		{
+			"id": "topper",
+			"total": 6
+		},
+		{
+			"id": "blinged-up",
+			"total": 15
+		},
+		{
+			"id": "girlypop",
+			"total": 16
+		},
+		{
+			"id": "patriot",
+			"total": 11
+		},
+		{
+			"id": "swamp-style",
+			"total": 10
+		},
+		{
+			"id": "leonida-man",
+			"total": 30
+		},
+		{
+			"id": "fine-art",
+			"total": 17
+		},
+		{
+			"id": "law-order",
+			"total": 5
+		},
+		{
+			"id": "clout-chaser",
+			"total": 8
+		},
+		{
+			"id": "pedal-power",
+			"total": 6
+		},
+		{
+			"id": "throwback",
+			"total": 5
+		}
+	],
+	"items": [
+		{
+			"id": "vehicles/grotti-cheetah-1010",
+			"set": "ultra-luxe",
+			"name": "1010 Cheetah",
+			"status": "confirmed",
+			"aliases": ["Grotti Cheetah 1010"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/truffade-andrew-nodes-thrax",
+			"set": "ultra-luxe",
+			"name": "Andrew Node's Thrax",
+			"status": "confirmed",
+			"aliases": ["Truffade Andrew Node's Thrax"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-atlantic-volatus",
+			"set": "ultra-luxe",
+			"name": "Atlantic Volatus",
+			"status": "confirmed",
+			"aliases": ["Buckingham Atlantic Volatus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-avalanche-supervolito",
+			"set": "ultra-luxe",
+			"name": "Avalanche Supervolito",
+			"status": "confirmed",
+			"aliases": ["Buckingham Avalanche Supervolito"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-cellerica-shamal",
+			"set": "ultra-luxe",
+			"name": "Cellerica Shamal",
+			"status": "confirmed",
+			"aliases": ["Buckingham Cellerica Shamal"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-dantes-vitello",
+			"set": "ultra-luxe",
+			"name": "Dante's Vitello",
+			"status": "confirmed",
+			"aliases": ["Pegassi Dante's Vitello"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-diamond-jubilee",
+			"set": "ultra-luxe",
+			"name": "Diamond Jubilee",
+			"status": "confirmed",
+			"aliases": ["Buckingham Diamond Jubilee"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/grotti-dolce-vita-rsx",
+			"set": "ultra-luxe",
+			"name": "Dolce Vita RSX",
+			"status": "confirmed",
+			"aliases": ["Grotti Dolce Vita RSX"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/piccia-dragon-gate-furia",
+			"set": "ultra-luxe",
+			"name": "Dragon Gate Furia",
+			"status": "confirmed",
+			"aliases": ["Piccia Dragon Gate Furia"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-dragonfly-volatus",
+			"set": "ultra-luxe",
+			"name": "Dragonfly Volatus",
+			"status": "confirmed",
+			"aliases": ["Buckingham Dragonfly Volatus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-fatstaks-dubsta",
+			"set": "ultra-luxe",
+			"name": "Fatstaks Dubsta",
+			"status": "confirmed",
+			"aliases": ["Benefactor Fatstaks Dubsta"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-gentrifier-comet",
+			"set": "ultra-luxe",
+			"name": "Gentrifier Comet",
+			"status": "confirmed",
+			"aliases": ["Pfister Gentrifier Comet"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/progen-honeycomb-emerus",
+			"set": "ultra-luxe",
+			"name": "Honeycomb Emerus",
+			"status": "confirmed",
+			"aliases": ["Progen Honeycomb Emerus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-mosaic-dibnah",
+			"set": "ultra-luxe",
+			"name": "Mosaic Dibnah",
+			"status": "confirmed",
+			"aliases": ["Calder Mosaic Dibnah"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/grotti-preziosa-cheetah",
+			"set": "ultra-luxe",
+			"name": "Preziosa Cheetah",
+			"status": "confirmed",
+			"aliases": ["Grotti Preziosa Cheetah"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/progen-purple-drank-emerus",
+			"set": "ultra-luxe",
+			"name": "Purple Drank Emerus",
+			"status": "confirmed",
+			"aliases": ["Progen Purple Drank Emerus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-rauls-tempesta",
+			"set": "ultra-luxe",
+			"name": "Raul's Tempesta",
+			"status": "confirmed",
+			"aliases": ["Pegassi Raul's Tempesta"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/progen-royal-ruby-emerus",
+			"set": "ultra-luxe",
+			"name": "Royal Ruby Emerus",
+			"status": "confirmed",
+			"aliases": ["Progen Royal Ruby Emerus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/shitzu-typhoon-squalo",
+			"set": "ultra-luxe",
+			"name": "Typhoon Squalo",
+			"status": "confirmed",
+			"aliases": ["Shitzu Typhoon Squalo"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/ubermacht-bareback-cypher",
+			"set": "street-racer",
+			"name": "Bareback Cypher",
+			"status": "confirmed",
+			"aliases": ["Ubermacht Bareback Cypher"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/progen-black-widow-emerus",
+			"set": "street-racer",
+			"name": "Black Widow Emerus",
+			"status": "confirmed",
+			"aliases": ["Progen Black Widow Emerus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/ocelot-bloodless-jugular",
+			"set": "street-racer",
+			"name": "Bloodless Jugular",
+			"status": "confirmed",
+			"aliases": ["Ocelot Bloodless Jugular"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/annis-chameleon-elegy",
+			"set": "street-racer",
+			"name": "Chameleon Elegy",
+			"status": "confirmed",
+			"aliases": ["Annis Chameleon Elegy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/annis-drifter-elegy",
+			"set": "street-racer",
+			"name": "Drifter Elegy",
+			"status": "confirmed",
+			"aliases": ["Annis Drifter Elegy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-hornet-growler",
+			"set": "street-racer",
+			"name": "Hornet Growler",
+			"status": "confirmed",
+			"aliases": ["Pfister Hornet Growler"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-kinetic-dominator",
+			"set": "street-racer",
+			"name": "Kinetic Dominator",
+			"status": "confirmed",
+			"aliases": ["Vapid Kinetic Dominator"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-lagoon-schafter",
+			"set": "street-racer",
+			"name": "Lagoon Schafter",
+			"status": "confirmed",
+			"aliases": ["Benefactor Lagoon Schafter"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-mojito-tempesta",
+			"set": "street-racer",
+			"name": "Mojito Tempesta",
+			"status": "confirmed",
+			"aliases": ["Pegassi Mojito Tempesta"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/emperor-moses-sultan",
+			"set": "street-racer",
+			"name": "Moses' Sultan",
+			"status": "confirmed",
+			"aliases": ["Emperor Moses' Sultan"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-nightlight-schafter",
+			"set": "street-racer",
+			"name": "Nightlight Schafter",
+			"status": "confirmed",
+			"aliases": ["Benefactor Nightlight Schafter"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/annis-pixel-elegy",
+			"set": "street-racer",
+			"name": "Pixel Elegy",
+			"status": "confirmed",
+			"aliases": ["Annis Pixel Elegy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/granforma-tsunami-zorrusso",
+			"set": "street-racer",
+			"name": "Tsunami Zorrusso",
+			"status": "confirmed",
+			"aliases": ["Granforma Tsunami Zorrusso"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-twinstripe-vigero",
+			"set": "street-racer",
+			"name": "Twinstripe Vigero",
+			"status": "confirmed",
+			"aliases": ["Declasse Twinstripe Vigero"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/invetero-vinyl-coquette",
+			"set": "street-racer",
+			"name": "Vice Vinyl Coquette",
+			"status": "confirmed",
+			"aliases": ["Invetero Vice Vinyl Coquette"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/annis-yagos-elegy",
+			"set": "street-racer",
+			"name": "Yago's Elegy",
+			"status": "confirmed",
+			"aliases": ["Annis Yago's Elegy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-battler-picador",
+			"set": "stock-car",
+			"name": "Battler Picador",
+			"status": "confirmed",
+			"aliases": ["Declasse Battler Picador"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-blue-drake-penumbra",
+			"set": "stock-car",
+			"name": "Blue Drake Penumbra",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Blue Drake Penumbra"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/ubermacht-burning-cypher",
+			"set": "stock-car",
+			"name": "Burning Cypher",
+			"status": "confirmed",
+			"aliases": ["Ubermacht Burning Cypher"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-darkling-dominator",
+			"set": "stock-car",
+			"name": "Darkling Dominator",
+			"status": "confirmed",
+			"aliases": ["Vapid Darkling Dominator"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-murica-dominator",
+			"set": "stock-car",
+			"name": "Murica Dominator",
+			"status": "confirmed",
+			"aliases": ["Vapid Murica Dominator"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/progen-seaspray-emerus",
+			"set": "stock-car",
+			"name": "Seaspray Emerus",
+			"status": "confirmed",
+			"aliases": ["Progen Seaspray Emerus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/grotti-status-rsx",
+			"set": "stock-car",
+			"name": "Status RSX",
+			"status": "confirmed",
+			"aliases": ["Grotti Status RSX"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/principe-burnished-alvino",
+			"set": "race-bikes",
+			"name": "Burnished Alvino",
+			"status": "confirmed",
+			"aliases": ["Principe Burnished Alvino"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/dinka-crushed-velvet-double-t",
+			"set": "race-bikes",
+			"name": "Crushed Velvet Double-T",
+			"status": "confirmed",
+			"aliases": ["Dinka Crushed Velvet Double-T"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/principe-emilios-lectro",
+			"set": "race-bikes",
+			"name": "Emilio's Lectro",
+			"status": "confirmed",
+			"aliases": ["Principe Emilio's Lectro"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-highwayman-sanchez",
+			"set": "race-bikes",
+			"name": "Highwayman Sanchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Highwayman Sanchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-kds-sfb-1000",
+			"set": "race-bikes",
+			"name": "KD's SFB 1000",
+			"status": "confirmed",
+			"aliases": ["Nagasaki KD's SFB 1000"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-memorial-sanchez",
+			"set": "race-bikes",
+			"name": "Memorial Sanchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Memorial Sanchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-pacific-manchez",
+			"set": "race-bikes",
+			"name": "Pacific Manchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Pacific Manchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-pharaoh-sanchez",
+			"set": "race-bikes",
+			"name": "Pharaoh Sanchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Pharaoh Sanchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-royal-sanchez",
+			"set": "race-bikes",
+			"name": "Royal Sanchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Royal Sanchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-smokescreen-carbon-rs",
+			"set": "race-bikes",
+			"name": "Smokescreen Carbon RS",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Smokescreen Carbon RS"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-tropical-manchez",
+			"set": "race-bikes",
+			"name": "Tropical Manchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Tropical Manchez"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/classique-apocalypse-stallion",
+			"set": "demolition-derby",
+			"name": "Apocalypse Stallion",
+			"status": "confirmed",
+			"aliases": ["Classique Apocalypse Stallion"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/karin-cheshire-rebel",
+			"set": "demolition-derby",
+			"name": "Cheshire Rebel",
+			"status": "confirmed",
+			"aliases": ["Karin Cheshire Rebel"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/willard-getaway-grouse",
+			"set": "demolition-derby",
+			"name": "Getaway Grouse",
+			"status": "confirmed",
+			"aliases": ["Willard Getaway Grouse"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-gravekeeper-walton",
+			"set": "demolition-derby",
+			"name": "Gravekeeper Walton",
+			"status": "confirmed",
+			"aliases": ["Declasse Gravekeeper Walton"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/willard-thirsty-grouse",
+			"set": "demolition-derby",
+			"name": "Thirsty Grouse",
+			"status": "confirmed",
+			"aliases": ["Willard Thirsty Grouse"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/karin-trash-rebel",
+			"set": "demolition-derby",
+			"name": "Trash Rebel",
+			"status": "confirmed",
+			"aliases": ["Karin Trash Rebel"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/mer-can-love-buggy-outlaw",
+			"set": "mudder",
+			"name": "Love Buggy Outlaw",
+			"status": "confirmed",
+			"aliases": ["Mer-Can Love Buggy Outlaw"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-mud-crasher-rancher",
+			"set": "mudder",
+			"name": "Mud Crasher Rancher",
+			"status": "confirmed",
+			"aliases": ["Declasse Mud Crasher Rancher"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-sunset-sanchez",
+			"set": "mudder",
+			"name": "Sunset Sanchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Sunset Sanchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-tormentor-street-blazer",
+			"set": "mudder",
+			"name": "Tormentor Street Blazer",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Tormentor Street Blazer"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-venomous-marshall",
+			"set": "mudder",
+			"name": "Venomous Marshall",
+			"status": "confirmed",
+			"aliases": ["Vapid Venomous Marshall"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-wymans-67-dominator-buggy",
+			"set": "mudder",
+			"name": "Wyman's '67 Dominator Buggy",
+			"status": "confirmed",
+			"aliases": ["Vapid Wyman's '67 Dominator Buggy"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-blue-silk-walton",
+			"set": "donks",
+			"name": "Blue Silk Walton",
+			"status": "confirmed",
+			"aliases": ["Declasse Blue Silk Walton"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-bourbon-windsor",
+			"set": "donks",
+			"name": "Bourbon Windsor",
+			"status": "confirmed",
+			"aliases": ["Buckingham Bourbon Windsor"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-charred-toros",
+			"set": "donks",
+			"name": "Charred Toros",
+			"status": "confirmed",
+			"aliases": ["Pegassi Charred Toros"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-peppermint-stanier",
+			"set": "donks",
+			"name": "Peppermint Stanier",
+			"status": "confirmed",
+			"aliases": ["Vapid Peppermint Stanier"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-pink-gin-tulip",
+			"set": "donks",
+			"name": "Pink Gin Tulip",
+			"status": "confirmed",
+			"aliases": ["Declasse Pink Gin Tulip"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-cereza-manana",
+			"set": "lowriders",
+			"name": "Cereza Manana",
+			"status": "confirmed",
+			"aliases": ["Albany Cereza Manana"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-seafoam-picador",
+			"set": "lowriders",
+			"name": "Seafoam Picador",
+			"status": "confirmed",
+			"aliases": ["Declasse Seafoam Picador"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-sunrise-emperor",
+			"set": "lowriders",
+			"name": "Sunrise Emperor",
+			"status": "confirmed",
+			"aliases": ["Albany Sunrise Emperor"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-teniente-manana",
+			"set": "lowriders",
+			"name": "Teniente Manana",
+			"status": "confirmed",
+			"aliases": ["Albany Teniente Manana"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-verdant-buccaneer",
+			"set": "lowriders",
+			"name": "Verdant Buccaneer",
+			"status": "confirmed",
+			"aliases": ["Albany Verdant Buccaneer"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-blazing-mallard",
+			"set": "hot-rods",
+			"name": "Blazing Mallard",
+			"status": "confirmed",
+			"aliases": ["Lapwing Blazing Mallard"],
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Standout", "Hot Rods"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/western-blood-fever-sovereign",
+			"set": "hot-rods",
+			"name": "Blood Fever Sovereign",
+			"status": "confirmed",
+			"aliases": ["Western Blood Fever Sovereign"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-brimstone-golfer",
+			"set": "hot-rods",
+			"name": "Brimstone Golfer",
+			"status": "confirmed",
+			"aliases": ["Vapid Brimstone Golfer"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-broken-oak-bobcat",
+			"set": "hot-rods",
+			"name": "Broken Oak Bobcat",
+			"status": "confirmed",
+			"aliases": ["Declasse Broken Oak Bobcat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-caliente-picador",
+			"set": "hot-rods",
+			"name": "Caliente Picador",
+			"status": "confirmed",
+			"aliases": ["Declasse Caliente Picador"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-oxygen-zombie-bobber",
+			"set": "hot-rods",
+			"name": "Oxygen Zombie Bobber",
+			"status": "confirmed",
+			"aliases": ["Western Oxygen Zombie Bobber"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/classique-rampant-stallion",
+			"set": "hot-rods",
+			"name": "Rampant Stallion",
+			"status": "confirmed",
+			"aliases": ["Classique Rampant Stallion"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-red-hot-hustler",
+			"set": "hot-rods",
+			"name": "Red Hot Hustler",
+			"status": "confirmed",
+			"aliases": ["Vapid Red Hot Hustler"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-rocket-slamvan",
+			"set": "hot-rods",
+			"name": "Rocket Slamvan",
+			"status": "confirmed",
+			"aliases": ["Vapid Rocket Slamvan"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/imponte-turbo-ruiner",
+			"set": "hot-rods",
+			"name": "Turbo Ruiner",
+			"status": "confirmed",
+			"aliases": ["Imponte Turbo Ruiner"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-anarchist-dominator",
+			"set": "ripped-shredded",
+			"name": "Anarchist Dominator",
+			"status": "confirmed",
+			"aliases": ["Vapid Anarchist Dominator"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/sirius-axanthic-transgressor",
+			"set": "ripped-shredded",
+			"name": "Axanthic Transgressor",
+			"status": "confirmed",
+			"aliases": ["Sirius Axanthic Transgressor"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/imponte-blazin-phoenix",
+			"set": "ripped-shredded",
+			"name": "Blazin' Phoenix",
+			"status": "confirmed",
+			"aliases": ["Imponte Blazin' Phoenix"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/imponte-bloodbath-phoenix",
+			"set": "ripped-shredded",
+			"name": "Bloodbath Phoenix",
+			"status": "confirmed",
+			"aliases": ["Imponte Bloodbath Phoenix"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-bullion-gauntlet",
+			"set": "ripped-shredded",
+			"name": "Bullion Gauntlet",
+			"status": "confirmed",
+			"aliases": ["Bravado Bullion Gauntlet"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/dundreary-cherry-bomb-chino",
+			"set": "ripped-shredded",
+			"name": "Cherry Bomb Chino",
+			"status": "confirmed",
+			"aliases": ["Dundreary Cherry Bomb Chino"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-citrus-ganado",
+			"set": "ripped-shredded",
+			"name": "Citrus Ganado",
+			"status": "confirmed",
+			"aliases": ["Vapid Citrus Ganado"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-devils-rope-gauntlet",
+			"set": "ripped-shredded",
+			"name": "Devil's Rope Gauntlet",
+			"status": "confirmed",
+			"aliases": ["Bravado Devil's Rope Gauntlet"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/classique-emancipator-stallion",
+			"set": "ripped-shredded",
+			"name": "Emancipator Stallion",
+			"status": "confirmed",
+			"aliases": ["Classique Emancipator Stallion"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-firebug-dominator",
+			"set": "ripped-shredded",
+			"name": "Firebug Dominator",
+			"status": "confirmed",
+			"aliases": ["Vapid Firebug Dominator"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-marthas-vamos",
+			"set": "ripped-shredded",
+			"name": "Martha's Vamos",
+			"status": "confirmed",
+			"aliases": ["Declasse Martha's Vamos"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-revenant-gauntlet",
+			"set": "ripped-shredded",
+			"name": "Revenant Gauntlet",
+			"status": "confirmed",
+			"aliases": ["Bravado Revenant Gauntlet"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/imponte-soaring-phoenix",
+			"set": "ripped-shredded",
+			"name": "Soaring Phoenix",
+			"status": "confirmed",
+			"aliases": ["Imponte Soaring Phoenix"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-applesauce-bobcat",
+			"set": "retro",
+			"name": "Applesauce Bobcat",
+			"status": "confirmed",
+			"aliases": ["Declasse Applesauce Bobcat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/dundreary-beast-chino",
+			"set": "retro",
+			"name": "Beast Chino",
+			"status": "confirmed",
+			"aliases": ["Dundreary Beast Chino"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-class-act-comet",
+			"set": "retro",
+			"name": "Class Act Comet",
+			"status": "confirmed",
+			"aliases": ["Pfister Class Act Comet"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/ubermacht-dogfight-fcr",
+			"set": "retro",
+			"name": "Dogfight FCR",
+			"status": "confirmed",
+			"aliases": ["Ubermacht Dogfight FCR"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-endurance-mamba-gt",
+			"set": "retro",
+			"name": "Endurance Mamba GT",
+			"status": "confirmed",
+			"aliases": ["Declasse Endurance Mamba GT"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-gradys-slamvan",
+			"set": "retro",
+			"name": "Grady's Slamvan",
+			"status": "confirmed",
+			"aliases": ["Vapid Grady's Slamvan"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/sirius-holdout-sungrazer",
+			"set": "retro",
+			"name": "Holdout Sungrazer",
+			"status": "confirmed",
+			"aliases": ["Sirius Holdout Sungrazer"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-kyles-mallard",
+			"set": "retro",
+			"name": "Kyle's Mallard",
+			"status": "confirmed",
+			"aliases": ["Lapwing Kyle's Mallard"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-magma-cliffhanger",
+			"set": "retro",
+			"name": "Magma Cliffhanger",
+			"status": "confirmed",
+			"aliases": ["Western Magma Cliffhanger"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bottcher-meteor-duster",
+			"set": "retro",
+			"name": "Meteor Duster",
+			"status": "confirmed",
+			"aliases": ["Bottcher Meteor Duster"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-obsidian-sovereign",
+			"set": "retro",
+			"name": "Obsidian Sovereign",
+			"status": "confirmed",
+			"aliases": ["Western Obsidian Sovereign"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/invetero-oubliette-coquette",
+			"set": "retro",
+			"name": "Oubliette Coquette",
+			"status": "confirmed",
+			"aliases": ["Invetero Oubliette Coquette"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-peacock-sovereign",
+			"set": "retro",
+			"name": "Peacock Sovereign",
+			"status": "confirmed",
+			"aliases": ["Western Peacock Sovereign"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/invetero-rauls-coquette-classic",
+			"set": "retro",
+			"name": "Raul's Coquette Classic",
+			"status": "confirmed",
+			"aliases": ["Invetero Raul's Coquette Classic"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/reynolds-revival-kit-car",
+			"set": "retro",
+			"name": "Revival Kit Car",
+			"status": "confirmed",
+			"aliases": ["Reynolds Revival Kit Car"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/dundreary-sals-chino",
+			"set": "retro",
+			"name": "Sal's Chino",
+			"status": "confirmed",
+			"aliases": ["Dundreary Sal's Chino"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-silver-bullet-mallard",
+			"set": "retro",
+			"name": "Silver Bullet Mallard",
+			"status": "confirmed",
+			"aliases": ["Lapwing Silver Bullet Mallard"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/invetero-spiderweb-coquette",
+			"set": "retro",
+			"name": "Spiderweb Coquette",
+			"status": "confirmed",
+			"aliases": ["Invetero Spiderweb Coquette"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/sirius-springtime-sungrazer",
+			"set": "retro",
+			"name": "Springtime Sungrazer",
+			"status": "confirmed",
+			"aliases": ["Sirius Springtime Sungrazer"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-stolen-valor-300-h",
+			"set": "retro",
+			"name": "Stolen Valor 300-H",
+			"status": "confirmed",
+			"aliases": ["Lapwing Stolen Valor 300-H"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/canis-black-moth-kamacho",
+			"set": "all-terrain",
+			"name": "Black Moth Kamacho",
+			"status": "confirmed",
+			"aliases": ["Canis Black Moth Kamacho"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bf-blood-moon-bandito",
+			"set": "all-terrain",
+			"name": "Blood Moon Bandito",
+			"status": "confirmed",
+			"aliases": ["BF Blood Moon Bandito"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/karin-brets-rebel",
+			"set": "all-terrain",
+			"name": "Bret's Rebel",
+			"status": "confirmed",
+			"aliases": ["Karin Bret's Rebel"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-chrome-street-blazer",
+			"set": "all-terrain",
+			"name": "Chrome Street Blazer",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Chrome Street Blazer"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-cultivator-sandking",
+			"set": "all-terrain",
+			"name": "Cultivator Sandking",
+			"status": "confirmed",
+			"aliases": ["Vapid Cultivator Sandking"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-dirt-rocket-zombie-bobber",
+			"set": "all-terrain",
+			"name": "Dirt Rocket Zombie Bobber",
+			"status": "confirmed",
+			"aliases": ["Western Dirt Rocket Zombie Bobber"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/dinka-flipside-enduro",
+			"set": "all-terrain",
+			"name": "Flipside Enduro",
+			"status": "confirmed",
+			"aliases": ["Dinka Flipside Enduro"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/canis-gunrunner-kamacho",
+			"set": "all-terrain",
+			"name": "Gunrunner Kamacho",
+			"status": "confirmed",
+			"aliases": ["Canis Gunrunner Kamacho"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-mountain-yosemite",
+			"set": "all-terrain",
+			"name": "Mountain Yosemite",
+			"status": "confirmed",
+			"aliases": ["Declasse Mountain Yosemite"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bf-muckspreader-bandito",
+			"set": "all-terrain",
+			"name": "Muckspreader Bandito",
+			"status": "confirmed",
+			"aliases": ["BF Muckspreader Bandito"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/canis-nancys-crawler",
+			"set": "all-terrain",
+			"name": "Nancy's Crawler",
+			"status": "confirmed",
+			"aliases": ["Canis Nancy's Crawler"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-sandblasted-cliffhanger",
+			"set": "all-terrain",
+			"name": "Sandblasted Cliffhanger",
+			"status": "confirmed",
+			"aliases": ["Western Sandblasted Cliffhanger"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bf-sludge-wraith-injection",
+			"set": "all-terrain",
+			"name": "Sludge Wraith Injection",
+			"status": "confirmed",
+			"aliases": ["BF Sludge Wraith Injection"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-smuggler-caracara",
+			"set": "all-terrain",
+			"name": "Smuggler Caracara",
+			"status": "confirmed",
+			"aliases": ["Vapid Smuggler Caracara"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-survivor-riata",
+			"set": "all-terrain",
+			"name": "Survivor Riata",
+			"status": "confirmed",
+			"aliases": ["Vapid Survivor Riata"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-tactical-caddy",
+			"set": "all-terrain",
+			"name": "Tactical Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Tactical Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/principe-thicc-esskey",
+			"set": "all-terrain",
+			"name": "Thicc Esskey",
+			"status": "confirmed",
+			"aliases": ["Principe Thicc Esskey"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-driveshaft-banshee",
+			"set": "driveshaft-famous",
+			"name": "DriveShaft Banshee",
+			"status": "confirmed",
+			"aliases": ["Bravado DriveShaft Banshee"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-driveshaft-devanity",
+			"set": "driveshaft-famous",
+			"name": "DriveShaft Devanity",
+			"status": "confirmed",
+			"aliases": ["Albany DriveShaft Devanity"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-driveshaft-gauntlet",
+			"set": "driveshaft-famous",
+			"name": "DriveShaft Gauntlet",
+			"status": "confirmed",
+			"aliases": ["Bravado DriveShaft Gauntlet"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-driveshaft-hustler",
+			"set": "driveshaft-famous",
+			"name": "DriveShaft Hustler",
+			"status": "confirmed",
+			"aliases": ["Vapid DriveShaft Hustler"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/osprey-driveshaft-journey",
+			"set": "driveshaft-famous",
+			"name": "DriveShaft Journey",
+			"status": "confirmed",
+			"aliases": ["Osprey DriveShaft Journey"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-driveshaft-marshall",
+			"set": "driveshaft-famous",
+			"name": "DriveShaft Marshall",
+			"status": "confirmed",
+			"aliases": ["Vapid DriveShaft Marshall"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-driveshaft-sovereign",
+			"set": "driveshaft-famous",
+			"name": "DriveShaft Sovereign",
+			"status": "confirmed",
+			"aliases": ["Western DriveShaft Sovereign"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-driveshaft-youga",
+			"set": "driveshaft-famous",
+			"name": "DriveShaft Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado DriveShaft Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-cultist-nightblade",
+			"set": "chopper",
+			"name": "Cultist Nightblade",
+			"status": "confirmed",
+			"aliases": ["Western Cultist Nightblade"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-emerald-zombie-bobber",
+			"set": "chopper",
+			"name": "Emerald Zombie Bobber",
+			"status": "confirmed",
+			"aliases": ["Western Emerald Zombie Bobber"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lcc-final-chapter-avarus",
+			"set": "chopper",
+			"name": "Final Chapter Avarus",
+			"status": "confirmed",
+			"aliases": ["LCC Final Chapter Avarus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lcc-hellraiser-avarus",
+			"set": "chopper",
+			"name": "Hellraiser Avarus",
+			"status": "confirmed",
+			"aliases": ["LCC Hellraiser Avarus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lcc-midnight-sun-avarus",
+			"set": "chopper",
+			"name": "Midnight Sun Avarus",
+			"status": "confirmed",
+			"aliases": ["LCC Midnight Sun Avarus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lcc-monarch-avarus",
+			"set": "chopper",
+			"name": "Monarch Avarus",
+			"status": "confirmed",
+			"aliases": ["LCC Monarch Avarus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-searing-zombie-bobber",
+			"set": "chopper",
+			"name": "Searing Zombie Bobber",
+			"status": "confirmed",
+			"aliases": ["Western Searing Zombie Bobber"],
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Vehicles", "Standout", "Chopper"]
+				}
+			]
+		},
+		{
+			"id": "vehicles/brute-cherry-popper-boxville",
+			"set": "topper",
+			"name": "Cherry Popper Boxville",
+			"status": "confirmed",
+			"aliases": ["Brute Cherry Popper Boxville"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-cousin-carlos-akane",
+			"set": "topper",
+			"name": "Cousin Carlo's Akane",
+			"status": "confirmed",
+			"aliases": ["Declasse Cousin Carlo's Akane"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-fruit-outlet-walton",
+			"set": "topper",
+			"name": "Fruit Outlet Walton",
+			"status": "confirmed",
+			"aliases": ["Declasse Fruit Outlet Walton"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-red-apple-orchard-rancher",
+			"set": "topper",
+			"name": "Red Apple Orchard Rancher",
+			"status": "confirmed",
+			"aliases": ["Declasse Red Apple Orchard Rancher"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-shrimp-and-save-shifter",
+			"set": "topper",
+			"name": "Shrimp and Save Shifter",
+			"status": "confirmed",
+			"aliases": ["Vapid Shrimp and Save Shifter"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-smush-ganado",
+			"set": "topper",
+			"name": "Smush! Ganado",
+			"status": "confirmed",
+			"aliases": ["Vapid Smush! Ganado"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-ambergris-torlan",
+			"set": "blinged-up",
+			"name": "Ambergris Torlan",
+			"status": "confirmed",
+			"aliases": ["Calder Ambergris Torlan"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/gallivanter-big-shot-baller-std",
+			"set": "blinged-up",
+			"name": "Big Shot Baller-STD",
+			"status": "confirmed",
+			"aliases": ["Gallivanter Big Shot Baller-STD"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/ubermacht-booty-fcr-1000",
+			"set": "blinged-up",
+			"name": "Booty FCR 1000",
+			"status": "confirmed",
+			"aliases": ["Ubermacht Booty FCR 1000"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-buttermilk-comet-retro",
+			"set": "blinged-up",
+			"name": "Buttermilk Comet Retro",
+			"status": "confirmed",
+			"aliases": ["Pfister Buttermilk Comet Retro"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-freddies-dubsta",
+			"set": "blinged-up",
+			"name": "Freddie's Dubsta",
+			"status": "confirmed",
+			"aliases": ["Benefactor Freddie's Dubsta"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-gilded-dubsta",
+			"set": "blinged-up",
+			"name": "Gilded Dubsta",
+			"status": "confirmed",
+			"aliases": ["Benefactor Gilded Dubsta"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-glamor-caddy",
+			"set": "blinged-up",
+			"name": "Glamor Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Glamor Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-gold-rope-infernus",
+			"set": "blinged-up",
+			"name": "Gold Rope Infernus",
+			"status": "confirmed",
+			"aliases": ["Pegassi Gold Rope Infernus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-gold-rush-tempesta",
+			"set": "blinged-up",
+			"name": "Gold Rush Tempesta",
+			"status": "confirmed",
+			"aliases": ["Pegassi Gold Rush Tempesta"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-gold-scarab-windsor",
+			"set": "blinged-up",
+			"name": "Gold Scarab Windsor",
+			"status": "confirmed",
+			"aliases": ["Buckingham Gold Scarab Windsor"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-lustrous-toros",
+			"set": "blinged-up",
+			"name": "Lustrous Toros",
+			"status": "confirmed",
+			"aliases": ["Pegassi Lustrous Toros"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-nugget-boomazoom",
+			"set": "blinged-up",
+			"name": "Nugget Boomazoom",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Nugget Boomazoom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/gallivanter-pink-sunset-baller",
+			"set": "blinged-up",
+			"name": "Pink Sunset Baller",
+			"status": "confirmed",
+			"aliases": ["Gallivanter Pink Sunset Baller"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/ascot-queen-bee-paragon",
+			"set": "blinged-up",
+			"name": "Queen Bee Paragon",
+			"status": "confirmed",
+			"aliases": ["Ascot Queen Bee Paragon"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-red-queen-dubsta",
+			"set": "blinged-up",
+			"name": "Red Queen Dubsta",
+			"status": "confirmed",
+			"aliases": ["Benefactor Red Queen Dubsta"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-azalea-street-blazer",
+			"set": "girlypop",
+			"name": "Azalea Street Blazer",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Azalea Street Blazer"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-beach-candy-bobcat",
+			"set": "girlypop",
+			"name": "Beach Candy Bobcat",
+			"status": "confirmed",
+			"aliases": ["Declasse Beach Candy Bobcat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-bubblegum-growler",
+			"set": "girlypop",
+			"name": "Bubblegum Growler",
+			"status": "confirmed",
+			"aliases": ["Pfister Bubblegum Growler"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-cotton-candy-devanity",
+			"set": "girlypop",
+			"name": "Cotton Candy Devanity",
+			"status": "confirmed",
+			"aliases": ["Albany Cotton Candy Devanity"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-gilf-windsor",
+			"set": "girlypop",
+			"name": "GILF Windsor",
+			"status": "confirmed",
+			"aliases": ["Buckingham GILF Windsor"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/ubermacht-glitterbomb-apoc",
+			"set": "girlypop",
+			"name": "Glitterbomb APOC",
+			"status": "confirmed",
+			"aliases": ["Ubermacht Glitterbomb APOC"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-lipgloss-vitello",
+			"set": "girlypop",
+			"name": "Lipgloss Vitello",
+			"status": "confirmed",
+			"aliases": ["Pegassi Lipgloss Vitello"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-ocean-pearl-cb69",
+			"set": "girlypop",
+			"name": "Ocean Pearl CB69",
+			"status": "confirmed",
+			"aliases": ["Calder Ocean Pearl CB69"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-party-girl-penumbra",
+			"set": "girlypop",
+			"name": "Party Girl Penumbra",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Party Girl Penumbra"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-pink-champagne-caddy",
+			"set": "girlypop",
+			"name": "Pink Champagne Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Pink Champagne Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-pink-licorice-astron",
+			"set": "girlypop",
+			"name": "Pink Licorice Astron",
+			"status": "confirmed",
+			"aliases": ["Pfister Pink Licorice Astron"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-princess-jubilee",
+			"set": "girlypop",
+			"name": "Princess Jubilee",
+			"status": "confirmed",
+			"aliases": ["Buckingham Princess Jubilee"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-pussycat-mammatus",
+			"set": "girlypop",
+			"name": "Pussycat Mammatus",
+			"status": "confirmed",
+			"aliases": ["Lapwing Pussycat Mammatus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-seashell-boomazoom",
+			"set": "girlypop",
+			"name": "Seashell Boomazoom",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Seashell Boomazoom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/dinka-shes-all-that-blista",
+			"set": "girlypop",
+			"name": "She's All That Blista",
+			"status": "confirmed",
+			"aliases": ["Dinka She's All That Blista"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pfister-vanessas-growler",
+			"set": "girlypop",
+			"name": "Vanessa's Growler",
+			"status": "confirmed",
+			"aliases": ["Pfister Vanessa's Growler"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/jobuilt-1776-phantom",
+			"set": "patriot",
+			"name": "1776 Phantom",
+			"status": "confirmed",
+			"aliases": ["JoBuilt 1776 Phantom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-allegiance-dorado",
+			"set": "patriot",
+			"name": "Allegiance Dorado",
+			"status": "confirmed",
+			"aliases": ["Bravado Allegiance Dorado"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bf-beer-buggy-bandito",
+			"set": "patriot",
+			"name": "Beer Buggy Bandito",
+			"status": "confirmed",
+			"aliases": ["BF Beer Buggy Bandito"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-beer-monster-marshall",
+			"set": "patriot",
+			"name": "Beer Monster Marshall",
+			"status": "confirmed",
+			"aliases": ["Vapid Beer Monster Marshall"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/schyster-born-free-deviant",
+			"set": "patriot",
+			"name": "Born Free Deviant",
+			"status": "confirmed",
+			"aliases": ["Schyster Born Free Deviant"],
+			"edition": "ultimate",
+			"sources": []
+		},
+		{
+			"id": "vehicles/rugger-henshaw-rhode",
+			"set": "patriot",
+			"name": "Henshaw Rhode",
+			"status": "confirmed",
+			"aliases": ["Rugger Henshaw Rhode"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-independence-boomazoom",
+			"set": "patriot",
+			"name": "Independence Boomazoom",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Independence Boomazoom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-old-glory-caracara",
+			"set": "patriot",
+			"name": "Old Glory Caracara",
+			"status": "confirmed",
+			"aliases": ["Vapid Old Glory Caracara"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/seashark-revolutionary-azure",
+			"set": "patriot",
+			"name": "Revolutionary Azure",
+			"status": "confirmed",
+			"aliases": ["Seashark Revolutionary Azure"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/shitzu-shining-sea-squalo",
+			"set": "patriot",
+			"name": "Shining Sea Squalo",
+			"status": "confirmed",
+			"aliases": ["Shitzu Shining Sea Squalo"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-sweet-land-caddy",
+			"set": "patriot",
+			"name": "Sweet Land Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Sweet Land Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-truth-justice-caracara",
+			"set": "patriot",
+			"name": "Truth & Justice Caracara",
+			"status": "confirmed",
+			"aliases": ["Vapid Truth & Justice Caracara"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/airgator-big-game-airboat",
+			"set": "swamp-style",
+			"name": "Big Game Airboat",
+			"status": "confirmed",
+			"aliases": ["Airgator Big Game Airboat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-bogskimmer-sea-sparrow",
+			"set": "swamp-style",
+			"name": "Bogskimmer Sea Sparrow",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Bogskimmer Sea Sparrow"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-camo-caddy",
+			"set": "swamp-style",
+			"name": "Camo Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Camo Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/airgator-dr-sheehans-airboat",
+			"set": "swamp-style",
+			"name": "Dr Sheehan's Airboat",
+			"status": "confirmed",
+			"aliases": ["Airgator Dr Sheehan's Airboat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-gator-shack-bison",
+			"set": "swamp-style",
+			"name": "Gator Shack Bison",
+			"status": "confirmed",
+			"aliases": ["Bravado Gator Shack Bison"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/airgator-kowaachobee-airboat",
+			"set": "swamp-style",
+			"name": "Kowaachobee Airboat",
+			"status": "confirmed",
+			"aliases": ["Airgator Kowaachobee Airboat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/airgator-naughty-boy-airboat",
+			"set": "swamp-style",
+			"name": "Naughty Boy Airboat",
+			"status": "confirmed",
+			"aliases": ["Airgator Naughty Boy Airboat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-spec-ops-boomazoom",
+			"set": "swamp-style",
+			"name": "Spec Ops Boomazoom",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Spec Ops Boomazoom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-swampy-sals-caddy",
+			"set": "swamp-style",
+			"name": "Swampy Sal's Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Swampy Sal's Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/airgator-will-o-the-wisp-airboat",
+			"set": "swamp-style",
+			"name": "Will O' The Wisp Airboat",
+			"status": "confirmed",
+			"aliases": ["Airgator Will O' The Wisp Airboat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-audacity-sanchez",
+			"set": "leonida-man",
+			"name": "AudaCity Sanchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu AudaCity Sanchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-audacity-sandking",
+			"set": "leonida-man",
+			"name": "AudaCity Sandking",
+			"status": "confirmed",
+			"aliases": ["Vapid AudaCity Sandking"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-beer-nuts-yosemite",
+			"set": "leonida-man",
+			"name": "Beer Nuts Yosemite",
+			"status": "confirmed",
+			"aliases": ["Declasse Beer Nuts Yosemite"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-berserker-sanchez",
+			"set": "leonida-man",
+			"name": "Berserker Sanchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Berserker Sanchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/piccia-big-cat-furia",
+			"set": "leonida-man",
+			"name": "Big Cat Furia",
+			"status": "confirmed",
+			"aliases": ["Piccia Big Cat Furia"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-black-dragon-mallard",
+			"set": "leonida-man",
+			"name": "Black Dragon Mallard",
+			"status": "confirmed",
+			"aliases": ["Lapwing Black Dragon Mallard"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-black-dragon-maverick",
+			"set": "leonida-man",
+			"name": "Black Dragon Maverick",
+			"status": "confirmed",
+			"aliases": ["Buckingham Black Dragon Maverick"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/karin-busted-cheater-rebel",
+			"set": "leonida-man",
+			"name": "Busted Cheater Rebel",
+			"status": "confirmed",
+			"aliases": ["Karin Busted Cheater Rebel"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-celebration-caddy",
+			"set": "leonida-man",
+			"name": "Celebration Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Celebration Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-cellerica-caddy",
+			"set": "leonida-man",
+			"name": "Cellerica Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Cellerica Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/dinka-diy-chavos",
+			"set": "leonida-man",
+			"name": "DIY Chavos",
+			"status": "confirmed",
+			"aliases": ["Dinka DIY Chavos"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-donk-boomazoom",
+			"set": "leonida-man",
+			"name": "Donk Boomazoom",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Donk Boomazoom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-donk-caddy",
+			"set": "leonida-man",
+			"name": "Donk Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Donk Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/dinka-donk-verus",
+			"set": "leonida-man",
+			"name": "Donk Verus",
+			"status": "confirmed",
+			"aliases": ["Dinka Donk Verus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/osprey-erotic-journey",
+			"set": "leonida-man",
+			"name": "Erotic Journey",
+			"status": "confirmed",
+			"aliases": ["Osprey Erotic Journey"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-finns-reclaimer",
+			"set": "leonida-man",
+			"name": "Finns Reclaimer",
+			"status": "confirmed",
+			"aliases": ["Vapid Finns Reclaimer"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-flamingo-bobcat",
+			"set": "leonida-man",
+			"name": "Flamingo Bobcat",
+			"status": "confirmed",
+			"aliases": ["Declasse Flamingo Bobcat"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-ghosts-exposed-parkland",
+			"set": "leonida-man",
+			"name": "Ghosts Exposed Parkland",
+			"status": "confirmed",
+			"aliases": ["Declasse Ghosts Exposed Parkland"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-lowrider-boomazoom",
+			"set": "leonida-man",
+			"name": "Lowrider Boomazoom",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Lowrider Boomazoom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-lowrider-caddy",
+			"set": "leonida-man",
+			"name": "Lowrider Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Lowrider Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/karin-monster-futo",
+			"set": "leonida-man",
+			"name": "Monster Futo",
+			"status": "confirmed",
+			"aliases": ["Karin Monster Futo"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-myways-manchez",
+			"set": "leonida-man",
+			"name": "MyWays Manchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu MyWays Manchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-partytime-caddy",
+			"set": "leonida-man",
+			"name": "Partytime Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Partytime Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/willard-preachers-moocher",
+			"set": "leonida-man",
+			"name": "Preacher's Moocher",
+			"status": "confirmed",
+			"aliases": ["Willard Preacher's Moocher"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-punk-putter-caddy",
+			"set": "leonida-man",
+			"name": "Punk Putter Caddy",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Punk Putter Caddy"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-rudolph-tao",
+			"set": "leonida-man",
+			"name": "Rudolph Tao",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Rudolph Tao"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-speedy-boomazoom",
+			"set": "leonida-man",
+			"name": "Speedy Boomazoom",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Speedy Boomazoom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-truther-burrito",
+			"set": "leonida-man",
+			"name": "Truther Burrito",
+			"status": "confirmed",
+			"aliases": ["Declasse Truther Burrito"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/seashark-westbound-azure",
+			"set": "leonida-man",
+			"name": "Westbound Azure",
+			"status": "confirmed",
+			"aliases": ["Seashark Westbound Azure"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-yesteryear-boomazoom",
+			"set": "leonida-man",
+			"name": "Yesteryear Boomazoom",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Yesteryear Boomazoom"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-acid-youga",
+			"set": "fine-art",
+			"name": "Acid Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado Acid Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/dinka-ahol-blista",
+			"set": "fine-art",
+			"name": "Ahol Blista",
+			"status": "confirmed",
+			"aliases": ["Dinka Ahol Blista"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-circles-of-hell-youga",
+			"set": "fine-art",
+			"name": "Circles of Hell Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado Circles of Hell Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/calder-dot-matrix-dibnah",
+			"set": "fine-art",
+			"name": "Dot Matrix Dibnah",
+			"status": "confirmed",
+			"aliases": ["Calder Dot Matrix Dibnah"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-elven-queen-youga",
+			"set": "fine-art",
+			"name": "Elven Queen Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado Elven Queen Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/schyster-flower-child-woodland",
+			"set": "fine-art",
+			"name": "Flower Child Woodland",
+			"status": "confirmed",
+			"aliases": ["Schyster Flower Child Woodland"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-flower-powered-rancher",
+			"set": "fine-art",
+			"name": "Flower Powered Rancher",
+			"status": "confirmed",
+			"aliases": ["Declasse Flower Powered Rancher"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/nagasaki-hung-carbon-rs",
+			"set": "fine-art",
+			"name": "Hung Carbon RS",
+			"status": "confirmed",
+			"aliases": ["Nagasaki Hung Carbon RS"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-interdimensional-youga",
+			"set": "fine-art",
+			"name": "Interdimensional Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado Interdimensional Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-king-of-swing-youga",
+			"set": "fine-art",
+			"name": "King of Swing Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado King of Swing Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/ubermacht-pop-art-cypher",
+			"set": "fine-art",
+			"name": "Pop Art Cypher",
+			"status": "confirmed",
+			"aliases": ["Ubermacht Pop Art Cypher"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-splattered-vitello",
+			"set": "fine-art",
+			"name": "Splattered Vitello",
+			"status": "confirmed",
+			"aliases": ["Pegassi Splattered Vitello"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/shitzu-street-art-squalo",
+			"set": "fine-art",
+			"name": "Street Art Squalo",
+			"status": "confirmed",
+			"aliases": ["Shitzu Street Art Squalo"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-tap-tap-walton",
+			"set": "fine-art",
+			"name": "Tap-Tap Walton",
+			"status": "confirmed",
+			"aliases": ["Declasse Tap-Tap Walton"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-third-eye-youga",
+			"set": "fine-art",
+			"name": "Third Eye Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado Third Eye Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-trippin-picador",
+			"set": "fine-art",
+			"name": "Trippin' Picador",
+			"status": "confirmed",
+			"aliases": ["Declasse Trippin' Picador"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-tropic-dawn-youga",
+			"set": "fine-art",
+			"name": "Tropic Dawn Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado Tropic Dawn Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-alpha-bison",
+			"set": "law-order",
+			"name": "Alpha Bison",
+			"status": "confirmed",
+			"aliases": ["Bravado Alpha Bison"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lure-predator-cold-case-l35p",
+			"set": "law-order",
+			"name": "Cold Case L35P",
+			"status": "confirmed",
+			"aliases": ["Lure Predator Cold Case L35P"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/invetero-enforcer-coquette",
+			"set": "law-order",
+			"name": "Enforcer Coquette",
+			"status": "confirmed",
+			"aliases": ["Invetero Enforcer Coquette"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-lacewing-maverick",
+			"set": "law-order",
+			"name": "Lacewing Maverick",
+			"status": "confirmed",
+			"aliases": ["Buckingham Lacewing Maverick"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/pegassi-valiant-tempesta",
+			"set": "law-order",
+			"name": "Valiant Tempesta",
+			"status": "confirmed",
+			"aliases": ["Pegassi Valiant Tempesta"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-booty-bang-cavalcade",
+			"set": "clout-chaser",
+			"name": "Booty Bang Cavalcade",
+			"status": "confirmed",
+			"aliases": ["Albany Booty Bang Cavalcade"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lapwing-booty-bang-nimbus",
+			"set": "clout-chaser",
+			"name": "Booty Bang Nimbus",
+			"status": "confirmed",
+			"aliases": ["Lapwing Booty Bang Nimbus"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-copperheads-gauntlet",
+			"set": "clout-chaser",
+			"name": "Copperheads Gauntlet",
+			"status": "confirmed",
+			"aliases": ["Bravado Copperheads Gauntlet"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/benefactor-dwnplys-schutzen",
+			"set": "clout-chaser",
+			"name": "DWNPLY's Schutzen",
+			"status": "confirmed",
+			"aliases": ["Benefactor DWNPLY's Schutzen"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/vapid-jackals-caracara",
+			"set": "clout-chaser",
+			"name": "Jackals Caracara",
+			"status": "confirmed",
+			"aliases": ["Vapid Jackals Caracara"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/maibatsu-jackals-sanchez",
+			"set": "clout-chaser",
+			"name": "Jackals Sanchez",
+			"status": "confirmed",
+			"aliases": ["Maibatsu Jackals Sanchez"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-narcos-cavalcade",
+			"set": "clout-chaser",
+			"name": "Narcos Cavalcade",
+			"status": "confirmed",
+			"aliases": ["Albany Narcos Cavalcade"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/lure-predator-rainbow-ripple-l20s",
+			"set": "clout-chaser",
+			"name": "Rainbow Ripple L20S",
+			"status": "confirmed",
+			"aliases": ["Lure Predator Rainbow Ripple L20S"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/del-perro-candyman-scorcher",
+			"set": "pedal-power",
+			"name": "Candyman Scorcher",
+			"status": "confirmed",
+			"aliases": ["Del Perro Candyman Scorcher"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/walter-ghost-cruiser",
+			"set": "pedal-power",
+			"name": "Ghost Cruiser",
+			"status": "confirmed",
+			"aliases": ["Walter Ghost Cruiser"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/del-perro-glacier-erode",
+			"set": "pedal-power",
+			"name": "Glacier Erode",
+			"status": "confirmed",
+			"aliases": ["Del Perro Glacier Erode"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/tuff-immortal-bmx",
+			"set": "pedal-power",
+			"name": "Immortal BMX",
+			"status": "confirmed",
+			"aliases": ["Tuff Immortal BMX"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/del-perro-midsummer-erode",
+			"set": "pedal-power",
+			"name": "Midsummer Erode",
+			"status": "confirmed",
+			"aliases": ["Del Perro Midsummer Erode"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/tuff-millionaire-bmx",
+			"set": "pedal-power",
+			"name": "Millionaire BMX",
+			"status": "confirmed",
+			"aliases": ["Tuff Millionaire BMX"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/declasse-bugstars-burrito",
+			"set": "throwback",
+			"name": "Bugstars Burrito",
+			"status": "confirmed",
+			"aliases": ["Declasse Bugstars Burrito"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/albany-cuban-hermes",
+			"set": "throwback",
+			"name": "Cuban Hermes",
+			"status": "confirmed",
+			"aliases": ["Albany Cuban Hermes"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/buckingham-love-fist-shamal",
+			"set": "throwback",
+			"name": "Love Fist Shamal",
+			"status": "confirmed",
+			"aliases": ["Buckingham Love Fist Shamal"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/bravado-love-fist-youga",
+			"set": "throwback",
+			"name": "Love Fist Youga",
+			"status": "confirmed",
+			"aliases": ["Bravado Love Fist Youga"],
+			"sources": []
+		},
+		{
+			"id": "vehicles/western-malibu-zombie-bobber",
+			"set": "throwback",
+			"name": "Malibu Zombie Bobber",
+			"status": "confirmed",
+			"aliases": ["Western Malibu Zombie Bobber"],
+			"sources": []
+		}
+	]
+}

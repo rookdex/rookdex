@@ -73,12 +73,19 @@ describe("search terms (spec §3.2)", () => {
 		expect(keys.filter((id) => !ids.has(id))).toEqual([])
 	})
 
-	it("give every merged service item its own type words", () => {
-		const service = seedItems.filter((item) => item.group === "service" && !item.retired)
-		expect(service.length).toBeGreaterThan(0)
-		expect(
-			service.filter((item) => (ITEM_TERMS[item.id] ?? []).length === 0).map((item) => item.id)
-		).toEqual([])
+	it("put every live car and service vehicle under its Progress class, whose words it carries", () => {
+		// The class sets hold the type words (truck, van, lastebil) the Service items once carried
+		// one by one, so an item outside a class would lose them.
+		const classed = seedItems.filter(
+			(item) =>
+				item.category === "vehicles" && ["cars", "service"].includes(item.group) && !item.retired
+		)
+		expect(classed.length).toBeGreaterThan(0)
+		expect(classed.filter((item) => item.set === undefined).map((item) => item.id)).toEqual([])
+		const vans = classed.filter((item) => item.set === "vans")
+		expect(vans.length).toBeGreaterThan(0)
+		for (const van of vans)
+			expect(searchFields(van, SEARCH_TERMS, ITEM_TERMS), van.id).toContain("varebil")
 	})
 
 	it("cover every seed set with both of its labels, under the key searchFields reads", () => {

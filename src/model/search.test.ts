@@ -188,17 +188,18 @@ describe("aliases (#149)", () => {
 })
 
 describe("merged group words (category model spec §2)", () => {
-	const seeded = (id: string, group: string, name: string) => ({
+	const seeded = (id: string, group: string, name: string, set?: string) => ({
 		id,
 		category: id.split("/")[0],
 		group,
+		...(set === undefined ? {} : { set }),
 		name,
 		status: "confirmed" as const,
 		sources: [src],
 	})
-	const police = seeded("vehicles/vapid-montagne-police", "service", "Vapid Montagne Police")
+	const police = seeded("vehicles/brute-police-riot", "service", "Brute Police Riot", "emergency")
 	const spray = seeded("vehicles/pay-n-spray", "service", "Pay 'n' Spray")
-	const mule = seeded("vehicles/maibatsu-mule", "service", "Maibatsu Mule")
+	const mule = seeded("vehicles/maibatsu-mule", "service", "Maibatsu Mule", "trucks")
 	const parts = seeded("collectibles/spaceship-parts", "exploration", "Spaceship Parts")
 
 	it("finds every service item by the merged group's own name", () => {
@@ -215,9 +216,9 @@ describe("merged group words (category model spec §2)", () => {
 		expect(result.visible.map((i) => i.id)).toEqual([police.id])
 	})
 
-	it("finds each service item by its own type words, in both languages", () => {
-		const bus = seeded("vehicles/dashound", "service", "Dashound")
-		const van = seeded("vehicles/declasse-burrito", "service", "Declasse Burrito")
+	it("finds each vehicle by its class or its own type words, in both languages", () => {
+		const bus = seeded("vehicles/dashound", "service", "Whiffler Dashound", "transport")
+		const van = seeded("vehicles/declasse-burrito", "cars", "'98 Declasse Burrito", "vans")
 		const cases: Record<string, SeedItem[]> = {
 			politi: [police],
 			utrykning: [police],
@@ -229,8 +230,7 @@ describe("merged group words (category model spec §2)", () => {
 			buss: [bus],
 			varebil: [van],
 			van: [van],
-			nyttekjøretøy: [mule, bus, van],
-			commercial: [mule, bus, van],
+			transportkjøretøy: [bus],
 		}
 		for (const [query, expected] of Object.entries(cases)) {
 			const result = view({

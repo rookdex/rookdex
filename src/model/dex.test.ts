@@ -214,8 +214,7 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 	it("finds police vehicles with the Norwegian word, and not Pay 'n' Spray", () => {
 		const rows = dexSearchRows(t, urlFor, live)
 		const hits = rows.filter((row) => matches("politi", [row.search])).map((row) => row.id)
-		expect(hits).toContain("vehicles/vapid-montagne-police")
-		expect(hits).toContain("vehicles/bravado-gauntlet-interceptor")
+		expect(hits).toContain("vehicles/brute-police-riot")
 		expect(hits).not.toContain("vehicles/pay-n-spray")
 	})
 

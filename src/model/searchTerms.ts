@@ -45,6 +45,15 @@ export const SEARCH_TERMS: SearchTerms = {
 	// Only the group's own name. The old Emergency, Commercial and Service words (police, politi,
 	// bus, verksted) would match every item after the merge, so they live per item in ITEM_TERMS.
 	service: [...VEHICLE, "service", "services", "tjeneste", "tjenester", "tjenestekjøretøy"],
+	standout: [
+		...VEHICLE,
+		"standout",
+		"standouts",
+		"unike kjøretøy",
+		"unikt kjøretøy",
+		"rare",
+		"sjelden",
+	],
 	mammals: ["mammal", "mammals", "animal", "animals", "pattedyr", "dyr"],
 	"reptiles-amphibians": [
 		"reptiles & amphibians",
@@ -192,70 +201,83 @@ export const SEARCH_TERMS: SearchTerms = {
 		"tungt våpen",
 	],
 	"set:melee": ["melee", "nærkamp", "nærkampvåpen"],
+	// The Progress classes on the Cars and Service tabs. The type words that used to sit per item
+	// (truck, van, lastebil) live here now, since a class holds exactly the vehicles of its type.
+	"set:coupes": ["coupe", "coupes", "kupé", "kupéer"],
+	"set:muscle-cars": ["muscle car", "muscle cars", "muskelbil", "muskelbiler"],
+	"set:off-road": [
+		"off-road",
+		"off-road vehicles",
+		"offroad",
+		"terreng",
+		"terrengkjøretøy",
+		"terrengbil",
+	],
+	"set:pickups": ["pickup", "pickups", "pickuper"],
+	"set:sedans": ["sedan", "sedans", "sedaner"],
+	"set:sports-cars": ["sports car", "sports cars", "sportsbil", "sportsbiler"],
+	"set:supercars": ["supercar", "supercars", "superbil", "superbiler"],
+	"set:suvs": ["suv", "suvs", "suv-er"],
+	"set:vans": ["van", "vans", "varebil", "varebiler"],
+	"set:trucks": ["truck", "trucks", "lastebil", "lastebiler"],
+	"set:utility": ["utility", "utility vehicles", "nyttekjøretøy"],
+	"set:emergency": ["emergency", "emergency vehicles", "utrykning", "utrykningskjøretøy"],
+	"set:military": ["military", "military vehicles", "militær", "militærkjøretøy"],
+	"set:industrial": ["industrial", "industrial vehicles", "industri", "industrikjøretøy"],
+	"set:transport": ["transport", "transport vehicles", "transportkjøretøy"],
+	// The 25 Standout sets keep the game's names in both languages, so each label is its own word.
+	"set:ultra-luxe": ["ultra-luxe", "ultra luxe"],
+	"set:street-racer": ["street racer"],
+	"set:stock-car": ["stock car"],
+	"set:race-bikes": ["race bikes", "race bike"],
+	"set:demolition-derby": ["demolition derby"],
+	"set:mudder": ["mudder"],
+	"set:donks": ["donks", "donk"],
+	"set:lowriders": ["lowriders", "lowrider"],
+	"set:hot-rods": ["hot rods", "hot rod"],
+	"set:ripped-shredded": ["ripped & shredded", "ripped and shredded"],
+	"set:retro": ["retro"],
+	"set:all-terrain": ["all-terrain", "all terrain"],
+	"set:driveshaft-famous": ["driveshaft famous"],
+	"set:chopper": ["chopper"],
+	"set:topper": ["topper"],
+	"set:blinged-up": ["blinged up"],
+	"set:girlypop": ["girlypop"],
+	"set:patriot": ["patriot"],
+	"set:swamp-style": ["swamp style"],
+	"set:leonida-man": ["leonida man"],
+	"set:fine-art": ["fine art"],
+	"set:law-order": ["law & order", "law and order"],
+	"set:clout-chaser": ["clout chaser"],
+	"set:pedal-power": ["pedal power"],
+	"set:throwback": ["throwback"],
 }
 
-// Words true of one item only, keyed by item id. Emergency, Commercial and Service merged into one
-// Service group, and a group word matches every item in the group, so "politi" on the group would
-// find Pay 'n' Spray. Each item carries its own type words instead, so "politi", "buss" and
-// "verksted" still find the right vehicles and places. searchTerms.test.ts checks that every id is
-// in the seed and that every Service item has words. The launcher rows work the same way: a
-// grenade launcher word on the whole Launchers set would make "grenade" list the rocket launcher.
-const EMERGENCY = ["emergency", "utrykning", "utrykningskjøretøy"]
-const COMMERCIAL = ["commercial", "nyttekjøretøy"]
-const TRUCK = [...COMMERCIAL, "truck", "lastebil"]
-
+// Words true of one item only, keyed by item id. A group or set word matches every item in it, so
+// "politi" on the Emergency class would list the fire trucks and "garage" on Places every business.
+// These rows give single items their own words. searchTerms.test.ts checks that every id is in the
+// seed. The launcher rows work the same way: a grenade launcher word on the whole Launchers set would
+// make "grenade" list the rocket launcher.
 const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly string[]]> = [
+	[["police", "politi", "politibil"], ["vehicles/brute-police-riot"]],
 	[
-		[...EMERGENCY, "police", "politi", "politibil"],
+		["ambulance", "ambulanse"],
+		["vehicles/declasse-ambulance", "vehicles/brute-ambulance"],
+	],
+	[
+		["bus", "buss"],
 		[
-			"vehicles/declasse-granger-police",
-			"vehicles/dundreary-landstalker-xl-police",
-			"vehicles/vapid-stanier-le-police-cruiser",
-			"vehicles/bravado-buffalo-police-cruiser",
-			"vehicles/bravado-buffalo-stx-pursuit",
-			"vehicles/bravado-gauntlet-interceptor",
-			"vehicles/vapid-lowline-police-interceptor",
-			"vehicles/vapid-montagne-police",
-			"vehicles/vapid-stanier-le-police-ghost",
-			"vehicles/brute-police-riot",
+			"vehicles/whiffler-airport-bus",
+			"vehicles/whiffler-bus",
+			"vehicles/dashound",
+			"vehicles/brute-rental-shuttle-bus",
 		],
 	],
-	[[...EMERGENCY, "ambulance", "ambulanse"], ["vehicles/brute-ambulance"]],
+	[["taxi", "drosje"], ["vehicles/vapid-stanier-taxi"]],
 	[
-		TRUCK,
-		[
-			"vehicles/brute-stockade",
-			"vehicles/vapid-benson",
-			"vehicles/hvy-biff",
-			"vehicles/jobuilt-flatbed",
-			"vehicles/brute-tipper",
-			"vehicles/brute-utility-truck",
-			"vehicles/jobuilt-phantom",
-			"vehicles/maibatsu-mule",
-			"vehicles/jobuilt-rubble",
-			"vehicles/mtl-packer",
-		],
+		["golf cart", "golfbil"],
+		["vehicles/nagasaki-caddy", "vehicles/maibatsu-caddy-82", "vehicles/vapid-golfer-32"],
 	],
-	[[...TRUCK, "tow truck", "slepebil", "bergingsbil"], ["vehicles/vapid-tow-truck"]],
-	[
-		[...COMMERCIAL, "van", "varebil"],
-		[
-			"vehicles/vapid-speedo",
-			"vehicles/declasse-burrito",
-			"vehicles/bravado-rumpo",
-			"vehicles/bravado-youga-classic",
-		],
-	],
-	[
-		[...COMMERCIAL, "bus", "buss"],
-		["vehicles/dashound", "vehicles/brute-rental-shuttle-bus"],
-	],
-	[
-		[...COMMERCIAL, "taxi", "drosje"],
-		["vehicles/declasse-granger-taxi", "vehicles/vapid-stanier-taxi"],
-	],
-	[[...COMMERCIAL, "golf cart", "golfbil"], ["vehicles/nagasaki-caddy"]],
-	[COMMERCIAL, ["vehicles/hvy-airtug"]],
 	[
 		["grenade launcher", "granatkaster"],
 		["weapons/hillinger-boomer", "weapons/deever-tech-glr40"],
@@ -264,12 +286,7 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 	[["garage", "garasje"], ["vehicles/vehicle-garages"]],
 	[
 		["garage", "shop", "workshop", "verksted"],
-		[
-			"vehicles/vehicle-customization",
-			"vehicles/rideout-customs",
-			"vehicles/one-eyed-willies-mod-shop",
-			"vehicles/pay-n-spray",
-		],
+		["vehicles/vehicle-customization", "vehicles/pay-n-spray"],
 	],
 ]
 
