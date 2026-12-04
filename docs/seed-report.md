@@ -688,7 +688,7 @@ item, 665 in all.
 
 | Group (tab) | Sets (tiles) | Items | Names from | § 9 |
 |---|---|---|---|---|
-| Sports | Hunting 15, Mini golf 3, Golf 2, Basketball 100, Pool 7 | 127 | PowerPyx; Push Square; GamesRadar; IGN | two sources for every count; 21 names rest on one guide (below) |
+| Sports | Hunting 15, Mini golf 3, Golf 2, Basketball 100, Pool 7 | 127 | PowerPyx; Push Square; GamesRadar; IGN | two sources for every count; 21 of the 22 one-guide names (below) |
 | Racing | Hit 'N' Run VC 9, Animal Crackers 8, Gellhorn International Raceway 11, Boone Speedway 2, Ambrosia Raceway 2, Thrillbilly Mud Club 8 | 40 | gta.guide; IGN | two sources, all 40 |
 | Race Challenges | none | 13 | PowerPyx; gta.guide; my game screen for Gellhorn Raceway Trial | two sources, all 13 |
 | Shooting Ranges | 12 courses: 6 at Rodgers Ranch with 4 tiers, 6 at Griffin with 3 | 42 | PowerPyx; gta.guide; Push Square | two sources, all 42 |
@@ -721,8 +721,12 @@ item, 665 in all.
   (PowerPyx: Moreau Sawmill, a search word).
 - **One guide only (22 names):** Bret's decks 4 to 15, six of the seven pool opponents (the venues
   are known, but one guide alone puts an opponent there), the Dino Golf Challenge, the two
-  full-size golf courses and the stunt jump The Hog House. Each says so in its description. The
-  second source on these items backs the count, not the name.
+  full-size golf courses (PowerPyx lists them with the three mini golf courses as one list of
+  five) and the stunt jump The Hog House. Each says so in its description. The second source on
+  these items backs the count, not the name.
+- **Search:** each Keep It PG race answers to "keep it pg". The Superbikes and Supercars series get
+  no search word: search matches inside words, so "bike" and "car" would list those six races next
+  to the vehicles. Their descriptions still name the series.
 - **Order:** guide lists sort A to Z (Stunts, Games). Lists whose order is the game's keep it: deck
   order, tiers, the race series and the Race Challenges tiles.
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import en from "../locales/en.json"
 import nb from "../locales/nb.json"
 import { VEHICLE_TYPES, type VehicleType } from "./schema"
-import { searchFields } from "./search"
+import { normalize, searchFields } from "./search"
 import { ITEM_TERMS, missingTerms, SEARCH_TERMS } from "./searchTerms"
 import { seedItems } from "./seed"
 import { TAB_TYPES } from "./seedBuild"
@@ -318,10 +318,14 @@ describe("search terms (spec §3.2)", () => {
 		expect(fieldsOf("activities/race-rallycross-loop")).toContain("keep it pg")
 		// The venue's other series stay without it, and no race answers to "bike" or "car".
 		expect(fieldsOf("activities/race-full-loop-ccw")).not.toContain("keep it pg")
-		const racing = seedItems.filter((i) => i.category === "activities" && i.group === "racing")
-		const hits = racing.filter((i) =>
-			searchFields(i, SEARCH_TERMS, ITEM_TERMS).some((w) => /bike|car(?!d)/i.test(w))
+		// Search matches inside words, so this checks the joined text the way a query does.
+		const races = seedItems.filter(
+			(i) => i.category === "activities" && ["racing", "race-challenges"].includes(i.group)
 		)
+		const hits = races.filter((i) => {
+			const text = normalize(searchFields(i, SEARCH_TERMS, ITEM_TERMS).join(" "))
+			return text.includes("bike") || text.includes("car")
+		})
 		expect(hits.map((i) => i.id)).toEqual([])
 	})
 
