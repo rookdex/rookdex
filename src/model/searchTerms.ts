@@ -113,12 +113,25 @@ export const SEARCH_TERMS: SearchTerms = {
 	businesses: ["business", "businesses", "shop", "store", "bedrift", "bedrifter", "butikk"],
 	// Places' three map types. They took over from one umbrella item each (now retired), so the old
 	// names and aliases live here: "pay n spray", "mod shop" and "garasje" still find them.
-	"pay-n-sprays": ["pay 'n' spray", "pay 'n' sprays", "pay n spray", "respray", "lakkering"],
+	// "garage", "shop", "workshop" and "verksted" were the old umbrella items' words for the Pay 'n'
+	// Sprays and mod shops together, so they stay on both.
+	"pay-n-sprays": [
+		"pay 'n' spray",
+		"pay 'n' sprays",
+		"pay n spray",
+		"respray",
+		"lakkering",
+		"garage",
+		"shop",
+		"workshop",
+		"verksted",
+	],
 	"mod-shops": [
 		"mod shop",
 		"mod shops",
 		"vehicle customization",
 		"customization shop",
+		"garage",
 		"workshop",
 		"verksted",
 		"verksteder",

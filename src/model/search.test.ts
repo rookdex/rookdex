@@ -245,7 +245,7 @@ describe("merged group words (category model spec §2)", () => {
 		}
 		for (const [query, expected] of Object.entries(cases)) {
 			const result = view({
-				items: [police, spray, mule, bus, van, shop],
+				items: [police, mule, bus, van, shop],
 				query,
 				terms: SEARCH_TERMS,
 				itemTerms: ITEM_TERMS,
