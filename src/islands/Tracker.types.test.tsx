@@ -132,7 +132,7 @@ describe("Type chips (filters spec §3)", () => {
 		expect(param("set")).toBe("collections/collectible-cards/gators")
 		press(/^gators,/)
 		expect(names()).toHaveLength(3)
-		expect(status()).toHaveTextContent("Showing Collections: collectible-cards")
+		expect(status()).toHaveTextContent("Showing Collections: Collectible Cards")
 	})
 
 	it("changing the category clears its groups and types", async () => {

@@ -108,8 +108,10 @@ describe("Settings page (spec §7)", () => {
 			expect(block?.getAttribute("type")).toBe("application/json")
 			// The placeholders the released game never had (content research of 02.12.2026), the three
 			// animals with no Progress entry, the four Activities guesses its venues and Stunts tiles
-			// replaced (04.12.2026), the 37 pre-launch vehicles with no Progress entry, read straight from
-			// the vehicle files, and the three Places umbrella items that each became a group of their own.
+			// replaced (04.12.2026), the two Collections umbrella items split into their tiles (Kenton's
+			// Treasures and Find Cars for Wyman), the 37 pre-launch vehicles with no Progress entry, read
+			// straight from the vehicle files, and the three Places umbrella items that each became a
+			// group of their own.
 			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
 			const retiredVehicles = readdirSync("src/seed/categories/vehicles")
 				.filter((file) => file.endsWith(".json"))
@@ -126,6 +128,7 @@ describe("Settings page (spec §7)", () => {
 			expect(ids.sort()).toEqual(
 				[
 					"collectibles/base-jumps",
+					"collectibles/classic-car-collection",
 					"collectibles/hidden-packages",
 					"collectibles/letter-scraps",
 					"collectibles/off-road-races",
@@ -133,6 +136,7 @@ describe("Settings page (spec §7)", () => {
 					"collectibles/spaceship-parts",
 					"collectibles/street-races",
 					"collectibles/stunt-jumps",
+					"collectibles/sunken-treasure",
 					"collectibles/time-trials",
 					"vehicles/pay-n-spray",
 					"vehicles/vehicle-customization",

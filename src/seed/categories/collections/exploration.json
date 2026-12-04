@@ -1,30 +1,4687 @@
 {
 	"group": "exploration",
 	"order": 4,
+	"total": 294,
 	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-collectible-guide-progress-database/",
+			"title": "GTA 6 Collectible Guide & Progress Database"
+		},
+		{
+			"url": "https://www.redbull.com/int-en/gta-6-100-percent-checklist",
+			"title": "GTA 6 100% checklist"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Collectibles_and_Collections",
+			"title": "Collectibles and Collections - GTA 6 Guide - IGN"
+		}
+	],
+	"sets": [
+		{
+			"id": "underwater-discoveries",
+			"total": 33
+		},
+		{
+			"id": "magazines",
+			"total": 27
+		},
+		{
+			"id": "book-swaps",
+			"total": 7
+		},
+		{
+			"id": "meditations",
+			"total": 18
+		},
+		{
+			"id": "cocaine-flamingos",
+			"total": 125
+		},
+		{
+			"id": "sniper-of-la-perle",
+			"total": 4
+		},
+		{
+			"id": "vault-radio",
+			"total": 1
+		},
+		{
+			"id": "jason-styles",
+			"total": 13
+		},
+		{
+			"id": "lucia-styles",
+			"total": 15
+		},
+		{
+			"id": "magazine-tattoos",
+			"total": 17
+		},
+		{
+			"id": "luxury-watches",
+			"total": 34
+		},
+		{
+			"id": "wymans-cars"
+		}
+	],
 	"items": [
+		{
+			"id": "collections/underwater-burg-facility-1",
+			"set": "underwater-discoveries",
+			"name": "BURG Facility 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-wrecked-galleon",
+			"set": "underwater-discoveries",
+			"name": "Wrecked Galleon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-downed-private-jet",
+			"set": "underwater-discoveries",
+			"name": "Downed Private Jet",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-coral-farm",
+			"set": "underwater-discoveries",
+			"name": "Coral Farm",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-nuestra-senora-de-la-etica-laxa",
+			"set": "underwater-discoveries",
+			"name": "Nuestra Senora de la Etica Laxa",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-nuestra-senora-de-la-noche",
+			"set": "underwater-discoveries",
+			"name": "Nuestra Senora de la Noche",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-sunken-fishing-vessel",
+			"set": "underwater-discoveries",
+			"name": "Sunken Fishing Vessel",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-nuestra-senora-lujuriosa",
+			"set": "underwater-discoveries",
+			"name": "Nuestra Senora Lujuriosa",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-urca-de-cinco-torres",
+			"set": "underwater-discoveries",
+			"name": "Urca de Cinco Torres",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-wrecked-submarine",
+			"set": "underwater-discoveries",
+			"name": "Wrecked Submarine",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-urca-de-santa-sierra",
+			"set": "underwater-discoveries",
+			"name": "Urca de Santa Sierra",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-burg-facility-5",
+			"set": "underwater-discoveries",
+			"name": "BURG Facility 5",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-sunken-passenger-jet",
+			"set": "underwater-discoveries",
+			"name": "Sunken Passenger Jet",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-old-shipwreck",
+			"set": "underwater-discoveries",
+			"name": "Old Shipwreck",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-submerged-fishing-boat",
+			"set": "underwater-discoveries",
+			"name": "Submerged Fishing Boat",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-freighter-wreck",
+			"set": "underwater-discoveries",
+			"name": "Freighter Wreck",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-sunken-helicopter",
+			"set": "underwater-discoveries",
+			"name": "Sunken Helicopter",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-wrecked-sailing-ship",
+			"set": "underwater-discoveries",
+			"name": "Wrecked Sailing Ship",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-sunken-yacht",
+			"set": "underwater-discoveries",
+			"name": "Sunken Yacht",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-sailboat-wreck",
+			"set": "underwater-discoveries",
+			"name": "Sailboat Wreck",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-sunken-fighter-plane",
+			"set": "underwater-discoveries",
+			"name": "Sunken Fighter Plane",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-nuestra-senora-del-ocio",
+			"set": "underwater-discoveries",
+			"name": "Nuestra Senora del Ocio",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-underwater-hotel",
+			"set": "underwater-discoveries",
+			"name": "Underwater Hotel",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-trolley-car-reefs",
+			"set": "underwater-discoveries",
+			"name": "Trolley Car Reefs",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Underwater%20Discovery",
+					"title": "Underwater Discovery - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-burg-facility-4",
+			"set": "underwater-discoveries",
+			"name": "BURG Facility 4",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-leo-bay-carcass",
+			"set": "underwater-discoveries",
+			"name": "Leonida Bay Carcass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://gta.tech4gamers.com/gta-6/collectibles/underwater-discoveries/",
+					"title": "GTA 6 Underwater Discoveries - Tech4Gamers"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-bobcat-key-carcass",
+			"set": "underwater-discoveries",
+			"name": "Bobcat Key Carcass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://gta.tech4gamers.com/gta-6/collectibles/underwater-discoveries/",
+					"title": "GTA 6 Underwater Discoveries - Tech4Gamers"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-aquatic-bones",
+			"set": "underwater-discoveries",
+			"name": "Aquatic Bones",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://gta.tech4gamers.com/gta-6/collectibles/underwater-discoveries/",
+					"title": "GTA 6 Underwater Discoveries - Tech4Gamers"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-capri-sound-carcass",
+			"set": "underwater-discoveries",
+			"name": "Capri Sound Carcass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://gta.tech4gamers.com/gta-6/collectibles/underwater-discoveries/",
+					"title": "GTA 6 Underwater Discoveries - Tech4Gamers"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-burg-facility-3",
+			"set": "underwater-discoveries",
+			"name": "BURG Facility 3",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-selfie-circle",
+			"set": "underwater-discoveries",
+			"name": "Selfie Circle",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://gta.tech4gamers.com/gta-6/collectibles/underwater-discoveries/",
+					"title": "GTA 6 Underwater Discoveries - Tech4Gamers"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-kraken-sculpture",
+			"set": "underwater-discoveries",
+			"name": "Kraken Sculpture",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://gta.tech4gamers.com/gta-6/collectibles/underwater-discoveries/",
+					"title": "GTA 6 Underwater Discoveries - Tech4Gamers"
+				}
+			]
+		},
+		{
+			"id": "collections/underwater-burg-facility-2",
+			"set": "underwater-discoveries",
+			"name": "BURG Facility 2",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/",
+					"title": "GTA 6 All Underwater Discoveries Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-orca-a-whole-different-animal",
+			"set": "magazines",
+			"name": "Orca: A Whole Different Animal",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			],
+			"aliases": ["Orca A Whole Different Animal"]
+		},
+		{
+			"id": "collections/magazine-remote-strike",
+			"set": "magazines",
+			"name": "Remote Strike",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			],
+			"aliases": ["Remote Strike: A Modern Military Memoir"]
+		},
+		{
+			"id": "collections/magazine-dicked-down-in-deep-space",
+			"set": "magazines",
+			"name": "Dicked Down in Deep Space",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-rx-men",
+			"set": "magazines",
+			"name": "RX Men",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine",
+					"title": "Magazine - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["RX-Men"]
+		},
+		{
+			"id": "collections/magazine-off-the-hook",
+			"set": "magazines",
+			"name": "Off the Hook",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-bombazo",
+			"set": "magazines",
+			"name": "Bombazo!",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine",
+					"title": "Magazine - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-special-friends-force",
+			"set": "magazines",
+			"name": "Special Friends Force",
+			"status": "confirmed",
+			"description": "Only one source names this so far, so the name may change once the game shows it.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-body-copy",
+			"set": "magazines",
+			"name": "Body Copy",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-law-and-litigation-in-leo",
+			"set": "magazines",
+			"name": "Law and Litigation in Leonida",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine",
+					"title": "Magazine - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Law & Litigation in Leonida"]
+		},
+		{
+			"id": "collections/magazine-driveshaft",
+			"set": "magazines",
+			"name": "Driveshaft",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine",
+					"title": "Magazine - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Drive Shaft"]
+		},
+		{
+			"id": "collections/magazine-peche",
+			"set": "magazines",
+			"name": "Peche",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			],
+			"aliases": ["Peche Magazine"]
+		},
+		{
+			"id": "collections/magazine-high-rollerz",
+			"set": "magazines",
+			"name": "High Rollerz",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			],
+			"aliases": ["High Roller Magazine"]
+		},
+		{
+			"id": "collections/magazine-lethal-by-design",
+			"set": "magazines",
+			"name": "Lethal by Design",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-passion-b-c",
+			"set": "magazines",
+			"name": "Passion B.C.",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-ratface",
+			"set": "magazines",
+			"name": "Ratface",
+			"status": "confirmed",
+			"description": "Only one source names this so far, so the name may change once the game shows it.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-ashes-of-glory",
+			"set": "magazines",
+			"name": "Ashes of Glory",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-lights-camera-affirmative-action",
+			"set": "magazines",
+			"name": "Lights, Camera, Affirmative Action",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-children-of-wizard-wang",
+			"set": "magazines",
+			"name": "Children of Wizard Wang",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-endowed",
+			"set": "magazines",
+			"name": "Endowed",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine",
+					"title": "Magazine - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-help-me-help-you-help-me",
+			"set": "magazines",
+			"name": "Help Me Help You Help Me",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-two-pricks-in-the-bush",
+			"set": "magazines",
+			"name": "Two Pricks in the Bush",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-11-59",
+			"set": "magazines",
+			"name": "11:59",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			],
+			"aliases": ["11:59 Survivalist Culture"]
+		},
+		{
+			"id": "collections/magazine-foiled",
+			"set": "magazines",
+			"name": "Foiled",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-the-johnsons",
+			"set": "magazines",
+			"name": "The Johnsons",
+			"status": "confirmed",
+			"description": "Only one source names this so far, so the name may change once the game shows it.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-manly-gaze",
+			"set": "magazines",
+			"name": "Manly Gaze",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine",
+					"title": "Magazine - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-the-cowboys-prayer-is-to-die-young",
+			"set": "magazines",
+			"name": "The Cowboy's Prayer Is to Die Young",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/magazine-trigger-happy",
+			"set": "magazines",
+			"name": "Trigger Happy",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
+					"title": "GTA 6 All Magazines, Books & Comics Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-magazines-books-and-comics-locations",
+					"title": "GTA 6: Magazines, Books and Comics Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/book-swap-the-wizards-ruin-loud-clap-of-the-night",
+			"set": "book-swaps",
+			"name": "The Wizard's Ruin: Loud Clap of the Night",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
+					"title": "GTA 6 All Book Swap Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Book_Swaps",
+					"title": "Book Swaps - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/book-swap-killer-prom",
+			"set": "book-swaps",
+			"name": "Killer Prom",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
+					"title": "GTA 6 All Book Swap Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Book_Swaps",
+					"title": "Book Swaps - GTA 6 Guide - IGN"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-book-swap-locations",
+					"title": "GTA 6: Book Swap Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/book-swap-thighlander-a-tale-of-true-scotsmen",
+			"set": "book-swaps",
+			"name": "Thighlander: A Tale of True Scotsmen",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
+					"title": "GTA 6 All Book Swap Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Book_Swaps",
+					"title": "Book Swaps - GTA 6 Guide - IGN"
+				}
+			],
+			"aliases": ["Thighlander: A Tale of True Scotsman"]
+		},
+		{
+			"id": "collections/book-swap-goodnight-dollface-goodnight",
+			"set": "book-swaps",
+			"name": "Goodnight, Dollface, Goodnight",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
+					"title": "GTA 6 All Book Swap Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Book_Swaps",
+					"title": "Book Swaps - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/book-swap-outback-gas-junkie",
+			"set": "book-swaps",
+			"name": "Outback Gas Junkie",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
+					"title": "GTA 6 All Book Swap Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Book_Swaps",
+					"title": "Book Swaps - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/book-swap-humanity-vs-space",
+			"set": "book-swaps",
+			"name": "Humanity vs Space",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
+					"title": "GTA 6 All Book Swap Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Book_Swaps",
+					"title": "Book Swaps - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/book-swap-badlands-revenge",
+			"set": "book-swaps",
+			"name": "Badlands Revenge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
+					"title": "GTA 6 All Book Swap Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Book_Swaps",
+					"title": "Book Swaps - GTA 6 Guide - IGN"
+				}
+			],
+			"aliases": ["Badlands Revenge: Ride Like Hell"]
+		},
+		{
+			"id": "collections/meditation-first",
+			"set": "meditations",
+			"name": "First Meditation",
+			"status": "confirmed",
+			"description": "The first meditation, at Jason's house in Chapter 1, or at a make-up spot in Kelly County in Chapter 2 if you missed it. Either one counts.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			],
+			"aliases": ["Jason's House Meditation", "Learn to Meditate Together"]
+		},
+		{
+			"id": "collections/meditation-smooth-sand-jason",
+			"set": "meditations",
+			"name": "Smooth Sand Meditation (Jason)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-smooth-sand-lucia",
+			"set": "meditations",
+			"name": "Smooth Sand Meditation (Lucia)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-swamp-jason",
+			"set": "meditations",
+			"name": "Swamp Meditation (Jason)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-swamp-lucia",
+			"set": "meditations",
+			"name": "Swamp Meditation (Lucia)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-worn-stone-jason",
+			"set": "meditations",
+			"name": "Worn Stone Meditation (Jason)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-worn-stone-lucia",
+			"set": "meditations",
+			"name": "Worn Stone Meditation (Lucia)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-red-rocks-jason",
+			"set": "meditations",
+			"name": "Red Rocks Meditation (Jason)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-red-rocks-lucia",
+			"set": "meditations",
+			"name": "Red Rocks Meditation (Lucia)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-water-wheel-jason",
+			"set": "meditations",
+			"name": "Water Wheel Meditation (Jason)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-water-wheel-lucia",
+			"set": "meditations",
+			"name": "Water Wheel Meditation (Lucia)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-jutting-cliff-jason",
+			"set": "meditations",
+			"name": "Jutting Cliff Meditation (Jason)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-jutting-cliff-lucia",
+			"set": "meditations",
+			"name": "Jutting Cliff Meditation (Lucia)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-waterfall-jason",
+			"set": "meditations",
+			"name": "Waterfall Meditation (Jason)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-waterfall-lucia",
+			"set": "meditations",
+			"name": "Waterfall Meditation (Lucia)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-seaside-jason",
+			"set": "meditations",
+			"name": "Seaside Meditation (Jason)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-seaside-lucia",
+			"set": "meditations",
+			"name": "Seaside Meditation (Lucia)",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/meditation-ascent",
+			"set": "meditations",
+			"name": "Ascent Meditation",
+			"status": "confirmed",
+			"description": "The last meditation, on the peak of Mount Kalaga. It opens once every other spot is done.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+					"title": "GTA 6 All Meditation Spot Locations"
+				},
+				{
+					"url": "https://allthings.how/gta-6-meditation-spots-how-to-meditate/",
+					"title": "GTA 6 Meditation Spots and How to Meditate"
+				},
+				{
+					"url": "https://beebom.com/gta-6-meditation-spots-locations/",
+					"title": "GTA 6 Meditation Spots Locations"
+				}
+			],
+			"aliases": ["Ascent Mountain"]
+		},
+		{
+			"id": "collections/cocaine-flamingo-1",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-2",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 2",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-3",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 3",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-4",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 4",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-5",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 5",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-6",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 6",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-7",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 7",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-8",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 8",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-9",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 9",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-10",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 10",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-11",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 11",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-12",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 12",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-13",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 13",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-14",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 14",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-15",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 15",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-16",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 16",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-17",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 17",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-18",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 18",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-19",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 19",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-20",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 20",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-21",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 21",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-22",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 22",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-23",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 23",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-24",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 24",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-25",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 25",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-26",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 26",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-27",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 27",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-28",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 28",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-29",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 29",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-30",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 30",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-31",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 31",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-32",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 32",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-33",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 33",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-34",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 34",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-35",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 35",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-36",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 36",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-37",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 37",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-38",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 38",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-39",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 39",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-40",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 40",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-41",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 41",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-42",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 42",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-43",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 43",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-44",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 44",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-45",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 45",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-46",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 46",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-47",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 47",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-48",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 48",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-49",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 49",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-50",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 50",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-51",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 51",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-52",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 52",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-53",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 53",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-54",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 54",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-55",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 55",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-56",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 56",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-57",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 57",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-58",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 58",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-59",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 59",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-60",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 60",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-61",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 61",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-62",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 62",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-63",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 63",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-64",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 64",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-65",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 65",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-66",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 66",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-67",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 67",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-68",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 68",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-69",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 69",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-70",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 70",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-71",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 71",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-72",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 72",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-73",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 73",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-74",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 74",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-75",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 75",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-76",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 76",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-77",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 77",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-78",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 78",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-79",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 79",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-80",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 80",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-81",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 81",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-82",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 82",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-83",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 83",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-84",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 84",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-85",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 85",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-86",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 86",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-87",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 87",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-88",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 88",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-89",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 89",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-90",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 90",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-91",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 91",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-92",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 92",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-93",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 93",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-94",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 94",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-95",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 95",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-96",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 96",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-97",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 97",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-98",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 98",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-99",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 99",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-100",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 100",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-101",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 101",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-102",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 102",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-103",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 103",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-104",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 104",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-105",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 105",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-106",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 106",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-107",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 107",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-108",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 108",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-109",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 109",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-110",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 110",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-111",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 111",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-112",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 112",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-113",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 113",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-114",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 114",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-115",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 115",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-116",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 116",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-117",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 117",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-118",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 118",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-119",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 119",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-120",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 120",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-121",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 121",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-122",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 122",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-123",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 123",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-124",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 124",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/cocaine-flamingo-125",
+			"set": "cocaine-flamingos",
+			"name": "Cocaine Flamingo 125",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+					"title": "GTA 6 All Cocaine Flamingo Locations"
+				}
+			]
+		},
+		{
+			"id": "collections/playlist-aunt-zolas-soul-food",
+			"set": "sniper-of-la-perle",
+			"name": "Aunt Zola's Soul Food",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/",
+					"title": "GTA 6 All Unique Playlist Collectible Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-unique-playlist-locations",
+					"title": "GTA 6: Unique Playlist Locations"
+				},
+				{
+					"url": "https://kotaku.com/gta-6-has-two-secret-music-playlists-heres-how-to-find-them-2000759608",
+					"title": "GTA 6 Has Two Secret Music Playlists, Here's How To Find Them"
+				}
+			]
+		},
+		{
+			"id": "collections/playlist-twa-ponya-tattoo",
+			"set": "sniper-of-la-perle",
+			"name": "TWA Ponya Tattoo",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/",
+					"title": "GTA 6 All Unique Playlist Collectible Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-unique-playlist-locations",
+					"title": "GTA 6: Unique Playlist Locations"
+				},
+				{
+					"url": "https://kotaku.com/gta-6-has-two-secret-music-playlists-heres-how-to-find-them-2000759608",
+					"title": "GTA 6 Has Two Secret Music Playlists, Here's How To Find Them"
+				}
+			]
+		},
+		{
+			"id": "collections/playlist-drip-drops",
+			"set": "sniper-of-la-perle",
+			"name": "Drip Drops",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/",
+					"title": "GTA 6 All Unique Playlist Collectible Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-unique-playlist-locations",
+					"title": "GTA 6: Unique Playlist Locations"
+				},
+				{
+					"url": "https://kotaku.com/gta-6-has-two-secret-music-playlists-heres-how-to-find-them-2000759608",
+					"title": "GTA 6 Has Two Secret Music Playlists, Here's How To Find Them"
+				}
+			]
+		},
+		{
+			"id": "collections/playlist-jack-of-hearts",
+			"set": "sniper-of-la-perle",
+			"name": "Jack of Hearts",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/",
+					"title": "GTA 6 All Unique Playlist Collectible Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-unique-playlist-locations",
+					"title": "GTA 6: Unique Playlist Locations"
+				},
+				{
+					"url": "https://kotaku.com/gta-6-has-two-secret-music-playlists-heres-how-to-find-them-2000759608",
+					"title": "GTA 6 Has Two Secret Music Playlists, Here's How To Find Them"
+				}
+			]
+		},
+		{
+			"id": "collections/playlist-the-vault",
+			"set": "vault-radio",
+			"name": "The Vault",
+			"status": "confirmed",
+			"description": "The one poster behind The Vault Radio playlist, at the nightclub of the same name.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/",
+					"title": "GTA 6 All Unique Playlist Collectible Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-unique-playlist-locations",
+					"title": "GTA 6: Unique Playlist Locations"
+				},
+				{
+					"url": "https://kotaku.com/gta-6-has-two-secret-music-playlists-heres-how-to-find-them-2000759608",
+					"title": "GTA 6 Has Two Secret Music Playlists, Here's How To Find Them"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-square-goatee",
+			"set": "jason-styles",
+			"name": "Square Goatee",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-red-braided-cornrows-top-knot",
+			"set": "jason-styles",
+			"name": "Red Braided Cornrows Top Knot",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-cowboy-horseshoe-mustache",
+			"set": "jason-styles",
+			"name": "Cowboy Horseshoe Mustache",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Cowboy Horseshoe Moustache"]
+		},
+		{
+			"id": "collections/style-jason-mutton-chops",
+			"set": "jason-styles",
+			"name": "Mutton Chops",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-green-and-red-shards-buzz-cut",
+			"set": "jason-styles",
+			"name": "Green & Red Shards Buzz Cut",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Green-Red Triangle Buzz Cut"]
+		},
+		{
+			"id": "collections/style-jason-rainbow-leopard-buzz-cut",
+			"set": "jason-styles",
+			"name": "Rainbow Leopard Buzz Cut",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-hipster-mustache",
+			"set": "jason-styles",
+			"name": "Hipster Mustache",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Walrus Mustache"]
+		},
+		{
+			"id": "collections/style-jason-light-blonde-wavy-spikes",
+			"set": "jason-styles",
+			"name": "Light Blonde Wavy Spikes",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-lumberjack",
+			"set": "jason-styles",
+			"name": "Lumberjack",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-rose-buzz-cut",
+			"set": "jason-styles",
+			"name": "Rose Buzz Cut",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-van-dyke",
+			"set": "jason-styles",
+			"name": "Van Dyke",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-blonde-brown-side-part-curtains",
+			"set": "jason-styles",
+			"name": "Blonde-Brown Side Part Curtains",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-jason-platinum-undercut-mullet",
+			"set": "jason-styles",
+			"name": "Platinum Undercut Mullet",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/",
+					"title": "GTA 6 All Jason's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-jason-magazine-styles-locations/",
+					"title": "GTA 6 Jason Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Jason%20Magazine%20Style",
+					"title": "Jason Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-pop-star",
+			"set": "lucia-styles",
+			"name": "Pop Star",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-sunset-blush",
+			"set": "lucia-styles",
+			"name": "Sunset Blush",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Sunset Beach"]
+		},
+		{
+			"id": "collections/style-lucia-high-bun-and-mymy-clip",
+			"set": "lucia-styles",
+			"name": "High Bun & MyMy Clip",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-gothic-garnet",
+			"set": "lucia-styles",
+			"name": "Gothic Garnet",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-ear-web-buzz-cut",
+			"set": "lucia-styles",
+			"name": "Ear Web Buzz Cut",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-80s-pop-shimmer",
+			"set": "lucia-styles",
+			"name": "80s Pop Shimmer",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-rose-high-twin-buns",
+			"set": "lucia-styles",
+			"name": "Rose High Twin Buns",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-floral-bun-and-wavy-framing",
+			"set": "lucia-styles",
+			"name": "Floral Bun & Wavy Framing",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-tiger-eyes",
+			"set": "lucia-styles",
+			"name": "Tiger Eyes",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-pixie-cut",
+			"set": "lucia-styles",
+			"name": "Pixie Cut",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-orange-purple-neon-cat-eye",
+			"set": "lucia-styles",
+			"name": "Orange-Purple Neon Cat Eye",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-spiky-bun-and-framing",
+			"set": "lucia-styles",
+			"name": "Spiky Bun & Framing",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-diamond-adorned-pink-cat-eye",
+			"set": "lucia-styles",
+			"name": "Diamond Adorned Pink Cat Eye",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/style-lucia-smokey-blue",
+			"set": "lucia-styles",
+			"name": "Smokey Blue",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Smoky Blue", "Blue Smoky"]
+		},
+		{
+			"id": "collections/style-lucia-lilac-brown-90s-beachy-waves",
+			"set": "lucia-styles",
+			"name": "Lilac-Brown 90s Beachy Waves",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/",
+					"title": "GTA 6 All Lucia's Magazine Styles Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/",
+					"title": "GTA 6 Lucia Magazine Styles Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Lucia%20Magazine%20Style",
+					"title": "Lucia Magazine Style - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-the-freedom-raft",
+			"set": "magazine-tattoos",
+			"name": "The Freedom Raft",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-backyard-wrestler-belt-and-luchadora",
+			"set": "magazine-tattoos",
+			"name": "Backyard Wrestler Belt & Luchadora",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-humanatee-and-seductive-mermaid",
+			"set": "magazine-tattoos",
+			"name": "Humanatee & Seductive Mermaid",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Humantee & Seductive Mermaid"]
+		},
+		{
+			"id": "collections/tattoo-vc-city-monster-sculpture",
+			"set": "magazine-tattoos",
+			"name": "Vice City Monster Sculpture",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-the-tower-tarot-and-the-high-priestess-tarot",
+			"set": "magazine-tattoos",
+			"name": "The Tower Tarot & The High Priestess Tarot",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-men-from-mars-and-women-from-venus",
+			"set": "magazine-tattoos",
+			"name": "Men from Mars & Women from Venus",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Men Are From Mars & Women Are From Venus"]
+		},
+		{
+			"id": "collections/tattoo-teed-off-dino",
+			"set": "magazine-tattoos",
+			"name": "Tee'd Off Dino",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-the-bridge-to-enlightenment",
+			"set": "magazine-tattoos",
+			"name": "The Bridge to Enlightenment",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-circles-of-hell-skull",
+			"set": "magazine-tattoos",
+			"name": "Circles of Hell Skull",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			],
+			"aliases": ["Circle of Hell Skull"]
+		},
+		{
+			"id": "collections/tattoo-home-street-home",
+			"set": "magazine-tattoos",
+			"name": "Home Street Home",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-glide-or-die-hovercraft",
+			"set": "magazine-tattoos",
+			"name": "Glide or Die Hovercraft",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-beached-cargo",
+			"set": "magazine-tattoos",
+			"name": "Beached Cargo",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-wandering-cowboy-and-wandering-cowgirl",
+			"set": "magazine-tattoos",
+			"name": "Wandering Cowboy & Wandering Cowgirl",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-zombie-deer",
+			"set": "magazine-tattoos",
+			"name": "Zombie Deer",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-fairyland-forest-gnome",
+			"set": "magazine-tattoos",
+			"name": "Fairyland Forest Gnome",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-graffiti-point",
+			"set": "magazine-tattoos",
+			"name": "Graffiti Point",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/tattoo-even-death-cant-part-us-and-one-life-one-love",
+			"set": "magazine-tattoos",
+			"name": "Even Death Can't Part Us & One Life, One Love",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/",
+					"title": "GTA 6 All Magazine Tattoos Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-tattoo-magazine-locations/",
+					"title": "GTA 6 Tattoo Magazine Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Magazine%20Tattoo",
+					"title": "Magazine Tattoo - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-alcazar",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Alcazar",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-quantum-1",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Quantum 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-octane-elite",
+			"set": "luxury-watches",
+			"name": "Crowex Octane \"Elite\"",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-chrono-1",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore Chrono 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-argonaut-1",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Argonaut 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-1",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-ambassador-1",
+			"set": "luxury-watches",
+			"name": "Crowex Ambassador 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-2",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore 2",
+			"status": "confirmed",
+			"description": "PowerPyx calls this one the Lucia version.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-3",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore 3",
+			"status": "confirmed",
+			"description": "PowerPyx calls this one the Jason version.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-argonaut-2",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Argonaut 2",
+			"status": "confirmed",
+			"description": "PowerPyx calls this one the Jason version.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-4",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore 4",
+			"status": "confirmed",
+			"description": "PowerPyx calls this one the Black Ceramic version.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-octane-plutus",
+			"set": "luxury-watches",
+			"name": "Crowex Octane \"Plutus\"",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-argonaut-3",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Argonaut 3",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-ambassador-2",
+			"set": "luxury-watches",
+			"name": "Crowex Ambassador 2",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-haute-grandeur-1",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Haute Grandeur 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-5",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore 5",
+			"status": "confirmed",
+			"description": "PowerPyx lists this one as a variant of the model.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-submerge",
+			"set": "luxury-watches",
+			"name": "Crowex Submerge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-octane-midas",
+			"set": "luxury-watches",
+			"name": "Crowex Octane \"Midas\"",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-argonaut-4",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Argonaut 4",
+			"status": "confirmed",
+			"description": "PowerPyx lists this one as a variant of the model.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-ambassador-breakfast",
+			"set": "luxury-watches",
+			"name": "Crowex Ambassador \"Breakfast\"",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-ambassador-3",
+			"set": "luxury-watches",
+			"name": "Crowex Ambassador 3",
+			"status": "confirmed",
+			"description": "PowerPyx lists this one as a variant of the model.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-chrono-2",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore Chrono 2",
+			"status": "confirmed",
+			"description": "PowerPyx lists this one as a variant of the model.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-octane-kaleidoscope",
+			"set": "luxury-watches",
+			"name": "Crowex Octane \"Kaleidoscope\"",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-quantum-2",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Quantum 2",
+			"status": "confirmed",
+			"description": "PowerPyx lists this one as a variant of the model.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-submerge-ratface",
+			"set": "luxury-watches",
+			"name": "Crowex Submerge \"Ratface\"",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-6",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore 6",
+			"status": "confirmed",
+			"description": "PowerPyx calls this one the Silver version.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-ashore-7",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Ashore 7",
+			"status": "confirmed",
+			"description": "PowerPyx lists this one as a variant of the model.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-octane-orca",
+			"set": "luxury-watches",
+			"name": "Crowex Octane \"Orca\"",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-crowex-ambassador-sprunk",
+			"set": "luxury-watches",
+			"name": "Crowex Ambassador \"Sprunk\"",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+					"title": "GTA 6 All Luxury Watches Locations"
+				},
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-haute-grandeur-2",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Haute Grandeur 2",
+			"status": "confirmed",
+			"description": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
+			"sources": [
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Discovered_Styles",
+					"title": "Discovered Styles - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-haute-grandeur-3",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Haute Grandeur 3",
+			"status": "confirmed",
+			"description": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
+			"sources": [
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Discovered_Styles",
+					"title": "Discovered Styles - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-novak-laurent-haute-grandeur-4",
+			"set": "luxury-watches",
+			"name": "Novak Laurent Haute Grandeur 4",
+			"status": "confirmed",
+			"description": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
+			"sources": [
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Discovered_Styles",
+					"title": "Discovered Styles - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-b-and-g-ark-royal-quantum-3",
+			"set": "luxury-watches",
+			"name": "B&G Ark Royal Quantum 3",
+			"status": "confirmed",
+			"description": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
+			"sources": [
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Discovered_Styles",
+					"title": "Discovered Styles - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/watch-34",
+			"set": "luxury-watches",
+			"name": "Luxury Watch 34",
+			"status": "confirmed",
+			"description": "The 34th watch. Guides disagree on its model: mapmaster.io lists a third B&G Ark Royal Quantum, IGN a sixth Crowex Ambassador.",
+			"sources": [
+				{
+					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
+					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Discovered_Styles",
+					"title": "Discovered Styles - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/wyman-transgressor-67",
+			"set": "wymans-cars",
+			"name": "'67 Transgressor",
+			"status": "confirmed",
+			"description": "One of the five classic cars Wyman asks you to find and restore.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)",
+					"title": "Wyman's Cars - GTA 6 Guide - IGN"
+				}
+			],
+			"edition": "ultimate"
+		},
+		{
+			"id": "collections/wyman-riata-70",
+			"set": "wymans-cars",
+			"name": "'70 Riata",
+			"status": "confirmed",
+			"description": "One of the five classic cars Wyman asks you to find and restore.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)",
+					"title": "Wyman's Cars - GTA 6 Guide - IGN"
+				}
+			],
+			"edition": "ultimate"
+		},
+		{
+			"id": "collections/wyman-mamba-gt-64",
+			"set": "wymans-cars",
+			"name": "'64 Mamba GT",
+			"status": "confirmed",
+			"description": "One of the five classic cars Wyman asks you to find and restore.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)",
+					"title": "Wyman's Cars - GTA 6 Guide - IGN"
+				}
+			],
+			"edition": "ultimate"
+		},
+		{
+			"id": "collections/wyman-reynolds-kit-car",
+			"set": "wymans-cars",
+			"name": "Reynolds Kit Car",
+			"status": "confirmed",
+			"description": "One of the five classic cars Wyman asks you to find and restore.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)",
+					"title": "Wyman's Cars - GTA 6 Guide - IGN"
+				}
+			],
+			"edition": "ultimate"
+		},
+		{
+			"id": "collections/wyman-deviant-72",
+			"set": "wymans-cars",
+			"name": "'72 Deviant",
+			"status": "confirmed",
+			"description": "The fifth of Wyman's classic cars. You buy it from Wyman instead of finding it.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)",
+					"title": "Wyman's Cars - GTA 6 Guide - IGN"
+				}
+			],
+			"aliases": ["Born Free Deviant"],
+			"edition": "ultimate"
+		},
 		{
 			"id": "collectibles/classic-car-collection",
 			"name": "Find Cars for Wyman",
 			"status": "confirmed",
-			"edition": "ultimate",
+			"retired": true,
 			"description": "Wyman's commission: track down abandoned classic and work-in-progress project cars and their parts around Leonida, then have mechanic Wyman restore them into drivable vehicles.",
 			"sources": [
 				{
-					"url": "https://www.rockstargames.com/VI/editions",
-					"title": "Ultimate Edition - Grand Theft Auto VI"
+					"url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
+					"title": "GTA 6: Wyman's Classic Car Locations"
 				},
 				{
-					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-pre-orders-officially-open-at-midnight-local-time-rockstar-confirms-and-heres-whats-in-the-ultimate-edition/",
-					"title": "GTA 6 pre-orders open, and here's what's in the Ultimate Edition"
-				},
-				{
-					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
-					"title": "Push Square: GTA 6 Ultimate Edition items"
-				},
-				{
-					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
-					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
+					"url": "https://www.ign.com/wikis/gta-6/Wyman%27s_Cars_(Ultimate_Edition_Exclusive)",
+					"title": "Wyman's Cars - GTA 6 Guide - IGN"
 				}
 			],
 			"aliases": ["Classic Car Collection"]
@@ -82,23 +4739,6 @@
 					"title": "Hidden Packages - GTA Vice City Side Missions Guide"
 				}
 			]
-		},
-		{
-			"id": "collectibles/sunken-treasure",
-			"name": "Kenton's Treasures",
-			"status": "confirmed",
-			"description": "Seven sets of sunken treasure, 41 pieces in all, found with a metal detector while diving and sold to Kenton. The game tracks them in their own Collections tab.",
-			"sources": [
-				{
-					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
-					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
-				},
-				{
-					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
-					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
-				}
-			],
-			"aliases": ["Sunken Treasure"]
 		}
 	]
 }

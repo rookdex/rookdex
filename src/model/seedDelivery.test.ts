@@ -202,8 +202,13 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 	// Vehicles PR re-ran the test on every vehicle: 13 pass, and the four bonus vehicles marked before
 	// (Cheetah, Dominator Buggy, Enduro, Kayak) fail it, since no two sources say a Standard copy lacks
 	// them. The vehicle copies of the two Ultimate mod shops are retired; Places keeps the marked ones.
+	// The Collections PR retired the Find Cars for Wyman umbrella and marks its five cars instead.
 	const marked = [
-		"collectibles/classic-car-collection",
+		"collections/wyman-transgressor-67",
+		"collections/wyman-riata-70",
+		"collections/wyman-mamba-gt-64",
+		"collections/wyman-reynolds-kit-car",
+		"collections/wyman-deviant-72",
 		"places/ptt-youngins-illegal-goods-store",
 		"places/rideout-customs-mod-shop",
 		"places/saras-unisex-salon",
@@ -242,8 +247,8 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 	})
 
 	it("drops each category's countable count by exactly its marked items (R2)", () => {
-		// The 25 rows in `marked` by category: collections 1, places 6, vehicles 13, weapons 5.
-		const drop: Record<string, number> = { collections: 1, places: 6, vehicles: 13, weapons: 5 }
+		// The 29 rows in `marked` by category: collections 5, places 6, vehicles 13, weapons 5.
+		const drop: Record<string, number> = { collections: 5, places: 6, vehicles: 13, weapons: 5 }
 		const countsFalse = new Set(
 			seedGroups.filter((g) => !g.counts).map((g) => `${g.category}/${g.id}`)
 		)
