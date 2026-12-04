@@ -93,11 +93,14 @@ export function CategoryNav({
 					onClick={onSeveral}
 				>
 					{/* On is never told by the fill alone; the slot is always there, so the pill never
-					    changes width. The name stays "Select several". */}
-					<span className="tile-check" aria-hidden="true">
-						{several ? "✓" : ""}
+					    changes width. The name stays "Select several". One inline run, so a wrapped
+					    label centers line by line with the ✓ in the first line. */}
+					<span className="several-label">
+						<span className="tile-check" aria-hidden="true">
+							{several ? "✓" : ""}
+						</span>
+						{t("tracker.selectSeveral")}
 					</span>
-					{t("tracker.selectSeveral")}
 				</button>
 			</div>
 			<ul className="tiles" data-columns={tileColumns(categories.length)}>

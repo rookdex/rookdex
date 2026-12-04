@@ -1815,32 +1815,45 @@ html:has(.search-row) {
 	overflow: hidden;
 }
 
-/* Select several sits on its own row above the tiles (filters spec §2), right-aligned so it never
-   reads as a tile. */
+/* Select several sits on its own row above the tiles (filters spec §2), so the mode is seen before
+   the tap it changes. A small outlined pill at the tiles' start edge: quieter than a tile, and
+   unlike a tile it has no icon box or count, so it never reads as one. */
 .cat-nav-head {
 	display: flex;
-	justify-content: flex-end;
 	margin-bottom: var(--space-2);
 }
 
 /* Unlike Hide found, this label stays visible, and from 1024 px the nav column is 200 px. At 200 %
-   text it wraps inside the pill instead of overflowing the column. */
+   text it wraps inside the pill instead of overflowing the column. Still a 44 px target. */
 .tracker .several-toggle {
+	justify-content: center;
 	height: auto;
 	min-height: var(--tap);
 	max-width: 100%;
+	border: 1px solid var(--border);
+	background: transparent;
+	font-size: 0.8125rem;
 	white-space: normal;
+}
+
+.several-label {
+	min-width: 0;
 	text-align: center;
 }
 
-/* Off, the slot's width (the ✓'s 0.875rem plus the gap) rides as extra inline padding instead, as
-   on the chips, so the label sits centered in the pill and a press never changes its width (R19). */
+/* The ✓ flows inline with the label at the label's size, so a wrapped label centers line by line
+   and the ✓ never makes the line taller. Off, the slot's width (1em plus its margin) rides as extra
+   inline padding instead, as on the chips, so the label sits centered and a press never changes
+   the pill's size (R19). */
 .tracker .several-toggle .tile-check {
-	margin-inline-start: 0;
+	margin-inline: 0 var(--space-1);
+	font-size: 1em;
+	line-height: 1;
+	vertical-align: baseline;
 }
 
 .tracker .several-toggle[aria-pressed="false"] {
-	padding-inline: calc(var(--space-3) + (0.875rem + var(--space-1)) / 2);
+	padding-inline: calc(var(--space-3) + (1em + var(--space-1)) / 2);
 }
 
 .tracker .several-toggle[aria-pressed="false"] .tile-check {
