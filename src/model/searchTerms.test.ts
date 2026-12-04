@@ -88,6 +88,31 @@ describe("search terms (spec §3.2)", () => {
 			expect(searchFields(van, SEARCH_TERMS, ITEM_TERMS), van.id).toContain("varebil")
 	})
 
+	it("find a vehicle by its type outside its type's tab", () => {
+		const fields = (id: string) => {
+			const item = seedItems.find((i) => i.id === id)
+			if (!item) throw new Error(`no seed item ${id}`)
+			return searchFields(item, SEARCH_TERMS, ITEM_TERMS)
+		}
+		// Military aircraft sit in Service, and Standouts take the type of their base model.
+		expect(fields("vehicles/nagasaki-buzzard-attack-chopper")).toContain("helikopter")
+		expect(fields("vehicles/buckingham-valkyrie")).toContain("helicopter")
+		expect(fields("vehicles/buckingham-avalanche-supervolito")).toContain("helikopter")
+		expect(fields("vehicles/hulls-seacab")).toContain("båt")
+		expect(fields("vehicles/shitzu-typhoon-squalo")).toContain("boat")
+		expect(fields("vehicles/airgator-big-game-airboat")).toContain("båt")
+		expect(fields("vehicles/maibatsu-tropical-manchez")).toContain("motorsykkel")
+		expect(fields("vehicles/maibatsu-tactical-caddy")).toContain("golfbil")
+		// The old Commercial group's word, and the one truck outside the Trucks class.
+		expect(fields("vehicles/maibatsu-mule")).toContain("commercial")
+		expect(fields("vehicles/brute-stockade")).toContain("lastebil")
+		// Every Standout of a non-car type carries words, and no car Standout carries a boat word.
+		const standouts = seedItems.filter((i) => i.group === "standout")
+		const typed = standouts.filter((i) => ITEM_TERMS[i.id] !== undefined)
+		expect(typed.length).toBe(97)
+		expect(fields("vehicles/grotti-preziosa-cheetah")).not.toContain("boat")
+	})
+
 	it("cover every seed set with both of its labels, under the key searchFields reads", () => {
 		const setLabels = (bundle: Record<string, string>) =>
 			Object.fromEntries(
