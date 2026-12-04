@@ -636,9 +636,9 @@ Aquatic 18 and Other 23. The tab totals are the game's own counters.
   hunts unlock them.
 - **Not added:** a Juvenile American Alligator and a Red Junglefowl (named in two guides, but in no
   list of 255), and a ninth golf course Unique animal that has no tab entry of its own.
-- **Kept:** the 22 seed animals that match an entry keep their ids, so ticks stay. 13 of them move
-  to another tab. The old name stays as a search alias where it differs by more than case. Four
-  exact trailer species keep their trailer sources and a "Seen in Trailer" line; the generic
+- **Kept:** the 22 seed animals that match an entry keep their ids, so ticks stay. 14 of them move
+  to another tab. The old name stays as a search alias where it differs by more than case. Five
+  exact trailer species keep their trailer sources and a line on where they were seen; the generic
   sightings ("Duck") drop their trailer text, which says nothing about the species they now name.
 - **New:** 233 ids, all `animals/<name>`.
 

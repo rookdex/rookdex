@@ -205,7 +205,17 @@
 			"name": "Leonida Panther",
 			"status": "confirmed",
 			"aliases": ["Florida panther"],
-			"sources": []
+			"description": "Seen in screenshots released with Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
+				},
+				{
+					"url": "https://www.pcgamer.com/games/grand-theft-auto/the-gta-6-map-will-include-a-lush-national-park-in-the-mountains-featuring-hillbilly-mystics-and-paranoid-radicals/",
+					"title": "GTA 6's Mount Kalaga national park screenshots - PC Gamer"
+				}
+			]
 		},
 		{
 			"id": "animals/wild-turkey",
