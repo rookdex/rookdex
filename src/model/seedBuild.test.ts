@@ -458,10 +458,25 @@ describe("Standout bases (spec §3)", () => {
 	})
 	it("gives a Standout the type its base names", () => {
 		const result = built((i) => {
-			cars(i).items[0].type = "golf-cart"
-			withStandouts(i, [{ base: "vehicles/zeta" }])
+			i.groups["vehicles/service.json"] = {
+				group: "service",
+				order: 4,
+				sort: "file",
+				items: [
+					{
+						id: "vehicles/caddy",
+						name: "Caddy",
+						status: "confirmed",
+						sources: [game],
+						type: "golf-cart",
+					},
+				],
+			}
+			i.shipped += "vehicles/caddy\n"
+			withStandouts(i, [{ base: "vehicles/caddy" }])
 		})
 		expect(result.errors).toEqual([])
+		expect(typeOf(result, "vehicles/caddy")).toBe("golf-cart")
 		expect(typeOf(result, "vehicles/standout-0")).toBe("golf-cart")
 	})
 	it.each([
@@ -481,17 +496,17 @@ describe("Standout bases (spec §3)", () => {
 			/vehicles\/standout-1: base vehicles\/standout-0 sits in standout too/,
 		],
 		[
-			"a base with a base of its own",
-			(i: FixtureInput) => {
-				bikes(i).items[1].base = "vehicles/zeta"
-				withStandouts(i, [{ base: "vehicles/first" }])
-			},
-			/vehicles\/standout-0: base vehicles\/first has a base of its own/,
+			"a base outside Standout",
+			(i: FixtureInput) => (bikes(i).items[1].base = "vehicles/zeta"),
+			/vehicles\/first: only a Standout names a base/,
 		],
 		[
-			"a type next to a base",
-			(i: FixtureInput) => withStandouts(i, [{ base: "vehicles/first", type: "boat" }]),
-			/vehicles\/standout-0: an item with a base takes its type from it/,
+			"a type outside Service, on a Standout too",
+			(i: FixtureInput) => {
+				cars(i).items[0].type = "bike"
+				withStandouts(i, [{ base: "vehicles/first", type: "boat" }])
+			},
+			/vehicles\/zeta: only a Service vehicle names its type[\s\S]*vehicles\/standout-0: only a Service vehicle/,
 		],
 	])("rejects %s", (_name, change, error) => {
 		expect(built(change).errors.join("\n")).toMatch(error)

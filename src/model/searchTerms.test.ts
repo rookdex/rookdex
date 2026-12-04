@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest"
 import en from "../locales/en.json"
 import nb from "../locales/nb.json"
-import { VEHICLE_TYPES } from "./schema"
+import { VEHICLE_TYPES, type VehicleType } from "./schema"
 import { searchFields } from "./search"
 import { ITEM_TERMS, missingTerms, SEARCH_TERMS } from "./searchTerms"
 import { seedItems } from "./seed"
+import { TAB_TYPES } from "./seedBuild"
 
 function groupLabels(bundle: Record<string, string>): Record<string, string> {
 	return Object.fromEntries(
@@ -113,21 +114,18 @@ describe("search terms (spec §3.2)", () => {
 		// A Standout carries its base model's type words exactly when the base is a bike, boat, aircraft
 		// or golf cart, in its own tab or in Service: the seed's `base`, resolved by seedBuild.
 		const byId = new Map(seedItems.map((item) => [item.id, item]))
-		const TAB_WORD: Record<string, string> = {
-			bikes: "motorsykkel",
-			watercraft: "båt",
+		const TYPE_WORD: Record<VehicleType, string> = {
+			bike: "motorsykkel",
+			boat: "båt",
 			aircraft: "fly",
-		}
-		const TYPE_WORD: Record<string, string> = {
-			...TAB_WORD,
 			"golf-cart": "golfbil",
 			truck: "lastebil",
 		}
 		const standouts = seedItems.filter((i) => i.group === "standout")
 		const typed = standouts.flatMap((standout) => {
 			const base = standout.base === undefined ? undefined : byId.get(standout.base)
-			const word = base && (base.type ? TYPE_WORD[base.type] : TAB_WORD[base.group])
-			return word === undefined ? [] : [[standout.id, word] as const]
+			const type = base && (base.type ?? TAB_TYPES[`${base.category}/${base.group}`])
+			return type === undefined ? [] : [[standout.id, TYPE_WORD[type]] as const]
 		})
 		expect(typed.length).toBeGreaterThan(90)
 		for (const [id, word] of typed) expect(fields(id), id).toContain(word)
@@ -137,6 +135,51 @@ describe("search terms (spec §3.2)", () => {
 			expect(standout.type, standout.id).toBeUndefined()
 		expect(fields("vehicles/principe-burnished-alvino")).toContain("motorsykkel")
 		expect(fields("vehicles/grotti-preziosa-cheetah")).not.toContain("boat")
+	})
+
+	it("name each Standout's base by its own name, and leave no Standout of a typed base without one", () => {
+		// A guard on the hand-set `base` values: the base has the Standout's make (the first name word
+		// after any year) and its model, as written or by a shared model word ("Burnished Alvino" on
+		// "Principe Alvino V1", "Stolen Valor 300-H" on "Lapwing 300-H"). A Standout with no base must
+		// share no model word with a bike, boat, aircraft or typed Service vehicle of its make.
+		const words = (name: string) =>
+			name
+				.toLowerCase()
+				.split(/[^a-z0-9]+/)
+				.filter(Boolean)
+		const compact = (name: string) => words(name).join("")
+		const makeOf = (name: string) => words(name).find((word) => !/^\d+$/.test(word))
+		const byId = new Map(seedItems.map((item) => [item.id, item]))
+		const standouts = seedItems.filter((i) => i.group === "standout")
+		const fits = (standout: (typeof seedItems)[number], base: (typeof seedItems)[number]) => {
+			const make = standout.id.slice("vehicles/".length).split("-")[0]
+			const model = words(base.name).filter((word) => word !== make)
+			const own = words(standout.name)
+			return (
+				makeOf(base.name) === make &&
+				(compact(standout.name).includes(model.join("")) ||
+					model.some((word) => word.length > 1 && !/^\d+$/.test(word) && own.includes(word)))
+			)
+		}
+		const misfits = standouts.filter((s) => {
+			const base = s.base === undefined ? undefined : byId.get(s.base)
+			return base !== undefined && !fits(s, base)
+		})
+		expect(misfits.map((s) => `${s.id} on ${s.base}`)).toEqual([])
+		const typedBases = seedItems.filter(
+			(i) => i.group !== "standout" && (i.type ?? TAB_TYPES[`${i.category}/${i.group}`])
+		)
+		const missing = standouts.filter(
+			(s) => s.base === undefined && typedBases.some((base) => fits(s, base))
+		)
+		expect(missing.map((s) => s.id)).toEqual([])
+	})
+
+	it("give each typed tab the words of its type, so a Standout matches what its base matches", () => {
+		for (const [tab, type] of Object.entries(TAB_TYPES)) {
+			const group = SEARCH_TERMS[tab.slice(tab.indexOf("/") + 1)] ?? []
+			expect(group, tab).toEqual(expect.arrayContaining([...(SEARCH_TERMS[`type:${type}`] ?? [])]))
+		}
 	})
 
 	it("cover every seed set with both of its labels, under the key searchFields reads", () => {
