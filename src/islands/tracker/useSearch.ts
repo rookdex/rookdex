@@ -6,13 +6,14 @@ import { clearFlag, HIDE_FOUND_KEY, readFlag, writeFlag } from "../seenFlag"
 
 export type SearchSource = Pick<
 	TrackerState,
-	"status" | "profileId" | "items" | "records" | "selected" | "groups" | "revealed"
+	"status" | "profileId" | "items" | "records" | "selected" | "groups" | "sets" | "revealed"
 >
 
 export interface SearchChange {
 	query?: string
 	selected?: string[]
 	groups?: string[]
+	sets?: string[]
 	hideFound?: boolean
 	/** The categories on screen for this change; the current ones when left out. */
 	revealed?: string[]
@@ -60,6 +61,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 		source.profileId,
 		source.selected,
 		source.groups,
+		source.sets,
 		query,
 		hideFound,
 		imports,
@@ -78,6 +80,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 	function viewOf(
 		selected: string[],
 		groups: string[],
+		sets: string[],
 		q: string,
 		hide: ReadonlySet<string>,
 		revealed?: ReadonlySet<string>
@@ -86,6 +89,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 			items: source.items,
 			selected,
 			groups,
+			sets,
 			query: q,
 			hidden: hide,
 			terms: SEARCH_TERMS,
@@ -99,7 +103,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 	return {
 		query,
 		hideFound,
-		view: viewOf(source.selected, source.groups, query, hidden, shown),
+		view: viewOf(source.selected, source.groups, source.sets, query, hidden, shown),
 		setQuery,
 		clearQuery: () => setQuery(""),
 		toggleHideFound() {
@@ -113,6 +117,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 			viewOf(
 				change.selected ?? source.selected,
 				change.groups ?? source.groups,
+				change.sets ?? source.sets,
 				change.query ?? query,
 				snapshot(change.hideFound ?? hideFound),
 				change.revealed ? new Set(change.revealed) : shown
