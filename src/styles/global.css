@@ -1793,8 +1793,8 @@ html:has(.search-row) {
 }
 
 /* Wraps at 200 % text. Stacked, the count has its own grid row; wide, it wraps to its own flex line,
-   so the two never overlap. break-word,
-   not anywhere: a word only breaks when it cannot fit a line on its own, and hyphens marks it. */
+   so the two never overlap. break-word, not anywhere: a word only breaks when it cannot fit a line
+   on its own, and hyphens marks it. */
 .tile-name {
 	grid-area: label;
 	flex-grow: 1;
