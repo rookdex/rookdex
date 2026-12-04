@@ -39,7 +39,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
 | `gangs` Gangs | one group per gang (9), operations as items | 39 operations |
 | `robberies` Robberies | one group per robbery type (11), locations as items | per group |
 | `challenges` Challenges | combat, criminal, exploration, fitness, shopping, sports, survival, vehicle | 80 (8 x 10) |
-| `places` Places | regions, cities, neighborhoods, keys, landmarks, businesses, pay-n-sprays, mod-shops, garages | my own; 19, 14 and 8 for the last three |
+| `places` Places | regions, cities, neighborhoods, keys, landmarks, businesses, pay-n-sprays, mod-shops, garages | my own; 19, 12 (14 on Ultimate) and 8 for the last three |
 | `story` Story (spoiler) | one group per chapter | not seeded yet |
 
 - **Sub-parts become items.** Shooting golds are items per course and tier, with the course as the set. Meditations are items per spot and character, with the spot as the set. The two playlists each get their own set, with the posters that build them as items. Styles' four sub-groups are sets.
