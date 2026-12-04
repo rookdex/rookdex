@@ -31,7 +31,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
 |---|---|---|
 | `vehicles` Vehicles | cars (9 classes as sets), bikes, watercraft, aircraft, service (6 classes as sets), standout (25 sets) | 277 base + 280 Standout |
 | `weapons` Weapons | guns, melee, explosives, variants | 66 standard + 130 variants |
-| `animals` Animals | hunting, fishing, mammals, cats-and-dogs, reptiles-amphibians, birds, aquatic, other | 255 |
+| `animals` Animals | hunting, fishing, mammals, cats-dogs, reptiles-amphibians, birds, aquatic, other-animals (`group.other` would clash with the plural keys) | 255 |
 | `equipment` Equipment | equipment | 12 |
 | `collections` Collections | kentons-treasures (the story wreck and 7 Kenton sets; treasures and doubloons as items), collectible-cards (18 sets), waink (5 sets), exploration (one set per tile; the playlists and Discovered Styles split into their own sets), ahol-street-art (11 sets), murals | 51, 480, 108, 294, 112, 5 |
 | `activities` Activities | sports, racing, race-challenges, shooting-ranges, games, stunts, top-fun-drones | per group |

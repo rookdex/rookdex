@@ -109,7 +109,7 @@ describe("dexCopy (category pages spec §8)", () => {
 		const copy = dexCopy(en, dexCategory(fixture, "animals"))
 		expect(copy.title).toBe("GTA 6 animals: every species in the Dex · Rookdex")
 		expect(copy.lede).toBe("3 animals: 2 confirmed, 1 expected.")
-		expect(copy.description).toMatch(/^All 3 GTA 6 animals in the Dex:/)
+		expect(copy.description).toMatch(/^All 3 GTA 6 animals in the Dex, from hunting/)
 	})
 
 	it("picks the singular and keeps zero counts readable", () => {

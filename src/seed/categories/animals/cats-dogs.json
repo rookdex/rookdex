@@ -1,0 +1,222 @@
+{
+	"group": "cats-dogs",
+	"order": 4,
+	"total": 34,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-cats-dogs/",
+			"title": "GTA 6 All Cats & Dogs"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Animals",
+			"title": "Animals - GTA 6 Guide - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "animals/american-shorthair",
+			"name": "American Shorthair",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/balinese",
+			"name": "Balinese",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/bengal",
+			"name": "Bengal",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/blotched-tabby",
+			"name": "Blotched Tabby",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/bombay",
+			"name": "Bombay",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/bullworth-longhair",
+			"name": "Bullworth Longhair",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/calico",
+			"name": "Calico",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/chocolate-longhair",
+			"name": "Chocolate Longhair",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/cream-longhair",
+			"name": "Cream Longhair",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/ginger-longhair",
+			"name": "Ginger Longhair",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/ginger-tabby",
+			"name": "Ginger Tabby",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/mackerel-tabby",
+			"name": "Mackerel Tabby",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/persian",
+			"name": "Persian",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/ragdoll",
+			"name": "Ragdoll",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/red-tabby",
+			"name": "Red Tabby",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/russian-blue",
+			"name": "Russian Blue",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/striped-tabby",
+			"name": "Striped Tabby",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/american-pit-bull-terrier",
+			"name": "American Pit Bull Terrier",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/american-foxhound",
+			"name": "American Foxhound",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/australian-shepherd",
+			"name": "Australian Shepherd",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/belgian-malinois",
+			"name": "Belgian Malinois",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/border-collie",
+			"name": "Border Collie",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/boxer",
+			"name": "Boxer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/catahoula-cur",
+			"name": "Catahoula Cur",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/chihuahua",
+			"name": "Chihuahua",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/doberman-pinscher",
+			"name": "Doberman Pinscher",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/french-bulldog",
+			"name": "French Bulldog",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/german-shepherd",
+			"name": "German Shepherd",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/gloriana-dog",
+			"name": "Gloriana Dog",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/labrador-retriever",
+			"name": "Labrador Retriever",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/maltese-dog",
+			"name": "Maltese Dog",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/rottweiler",
+			"name": "Rottweiler",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/standard-poodle",
+			"name": "Standard Poodle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/yorkshire-terrier",
+			"name": "Yorkshire Terrier",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}
