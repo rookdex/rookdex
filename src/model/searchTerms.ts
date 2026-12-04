@@ -111,6 +111,32 @@ export const SEARCH_TERMS: SearchTerms = {
 	regions: ["region", "regions", "regioner"],
 	landmarks: ["landmark", "landmarks", "landemerke", "landemerker"],
 	businesses: ["business", "businesses", "shop", "store", "bedrift", "bedrifter", "butikk"],
+	// Places' three map types. They took over from one umbrella item each (now retired), so the old
+	// names and aliases live here: "pay n spray", "mod shop" and "garasje" still find them.
+	// "garage", "shop", "workshop" and "verksted" were the old umbrella items' words for the Pay 'n'
+	// Sprays and mod shops together, so they stay on both.
+	"pay-n-sprays": [
+		"pay 'n' spray",
+		"pay 'n' sprays",
+		"pay n spray",
+		"respray",
+		"lakkering",
+		"garage",
+		"shop",
+		"workshop",
+		"verksted",
+	],
+	"mod-shops": [
+		"mod shop",
+		"mod shops",
+		"vehicle customization",
+		"customization shop",
+		"garage",
+		"workshop",
+		"verksted",
+		"verksteder",
+	],
+	garages: ["garage", "garages", "vehicle garage", "garasje", "garasjer"],
 	// Challenges' tabs. "category/group" keys win over a bare group id, so Challenges' Exploration
 	// tab does not take Collections' "hidden" and "collectible" words.
 	combat: [...CHALLENGE, "combat", "fight", "kamp"],
@@ -268,6 +294,12 @@ export const SEARCH_TERMS: SearchTerms = {
 	"set:clout-chaser": ["clout chaser"],
 	"set:pedal-power": ["pedal power"],
 	"set:throwback": ["throwback"],
+	// Places' county sets: the Pay 'n' Sprays and mod shops in each county.
+	"set:mariana-county": ["mariana county"],
+	"set:vicedale-county": ["vice-dale county", "vice dale county"],
+	"set:leonard-county": ["leonard county"],
+	"set:kelly-county": ["kelly county"],
+	"set:lummox-county": ["lummox county"],
 }
 
 // Words true of one item only, keyed by item id. A group or set word matches every item in it, so
@@ -296,11 +328,6 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 		["weapons/hillinger-boomer", "weapons/deever-tech-glr40"],
 	],
 	[["rocket launcher", "rakettkaster", "rpg", "bazooka"], ["weapons/hauners-h-at"]],
-	[["garage", "garasje"], ["vehicles/vehicle-garages"]],
-	[
-		["garage", "shop", "workshop", "verksted"],
-		["vehicles/vehicle-customization", "vehicles/pay-n-spray"],
-	],
 ]
 
 export const ITEM_TERMS: SearchTerms = BY_TYPE.reduce<Record<string, string[]>>(

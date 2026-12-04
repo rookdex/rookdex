@@ -1,0 +1,187 @@
+{
+	"group": "pay-n-sprays",
+	"order": 7,
+	"total": 19,
+	"sort": "name",
+	"sets": [
+		{
+			"id": "mariana-county"
+		},
+		{
+			"id": "vicedale-county"
+		},
+		{
+			"id": "leonard-county"
+		},
+		{
+			"id": "kelly-county"
+		},
+		{
+			"id": "lummox-county"
+		}
+	],
+	"sources": [
+		{
+			"url": "https://allthings.how/gta-6-pay-n-spray-locations/",
+			"title": "GTA 6 Pay ‘n’ Spray Locations: All 19 Garages Across Leonida"
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-pay-n-spray-locations/",
+			"title": "GTA 6 All Pay ‘n’ Spray Locations"
+		}
+	],
+	"items": [
+		{
+			"id": "places/pay-n-spray-southwind",
+			"set": "mariana-county",
+			"name": "Pay 'n' Spray Southwind",
+			"status": "confirmed",
+			"description": "A respray shop in Southwind, Mariana County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-key-lento",
+			"set": "mariana-county",
+			"name": "Pay 'n' Spray Key Lento",
+			"status": "confirmed",
+			"description": "A respray shop in Key Lento, Mariana County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-watson-bay",
+			"set": "mariana-county",
+			"name": "Pay 'n' Spray Watson Bay",
+			"status": "confirmed",
+			"description": "A respray shop in Watson Bay, Mariana County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-grassrivers",
+			"set": "mariana-county",
+			"name": "Pay 'n' Spray Grassrivers",
+			"status": "confirmed",
+			"description": "A respray shop in Grassrivers near Capri, Mariana County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-hamlet",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray Hamlet",
+			"status": "confirmed",
+			"description": "A respray shop in Hamlet beside Boone Speedway, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-salton",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray Salton",
+			"status": "confirmed",
+			"description": "A respray shop in Salton, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-west-vicedale-county",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray West Vice-Dale County",
+			"status": "confirmed",
+			"description": "A respray shop in the west of Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-downtown",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray Downtown",
+			"status": "confirmed",
+			"description": "A respray shop in Downtown, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-balsero",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray Balsero",
+			"status": "confirmed",
+			"description": "A respray shop in Balsero, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-la-perle",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray La Perle",
+			"status": "confirmed",
+			"description": "A respray shop in La Perle, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-stockyard",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray Stockyard",
+			"status": "confirmed",
+			"description": "A respray shop in Stockyard, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-waxman-island",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray Waxman Island",
+			"status": "confirmed",
+			"description": "A respray shop on Waxman Island, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-ocean-beach",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray Ocean Beach",
+			"status": "confirmed",
+			"description": "A respray shop in Ocean Beach, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-washington-beach",
+			"set": "vicedale-county",
+			"name": "Pay 'n' Spray Washington Beach",
+			"status": "confirmed",
+			"description": "A respray shop in Washington Beach, Vice-Dale County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-waning-sands",
+			"set": "leonard-county",
+			"name": "Pay 'n' Spray Waning Sands",
+			"status": "confirmed",
+			"description": "A respray shop in Waning Sands, Leonard County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-port-gellhorn",
+			"set": "kelly-county",
+			"name": "Pay 'n' Spray Port Gellhorn",
+			"status": "confirmed",
+			"description": "A respray shop in Port Gellhorn, Kelly County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-ambrosia",
+			"set": "kelly-county",
+			"name": "Pay 'n' Spray Ambrosia",
+			"status": "confirmed",
+			"description": "A respray shop in Ambrosia, Kelly County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-grayson",
+			"set": "lummox-county",
+			"name": "Pay 'n' Spray Grayson",
+			"status": "confirmed",
+			"description": "A respray shop in Grayson, Lummox County.",
+			"sources": []
+		},
+		{
+			"id": "places/pay-n-spray-millport",
+			"set": "lummox-county",
+			"name": "Pay 'n' Spray Millport",
+			"status": "confirmed",
+			"description": "A respray shop in Millport, Lummox County.",
+			"sources": []
+		}
+	]
+}

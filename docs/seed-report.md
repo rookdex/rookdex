@@ -464,7 +464,8 @@ one. They stay in the seed with `retired: true`, so the ids never come back as s
 
 These are real, but they are place types on the game's map, not vehicles. Each entry moved from
 `vehicles/service.json` to `places/businesses.json` with its id kept, so a tick on it stays. The old
-name stays as a search alias.
+name stays as a search alias. (All three were retired on 04.12.2026 when each became a group of its
+own, see the last section.)
 
 | Id | Was | Now | Sources |
 |---|---|---|---|
@@ -473,7 +474,7 @@ name stays as a search alias.
 | vehicles/vehicle-garages | Vehicle Garages, expected | Garages, confirmed | the game's map (Vehicles, Personal, Robberies); VGC |
 
 How many garages can be bought is still open (VGC says 8, IGN's map marks 17), so the Garages card
-gives no number yet.
+gives no number yet. (Settled at 8 on 04.12.2026, see the last section.)
 
 ### Renamed (1)
 
@@ -579,3 +580,38 @@ marked in all.
 
 Each mark rests on AllThingsHow's "(Ultimate Edition)" label and GTABase's unlock text. The
 '55 Vapid Stanier stays unmarked: it is a pre-order pack item in both editions.
+
+### Pay 'n' Sprays, mod shops and garages, 04.12.2026
+
+Places gains three groups, one item per location, for the three map types the game lists under
+Vehicles. Each replaces an umbrella item from "Moved to Places" above.
+
+| Group | Items | Total (Standard / Ultimate) | Names from | § 9 |
+|---|---|---|---|---|
+| Pay 'n' Sprays | 19 | 19 / 19 | AllThingsHow's table; PowerPyx's list | two sources, all 19 |
+| Mod Shops | 14 | 12 / 14 | PowerPyx; OutputLag | two sources, all 14 |
+| Garages | 8 | 8 / 8 | VGC; AllThingsHow; the game's Vice City Real Estate app | two sources, all 8; game screen for 7 |
+
+- **Pay 'n' Sprays** are named by area, as the game's map does with a dash between the two. The
+  seed writes "Pay 'n' Spray Hamlet": names are ASCII, and the area alone would read the same as the
+  Ambrosia, Port Gellhorn and Stockyard items already in Places. PowerPyx writes "West-Vice Dale County"
+  for one; AllThingsHow's "West Vice-Dale County" matches the county's name and is used.
+- **Mod Shops** total 12, the Standard count (edition spec § 3). Rideout Customs and One-Eyed Willie's
+  Auto Shop moved here from Businesses with their ids and Ultimate marks. Both take the released name
+  (PowerPyx, OutputLag, Push Square); "Rideout Customs Mod Shop" and "One-Eyed Willie's Mod Shop"
+  stay as aliases. Vice Auto Customs and Vice Vinyl take `vc-` ids, as VC Port did.
+- **Garages** are the 8 sold in the Vice City Real Estate app, the ones the Little Boxes achievement
+  asks for. Garages the story or a bonus gives are not listed, and Paradise Garage stays in
+  Landmarks. My game's Vice City Real Estate app shows 7 of them, with names and areas. It settles
+  two splits between the guides: the app writes Mitchel Auto Center (VGC and Vice write Mitchell,
+  now an alias) and puts Bonita Court Garage in Washington Beach. Store n' Bolt is not in the app on
+  my save yet; the four guides list it, so the total stays 8.
+- **Sets:** Pay 'n' Sprays and Mod Shops are split by county (Mariana, Vice-Dale, Leonard, Kelly,
+  Lummox), as PowerPyx lists them. The other sources' areas agree. Garages have no sets: no source
+  gives their counties.
+- **Retired (3):** `vehicles/pay-n-spray`, `vehicles/vehicle-customization` and
+  `vehicles/vehicle-garages`. A tick on one shows under Removed items in Settings. Their names and
+  aliases are now the groups' search words, so "pay n spray", "mod shop" and "garasje" still find
+  them. Their item words stay too: "garage", "shop", "workshop" and "verksted" find both the Pay 'n'
+  Sprays and the mod shops.
+- **New:** 39 ids (41 items less the two moved shops). OutputLag joins the press allowlist.

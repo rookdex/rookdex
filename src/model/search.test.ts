@@ -208,33 +208,34 @@ describe("merged group words (category model spec §2)", () => {
 		sources: [src],
 	})
 	const police = seeded("vehicles/brute-police-riot", "service", "Brute Police Riot", "emergency")
-	const spray = seeded("vehicles/pay-n-spray", "service", "Pay 'n' Spray")
+	const tug = seeded("vehicles/airtug", "service", "Airtug")
 	const mule = seeded("vehicles/maibatsu-mule", "service", "Maibatsu Mule", "trucks")
 	const parts = seeded("collectibles/spaceship-parts", "exploration", "Spaceship Parts")
 
 	it("finds every service item by the merged group's own name", () => {
 		for (const query of ["service", "tjenestekjøretøy"]) {
-			const result = view({ items: [police, spray, mule], query, terms: SEARCH_TERMS })
+			const result = view({ items: [police, tug, mule], query, terms: SEARCH_TERMS })
 			expect(result.visible.map((i) => i.id).sort(), query).toEqual(
-				[police, spray, mule].map((i) => i.id).sort()
+				[police, tug, mule].map((i) => i.id).sort()
 			)
 		}
 	})
 
 	it("finds a police car by its name, not every service item by an old group word", () => {
-		const result = view({ items: [police, spray, mule], query: "police", terms: SEARCH_TERMS })
+		const result = view({ items: [police, tug, mule], query: "police", terms: SEARCH_TERMS })
 		expect(result.visible.map((i) => i.id)).toEqual([police.id])
 	})
 
 	it("finds each vehicle by its class or its own type words, in both languages", () => {
 		const bus = seeded("vehicles/dashound", "service", "Whiffler Dashound", "transport")
 		const van = seeded("vehicles/declasse-burrito", "cars", "'98 Declasse Burrito", "vans")
+		const shop = seeded("places/coastal-auto-care", "mod-shops", "Coastal Auto Care")
 		const cases: Record<string, SeedItem[]> = {
 			politi: [police],
 			utrykning: [police],
 			emergency: [police],
-			verksted: [spray],
-			shop: [spray],
+			verksted: [shop],
+			"mod shop": [shop],
 			lastebil: [mule],
 			truck: [mule],
 			buss: [bus],
@@ -244,7 +245,7 @@ describe("merged group words (category model spec §2)", () => {
 		}
 		for (const [query, expected] of Object.entries(cases)) {
 			const result = view({
-				items: [police, spray, mule, bus, van],
+				items: [police, mule, bus, van, shop],
 				query,
 				terms: SEARCH_TERMS,
 				itemTerms: ITEM_TERMS,

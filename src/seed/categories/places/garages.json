@@ -1,0 +1,110 @@
+{
+	"group": "garages",
+	"order": 9,
+	"total": 8,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+			"title": "Can you buy houses in GTA 6? Property, garages and safehouses explained | VGC"
+		},
+		{
+			"url": "https://allthings.how/gta-6-garages-vice-city-real-estate/",
+			"title": "GTA 6: Every Vice City Garage Price and How to Unlock the App"
+		}
+	],
+	"items": [
+		{
+			"id": "places/mitchel-auto-center",
+			"name": "Mitchel Auto Center",
+			"status": "confirmed",
+			"aliases": ["Mitchell Auto Center"],
+			"description": "A garage you can buy in the Vice City Real Estate app, in Port Gellhorn.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
+		},
+		{
+			"id": "places/persistence-road-garage",
+			"name": "Persistence Road Garage",
+			"status": "confirmed",
+			"description": "A garage you can buy in the Vice City Real Estate app, in Belville.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
+		},
+		{
+			"id": "places/7th-avenue-garage",
+			"name": "7th Avenue Garage",
+			"status": "confirmed",
+			"description": "A garage you can buy in the Vice City Real Estate app, in Salton near the airport.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
+		},
+		{
+			"id": "places/store-n-bolt",
+			"name": "Store n' Bolt",
+			"status": "confirmed",
+			"description": "A garage you can buy in the Vice City Real Estate app, in the north of Ambrosia.",
+			"sources": []
+		},
+		{
+			"id": "places/wyatt-motors",
+			"name": "Wyatt Motors",
+			"status": "confirmed",
+			"description": "A garage you can buy in the Vice City Real Estate app, in central Ambrosia.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
+		},
+		{
+			"id": "places/vela-rota-drive-garage",
+			"name": "Vela Rota Drive Garage",
+			"status": "confirmed",
+			"description": "A garage you can buy in the Vice City Real Estate app, in Capri.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
+		},
+		{
+			"id": "places/bonita-court-garage",
+			"name": "Bonita Court Garage",
+			"status": "confirmed",
+			"description": "A garage you can buy in the Vice City Real Estate app, in Washington Beach.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
+		},
+		{
+			"id": "places/atlantic-court-garage",
+			"name": "Atlantic Court Garage",
+			"status": "confirmed",
+			"description": "A garage you can buy in the Vice City Real Estate app, in Ocean Beach.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
+		}
+	]
+}

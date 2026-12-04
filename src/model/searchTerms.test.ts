@@ -228,6 +228,38 @@ describe("search terms (spec §3.2)", () => {
 		expect(variants.filter((v) => v.set === "melee" && hasGun(v)).map((v) => v.id)).toEqual([])
 	})
 
+	it("find Places' Pay 'n' Sprays, mod shops and garages by the retired umbrella items' words", () => {
+		const live = (group: string) =>
+			seedItems.filter((i) => i.category === "places" && i.group === group && !i.retired)
+		const cases: Record<string, string[]> = {
+			"pay-n-sprays": ["pay n spray", "pay 'n' spray", "garage", "shop", "workshop", "verksted"],
+			"mod-shops": ["mod shop", "vehicle customization", "verksted", "garage", "workshop"],
+			garages: ["garage", "garasje", "vehicle garage"],
+		}
+		for (const [group, queries] of Object.entries(cases)) {
+			const items = live(group)
+			expect(items.length, group).toBeGreaterThan(0)
+			for (const query of queries)
+				for (const item of items)
+					expect(
+						searchFields(item, SEARCH_TERMS, ITEM_TERMS).some((word) =>
+							word.toLowerCase().includes(query)
+						),
+						`${item.id} ${query}`
+					).toBe(true)
+		}
+		expect(
+			seedItems
+				.filter((i) => i.retired && i.category === "places")
+				.map((i) => i.id)
+				.sort()
+		).toEqual([
+			"vehicles/pay-n-spray",
+			"vehicles/vehicle-customization",
+			"vehicles/vehicle-garages",
+		])
+	})
+
 	it("compare labels the way search does, ignoring case and accents", () => {
 		const labels = { en: { boats: "Boats" }, nb: { boats: "Båter" } }
 		expect(missingTerms(["boats"], { boats: ["BOATS", "bater"] }, labels)).toEqual([])

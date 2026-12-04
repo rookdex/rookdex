@@ -211,11 +211,15 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 		expect(boats.every((row) => matches("båt", [row.search]))).toBe(true)
 	})
 
-	it("finds police vehicles with the Norwegian word, and not Pay 'n' Spray", () => {
+	it("finds police vehicles and Pay 'n' Sprays each by their own Norwegian word", () => {
 		const rows = dexSearchRows(t, urlFor, live)
-		const hits = rows.filter((row) => matches("politi", [row.search])).map((row) => row.id)
-		expect(hits).toContain("vehicles/brute-police-riot")
-		expect(hits).not.toContain("vehicles/pay-n-spray")
+		const find = (query: string) =>
+			rows.filter((row) => matches(query, [row.search])).map((row) => row.id)
+		const sprays = live.filter((i) => i.group === "pay-n-sprays").map((i) => i.id)
+		expect(sprays).toHaveLength(19)
+		expect(find("politi")).toContain("vehicles/brute-police-riot")
+		expect(find("politi").filter((id) => sprays.includes(id))).toEqual([])
+		expect(find("lakkering")).toEqual(expect.arrayContaining(sprays))
 	})
 
 	it("throws on a retired item", () => {
