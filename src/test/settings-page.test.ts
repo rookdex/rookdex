@@ -106,8 +106,10 @@ describe("Settings page (spec §7)", () => {
 			const doc = await settings(locale)
 			const block = doc.getElementById("retired-items")
 			expect(block?.getAttribute("type")).toBe("application/json")
-			// The placeholders the released game never had (content research of 02.12.2026), and the
-			// 37 pre-launch vehicles with no Progress entry, read straight from the vehicle files.
+			// The placeholders the released game never had (content research of 02.12.2026), the two
+			// Collections umbrella items the Collections PR split into their tiles (Kenton's Treasures and
+			// Find Cars for Wyman), and the 37 pre-launch vehicles with no Progress entry, read straight
+			// from the vehicle files.
 			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
 			const retiredVehicles = readdirSync("src/seed/categories/vehicles")
 				.filter((file) => file.endsWith(".json"))
@@ -123,10 +125,12 @@ describe("Settings page (spec §7)", () => {
 			expect(retiredVehicles).toHaveLength(37)
 			expect(ids.sort()).toEqual(
 				[
+					"collectibles/classic-car-collection",
 					"collectibles/hidden-packages",
 					"collectibles/letter-scraps",
 					"collectibles/sea-races",
 					"collectibles/spaceship-parts",
+					"collectibles/sunken-treasure",
 					"collectibles/time-trials",
 					...retiredVehicles,
 				].sort()

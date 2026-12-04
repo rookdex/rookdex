@@ -1,0 +1,848 @@
+{
+	"group": "ahol-street-art",
+	"order": 5,
+	"total": 112,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-collectible-guide-progress-database/",
+			"title": "GTA 6 Collectible Guide & Progress Database"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Ahol_Street_Art",
+			"title": "Ahol Street Art - GTA 6 Guide - IGN"
+		}
+	],
+	"sets": [
+		{
+			"id": "ahol-mattresses",
+			"total": 10
+		},
+		{
+			"id": "ahol-tires",
+			"total": 8
+		},
+		{
+			"id": "ahol-wheels",
+			"total": 9
+		},
+		{
+			"id": "ahol-fridges",
+			"total": 9
+		},
+		{
+			"id": "ahol-armchairs",
+			"total": 7
+		},
+		{
+			"id": "ahol-tvs",
+			"total": 8
+		},
+		{
+			"id": "ahol-containers",
+			"total": 15
+		},
+		{
+			"id": "ahol-cones",
+			"total": 13
+		},
+		{
+			"id": "ahol-buckets",
+			"total": 11
+		},
+		{
+			"id": "ahol-pallets",
+			"total": 13
+		},
+		{
+			"id": "ahol-chairs",
+			"total": 9
+		}
+	],
+	"items": [
+		{
+			"id": "collections/ahol-mattresses-1",
+			"set": "ahol-mattresses",
+			"name": "Mattress 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-2",
+			"set": "ahol-mattresses",
+			"name": "Mattress 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-3",
+			"set": "ahol-mattresses",
+			"name": "Mattress 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-4",
+			"set": "ahol-mattresses",
+			"name": "Mattress 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-5",
+			"set": "ahol-mattresses",
+			"name": "Mattress 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-6",
+			"set": "ahol-mattresses",
+			"name": "Mattress 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-7",
+			"set": "ahol-mattresses",
+			"name": "Mattress 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-8",
+			"set": "ahol-mattresses",
+			"name": "Mattress 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-9",
+			"set": "ahol-mattresses",
+			"name": "Mattress 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-mattresses-10",
+			"set": "ahol-mattresses",
+			"name": "Mattress 10",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tires-1",
+			"set": "ahol-tires",
+			"name": "Tire 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tires-2",
+			"set": "ahol-tires",
+			"name": "Tire 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tires-3",
+			"set": "ahol-tires",
+			"name": "Tire 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tires-4",
+			"set": "ahol-tires",
+			"name": "Tire 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tires-5",
+			"set": "ahol-tires",
+			"name": "Tire 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tires-6",
+			"set": "ahol-tires",
+			"name": "Tire 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tires-7",
+			"set": "ahol-tires",
+			"name": "Tire 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tires-8",
+			"set": "ahol-tires",
+			"name": "Tire 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-1",
+			"set": "ahol-wheels",
+			"name": "Wheel 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-2",
+			"set": "ahol-wheels",
+			"name": "Wheel 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-3",
+			"set": "ahol-wheels",
+			"name": "Wheel 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-4",
+			"set": "ahol-wheels",
+			"name": "Wheel 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-5",
+			"set": "ahol-wheels",
+			"name": "Wheel 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-6",
+			"set": "ahol-wheels",
+			"name": "Wheel 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-7",
+			"set": "ahol-wheels",
+			"name": "Wheel 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-8",
+			"set": "ahol-wheels",
+			"name": "Wheel 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-wheels-9",
+			"set": "ahol-wheels",
+			"name": "Wheel 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-1",
+			"set": "ahol-fridges",
+			"name": "Fridge 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-2",
+			"set": "ahol-fridges",
+			"name": "Fridge 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-3",
+			"set": "ahol-fridges",
+			"name": "Fridge 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-4",
+			"set": "ahol-fridges",
+			"name": "Fridge 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-5",
+			"set": "ahol-fridges",
+			"name": "Fridge 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-6",
+			"set": "ahol-fridges",
+			"name": "Fridge 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-7",
+			"set": "ahol-fridges",
+			"name": "Fridge 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-8",
+			"set": "ahol-fridges",
+			"name": "Fridge 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-fridges-9",
+			"set": "ahol-fridges",
+			"name": "Fridge 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-armchairs-1",
+			"set": "ahol-armchairs",
+			"name": "Armchair 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-armchairs-2",
+			"set": "ahol-armchairs",
+			"name": "Armchair 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-armchairs-3",
+			"set": "ahol-armchairs",
+			"name": "Armchair 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-armchairs-4",
+			"set": "ahol-armchairs",
+			"name": "Armchair 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-armchairs-5",
+			"set": "ahol-armchairs",
+			"name": "Armchair 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-armchairs-6",
+			"set": "ahol-armchairs",
+			"name": "Armchair 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-armchairs-7",
+			"set": "ahol-armchairs",
+			"name": "Armchair 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tvs-1",
+			"set": "ahol-tvs",
+			"name": "TV 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tvs-2",
+			"set": "ahol-tvs",
+			"name": "TV 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tvs-3",
+			"set": "ahol-tvs",
+			"name": "TV 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tvs-4",
+			"set": "ahol-tvs",
+			"name": "TV 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tvs-5",
+			"set": "ahol-tvs",
+			"name": "TV 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tvs-6",
+			"set": "ahol-tvs",
+			"name": "TV 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tvs-7",
+			"set": "ahol-tvs",
+			"name": "TV 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-tvs-8",
+			"set": "ahol-tvs",
+			"name": "TV 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-1",
+			"set": "ahol-containers",
+			"name": "Container 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-2",
+			"set": "ahol-containers",
+			"name": "Container 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-3",
+			"set": "ahol-containers",
+			"name": "Container 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-4",
+			"set": "ahol-containers",
+			"name": "Container 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-5",
+			"set": "ahol-containers",
+			"name": "Container 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-6",
+			"set": "ahol-containers",
+			"name": "Container 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-7",
+			"set": "ahol-containers",
+			"name": "Container 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-8",
+			"set": "ahol-containers",
+			"name": "Container 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-9",
+			"set": "ahol-containers",
+			"name": "Container 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-10",
+			"set": "ahol-containers",
+			"name": "Container 10",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-11",
+			"set": "ahol-containers",
+			"name": "Container 11",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-12",
+			"set": "ahol-containers",
+			"name": "Container 12",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-13",
+			"set": "ahol-containers",
+			"name": "Container 13",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-14",
+			"set": "ahol-containers",
+			"name": "Container 14",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-containers-15",
+			"set": "ahol-containers",
+			"name": "Container 15",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-1",
+			"set": "ahol-cones",
+			"name": "Cone 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-2",
+			"set": "ahol-cones",
+			"name": "Cone 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-3",
+			"set": "ahol-cones",
+			"name": "Cone 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-4",
+			"set": "ahol-cones",
+			"name": "Cone 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-5",
+			"set": "ahol-cones",
+			"name": "Cone 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-6",
+			"set": "ahol-cones",
+			"name": "Cone 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-7",
+			"set": "ahol-cones",
+			"name": "Cone 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-8",
+			"set": "ahol-cones",
+			"name": "Cone 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-9",
+			"set": "ahol-cones",
+			"name": "Cone 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-10",
+			"set": "ahol-cones",
+			"name": "Cone 10",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-11",
+			"set": "ahol-cones",
+			"name": "Cone 11",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-12",
+			"set": "ahol-cones",
+			"name": "Cone 12",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-cones-13",
+			"set": "ahol-cones",
+			"name": "Cone 13",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-1",
+			"set": "ahol-buckets",
+			"name": "Bucket 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-2",
+			"set": "ahol-buckets",
+			"name": "Bucket 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-3",
+			"set": "ahol-buckets",
+			"name": "Bucket 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-4",
+			"set": "ahol-buckets",
+			"name": "Bucket 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-5",
+			"set": "ahol-buckets",
+			"name": "Bucket 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-6",
+			"set": "ahol-buckets",
+			"name": "Bucket 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-7",
+			"set": "ahol-buckets",
+			"name": "Bucket 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-8",
+			"set": "ahol-buckets",
+			"name": "Bucket 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-9",
+			"set": "ahol-buckets",
+			"name": "Bucket 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-10",
+			"set": "ahol-buckets",
+			"name": "Bucket 10",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-buckets-11",
+			"set": "ahol-buckets",
+			"name": "Bucket 11",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-1",
+			"set": "ahol-pallets",
+			"name": "Pallet 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-2",
+			"set": "ahol-pallets",
+			"name": "Pallet 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-3",
+			"set": "ahol-pallets",
+			"name": "Pallet 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-4",
+			"set": "ahol-pallets",
+			"name": "Pallet 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-5",
+			"set": "ahol-pallets",
+			"name": "Pallet 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-6",
+			"set": "ahol-pallets",
+			"name": "Pallet 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-7",
+			"set": "ahol-pallets",
+			"name": "Pallet 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-8",
+			"set": "ahol-pallets",
+			"name": "Pallet 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-9",
+			"set": "ahol-pallets",
+			"name": "Pallet 9",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-10",
+			"set": "ahol-pallets",
+			"name": "Pallet 10",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-11",
+			"set": "ahol-pallets",
+			"name": "Pallet 11",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-12",
+			"set": "ahol-pallets",
+			"name": "Pallet 12",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-pallets-13",
+			"set": "ahol-pallets",
+			"name": "Pallet 13",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-1",
+			"set": "ahol-chairs",
+			"name": "Chair 1",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-2",
+			"set": "ahol-chairs",
+			"name": "Chair 2",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-3",
+			"set": "ahol-chairs",
+			"name": "Chair 3",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-4",
+			"set": "ahol-chairs",
+			"name": "Chair 4",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-5",
+			"set": "ahol-chairs",
+			"name": "Chair 5",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-6",
+			"set": "ahol-chairs",
+			"name": "Chair 6",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-7",
+			"set": "ahol-chairs",
+			"name": "Chair 7",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-8",
+			"set": "ahol-chairs",
+			"name": "Chair 8",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "collections/ahol-chairs-9",
+			"set": "ahol-chairs",
+			"name": "Chair 9",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}

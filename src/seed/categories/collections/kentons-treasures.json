@@ -1,0 +1,1146 @@
+{
+	"group": "kentons-treasures",
+	"order": 1,
+	"total": 51,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+			"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+		},
+		{
+			"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+			"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+			"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+		}
+	],
+	"sets": [
+		{
+			"id": "del-ocio",
+			"total": 10
+		},
+		{
+			"id": "etica-laxa",
+			"total": 5
+		},
+		{
+			"id": "la-noche",
+			"total": 7
+		},
+		{
+			"id": "cinco-torres",
+			"total": 6
+		},
+		{
+			"id": "lujuriosa",
+			"total": 6
+		},
+		{
+			"id": "santa-sierra",
+			"total": 6
+		},
+		{
+			"id": "bobcat-dive-site",
+			"total": 6
+		},
+		{
+			"id": "belpoint-strait",
+			"total": 5
+		}
+	],
+	"items": [
+		{
+			"id": "collections/kenton-ocio-doubloon-1",
+			"set": "del-ocio",
+			"name": "Doubloon 1",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-2",
+			"set": "del-ocio",
+			"name": "Doubloon 2",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-3",
+			"set": "del-ocio",
+			"name": "Doubloon 3",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-4",
+			"set": "del-ocio",
+			"name": "Doubloon 4",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-5",
+			"set": "del-ocio",
+			"name": "Doubloon 5",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-6",
+			"set": "del-ocio",
+			"name": "Doubloon 6",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-7",
+			"set": "del-ocio",
+			"name": "Doubloon 7",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-8",
+			"set": "del-ocio",
+			"name": "Doubloon 8",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-9",
+			"set": "del-ocio",
+			"name": "Doubloon 9",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ocio-doubloon-10",
+			"set": "del-ocio",
+			"name": "Doubloon 10",
+			"status": "confirmed",
+			"description": "One of the 10 doubloons in the story wreck off Key Lento. The wreck has its own tile in the tab, but it is not one of the 7 Kenton sets.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ancient-snuff-box",
+			"set": "etica-laxa",
+			"name": "Ancient Snuff Box",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-battered-doubloon",
+			"set": "etica-laxa",
+			"name": "Battered Doubloon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ceremonial-spoon",
+			"set": "etica-laxa",
+			"name": "Ceremonial Spoon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-golden-chalice",
+			"set": "etica-laxa",
+			"name": "Golden Chalice",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-golden-pendant",
+			"set": "etica-laxa",
+			"name": "Golden Pendant",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-antique-candlestick",
+			"set": "la-noche",
+			"name": "Antique Candlestick",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-dragon-pipe",
+			"set": "la-noche",
+			"name": "Dragon Pipe",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ivory-saint",
+			"set": "la-noche",
+			"name": "Ivory Saint",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-pewter-gauntlet",
+			"set": "la-noche",
+			"name": "Pewter Gauntlet",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-purple-gemstone",
+			"set": "la-noche",
+			"name": "Purple Gemstone",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-serpentine-statue",
+			"set": "la-noche",
+			"name": "Serpentine Statue",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-stained-doubloon",
+			"set": "la-noche",
+			"name": "Stained Doubloon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			],
+			"aliases": ["Stained Dubloon"]
+		},
+		{
+			"id": "collections/kenton-ancient-ceremonial-mask",
+			"set": "cinco-torres",
+			"name": "Ancient Ceremonial Mask",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ceremonial-plate",
+			"set": "cinco-torres",
+			"name": "Ceremonial Plate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-golden-glove",
+			"set": "cinco-torres",
+			"name": "Golden Glove",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-jade-eye-cup",
+			"set": "cinco-torres",
+			"name": "Jade-Eye Cup",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-rusty-doubloon",
+			"set": "cinco-torres",
+			"name": "Rusty Doubloon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-sacred-necklace",
+			"set": "cinco-torres",
+			"name": "Sacred Necklace",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ceremonial-bowl",
+			"set": "lujuriosa",
+			"name": "Ceremonial Bowl",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ceremonial-knife",
+			"set": "lujuriosa",
+			"name": "Ceremonial Knife",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-golden-llama",
+			"set": "lujuriosa",
+			"name": "Golden Llama",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-golden-statuette",
+			"set": "lujuriosa",
+			"name": "Golden Statuette",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-jade-lobe-tankard",
+			"set": "lujuriosa",
+			"name": "Jade-Lobe Tankard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-shiny-doubloon",
+			"set": "lujuriosa",
+			"name": "Shiny Doubloon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-brass-spyglass",
+			"set": "santa-sierra",
+			"name": "Brass Spyglass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-dividing-compass",
+			"set": "santa-sierra",
+			"name": "Dividing Compass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ornate-pocket-watch",
+			"set": "santa-sierra",
+			"name": "Ornate Pocket Watch",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-santa-sierra-bell",
+			"set": "santa-sierra",
+			"name": "Santa Sierra Bell",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			],
+			"aliases": ["Sierra Santa Bell"]
+		},
+		{
+			"id": "collections/kenton-silver-hip-flask",
+			"set": "santa-sierra",
+			"name": "Silver Hip Flask",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-worn-doubloon",
+			"set": "santa-sierra",
+			"name": "Worn Doubloon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Collections", "Kenton's Treasures"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-astrolabe",
+			"set": "bobcat-dive-site",
+			"name": "Astrolabe",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-captains-whistle",
+			"set": "bobcat-dive-site",
+			"name": "Captain's Whistle",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ceramic-pirate",
+			"set": "bobcat-dive-site",
+			"name": "Ceramic Pirate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ivory-sundial",
+			"set": "bobcat-dive-site",
+			"name": "Ivory Sundial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-naval-hourglass",
+			"set": "bobcat-dive-site",
+			"name": "Naval Hourglass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-pirates-buckle",
+			"set": "bobcat-dive-site",
+			"name": "Pirate's Buckle",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ancient-bracelet",
+			"set": "belpoint-strait",
+			"name": "Ancient Bracelet",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-ancient-ingot",
+			"set": "belpoint-strait",
+			"name": "Ancient Ingot",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-avian-plate",
+			"set": "belpoint-strait",
+			"name": "Avian Plate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-golden-fish",
+			"set": "belpoint-strait",
+			"name": "Golden Fish",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/kenton-lovers-grail",
+			"set": "belpoint-strait",
+			"name": "Lover's Grail",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Kenton%27s_Treasures",
+					"title": "Kenton's Treasures - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collectibles/sunken-treasure",
+			"name": "Kenton's Treasures",
+			"status": "confirmed",
+			"retired": true,
+			"description": "Seven sets of sunken treasure, 41 pieces in all, found with a metal detector while diving and sold to Kenton. The game tracks them in their own Collections tab.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+					"title": "GTA 6 All Kenton Sets Locations (Search the Dive Sites)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+					"title": "GTA 6: Underwater Discoveries Locations & Kenton's Treasures"
+				}
+			],
+			"aliases": ["Sunken Treasure"]
+		}
+	]
+}
