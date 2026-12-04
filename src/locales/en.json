@@ -517,7 +517,7 @@
 	"dex.lede.weapons.one": "{count} weapon: {confirmed} confirmed, {expected} expected.",
 	"dex.lede.weapons.other": "{count} weapons: {confirmed} confirmed, {expected} expected.",
 	"dex.description.animals.one": "The {count} GTA 6 animal in the Dex, with its status and a link to the trailer or report that shows it. More are added as players find them.",
-	"dex.description.animals.other": "All {count} GTA 6 animals in the Dex: birds, mammals, marine life and reptiles, each with its status and a link to the trailer or report that shows it.",
+	"dex.description.animals.other": "All {count} GTA 6 animals in the Dex, from hunting and fishing to birds, pets and sea life, each with its status and a link to its source.",
 	"dex.description.vehicles.one": "The {count} GTA 6 vehicle in the Dex, with its status and a link to the trailer or report that shows it. More are added as players find them.",
 	"dex.description.vehicles.other": "All {count} GTA 6 cars, bikes, boats, aircraft and Standout vehicles in the Dex, each with its status and a link to its source.",
 	"dex.description.places.one": "The {count} GTA 6 place in the Dex, with its status and a link to the trailer or report that shows it. More are added as players find them.",
