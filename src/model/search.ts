@@ -1,6 +1,7 @@
 // Tracker search (tracker search spec ยง3.1). Pure: no React, no DOM. The functions take plain
 // text fields, so a later site-wide search can reuse normalize and matches.
 import { normalize } from "./normalize"
+import { setKey } from "./sets"
 import { groupKey, type Records } from "./stats"
 import type { TrackItem } from "./trackItems"
 
@@ -63,6 +64,8 @@ export interface SearchInput {
 	selected: string[]
 	/** Pressed group chips as `groupKey`s. A category with none pressed shows every group. */
 	groups: string[]
+	/** Pressed type chips as `setKey`s. A group with none pressed shows every item. */
+	sets?: readonly string[]
 	query: string
 	/** The snapshot of found ids; empty while Hide found is off. */
 	hidden: ReadonlySet<string>
@@ -126,6 +129,7 @@ export function searchView({
 	items,
 	selected,
 	groups,
+	sets = [],
 	query,
 	hidden,
 	terms,
@@ -141,6 +145,16 @@ export function searchView({
 			.filter((item) => pressed.has(groupKey(item.category, item.group)))
 			.map((item) => item.category)
 	)
+	const pressedSets = new Set(sets)
+	const typeOf = (item: TrackItem) =>
+		item.set === undefined ? undefined : setKey(item.category, item.group, item.set)
+	// The groups a type chip narrows: there, only items in a pressed type are inside (filters spec ง4).
+	const typed = new Set(
+		items.flatMap((item) => {
+			const key = typeOf(item)
+			return key !== undefined && pressedSets.has(key) ? [groupKey(item.category, item.group)] : []
+		})
+	)
 	const visible: TrackItem[] = []
 	let elsewhere = 0
 	let hiddenCount = 0
@@ -153,10 +167,13 @@ export function searchView({
 		)
 			continue
 		// A category under All is never narrowed by chips.
+		const key = groupKey(item.category, item.group)
+		const typeKey = typeOf(item)
 		const inside =
 			all ||
 			(selected.includes(item.category) &&
-				(!narrowed.has(item.category) || pressed.has(groupKey(item.category, item.group))))
+				(!narrowed.has(item.category) || pressed.has(key)) &&
+				(!typed.has(key) || (typeKey !== undefined && pressedSets.has(typeKey))))
 		if (!inside) {
 			if (queryWords.length > 0 && !hidden.has(item.id)) elsewhere++
 		} else if (revealed && !revealed.has(item.category)) continue
