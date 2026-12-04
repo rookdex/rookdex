@@ -7,7 +7,7 @@ import { type Count, groupKey, type Records } from "../../model/stats"
 import { dexStatus } from "../../model/status"
 import { categoryIds, groupItems, type TrackItem } from "../../model/trackItems"
 import { NAME_SLOT, Named } from "../Named"
-import { GroupChips } from "./GroupChips"
+import { ChipRow } from "./ChipRow"
 import { BookIcon, ChevronIcon, categoryIcon, FlagIcon } from "./icons"
 import { useCut } from "./useCut"
 import { usePanel } from "./usePanel"
@@ -142,13 +142,14 @@ export function ItemList({
 							<span className="cat-rule" aria-hidden="true" />
 						</div>
 						{chipRow && (
-							<GroupChips
-								category={category}
-								categoryLabel={categoryLabel(category)}
-								groups={chipRow}
+							<ChipRow
+								name={t("tracker.groupChips", { category: categoryLabel(category) })}
+								chips={chipRow.map((group) => ({
+									key: groupKey(category, group),
+									label: groupLabel(group),
+								}))}
 								pressed={groups}
 								counts={groupCounts}
-								groupLabel={groupLabel}
 								onToggle={onToggleGroup}
 								t={t}
 							/>

@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import { seedLabel, translator } from "../../i18n"
-import { GroupChips } from "./GroupChips"
+import { ChipRow } from "./ChipRow"
 
 const { t } = translator("en")
 const counts = {
@@ -13,13 +13,14 @@ const counts = {
 function setup(pressed: string[] = []) {
 	const onToggle = vi.fn()
 	render(
-		<GroupChips
-			category="animals"
-			categoryLabel="Animals"
-			groups={["birds", "reptiles-amphibians"]}
+		<ChipRow
+			name={t("tracker.groupChips", { category: "Animals" })}
+			chips={["birds", "reptiles-amphibians"].map((id) => ({
+				key: `animals/${id}`,
+				label: seedLabel(t, "group", id),
+			}))}
 			pressed={pressed}
 			counts={counts}
-			groupLabel={(id) => seedLabel(t, "group", id)}
 			onToggle={onToggle}
 			t={t}
 		/>
@@ -27,7 +28,7 @@ function setup(pressed: string[] = []) {
 	return onToggle
 }
 
-describe("GroupChips (tracker refresh spec §14.1)", () => {
+describe("ChipRow (tracker refresh spec §14.1, filters spec §3)", () => {
 	it("is a group named after its category, with a chip per group in list order", () => {
 		setup()
 		const row = screen.getByRole("group", { name: "Groups: Animals" })
