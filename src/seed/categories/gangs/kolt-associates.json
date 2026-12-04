@@ -1,0 +1,91 @@
+{
+	"group": "kolt-associates",
+	"order": 2,
+	"total": 5,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+			"title": "GTA 6 All Illegal Gang Operations Locations"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "gangs/kingpin-bowling",
+			"name": "Kingpin Bowling",
+			"status": "confirmed",
+			"description": "In Port Gellhorn.",
+			"sources": [
+				{
+					"url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+					"title": "GTA 6 All Safe Codes: Every Safe Combination and Location | VGC"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-safe-codes/",
+					"title": "GamesRadar: GTA 6 safe codes"
+				}
+			],
+			"aliases": ["Kingpin Bowling Alley"]
+		},
+		{
+			"id": "gangs/june-warehouse",
+			"name": "June Warehouse",
+			"status": "confirmed",
+			"description": "In Port Gellhorn, south of Sarena's Bargain Store.",
+			"sources": [
+				{
+					"url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-atm-winched-vehicle/",
+					"title": "How to steal an ATM and get a winched vehicle in GTA 6 | PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "gangs/la-cascara-motel",
+			"name": "La Cascara Motel",
+			"status": "confirmed",
+			"description": "In Port Gellhorn.",
+			"sources": [
+				{
+					"url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+					"title": "GTA 6 All Safe Codes: Every Safe Combination and Location | VGC"
+				},
+				{
+					"url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-safe-codes-combinations/",
+					"title": "GTA 6 safe codes and where to find them | PC Gamer"
+				}
+			],
+			"aliases": ["La Cascera Motel"]
+		},
+		{
+			"id": "gangs/brooks-boatworks",
+			"name": "Brooks Boatworks",
+			"status": "confirmed",
+			"description": "In Port Gellhorn.",
+			"sources": [
+				{
+					"url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+					"title": "GTA 6 All Safe Codes: Every Safe Combination and Location | VGC"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-safe-codes/",
+					"title": "GamesRadar: GTA 6 safe codes"
+				}
+			]
+		},
+		{
+			"id": "gangs/stash-house",
+			"name": "Stash House",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+					"title": "Illegal Operations - GTA 6 Guide - IGN"
+				}
+			]
+		}
+	]
+}

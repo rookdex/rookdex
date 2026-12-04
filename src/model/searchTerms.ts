@@ -46,6 +46,23 @@ const GOLF_CART = ["golf cart", "golfbil"]
 const TRUCK = ["truck", "trucks", "lastebil", "lastebiler"]
 const COMMERCIAL = "commercial"
 
+// The Gangs and Robberies categories' own words, on every one of their tabs.
+const GANG = [
+	"gang",
+	"gangs",
+	"gjeng",
+	"gjenger",
+	"illegal operation",
+	"illegal operations",
+	"ulovlig operasjon",
+	"ulovlige operasjoner",
+]
+const ROBBERY = ["robbery", "robberies", "rob", "ran", "rane"]
+// The game's 100 % lines for the store tabs: Stick Ups and Smash 'n' Grabs.
+const STICK_UP = ["stick up", "stick ups", "stick-up"]
+const SMASH = ["smash 'n' grab", "smash 'n' grabs", "smash n grab", "smash and grab"]
+const BANK = ["bank", "banks", "bank job", "bank jobs", "banker", "bankran"]
+
 export const SEARCH_TERMS: SearchTerms = {
 	cars: [...VEHICLE, "car", "cars", "bil", "biler"],
 	bikes: [...VEHICLE, ...BIKE],
@@ -210,6 +227,84 @@ export const SEARCH_TERMS: SearchTerms = {
 		"verksteder",
 	],
 	garages: ["garage", "garages", "vehicle garage", "garasje", "garasjer"],
+	contacts: ["contact", "contacts", "kontakt", "kontakter", "fence", "heler"],
+	kingfishers: [...GANG, "kingfishers", "kingfisher"],
+	"kolt-associates": [...GANG, "kolt & associates", "kolts & associates", "kolt"],
+	m7: [...GANG, "m7"],
+	"la-polilla-negra": [...GANG, "la polilla negra", "polilla"],
+	"final-chapter": [...GANG, "final chapter", "final chapter mc", "biker", "bikers"],
+	san4san: [...GANG, "san4san"],
+	"ptt-youngins": [...GANG, "ptt youngin$", "ptt youngins", "ptt"],
+	"guardia-brothers": [...GANG, "the guardia brothers", "guardia brothers", "guardia"],
+	"other-criminals": [...GANG, "other criminals", "andre kriminelle"],
+	"convenience-stores": [
+		...ROBBERY,
+		...STICK_UP,
+		"convenience stores",
+		"convenience store",
+		"nærbutikker",
+		"nærbutikk",
+		"gas station",
+		"bensinstasjon",
+	],
+	"liquor-stores": [
+		...ROBBERY,
+		...STICK_UP,
+		"liquor stores",
+		"liquor store",
+		"brennevinsbutikker",
+		"brennevinsbutikk",
+	],
+	"fast-food-joints": [
+		...ROBBERY,
+		...STICK_UP,
+		"fast food joints",
+		"fast food joint",
+		"fast food",
+		"gatekjøkken",
+		"restaurant",
+	],
+	// "jewellery" is on purpose: a search word for players who spell it the British way.
+	"jewelry-stores": [
+		...ROBBERY,
+		...SMASH,
+		"jewelry stores",
+		"jewelry store",
+		"jeweler",
+		"jewellery",
+		"gullsmeder",
+		"gullsmed",
+		"smykker",
+	],
+	"pawn-shops": [
+		...ROBBERY,
+		...SMASH,
+		"pawn shops",
+		"pawn shop",
+		"pawn",
+		"pantelånere",
+		"pantelåner",
+	],
+	"payday-loans": [
+		...ROBBERY,
+		"payday loans",
+		"payday loan",
+		"payday loan jobs",
+		"lånebutikker",
+		"lånebutikk",
+	],
+	"fleeca-banks": [...ROBBERY, ...BANK, "fleeca banks", "fleeca", "fleeca-banker"],
+	"shorefront-banks": [...ROBBERY, ...BANK, "shorefront banks", "shorefront", "shorefront-banker"],
+	lombanks: [...ROBBERY, ...BANK, "lombanks", "lombank", "lombanker"],
+	"independent-banks": [
+		...ROBBERY,
+		...BANK,
+		"independent banks",
+		"independent bank",
+		"uavhengige banker",
+	],
+	"set:small-banks": ["small banks", "small bank", "små banker", "liten bank"],
+	"set:vault-banks": ["vault banks", "vault", "vaults", "big bank", "banker med hvelv", "hvelv"],
 	// Challenges' tabs. "category/group" keys win over a bare group id, so Challenges' Exploration
 	// tab does not take Collections' "hidden" and "collectible" words.
 	combat: [...CHALLENGE, "combat", "fight", "kamp"],

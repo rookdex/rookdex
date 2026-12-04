@@ -1,0 +1,76 @@
+{
+	"group": "payday-loans",
+	"order": 7,
+	"total": 7,
+	"sort": "name",
+	"sources": [
+		{
+			"kind": "game",
+			"screen": ["Progress", "Robberies"]
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
+			"title": "GTA 6 All Payday Loans Jobs Locations"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "robberies/quick-buck-hamlet",
+			"name": "Quick Buck - Hamlet",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/payline-loans-247",
+			"name": "Payline Loans 247",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/payday-loans-store-southside",
+			"name": "Payday Loans Store - Southside",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/payday-loans-store-little-cuba",
+			"name": "Payday Loans Store - Little Cuba",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/payday-loans-store-rockridge",
+			"name": "Payday Loans Store - Rockridge",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/quick-buck-la-perle",
+			"name": "Quick Buck - La Perle",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/cash-flow-payday-loans",
+			"name": "Cash Flow Payday Loans",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Robberies"]
+				}
+			],
+			"aliases": ["Cash Flow"]
+		}
+	]
+}

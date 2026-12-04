@@ -80,27 +80,6 @@
 			]
 		},
 		{
-			"id": "places/ptt-youngins-illegal-goods-store",
-			"name": "PTT Youngin$ Illegal Goods Store",
-			"status": "confirmed",
-			"edition": "ultimate",
-			"description": "A raid on the compound of a Southside Vice City gang. Escape safely to score special items and contraband.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/VI/editions",
-					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
-				},
-				{
-					"url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
-					"title": "Push Square: GTA 6 Ultimate Edition items"
-				},
-				{
-					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
-					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
-				}
-			]
-		},
-		{
 			"id": "places/saras-unisex-salon",
 			"name": "Sara's Unisex Salon",
 			"status": "confirmed",
