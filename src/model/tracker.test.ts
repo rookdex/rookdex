@@ -763,7 +763,7 @@ describe("group chips (tracker refresh spec §14.1)", () => {
 	})
 
 	it("toggleGroup presses and unpresses a chip and ignores keys no chip offers", () => {
-		const { tracker } = make({ items: grouped, selected: ["animals"] })
+		const { tracker } = make({ items: grouped, selected: ["animals"], several: true })
 		tracker.toggleGroup("animals/reptiles")
 		tracker.toggleGroup("animals/birds")
 		expect(tracker.getState().groups).toEqual(["animals/birds", "animals/reptiles"])
@@ -777,7 +777,11 @@ describe("group chips (tracker refresh spec §14.1)", () => {
 	})
 
 	it("drops a category's chips when it is unpressed, so pressing it again starts with none", () => {
-		const { tracker } = make({ items: grouped, selected: ["animals", "vehicles"] })
+		const { tracker } = make({
+			items: grouped,
+			selected: ["animals", "vehicles"],
+			several: true,
+		})
 		tracker.toggleGroup("animals/birds")
 		tracker.toggleGroup("vehicles/cars")
 		tracker.selectCategories(["vehicles"])
@@ -1248,5 +1252,146 @@ describe("tap rule (filters spec §2)", () => {
 			)
 		).toBe(true)
 		expect(namesSeveral([], ["a/b", "c/d"], ["a/b/x", "c/d/y"])).toBe(false)
+	})
+})
+
+describe("pick actions (filters spec §2)", () => {
+	const start = (overrides: Partial<TrackerDeps> = {}) =>
+		make({ items: typed, seedGroups: headers, ...overrides }).tracker
+	const view = (t: ReturnType<typeof start>) => {
+		const { selected, groups, sets, several } = t.getState()
+		return { selected, groups, sets, several }
+	}
+
+	it("starts in normal mode unless told otherwise", () => {
+		expect(start().getState().several).toBe(false)
+		expect(start({ several: true }).getState().several).toBe(true)
+	})
+
+	it("a tile tap shows only that category; a tap on the shown one goes back to All", () => {
+		const t = start()
+		t.pickCategory("vehicles")
+		expect(t.getState().selected).toEqual(["vehicles"])
+		t.pickCategory("collections")
+		expect(t.getState().selected).toEqual(["collections"])
+		t.pickCategory("collections")
+		expect(t.getState().selected).toEqual([])
+		const before = t.getState()
+		t.pickCategory("nope")
+		expect(t.getState()).toBe(before)
+	})
+
+	it("Select several toggles tiles, and turning it off keeps what is shown", () => {
+		const t = start({ several: true })
+		t.pickCategory("collections")
+		t.pickCategory("vehicles")
+		expect(t.getState().selected).toEqual(["vehicles", "collections"])
+		t.setSeveral(false)
+		expect(view(t)).toMatchObject({ selected: ["vehicles", "collections"], several: false })
+		t.pickCategory("collections")
+		expect(t.getState().selected).toEqual(["collections"])
+	})
+
+	it("a group tap shows one group and drops the old group's types", () => {
+		const t = start({ selected: ["vehicles"] })
+		t.toggleGroup("vehicles/cars")
+		t.toggleSet("vehicles/cars/coupes")
+		expect(view(t)).toMatchObject({ groups: ["vehicles/cars"], sets: ["vehicles/cars/coupes"] })
+		t.toggleGroup("vehicles/service")
+		expect(view(t)).toMatchObject({ groups: ["vehicles/service"], sets: [] })
+		t.toggleGroup("vehicles/service")
+		expect(view(t)).toMatchObject({ groups: [], sets: [] })
+	})
+
+	it("a type tap shows one type, and a tap on it goes back to the whole group", () => {
+		const t = start({ selected: ["vehicles"], groups: ["vehicles/cars"] })
+		t.toggleSet("vehicles/cars/coupes")
+		t.toggleSet("vehicles/cars/muscle")
+		expect(t.getState().sets).toEqual(["vehicles/cars/muscle"])
+		t.toggleSet("vehicles/cars/muscle")
+		expect(t.getState().sets).toEqual([])
+		const before = t.getState()
+		for (const key of ["vehicles/cars/vans", "vehicles/service/taxi", "nope"]) t.toggleSet(key)
+		expect(t.getState()).toBe(before)
+	})
+
+	it("a lone group's types work with only the category pressed", () => {
+		const t = start({ selected: ["collections"] })
+		t.toggleSet("collections/cards/gators")
+		expect(t.getState().sets).toEqual(["collections/cards/gators"])
+	})
+
+	it("in Select several, unpressing a group drops only its own types", () => {
+		const t = start({ selected: ["vehicles"], several: true })
+		t.toggleGroup("vehicles/cars")
+		t.toggleGroup("vehicles/service")
+		t.toggleSet("vehicles/service/transport")
+		t.toggleSet("vehicles/cars/coupes")
+		expect(t.getState().sets).toEqual(["vehicles/cars/coupes", "vehicles/service/transport"])
+		t.toggleGroup("vehicles/cars")
+		expect(view(t)).toMatchObject({
+			groups: ["vehicles/service"],
+			sets: ["vehicles/service/transport"],
+		})
+	})
+
+	it("changing the category clears its groups and types", () => {
+		const t = start({ selected: ["vehicles"] })
+		t.toggleGroup("vehicles/cars")
+		t.toggleSet("vehicles/cars/coupes")
+		t.pickCategory("collections")
+		expect(view(t)).toMatchObject({ selected: ["collections"], groups: [], sets: [] })
+		t.pickCategory("vehicles")
+		expect(view(t)).toMatchObject({ groups: [], sets: [] })
+	})
+
+	it("a plain chip tap after Select several leaves the other category's chips (Review Focus 4)", () => {
+		const t = start({ several: true })
+		t.pickCategory("vehicles")
+		t.pickCategory("collections")
+		t.toggleGroup("vehicles/cars")
+		t.toggleSet("collections/cards/gators")
+		t.setSeveral(false)
+		t.toggleGroup("vehicles/service")
+		expect(view(t)).toMatchObject({
+			selected: ["vehicles", "collections"],
+			groups: ["vehicles/service"],
+			sets: ["collections/cards/gators"],
+		})
+	})
+
+	it("starts from the types it is given, keeping only the ones a row offers", () => {
+		const t = start({
+			selected: ["vehicles"],
+			groups: ["vehicles/cars"],
+			sets: ["vehicles/service/transport", "vehicles/cars/coupes"],
+		})
+		expect(t.getState().sets).toEqual(["vehicles/cars/coupes"])
+	})
+
+	it("keeps the types across a profile switch (Review Focus 5)", async () => {
+		const t = start({ selected: ["vehicles"], groups: ["vehicles/cars"] })
+		await t.init()
+		t.toggleSet("vehicles/cars/coupes")
+		await t.createProfile("Dad")
+		expect(t.getState().sets).toEqual(["vehicles/cars/coupes"])
+	})
+
+	it("drops a type whose items the new edition hides", async () => {
+		const bonus = { ...typedItem("bonus", "cars", "bonus"), edition: "ultimate" as const }
+		const t = start({
+			items: [...typed, bonus],
+			seedGroups: [
+				{ ...headers[0], sets: [...headers[0].sets, { id: "bonus" }] },
+				...headers.slice(1),
+			],
+			selected: ["vehicles"],
+			groups: ["vehicles/cars"],
+			sets: ["vehicles/cars/bonus"],
+		})
+		await t.init()
+		expect(t.getState().sets).toEqual(["vehicles/cars/bonus"])
+		await t.setEdition("standard")
+		expect(t.getState().sets).toEqual([])
 	})
 })
