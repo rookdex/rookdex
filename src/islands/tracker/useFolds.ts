@@ -16,8 +16,8 @@ export interface Folds {
  * Which groups and sets the reader has closed (filters spec §3). The tracker holds it rather than
  * the list, because a closed group renders no cards: the fill total, a jump and a hash arrival all
  * need to know which groups are closed. A new search opens everything again, so a match never sits
- * in a fold the reader closed. A pressed group chip opens its group, and a pressed type chip opens
- * its set and the group around it.
+ * in a fold the reader closed. Pressing a group chip opens its group, and pressing a type chip
+ * opens its set and the group around it.
  */
 export function useFolds(query: string, groups: readonly string[], sets: readonly string[]): Folds {
 	const groupsKey = groups.join(",")
@@ -32,9 +32,12 @@ export function useFolds(query: string, groups: readonly string[], sets: readonl
 	if (state.query !== query || state.groupsKey !== groupsKey || state.setsKey !== setsKey) {
 		if (state.query !== query) closed = new Set()
 		else {
+			// Only the chips pressed just now: unpressing another chip leaves the reader's folds alone.
+			// Keys are slugs joined by slashes, so a comma never appears inside one.
+			const before = new Set([...state.groupsKey.split(","), ...state.setsKey.split(",")])
 			const opening = [
-				...(state.groupsKey !== groupsKey ? groups : []),
-				...(state.setsKey !== setsKey ? sets.flatMap((key) => [key, groupOfSet(key)]) : []),
+				...groups.filter((key) => !before.has(key)),
+				...sets.filter((key) => !before.has(key)).flatMap((key) => [key, groupOfSet(key)]),
 			]
 			if (opening.some((key) => closed.has(key))) {
 				const next = new Set(closed)

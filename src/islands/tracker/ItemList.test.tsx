@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import { translator } from "../../i18n"
 import type { TrackItem } from "../../model/trackItems"
-import { cardsThrough, ItemList, listCards } from "./ItemList"
+import { cardsSpanned, cardsThrough, ItemList, listCards } from "./ItemList"
 
 const { t } = translator("en")
 const card = (n: number): TrackItem => ({
@@ -168,6 +168,29 @@ describe("listCards and cardsThrough (tracker scale)", () => {
 		expect(cardsThrough(cards, "wildlife/pelican", new Set(["animals/birds"]))).toBe(1)
 		const cardsClosed = new Set(["collections/collectible-cards"])
 		expect(cardsThrough(cards, "collections/card-1", cardsClosed)).toBe(4)
+	})
+})
+
+describe("cardsSpanned (a saved view with closed groups)", () => {
+	const heron: TrackItem = { ...card(9), id: "collections/heron", name: "Heron", group: "zz" }
+	const cards = listCards(
+		[card(1), card(2), card(3), heron, bird],
+		["collections", "animals"],
+		new Map()
+	)
+
+	it("is the plain cut when nothing is closed", () => {
+		expect(cardsSpanned(cards, 2, new Set())).toBe(2)
+		expect(cardsSpanned(cards, 50, new Set())).toBe(5)
+	})
+
+	it("adds a closed group's cards before the cut, and stops at the cut", () => {
+		const closed = new Set(["collections/collectible-cards"])
+		// The three closed cards, then the heron and the pelican.
+		expect(cardsSpanned(cards, 2, closed)).toBe(5)
+		expect(cardsSpanned(cards, 1, closed)).toBe(4)
+		// The heron's group closed: the cut after card 2 comes first, so it adds nothing.
+		expect(cardsSpanned(cards, 2, new Set(["collections/zz"]))).toBe(2)
 	})
 })
 

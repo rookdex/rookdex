@@ -2073,9 +2073,14 @@ html:has(.search-row) {
    edge and the ✓. The pill is a 34 px ::before inside the 44 px button, so the hit area stays
    44 px. The focus ring and hover lift draw on the pill, not on the bigger box. */
 .type-rows {
-	margin: -12px 0 19px;
+	margin: 0 0 19px;
 	padding-top: 7px;
 	border-top: 1px solid var(--border);
+}
+
+/* Under a group chip row, the line moves up to 12 px below it. */
+.group-chips + .type-rows {
+	margin-top: -12px;
 }
 
 /* The row is a fieldset for its group role (R18), reset as .group-chips is. The wrapped lines

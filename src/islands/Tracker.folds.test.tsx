@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { SeedItem } from "../model/schema"
 import { scrollNear, stubIntersection } from "../test/intersection"
 import { installSeed, renderReady, resetBrowser } from "../test/tracker-fixtures"
+import { TRACKER_VIEW_KEY } from "./seenFlag"
 import { Tracker } from "./Tracker"
 import { FILL_FIRST } from "./tracker/useFill"
 
@@ -101,6 +102,27 @@ describe("Folding a group (filters spec §3)", () => {
 		expect(document.getElementById("item-vehicles/comet")).not.toBeNull()
 	})
 
+	it("keeps a closed group closed when another chip is pressed or unpressed", async () => {
+		await ready()
+		press(/^Vehicles,/)
+		press(/^Select several/)
+		press(/^Cars,/)
+		press(/^Service,/)
+		close(fold("cars") as HTMLDetailsElement)
+		await waitFor(() => expect(fold("cars")?.open).toBe(false))
+		press(/^Service,/)
+		await waitFor(() =>
+			expect(screen.getByRole("button", { name: /^Service,/ })).toHaveAttribute(
+				"aria-pressed",
+				"false"
+			)
+		)
+		expect(fold("cars")?.open).toBe(false)
+		press(/^Service,/)
+		await waitFor(() => expect(fold("service")).not.toBeNull())
+		expect(fold("cars")?.open).toBe(false)
+	})
+
 	it("draws the type row apart from the group row, in its own class", async () => {
 		await ready()
 		press(/^Vehicles,/)
@@ -163,6 +185,16 @@ describe("A closed group and the scroll fill (tracker scale)", () => {
 		await waitFor(() => expect(document.getElementById("item-vehicles/taxi")).not.toBeNull())
 		// Every open card is on the page, so nothing waits for a scroll.
 		expect(document.querySelector(".fill-more")).toBeNull()
+	})
+
+	it("saves the count an all-open list needs, closed groups included, since folds are not saved", async () => {
+		await renderReady(<Tracker locale="en" />, "Car-000")
+		close(fold("cars") as HTMLDetailsElement)
+		await waitFor(() => expect(document.getElementById("item-vehicles/taxi")).not.toBeNull())
+		window.dispatchEvent(new Event("pagehide"))
+		const saved = JSON.parse(sessionStorage.getItem(TRACKER_VIEW_KEY) ?? "null")
+		// One open card (the taxi) after every closed car: the restore renders through it.
+		expect(saved).toMatchObject({ cards: FILL_FIRST + 10 + 1 })
 	})
 
 	it("renders the cards of a reopened group as the reader scrolls, as before", async () => {

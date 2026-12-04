@@ -52,7 +52,7 @@ import { DeletedDialog } from "./tracker/DeletedDialog"
 import { EditionDialog } from "./tracker/EditionDialog"
 import { hashItemId, hashTarget, openAncestors } from "./tracker/hash"
 import { ImportDialog } from "./tracker/ImportDialog"
-import { cardsThrough, ItemList, listCards } from "./tracker/ItemList"
+import { cardsSpanned, cardsThrough, ItemList, listCards } from "./tracker/ItemList"
 import { jumpable, LastFound } from "./tracker/LastFound"
 import { NameDialog } from "./tracker/NameDialog"
 import { ProfileMenu } from "./tracker/ProfileMenu"
@@ -225,13 +225,21 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		openCards,
 		JSON.stringify([state.selected, state.groups, state.sets, search.query, search.hideFound])
 	)
+	// The folds are not saved, so the count is the one an all-open list needs to reach the same spot.
 	useRememberView(
 		state.selected,
 		state.groups,
 		state.sets,
 		search.query,
 		state.several,
-		Math.min(fill.limit, openCards)
+		folds.closed.size === 0
+			? Math.min(fill.limit, shownCards.length)
+			: cardsSpanned(
+					// In the tiles' order (`categories` below), which the list renders in.
+					listCards(shownCards, categoryIds(shown(state.items)), groupMeta),
+					fill.limit,
+					folds.closed
+				)
 	)
 	// Counted over every item, so a new step (a new limit) does not count them again.
 	const groupCounts = useMemo(
