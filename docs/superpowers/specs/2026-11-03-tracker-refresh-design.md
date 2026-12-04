@@ -25,7 +25,7 @@ PR 1 changes styling and markup only. Card behaviour, the rail and profiles work
 | --- | --- | --- |
 | Sidebar | Count cards (Q1 A) with an icon per category | Her pick; tiles across the top would undo layout B |
 | Phone tiles | All as a full-width hero row, the four categories in a 2×2 grid (Q2 P2) | One tile component, layouts in CSS only |
-| Filters | Stay multi-select toggle buttons with `aria-pressed` | Unchanged behaviour, unchanged tests |
+| Filters | Stay multi-select toggle buttons with `aria-pressed` (replaced 04.12: a tap shows one, "Select several" combines, `2026-12-04-filters-design.md`) | Unchanged behaviour, unchanged tests |
 | Profile placement | Tracker title row, top right (Q3 T), initial avatar | Fits before the freeze; the header version is December |
 | Card | Icon lead (Q4 B): icon tile, name, one meta line, round check top right, book and flag in the footer, description clamped to 2 lines | 164 px tall against 231 px today |
 | Rail | Big overall % and Recent finds with icons and relative times (Q5 R1); the four category bars go | The tiles carry per-category counts now |
