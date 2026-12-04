@@ -43,6 +43,8 @@ export const itemSourceInputSchema = z.union([sourceInputSchema, gameSourceSchem
 
 export const SPOILERS = ["story", "gate"] as const
 export const PLATFORMS = ["ps5", "xbox", "pc"] as const
+/** The vehicle types search knows words for (searchTerms.ts, `type:<id>`). */
+export const VEHICLE_TYPES = ["bike", "boat", "aircraft", "golf-cart", "truck"] as const
 
 /** Spec §8.2: one or two sentences in my own words, never pasted guide text. */
 const tipSchema = z.strictObject({
@@ -84,6 +86,12 @@ export const itemInputSchema = z.strictObject({
 	mode: z.enum(["story", "online"]).optional(),
 	platforms: z.array(z.enum(PLATFORMS)).min(1).optional(),
 	specs: z.record(z.string().regex(/^[a-z][a-zA-Z]{0,39}$/), specValueSchema).optional(),
+	/** The base model a Standout is built on: an item in another group of the same category.
+	 *  seedBuild gives the item its base's `type`. */
+	base: idSchema.optional(),
+	/** A vehicle type its tab does not say, such as a golf cart in Service. Search gives the item
+	 *  the type's words. Standouts take theirs from `base`. */
+	type: z.enum(VEHICLE_TYPES).optional(),
 })
 
 /** `src/seed/categories/<category>/<group>.json` (spec §3). */
@@ -220,6 +228,7 @@ export type GameSource = z.infer<typeof gameSourceSchema>
 export type ItemSourceInput = z.infer<typeof itemSourceInputSchema>
 export type ItemSource = Source | GameSource
 export type Spoiler = (typeof SPOILERS)[number]
+export type VehicleType = (typeof VEHICLE_TYPES)[number]
 export type ItemInput = z.infer<typeof itemInputSchema>
 export type GroupFile = z.infer<typeof groupFileSchema>
 export interface Tip {
@@ -233,8 +242,9 @@ export interface ItemLocation {
 	link?: Source
 }
 /** An item after the build: category and group from its file, sources tiered and joined with the
- *  header's, `uncounted` when its group has `counts: false` or it is an edition item. The tracker
- *  counts an Ultimate item again for an Ultimate profile (edition spec §5). */
+ *  header's, `uncounted` when its group has `counts: false` or it is an edition item, `type` its
+ *  base's when it has a `base`. The tracker counts an Ultimate item again for an Ultimate profile
+ *  (edition spec §5). */
 export type SeedItem = Omit<ItemInput, "sources" | "tips" | "locations"> & {
 	category: string
 	group: string

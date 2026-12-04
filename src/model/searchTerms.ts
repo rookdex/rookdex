@@ -12,7 +12,7 @@ const WEAPON = ["weapon", "weapons", "våpen"]
 // The Guns tab's own words, on each gun class set too (see the sets below).
 const GUN = ["gun", "guns", "skytevåpen"]
 // The type words of the Bikes, Watercraft and Aircraft tabs. Service and Standout hold vehicles of
-// these types too, so the same words go on those items in BY_TYPE below.
+// these types too, so the same words sit under "type:<id>" below for their `type`.
 const BIKE = [
 	"bike",
 	"bikes",
@@ -40,7 +40,9 @@ const AIRCRAFT = [
 	"fly og helikoptre",
 ]
 const GOLF_CART = ["golf cart", "golfbil"]
-// The Trucks class's words, also on the trucks that sit in other Service classes (BY_TYPE below).
+// The Trucks class's words, also on the trucks that sit in other Service classes ("type:truck"): the
+// Stockade, an armored truck in Emergency. Other Service vehicles that may be trucks (MTL Pumper,
+// Dump) take the type once a source says what they are.
 const TRUCK = ["truck", "trucks", "lastebil", "lastebiler"]
 const COMMERCIAL = "commercial"
 
@@ -131,6 +133,14 @@ export const SEARCH_TERMS: SearchTerms = {
 	explosives: [...WEAPON, "explosive", "explosives", "eksplosiv", "eksplosiver"],
 	variants: [...WEAPON, "variant", "variants", "unique weapon", "varianter", "unikt våpen"],
 	neighborhoods: ["neighborhood", "neighborhoods", "district", "bydel", "bydeler"],
+	// Vehicle types, keyed "type:<id>" (searchFields): a seed item's `type`, which a Service vehicle
+	// names and a Standout takes from its `base` (category model spec §3). A Standout of a car takes
+	// no type, so it matches its own set's words and never a car class word such as "muscle car".
+	"type:bike": BIKE,
+	"type:boat": BOAT,
+	"type:aircraft": AIRCRAFT,
+	"type:golf-cart": GOLF_CART,
+	"type:truck": TRUCK,
 	// Sets, keyed "set:<id>" (searchFields). A set id means one thing site-wide, as its `set.<id>`
 	// label does, so a later category reusing "melee" would share these words. The weapon classes
 	// hold on Guns and Variants alike, so "pistol" finds the Klose K17 and its variants, and each
@@ -281,142 +291,6 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 		],
 	],
 	[["taxi", "drosje"], ["vehicles/vapid-stanier-taxi"]],
-	[
-		GOLF_CART,
-		[
-			"vehicles/nagasaki-caddy",
-			"vehicles/maibatsu-caddy-82",
-			"vehicles/vapid-golfer-32",
-			"vehicles/vapid-brimstone-golfer",
-			"vehicles/maibatsu-tactical-caddy",
-			"vehicles/maibatsu-glamor-caddy",
-			"vehicles/maibatsu-pink-champagne-caddy",
-			"vehicles/maibatsu-sweet-land-caddy",
-			"vehicles/maibatsu-camo-caddy",
-			"vehicles/maibatsu-swampy-sals-caddy",
-			"vehicles/maibatsu-celebration-caddy",
-			"vehicles/maibatsu-cellerica-caddy",
-			"vehicles/maibatsu-donk-caddy",
-			"vehicles/maibatsu-lowrider-caddy",
-			"vehicles/maibatsu-partytime-caddy",
-			"vehicles/maibatsu-punk-putter-caddy",
-		],
-	],
-	// The Stockade is an armored truck in the Emergency class, so the Trucks set's words miss it. Other
-	// Service vehicles that may be trucks (MTL Pumper, Dump) get words once a source says what they are.
-	[TRUCK, ["vehicles/brute-stockade"]],
-	// Aircraft and boats in the Service classes, and the Standouts by the type of their base model.
-	// A Standout takes only a tab type (bike, boat, aircraft, golf cart), never a car class word, so
-	// a Standout of a Muscle Car or a Trucks base matches its set's words and not the class's.
-	[
-		AIRCRAFT,
-		[
-			"vehicles/nagasaki-buzzard-attack-chopper",
-			"vehicles/hauners-cargobob",
-			"vehicles/hauners-p-996-lazer",
-			"vehicles/buckingham-valkyrie",
-			"vehicles/buckingham-atlantic-volatus",
-			"vehicles/buckingham-avalanche-supervolito",
-			"vehicles/buckingham-cellerica-shamal",
-			"vehicles/buckingham-dragonfly-volatus",
-			"vehicles/lapwing-blazing-mallard",
-			"vehicles/lapwing-kyles-mallard",
-			"vehicles/bottcher-meteor-duster",
-			"vehicles/lapwing-silver-bullet-mallard",
-			"vehicles/lapwing-stolen-valor-300-h",
-			"vehicles/lapwing-pussycat-mammatus",
-			"vehicles/nagasaki-bogskimmer-sea-sparrow",
-			"vehicles/lapwing-black-dragon-mallard",
-			"vehicles/buckingham-black-dragon-maverick",
-			"vehicles/buckingham-lacewing-maverick",
-			"vehicles/lapwing-booty-bang-nimbus",
-			"vehicles/buckingham-love-fist-shamal",
-		],
-	],
-	[
-		BOAT,
-		[
-			"vehicles/hulls-seacab",
-			"vehicles/calder-mosaic-dibnah",
-			"vehicles/shitzu-typhoon-squalo",
-			"vehicles/calder-ambergris-torlan",
-			"vehicles/calder-ocean-pearl-cb69",
-			"vehicles/rugger-henshaw-rhode",
-			"vehicles/seashark-revolutionary-azure",
-			"vehicles/shitzu-shining-sea-squalo",
-			"vehicles/airgator-big-game-airboat",
-			"vehicles/airgator-dr-sheehans-airboat",
-			"vehicles/airgator-kowaachobee-airboat",
-			"vehicles/airgator-naughty-boy-airboat",
-			"vehicles/airgator-will-o-the-wisp-airboat",
-			"vehicles/nagasaki-rudolph-tao",
-			"vehicles/seashark-westbound-azure",
-			"vehicles/calder-dot-matrix-dibnah",
-			"vehicles/shitzu-street-art-squalo",
-			"vehicles/lure-predator-cold-case-l35p",
-			"vehicles/lure-predator-rainbow-ripple-l20s",
-		],
-	],
-	[
-		BIKE,
-		[
-			"vehicles/dinka-crushed-velvet-double-t",
-			"vehicles/principe-emilios-lectro",
-			"vehicles/maibatsu-highwayman-sanchez",
-			"vehicles/nagasaki-kds-sfb-1000",
-			"vehicles/maibatsu-memorial-sanchez",
-			"vehicles/maibatsu-pacific-manchez",
-			"vehicles/maibatsu-pharaoh-sanchez",
-			"vehicles/maibatsu-royal-sanchez",
-			"vehicles/nagasaki-smokescreen-carbon-rs",
-			"vehicles/maibatsu-tropical-manchez",
-			"vehicles/maibatsu-sunset-sanchez",
-			"vehicles/nagasaki-tormentor-street-blazer",
-			"vehicles/western-oxygen-zombie-bobber",
-			"vehicles/ubermacht-dogfight-fcr",
-			"vehicles/western-magma-cliffhanger",
-			"vehicles/nagasaki-chrome-street-blazer",
-			"vehicles/western-dirt-rocket-zombie-bobber",
-			"vehicles/dinka-flipside-enduro",
-			"vehicles/western-sandblasted-cliffhanger",
-			"vehicles/principe-thicc-esskey",
-			"vehicles/western-cultist-nightblade",
-			"vehicles/western-emerald-zombie-bobber",
-			"vehicles/lcc-final-chapter-avarus",
-			"vehicles/lcc-hellraiser-avarus",
-			"vehicles/lcc-midnight-sun-avarus",
-			"vehicles/lcc-monarch-avarus",
-			"vehicles/western-searing-zombie-bobber",
-			"vehicles/ubermacht-booty-fcr-1000",
-			"vehicles/maibatsu-nugget-boomazoom",
-			"vehicles/nagasaki-azalea-street-blazer",
-			"vehicles/maibatsu-seashell-boomazoom",
-			"vehicles/maibatsu-independence-boomazoom",
-			"vehicles/maibatsu-spec-ops-boomazoom",
-			"vehicles/maibatsu-audacity-sanchez",
-			"vehicles/maibatsu-berserker-sanchez",
-			"vehicles/maibatsu-donk-boomazoom",
-			"vehicles/dinka-donk-verus",
-			"vehicles/maibatsu-lowrider-boomazoom",
-			"vehicles/maibatsu-myways-manchez",
-			"vehicles/maibatsu-speedy-boomazoom",
-			"vehicles/maibatsu-yesteryear-boomazoom",
-			"vehicles/nagasaki-hung-carbon-rs",
-			"vehicles/maibatsu-jackals-sanchez",
-			"vehicles/del-perro-candyman-scorcher",
-			"vehicles/walter-ghost-cruiser",
-			"vehicles/del-perro-glacier-erode",
-			"vehicles/tuff-immortal-bmx",
-			"vehicles/del-perro-midsummer-erode",
-			"vehicles/tuff-millionaire-bmx",
-			"vehicles/western-malibu-zombie-bobber",
-			"vehicles/principe-burnished-alvino",
-			"vehicles/western-blood-fever-sovereign",
-			"vehicles/western-obsidian-sovereign",
-			"vehicles/western-peacock-sovereign",
-			"vehicles/western-driveshaft-sovereign",
-		],
-	],
 	[
 		["grenade launcher", "granatkaster"],
 		["weapons/hillinger-boomer", "weapons/deever-tech-glr40"],

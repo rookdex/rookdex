@@ -214,6 +214,7 @@
 			"id": "vehicles/nagasaki-caddy",
 			"set": "utility",
 			"name": "Maibatsu Caddy",
+			"type": "golf-cart",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Caddy"],
 			"description": "A golf cart. Seen in An Extended Look.",
@@ -232,6 +233,7 @@
 			"id": "vehicles/maibatsu-caddy-82",
 			"set": "utility",
 			"name": "'82 Maibatsu Caddy",
+			"type": "golf-cart",
 			"status": "confirmed",
 			"sources": []
 		},
@@ -239,6 +241,7 @@
 			"id": "vehicles/vapid-golfer-32",
 			"set": "utility",
 			"name": "'32 Vapid Golfer",
+			"type": "golf-cart",
 			"status": "confirmed",
 			"sources": []
 		},
@@ -353,6 +356,7 @@
 			"id": "vehicles/brute-stockade",
 			"set": "emergency",
 			"name": "'99 Interstate Stockade",
+			"type": "truck",
 			"status": "confirmed",
 			"aliases": ["Brute Stockade"],
 			"description": "A Gruppe Sechs armored cash truck styled after the International 4700. A biker gang robs one in An Extended Look.",
@@ -382,6 +386,7 @@
 			"id": "vehicles/nagasaki-buzzard-attack-chopper",
 			"set": "military",
 			"name": "Bottcher Buzzard",
+			"type": "aircraft",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Buzzard Attack Chopper"],
 			"description": "A light attack helicopter styled after the MD Helicopters AH-6 Little Bird. Seen in Trailer 2.",
@@ -400,6 +405,7 @@
 			"id": "vehicles/hauners-cargobob",
 			"set": "military",
 			"name": "Hauners Cargobob",
+			"type": "aircraft",
 			"status": "confirmed",
 			"sources": []
 		},
@@ -407,6 +413,7 @@
 			"id": "vehicles/hauners-p-996-lazer",
 			"set": "military",
 			"name": "Hauners P-996 Lazer",
+			"type": "aircraft",
 			"status": "confirmed",
 			"sources": []
 		},
@@ -446,6 +453,7 @@
 			"id": "vehicles/buckingham-valkyrie",
 			"set": "military",
 			"name": "Buckingham Valkyrie",
+			"type": "aircraft",
 			"status": "confirmed",
 			"description": "A military helicopter styled after the Bell UH-1 Huey. Seen in An Extended Look.",
 			"sources": [
@@ -569,6 +577,7 @@
 			"id": "vehicles/hulls-seacab",
 			"set": "transport",
 			"name": "Hulls Seacab",
+			"type": "boat",
 			"status": "confirmed",
 			"sources": []
 		},

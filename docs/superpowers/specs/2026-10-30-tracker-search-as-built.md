@@ -62,6 +62,10 @@ Tracker island chunk: 10631 bytes before, 17162 bytes after (+6531), for search,
 - **The results region shows no focus ring.** A ring round the whole list read as a fault. The next Tab lands on the first card, which has its own ring.
 - Tapping outside the field already closed the keyboard: focus leaves the field, and the list is filtered on every keystroke anyway.
 
+## Changed after merge (04.12.2026)
+
+- **Each item's search text is normalized once.** `searchText()` in `search.ts` joins an item's search fields, normalizes them and keeps the result per item object, so a keystroke normalizes only the query. The Dex rows use the same function. On the full seed (953 items, 200 keystrokes, Node on my desktop) a keystroke went from 3.2 ms to 0.25 ms, with the same matches.
+
 ## Left for later
 
 Small test and code gaps that the per-task reviews deferred: an island test for the restore resnapshot and the arrival spare with Hide found on, a stricter forced-colours CSS test, a guard for stale `SEARCH_TERMS` entries, and `delete-all.ts` reusing `clearFlag`. None changes behaviour.

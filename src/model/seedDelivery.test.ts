@@ -104,6 +104,21 @@ describe("buildIndex edition (edition spec §5)", () => {
 	})
 })
 
+describe("buildIndex vehicle types (category model spec §3)", () => {
+	it("carries a resolved type into the index, since tracker search reads only the index", () => {
+		const byId = new Map(indexItems(seedIndex).map((item) => [item.id, item]))
+		// A Standout's type comes from its base; a Service vehicle names its own. The base id stays
+		// out: search needs only the type.
+		expect(byId.get("vehicles/principe-burnished-alvino")).toMatchObject({ type: "bike" })
+		expect(byId.get("vehicles/maibatsu-tactical-caddy")).toMatchObject({ type: "golf-cart" })
+		expect(byId.get("vehicles/hulls-seacab")).toMatchObject({ type: "boat" })
+		expect(byId.get("vehicles/principe-burnished-alvino")).not.toHaveProperty("base")
+		const typed = seedItems.filter((item) => item.type !== undefined)
+		expect(typed.length).toBeGreaterThan(90)
+		for (const item of typed) expect(byId.get(item.id)?.type, item.id).toBe(item.type)
+	})
+})
+
 describe("buildIndex (spec §10 index shape)", () => {
 	it("holds categories with their chunk, groups in order and light items without text or sources", () => {
 		const chunks = buildChunks(items)

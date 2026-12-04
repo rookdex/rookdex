@@ -423,6 +423,96 @@ describe("buildSeed accepts", () => {
 	})
 })
 
+describe("Standout bases (spec §3)", () => {
+	// Standouts built on the given bases, ids "vehicles/standout-<n>".
+	function withStandouts(input: FixtureInput, items: Record<string, unknown>[]) {
+		input.groups["vehicles/standout.json"] = {
+			group: "standout",
+			order: 3,
+			sort: "file",
+			items: items.map((extra, n) => ({
+				id: `vehicles/standout-${n}`,
+				name: `Standout ${n}`,
+				status: "confirmed",
+				sources: [game],
+				...extra,
+			})),
+		}
+		input.shipped += items.map((_, n) => `vehicles/standout-${n}\n`).join("")
+	}
+	const built = (change: (input: FixtureInput) => void) => {
+		const input = validInput()
+		change(input)
+		return buildSeed(input)
+	}
+	const typeOf = (result: ReturnType<typeof buildSeed>, id: string) =>
+		result.items.find((item) => item.id === id)?.type
+
+	it("gives a Standout the type its base's tab holds, or none for a car", () => {
+		const result = built((i) =>
+			withStandouts(i, [{ base: "vehicles/first" }, { base: "vehicles/zeta" }])
+		)
+		expect(result.errors).toEqual([])
+		expect(typeOf(result, "vehicles/standout-0")).toBe("bike")
+		expect(typeOf(result, "vehicles/standout-1")).toBeUndefined()
+	})
+	it("gives a Standout the type its base names", () => {
+		const result = built((i) => {
+			i.groups["vehicles/service.json"] = {
+				group: "service",
+				order: 4,
+				sort: "file",
+				items: [
+					{
+						id: "vehicles/caddy",
+						name: "Caddy",
+						status: "confirmed",
+						sources: [game],
+						type: "golf-cart",
+					},
+				],
+			}
+			i.shipped += "vehicles/caddy\n"
+			withStandouts(i, [{ base: "vehicles/caddy" }])
+		})
+		expect(result.errors).toEqual([])
+		expect(typeOf(result, "vehicles/caddy")).toBe("golf-cart")
+		expect(typeOf(result, "vehicles/standout-0")).toBe("golf-cart")
+	})
+	it.each([
+		[
+			"a base with an unknown id",
+			(i: FixtureInput) => withStandouts(i, [{ base: "vehicles/nowhere" }]),
+			/vehicles\/standout-0: base vehicles\/nowhere is not an item in vehicles/,
+		],
+		[
+			"a base in another category",
+			(i: FixtureInput) => withStandouts(i, [{ base: "animals/pelican" }]),
+			/vehicles\/standout-0: base animals\/pelican is not an item in vehicles/,
+		],
+		[
+			"a base that is another Standout",
+			(i: FixtureInput) => withStandouts(i, [{}, { base: "vehicles/standout-0" }]),
+			/vehicles\/standout-1: base vehicles\/standout-0 sits in standout too/,
+		],
+		[
+			"a base outside Standout",
+			(i: FixtureInput) => (bikes(i).items[1].base = "vehicles/zeta"),
+			/vehicles\/first: only a Standout names a base/,
+		],
+		[
+			"a type outside Service, on a Standout too",
+			(i: FixtureInput) => {
+				cars(i).items[0].type = "bike"
+				withStandouts(i, [{ base: "vehicles/first", type: "boat" }])
+			},
+			/vehicles\/zeta: only a Service vehicle names its type[\s\S]*vehicles\/standout-0: only a Service vehicle/,
+		],
+	])("rejects %s", (_name, change, error) => {
+		expect(built(change).errors.join("\n")).toMatch(error)
+	})
+})
+
 describe("sortKey (spec §3)", () => {
 	it("drops a leading model year and punctuation, keeps other digits", () => {
 		expect(sortKey("'70 Vapid Ganado")).toBe("Vapid Ganado")

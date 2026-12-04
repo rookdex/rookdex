@@ -124,6 +124,7 @@
 			"id": "vehicles/grotti-cheetah-1010",
 			"set": "ultra-luxe",
 			"name": "1010 Cheetah",
+			"base": "vehicles/grotti-cheetah-95",
 			"status": "confirmed",
 			"aliases": ["Grotti Cheetah 1010"],
 			"sources": []
@@ -132,6 +133,7 @@
 			"id": "vehicles/truffade-andrew-nodes-thrax",
 			"set": "ultra-luxe",
 			"name": "Andrew Node's Thrax",
+			"base": "vehicles/truffade-thrax",
 			"status": "confirmed",
 			"aliases": ["Truffade Andrew Node's Thrax"],
 			"sources": []
@@ -140,6 +142,7 @@
 			"id": "vehicles/buckingham-atlantic-volatus",
 			"set": "ultra-luxe",
 			"name": "Atlantic Volatus",
+			"base": "vehicles/buckingham-volatus",
 			"status": "confirmed",
 			"aliases": ["Buckingham Atlantic Volatus"],
 			"sources": []
@@ -148,6 +151,7 @@
 			"id": "vehicles/buckingham-avalanche-supervolito",
 			"set": "ultra-luxe",
 			"name": "Avalanche Supervolito",
+			"base": "vehicles/buckingham-supervolito",
 			"status": "confirmed",
 			"aliases": ["Buckingham Avalanche Supervolito"],
 			"sources": []
@@ -156,6 +160,7 @@
 			"id": "vehicles/buckingham-cellerica-shamal",
 			"set": "ultra-luxe",
 			"name": "Cellerica Shamal",
+			"base": "vehicles/buckingham-shamal",
 			"status": "confirmed",
 			"aliases": ["Buckingham Cellerica Shamal"],
 			"sources": []
@@ -164,6 +169,7 @@
 			"id": "vehicles/pegassi-dantes-vitello",
 			"set": "ultra-luxe",
 			"name": "Dante's Vitello",
+			"base": "vehicles/pegassi-vitello",
 			"status": "confirmed",
 			"aliases": ["Pegassi Dante's Vitello"],
 			"sources": []
@@ -172,6 +178,7 @@
 			"id": "vehicles/buckingham-diamond-jubilee",
 			"set": "ultra-luxe",
 			"name": "Diamond Jubilee",
+			"base": "vehicles/buckingham-jubilee",
 			"status": "confirmed",
 			"aliases": ["Buckingham Diamond Jubilee"],
 			"sources": []
@@ -180,6 +187,7 @@
 			"id": "vehicles/grotti-dolce-vita-rsx",
 			"set": "ultra-luxe",
 			"name": "Dolce Vita RSX",
+			"base": "vehicles/grotti-itali-rsx",
 			"status": "confirmed",
 			"aliases": ["Grotti Dolce Vita RSX"],
 			"sources": []
@@ -188,6 +196,7 @@
 			"id": "vehicles/piccia-dragon-gate-furia",
 			"set": "ultra-luxe",
 			"name": "Dragon Gate Furia",
+			"base": "vehicles/grotti-furia",
 			"status": "confirmed",
 			"aliases": ["Piccia Dragon Gate Furia"],
 			"sources": []
@@ -196,6 +205,7 @@
 			"id": "vehicles/buckingham-dragonfly-volatus",
 			"set": "ultra-luxe",
 			"name": "Dragonfly Volatus",
+			"base": "vehicles/buckingham-volatus",
 			"status": "confirmed",
 			"aliases": ["Buckingham Dragonfly Volatus"],
 			"sources": []
@@ -204,6 +214,7 @@
 			"id": "vehicles/benefactor-fatstaks-dubsta",
 			"set": "ultra-luxe",
 			"name": "Fatstaks Dubsta",
+			"base": "vehicles/benefactor-dubsta",
 			"status": "confirmed",
 			"aliases": ["Benefactor Fatstaks Dubsta"],
 			"sources": []
@@ -220,6 +231,7 @@
 			"id": "vehicles/progen-honeycomb-emerus",
 			"set": "ultra-luxe",
 			"name": "Honeycomb Emerus",
+			"base": "vehicles/progen-emerus",
 			"status": "confirmed",
 			"aliases": ["Progen Honeycomb Emerus"],
 			"sources": []
@@ -228,6 +240,7 @@
 			"id": "vehicles/calder-mosaic-dibnah",
 			"set": "ultra-luxe",
 			"name": "Mosaic Dibnah",
+			"base": "vehicles/calder-dibnah",
 			"status": "confirmed",
 			"aliases": ["Calder Mosaic Dibnah"],
 			"sources": []
@@ -236,6 +249,7 @@
 			"id": "vehicles/grotti-preziosa-cheetah",
 			"set": "ultra-luxe",
 			"name": "Preziosa Cheetah",
+			"base": "vehicles/grotti-cheetah-95",
 			"status": "confirmed",
 			"aliases": ["Grotti Preziosa Cheetah"],
 			"edition": "ultimate",
@@ -254,6 +268,7 @@
 			"id": "vehicles/progen-purple-drank-emerus",
 			"set": "ultra-luxe",
 			"name": "Purple Drank Emerus",
+			"base": "vehicles/progen-emerus",
 			"status": "confirmed",
 			"aliases": ["Progen Purple Drank Emerus"],
 			"sources": []
@@ -262,6 +277,7 @@
 			"id": "vehicles/pegassi-rauls-tempesta",
 			"set": "ultra-luxe",
 			"name": "Raul's Tempesta",
+			"base": "vehicles/pegassi-tempesta",
 			"status": "confirmed",
 			"aliases": ["Pegassi Raul's Tempesta"],
 			"sources": []
@@ -270,6 +286,7 @@
 			"id": "vehicles/progen-royal-ruby-emerus",
 			"set": "ultra-luxe",
 			"name": "Royal Ruby Emerus",
+			"base": "vehicles/progen-emerus",
 			"status": "confirmed",
 			"aliases": ["Progen Royal Ruby Emerus"],
 			"sources": []
@@ -278,6 +295,7 @@
 			"id": "vehicles/shitzu-typhoon-squalo",
 			"set": "ultra-luxe",
 			"name": "Typhoon Squalo",
+			"base": "vehicles/shitzu-squalo",
 			"status": "confirmed",
 			"aliases": ["Shitzu Typhoon Squalo"],
 			"edition": "ultimate",
@@ -296,6 +314,7 @@
 			"id": "vehicles/ubermacht-bareback-cypher",
 			"set": "street-racer",
 			"name": "Bareback Cypher",
+			"base": "vehicles/ubermacht-cypher",
 			"status": "confirmed",
 			"aliases": ["Ubermacht Bareback Cypher"],
 			"sources": []
@@ -304,6 +323,7 @@
 			"id": "vehicles/progen-black-widow-emerus",
 			"set": "street-racer",
 			"name": "Black Widow Emerus",
+			"base": "vehicles/progen-emerus",
 			"status": "confirmed",
 			"aliases": ["Progen Black Widow Emerus"],
 			"sources": []
@@ -312,6 +332,7 @@
 			"id": "vehicles/ocelot-bloodless-jugular",
 			"set": "street-racer",
 			"name": "Bloodless Jugular",
+			"base": "vehicles/ocelot-jugular",
 			"status": "confirmed",
 			"aliases": ["Ocelot Bloodless Jugular"],
 			"sources": []
@@ -320,6 +341,7 @@
 			"id": "vehicles/annis-chameleon-elegy",
 			"set": "street-racer",
 			"name": "Chameleon Elegy",
+			"base": "vehicles/annis-elegy-90",
 			"status": "confirmed",
 			"aliases": ["Annis Chameleon Elegy"],
 			"sources": []
@@ -328,6 +350,7 @@
 			"id": "vehicles/annis-drifter-elegy",
 			"set": "street-racer",
 			"name": "Drifter Elegy",
+			"base": "vehicles/annis-elegy-90",
 			"status": "confirmed",
 			"aliases": ["Annis Drifter Elegy"],
 			"sources": []
@@ -336,6 +359,7 @@
 			"id": "vehicles/pfister-hornet-growler",
 			"set": "street-racer",
 			"name": "Hornet Growler",
+			"base": "vehicles/pfister-growler",
 			"status": "confirmed",
 			"aliases": ["Pfister Hornet Growler"],
 			"sources": []
@@ -344,6 +368,7 @@
 			"id": "vehicles/vapid-kinetic-dominator",
 			"set": "street-racer",
 			"name": "Kinetic Dominator",
+			"base": "vehicles/vapid-dominator",
 			"status": "confirmed",
 			"aliases": ["Vapid Kinetic Dominator"],
 			"sources": []
@@ -360,6 +385,7 @@
 			"id": "vehicles/pegassi-mojito-tempesta",
 			"set": "street-racer",
 			"name": "Mojito Tempesta",
+			"base": "vehicles/pegassi-tempesta",
 			"status": "confirmed",
 			"aliases": ["Pegassi Mojito Tempesta"],
 			"sources": []
@@ -368,6 +394,7 @@
 			"id": "vehicles/emperor-moses-sultan",
 			"set": "street-racer",
 			"name": "Moses' Sultan",
+			"base": "vehicles/karin-sultan",
 			"status": "confirmed",
 			"aliases": ["Emperor Moses' Sultan"],
 			"sources": []
@@ -384,6 +411,7 @@
 			"id": "vehicles/annis-pixel-elegy",
 			"set": "street-racer",
 			"name": "Pixel Elegy",
+			"base": "vehicles/annis-elegy-90",
 			"status": "confirmed",
 			"aliases": ["Annis Pixel Elegy"],
 			"sources": []
@@ -392,6 +420,7 @@
 			"id": "vehicles/granforma-tsunami-zorrusso",
 			"set": "street-racer",
 			"name": "Tsunami Zorrusso",
+			"base": "vehicles/pegassi-zorrusso",
 			"status": "confirmed",
 			"aliases": ["Granforma Tsunami Zorrusso"],
 			"sources": []
@@ -400,6 +429,7 @@
 			"id": "vehicles/declasse-twinstripe-vigero",
 			"set": "street-racer",
 			"name": "Twinstripe Vigero",
+			"base": "vehicles/declasse-vigero-zx-convertible",
 			"status": "confirmed",
 			"aliases": ["Declasse Twinstripe Vigero"],
 			"sources": []
@@ -408,6 +438,7 @@
 			"id": "vehicles/invetero-vinyl-coquette",
 			"set": "street-racer",
 			"name": "Vice Vinyl Coquette",
+			"base": "vehicles/invetero-coquette",
 			"status": "confirmed",
 			"aliases": ["Invetero Vice Vinyl Coquette"],
 			"sources": []
@@ -416,6 +447,7 @@
 			"id": "vehicles/annis-yagos-elegy",
 			"set": "street-racer",
 			"name": "Yago's Elegy",
+			"base": "vehicles/annis-elegy-90",
 			"status": "confirmed",
 			"aliases": ["Annis Yago's Elegy"],
 			"sources": []
@@ -424,6 +456,7 @@
 			"id": "vehicles/declasse-battler-picador",
 			"set": "stock-car",
 			"name": "Battler Picador",
+			"base": "vehicles/declasse-picador-72",
 			"status": "confirmed",
 			"aliases": ["Declasse Battler Picador"],
 			"sources": []
@@ -432,6 +465,7 @@
 			"id": "vehicles/maibatsu-blue-drake-penumbra",
 			"set": "stock-car",
 			"name": "Blue Drake Penumbra",
+			"base": "vehicles/maibatsu-penumbra",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Blue Drake Penumbra"],
 			"sources": []
@@ -440,6 +474,7 @@
 			"id": "vehicles/ubermacht-burning-cypher",
 			"set": "stock-car",
 			"name": "Burning Cypher",
+			"base": "vehicles/ubermacht-cypher",
 			"status": "confirmed",
 			"aliases": ["Ubermacht Burning Cypher"],
 			"sources": []
@@ -448,6 +483,7 @@
 			"id": "vehicles/vapid-darkling-dominator",
 			"set": "stock-car",
 			"name": "Darkling Dominator",
+			"base": "vehicles/vapid-dominator",
 			"status": "confirmed",
 			"aliases": ["Vapid Darkling Dominator"],
 			"sources": []
@@ -456,6 +492,7 @@
 			"id": "vehicles/vapid-murica-dominator",
 			"set": "stock-car",
 			"name": "Murica Dominator",
+			"base": "vehicles/vapid-dominator",
 			"status": "confirmed",
 			"aliases": ["Vapid Murica Dominator"],
 			"sources": []
@@ -464,6 +501,7 @@
 			"id": "vehicles/progen-seaspray-emerus",
 			"set": "stock-car",
 			"name": "Seaspray Emerus",
+			"base": "vehicles/progen-emerus",
 			"status": "confirmed",
 			"aliases": ["Progen Seaspray Emerus"],
 			"sources": []
@@ -472,6 +510,7 @@
 			"id": "vehicles/grotti-status-rsx",
 			"set": "stock-car",
 			"name": "Status RSX",
+			"base": "vehicles/grotti-itali-rsx",
 			"status": "confirmed",
 			"aliases": ["Grotti Status RSX"],
 			"sources": []
@@ -480,6 +519,7 @@
 			"id": "vehicles/principe-burnished-alvino",
 			"set": "race-bikes",
 			"name": "Burnished Alvino",
+			"base": "vehicles/principe-alvino-v1",
 			"status": "confirmed",
 			"aliases": ["Principe Burnished Alvino"],
 			"sources": []
@@ -488,6 +528,7 @@
 			"id": "vehicles/dinka-crushed-velvet-double-t",
 			"set": "race-bikes",
 			"name": "Crushed Velvet Double-T",
+			"base": "vehicles/dinka-double-t",
 			"status": "confirmed",
 			"aliases": ["Dinka Crushed Velvet Double-T"],
 			"sources": []
@@ -496,6 +537,7 @@
 			"id": "vehicles/principe-emilios-lectro",
 			"set": "race-bikes",
 			"name": "Emilio's Lectro",
+			"base": "vehicles/principe-lectro",
 			"status": "confirmed",
 			"aliases": ["Principe Emilio's Lectro"],
 			"sources": []
@@ -504,6 +546,7 @@
 			"id": "vehicles/maibatsu-highwayman-sanchez",
 			"set": "race-bikes",
 			"name": "Highwayman Sanchez",
+			"base": "vehicles/maibatsu-sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Highwayman Sanchez"],
 			"tips": [
@@ -528,6 +571,7 @@
 			"id": "vehicles/nagasaki-kds-sfb-1000",
 			"set": "race-bikes",
 			"name": "KD's SFB 1000",
+			"base": "vehicles/nagasaki-sfb-1000",
 			"status": "confirmed",
 			"aliases": ["Nagasaki KD's SFB 1000"],
 			"tips": [
@@ -552,6 +596,7 @@
 			"id": "vehicles/maibatsu-memorial-sanchez",
 			"set": "race-bikes",
 			"name": "Memorial Sanchez",
+			"base": "vehicles/maibatsu-sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Memorial Sanchez"],
 			"sources": []
@@ -560,6 +605,7 @@
 			"id": "vehicles/maibatsu-pacific-manchez",
 			"set": "race-bikes",
 			"name": "Pacific Manchez",
+			"base": "vehicles/maibatsu-manchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Pacific Manchez"],
 			"sources": []
@@ -568,6 +614,7 @@
 			"id": "vehicles/maibatsu-pharaoh-sanchez",
 			"set": "race-bikes",
 			"name": "Pharaoh Sanchez",
+			"base": "vehicles/maibatsu-sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Pharaoh Sanchez"],
 			"sources": []
@@ -576,6 +623,7 @@
 			"id": "vehicles/maibatsu-royal-sanchez",
 			"set": "race-bikes",
 			"name": "Royal Sanchez",
+			"base": "vehicles/maibatsu-sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Royal Sanchez"],
 			"sources": []
@@ -584,6 +632,7 @@
 			"id": "vehicles/nagasaki-smokescreen-carbon-rs",
 			"set": "race-bikes",
 			"name": "Smokescreen Carbon RS",
+			"base": "vehicles/nagasaki-carbon-rs",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Smokescreen Carbon RS"],
 			"sources": []
@@ -592,6 +641,7 @@
 			"id": "vehicles/maibatsu-tropical-manchez",
 			"set": "race-bikes",
 			"name": "Tropical Manchez",
+			"base": "vehicles/maibatsu-manchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Tropical Manchez"],
 			"edition": "ultimate",
@@ -610,6 +660,7 @@
 			"id": "vehicles/classique-apocalypse-stallion",
 			"set": "demolition-derby",
 			"name": "Apocalypse Stallion",
+			"base": "vehicles/classique-stallion-68",
 			"status": "confirmed",
 			"aliases": ["Classique Apocalypse Stallion"],
 			"sources": []
@@ -618,6 +669,7 @@
 			"id": "vehicles/karin-cheshire-rebel",
 			"set": "demolition-derby",
 			"name": "Cheshire Rebel",
+			"base": "vehicles/karin-rebel-84",
 			"status": "confirmed",
 			"aliases": ["Karin Cheshire Rebel"],
 			"sources": []
@@ -626,6 +678,7 @@
 			"id": "vehicles/willard-getaway-grouse",
 			"set": "demolition-derby",
 			"name": "Getaway Grouse",
+			"base": "vehicles/willard-grouse-92",
 			"status": "confirmed",
 			"aliases": ["Willard Getaway Grouse"],
 			"sources": []
@@ -634,6 +687,7 @@
 			"id": "vehicles/declasse-gravekeeper-walton",
 			"set": "demolition-derby",
 			"name": "Gravekeeper Walton",
+			"base": "vehicles/declasse-walton-81",
 			"status": "confirmed",
 			"aliases": ["Declasse Gravekeeper Walton"],
 			"sources": []
@@ -642,6 +696,7 @@
 			"id": "vehicles/willard-thirsty-grouse",
 			"set": "demolition-derby",
 			"name": "Thirsty Grouse",
+			"base": "vehicles/willard-grouse-92",
 			"status": "confirmed",
 			"aliases": ["Willard Thirsty Grouse"],
 			"sources": []
@@ -650,6 +705,7 @@
 			"id": "vehicles/karin-trash-rebel",
 			"set": "demolition-derby",
 			"name": "Trash Rebel",
+			"base": "vehicles/karin-rebel-84",
 			"status": "confirmed",
 			"aliases": ["Karin Trash Rebel"],
 			"sources": []
@@ -658,6 +714,7 @@
 			"id": "vehicles/mer-can-love-buggy-outlaw",
 			"set": "mudder",
 			"name": "Love Buggy Outlaw",
+			"base": "vehicles/nagasaki-outlaw",
 			"status": "confirmed",
 			"aliases": ["Mer-Can Love Buggy Outlaw"],
 			"sources": []
@@ -666,6 +723,7 @@
 			"id": "vehicles/declasse-mud-crasher-rancher",
 			"set": "mudder",
 			"name": "Mud Crasher Rancher",
+			"base": "vehicles/declasse-rancher",
 			"status": "confirmed",
 			"aliases": ["Declasse Mud Crasher Rancher"],
 			"sources": []
@@ -674,6 +732,7 @@
 			"id": "vehicles/maibatsu-sunset-sanchez",
 			"set": "mudder",
 			"name": "Sunset Sanchez",
+			"base": "vehicles/maibatsu-sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Sunset Sanchez"],
 			"sources": []
@@ -682,6 +741,7 @@
 			"id": "vehicles/nagasaki-tormentor-street-blazer",
 			"set": "mudder",
 			"name": "Tormentor Street Blazer",
+			"base": "vehicles/nagasaki-blazer",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Tormentor Street Blazer"],
 			"sources": []
@@ -690,6 +750,7 @@
 			"id": "vehicles/vapid-venomous-marshall",
 			"set": "mudder",
 			"name": "Venomous Marshall",
+			"base": "vehicles/vapid-marshall",
 			"status": "confirmed",
 			"aliases": ["Vapid Venomous Marshall"],
 			"sources": []
@@ -698,6 +759,7 @@
 			"id": "vehicles/vapid-wymans-67-dominator-buggy",
 			"set": "mudder",
 			"name": "Wyman's '67 Dominator Buggy",
+			"base": "vehicles/vapid-dominator-67-buggy",
 			"status": "confirmed",
 			"aliases": ["Vapid Wyman's '67 Dominator Buggy"],
 			"edition": "ultimate",
@@ -716,6 +778,7 @@
 			"id": "vehicles/declasse-blue-silk-walton",
 			"set": "donks",
 			"name": "Blue Silk Walton",
+			"base": "vehicles/declasse-walton-81",
 			"status": "confirmed",
 			"aliases": ["Declasse Blue Silk Walton"],
 			"sources": []
@@ -724,6 +787,7 @@
 			"id": "vehicles/buckingham-bourbon-windsor",
 			"set": "donks",
 			"name": "Bourbon Windsor",
+			"base": "vehicles/buckingham-windsor-drop",
 			"status": "confirmed",
 			"aliases": ["Buckingham Bourbon Windsor"],
 			"sources": []
@@ -732,6 +796,7 @@
 			"id": "vehicles/pegassi-charred-toros",
 			"set": "donks",
 			"name": "Charred Toros",
+			"base": "vehicles/pegassi-toros",
 			"status": "confirmed",
 			"aliases": ["Pegassi Charred Toros"],
 			"sources": []
@@ -756,6 +821,7 @@
 			"id": "vehicles/albany-cereza-manana",
 			"set": "lowriders",
 			"name": "Cereza Manana",
+			"base": "vehicles/albany-manana-77",
 			"status": "confirmed",
 			"aliases": ["Albany Cereza Manana"],
 			"sources": []
@@ -764,6 +830,7 @@
 			"id": "vehicles/declasse-seafoam-picador",
 			"set": "lowriders",
 			"name": "Seafoam Picador",
+			"base": "vehicles/declasse-picador-72",
 			"status": "confirmed",
 			"aliases": ["Declasse Seafoam Picador"],
 			"sources": []
@@ -772,6 +839,7 @@
 			"id": "vehicles/albany-sunrise-emperor",
 			"set": "lowriders",
 			"name": "Sunrise Emperor",
+			"base": "vehicles/albany-emperor",
 			"status": "confirmed",
 			"aliases": ["Albany Sunrise Emperor"],
 			"sources": []
@@ -780,6 +848,7 @@
 			"id": "vehicles/albany-teniente-manana",
 			"set": "lowriders",
 			"name": "Teniente Manana",
+			"base": "vehicles/albany-manana-77",
 			"status": "confirmed",
 			"aliases": ["Albany Teniente Manana"],
 			"sources": []
@@ -796,6 +865,7 @@
 			"id": "vehicles/lapwing-blazing-mallard",
 			"set": "hot-rods",
 			"name": "Blazing Mallard",
+			"base": "vehicles/lapwing-mallard",
 			"status": "confirmed",
 			"aliases": ["Lapwing Blazing Mallard"],
 			"sources": [
@@ -809,6 +879,7 @@
 			"id": "vehicles/western-blood-fever-sovereign",
 			"set": "hot-rods",
 			"name": "Blood Fever Sovereign",
+			"base": "vehicles/western-sovereign",
 			"status": "confirmed",
 			"aliases": ["Western Blood Fever Sovereign"],
 			"sources": []
@@ -817,6 +888,7 @@
 			"id": "vehicles/vapid-brimstone-golfer",
 			"set": "hot-rods",
 			"name": "Brimstone Golfer",
+			"base": "vehicles/vapid-golfer-32",
 			"status": "confirmed",
 			"aliases": ["Vapid Brimstone Golfer"],
 			"sources": []
@@ -833,6 +905,7 @@
 			"id": "vehicles/declasse-caliente-picador",
 			"set": "hot-rods",
 			"name": "Caliente Picador",
+			"base": "vehicles/declasse-picador-72",
 			"status": "confirmed",
 			"aliases": ["Declasse Caliente Picador"],
 			"sources": []
@@ -841,6 +914,7 @@
 			"id": "vehicles/western-oxygen-zombie-bobber",
 			"set": "hot-rods",
 			"name": "Oxygen Zombie Bobber",
+			"base": "vehicles/western-zombie-chopper",
 			"status": "confirmed",
 			"aliases": ["Western Oxygen Zombie Bobber"],
 			"sources": []
@@ -849,6 +923,7 @@
 			"id": "vehicles/classique-rampant-stallion",
 			"set": "hot-rods",
 			"name": "Rampant Stallion",
+			"base": "vehicles/classique-stallion-68",
 			"status": "confirmed",
 			"aliases": ["Classique Rampant Stallion"],
 			"sources": []
@@ -857,6 +932,7 @@
 			"id": "vehicles/vapid-red-hot-hustler",
 			"set": "hot-rods",
 			"name": "Red Hot Hustler",
+			"base": "vehicles/vapid-hustler-32",
 			"status": "confirmed",
 			"aliases": ["Vapid Red Hot Hustler"],
 			"sources": []
@@ -865,6 +941,7 @@
 			"id": "vehicles/vapid-rocket-slamvan",
 			"set": "hot-rods",
 			"name": "Rocket Slamvan",
+			"base": "vehicles/vapid-slamvan",
 			"status": "confirmed",
 			"aliases": ["Vapid Rocket Slamvan"],
 			"sources": []
@@ -873,6 +950,7 @@
 			"id": "vehicles/imponte-turbo-ruiner",
 			"set": "hot-rods",
 			"name": "Turbo Ruiner",
+			"base": "vehicles/imponte-ruiner",
 			"status": "confirmed",
 			"aliases": ["Imponte Turbo Ruiner"],
 			"sources": []
@@ -881,6 +959,7 @@
 			"id": "vehicles/vapid-anarchist-dominator",
 			"set": "ripped-shredded",
 			"name": "Anarchist Dominator",
+			"base": "vehicles/vapid-dominator",
 			"status": "confirmed",
 			"aliases": ["Vapid Anarchist Dominator"],
 			"sources": []
@@ -889,6 +968,7 @@
 			"id": "vehicles/sirius-axanthic-transgressor",
 			"set": "ripped-shredded",
 			"name": "Axanthic Transgressor",
+			"base": "vehicles/sirius-transgressor-67",
 			"status": "confirmed",
 			"aliases": ["Sirius Axanthic Transgressor"],
 			"edition": "ultimate",
@@ -907,6 +987,7 @@
 			"id": "vehicles/imponte-blazin-phoenix",
 			"set": "ripped-shredded",
 			"name": "Blazin' Phoenix",
+			"base": "vehicles/imponte-phoenix",
 			"status": "confirmed",
 			"aliases": ["Imponte Blazin' Phoenix"],
 			"sources": []
@@ -915,6 +996,7 @@
 			"id": "vehicles/imponte-bloodbath-phoenix",
 			"set": "ripped-shredded",
 			"name": "Bloodbath Phoenix",
+			"base": "vehicles/imponte-phoenix",
 			"status": "confirmed",
 			"aliases": ["Imponte Bloodbath Phoenix"],
 			"sources": []
@@ -931,6 +1013,7 @@
 			"id": "vehicles/dundreary-cherry-bomb-chino",
 			"set": "ripped-shredded",
 			"name": "Cherry Bomb Chino",
+			"base": "vehicles/vapid-chino",
 			"status": "confirmed",
 			"aliases": ["Dundreary Cherry Bomb Chino"],
 			"sources": []
@@ -939,6 +1022,7 @@
 			"id": "vehicles/vapid-citrus-ganado",
 			"set": "ripped-shredded",
 			"name": "Citrus Ganado",
+			"base": "vehicles/vapid-ganado",
 			"status": "confirmed",
 			"aliases": ["Vapid Citrus Ganado"],
 			"sources": []
@@ -955,6 +1039,7 @@
 			"id": "vehicles/classique-emancipator-stallion",
 			"set": "ripped-shredded",
 			"name": "Emancipator Stallion",
+			"base": "vehicles/classique-stallion-68",
 			"status": "confirmed",
 			"aliases": ["Classique Emancipator Stallion"],
 			"sources": []
@@ -963,6 +1048,7 @@
 			"id": "vehicles/vapid-firebug-dominator",
 			"set": "ripped-shredded",
 			"name": "Firebug Dominator",
+			"base": "vehicles/vapid-dominator",
 			"status": "confirmed",
 			"aliases": ["Vapid Firebug Dominator"],
 			"sources": []
@@ -971,6 +1057,7 @@
 			"id": "vehicles/declasse-marthas-vamos",
 			"set": "ripped-shredded",
 			"name": "Martha's Vamos",
+			"base": "vehicles/declasse-vamos-74",
 			"status": "confirmed",
 			"aliases": ["Declasse Martha's Vamos"],
 			"sources": []
@@ -987,6 +1074,7 @@
 			"id": "vehicles/imponte-soaring-phoenix",
 			"set": "ripped-shredded",
 			"name": "Soaring Phoenix",
+			"base": "vehicles/imponte-phoenix",
 			"status": "confirmed",
 			"aliases": ["Imponte Soaring Phoenix"],
 			"sources": []
@@ -1003,6 +1091,7 @@
 			"id": "vehicles/dundreary-beast-chino",
 			"set": "retro",
 			"name": "Beast Chino",
+			"base": "vehicles/vapid-chino",
 			"status": "confirmed",
 			"aliases": ["Dundreary Beast Chino"],
 			"sources": []
@@ -1019,6 +1108,7 @@
 			"id": "vehicles/ubermacht-dogfight-fcr",
 			"set": "retro",
 			"name": "Dogfight FCR",
+			"base": "vehicles/ubermacht-fcr-1000",
 			"status": "confirmed",
 			"aliases": ["Ubermacht Dogfight FCR"],
 			"sources": []
@@ -1027,6 +1117,7 @@
 			"id": "vehicles/declasse-endurance-mamba-gt",
 			"set": "retro",
 			"name": "Endurance Mamba GT",
+			"base": "vehicles/declasse-mamba-gt-64",
 			"status": "confirmed",
 			"aliases": ["Declasse Endurance Mamba GT"],
 			"edition": "ultimate",
@@ -1045,6 +1136,7 @@
 			"id": "vehicles/vapid-gradys-slamvan",
 			"set": "retro",
 			"name": "Grady's Slamvan",
+			"base": "vehicles/vapid-slamvan",
 			"status": "confirmed",
 			"aliases": ["Vapid Grady's Slamvan"],
 			"sources": []
@@ -1053,6 +1145,7 @@
 			"id": "vehicles/sirius-holdout-sungrazer",
 			"set": "retro",
 			"name": "Holdout Sungrazer",
+			"base": "vehicles/sirius-sungrazer-61",
 			"status": "confirmed",
 			"aliases": ["Sirius Holdout Sungrazer"],
 			"sources": []
@@ -1061,6 +1154,7 @@
 			"id": "vehicles/lapwing-kyles-mallard",
 			"set": "retro",
 			"name": "Kyle's Mallard",
+			"base": "vehicles/lapwing-mallard",
 			"status": "confirmed",
 			"aliases": ["Lapwing Kyle's Mallard"],
 			"sources": []
@@ -1069,6 +1163,7 @@
 			"id": "vehicles/western-magma-cliffhanger",
 			"set": "retro",
 			"name": "Magma Cliffhanger",
+			"base": "vehicles/western-cliffhanger-72",
 			"status": "confirmed",
 			"aliases": ["Western Magma Cliffhanger"],
 			"sources": []
@@ -1077,6 +1172,7 @@
 			"id": "vehicles/bottcher-meteor-duster",
 			"set": "retro",
 			"name": "Meteor Duster",
+			"base": "vehicles/bottcher-duster",
 			"status": "confirmed",
 			"aliases": ["Bottcher Meteor Duster"],
 			"sources": []
@@ -1085,6 +1181,7 @@
 			"id": "vehicles/western-obsidian-sovereign",
 			"set": "retro",
 			"name": "Obsidian Sovereign",
+			"base": "vehicles/western-sovereign",
 			"status": "confirmed",
 			"aliases": ["Western Obsidian Sovereign"],
 			"sources": []
@@ -1093,6 +1190,7 @@
 			"id": "vehicles/invetero-oubliette-coquette",
 			"set": "retro",
 			"name": "Oubliette Coquette",
+			"base": "vehicles/invetero-coquette",
 			"status": "confirmed",
 			"aliases": ["Invetero Oubliette Coquette"],
 			"sources": []
@@ -1101,6 +1199,7 @@
 			"id": "vehicles/western-peacock-sovereign",
 			"set": "retro",
 			"name": "Peacock Sovereign",
+			"base": "vehicles/western-sovereign",
 			"status": "confirmed",
 			"aliases": ["Western Peacock Sovereign"],
 			"sources": []
@@ -1109,6 +1208,7 @@
 			"id": "vehicles/invetero-rauls-coquette-classic",
 			"set": "retro",
 			"name": "Raul's Coquette Classic",
+			"base": "vehicles/invetero-coquette",
 			"status": "confirmed",
 			"aliases": ["Invetero Raul's Coquette Classic"],
 			"sources": []
@@ -1117,6 +1217,7 @@
 			"id": "vehicles/reynolds-revival-kit-car",
 			"set": "retro",
 			"name": "Revival Kit Car",
+			"base": "vehicles/reynolds-kit-car",
 			"status": "confirmed",
 			"aliases": ["Reynolds Revival Kit Car"],
 			"edition": "ultimate",
@@ -1135,6 +1236,7 @@
 			"id": "vehicles/dundreary-sals-chino",
 			"set": "retro",
 			"name": "Sal's Chino",
+			"base": "vehicles/vapid-chino",
 			"status": "confirmed",
 			"aliases": ["Dundreary Sal's Chino"],
 			"sources": []
@@ -1143,6 +1245,7 @@
 			"id": "vehicles/lapwing-silver-bullet-mallard",
 			"set": "retro",
 			"name": "Silver Bullet Mallard",
+			"base": "vehicles/lapwing-mallard",
 			"status": "confirmed",
 			"aliases": ["Lapwing Silver Bullet Mallard"],
 			"sources": []
@@ -1151,6 +1254,7 @@
 			"id": "vehicles/invetero-spiderweb-coquette",
 			"set": "retro",
 			"name": "Spiderweb Coquette",
+			"base": "vehicles/invetero-coquette",
 			"status": "confirmed",
 			"aliases": ["Invetero Spiderweb Coquette"],
 			"sources": []
@@ -1159,6 +1263,7 @@
 			"id": "vehicles/sirius-springtime-sungrazer",
 			"set": "retro",
 			"name": "Springtime Sungrazer",
+			"base": "vehicles/sirius-sungrazer-61",
 			"status": "confirmed",
 			"aliases": ["Sirius Springtime Sungrazer"],
 			"sources": []
@@ -1167,6 +1272,7 @@
 			"id": "vehicles/lapwing-stolen-valor-300-h",
 			"set": "retro",
 			"name": "Stolen Valor 300-H",
+			"base": "vehicles/lapwing-300-h",
 			"status": "confirmed",
 			"aliases": ["Lapwing Stolen Valor 300-H"],
 			"sources": []
@@ -1175,6 +1281,7 @@
 			"id": "vehicles/canis-black-moth-kamacho",
 			"set": "all-terrain",
 			"name": "Black Moth Kamacho",
+			"base": "vehicles/canis-kamacho",
 			"status": "confirmed",
 			"aliases": ["Canis Black Moth Kamacho"],
 			"sources": []
@@ -1183,6 +1290,7 @@
 			"id": "vehicles/bf-blood-moon-bandito",
 			"set": "all-terrain",
 			"name": "Blood Moon Bandito",
+			"base": "vehicles/bf-bandito-77",
 			"status": "confirmed",
 			"aliases": ["BF Blood Moon Bandito"],
 			"sources": []
@@ -1191,6 +1299,7 @@
 			"id": "vehicles/karin-brets-rebel",
 			"set": "all-terrain",
 			"name": "Bret's Rebel",
+			"base": "vehicles/karin-rebel-84",
 			"status": "confirmed",
 			"aliases": ["Karin Bret's Rebel"],
 			"tips": [
@@ -1215,6 +1324,7 @@
 			"id": "vehicles/nagasaki-chrome-street-blazer",
 			"set": "all-terrain",
 			"name": "Chrome Street Blazer",
+			"base": "vehicles/nagasaki-blazer",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Chrome Street Blazer"],
 			"sources": []
@@ -1231,6 +1341,7 @@
 			"id": "vehicles/western-dirt-rocket-zombie-bobber",
 			"set": "all-terrain",
 			"name": "Dirt Rocket Zombie Bobber",
+			"base": "vehicles/western-zombie-chopper",
 			"status": "confirmed",
 			"aliases": ["Western Dirt Rocket Zombie Bobber"],
 			"sources": []
@@ -1239,6 +1350,7 @@
 			"id": "vehicles/dinka-flipside-enduro",
 			"set": "all-terrain",
 			"name": "Flipside Enduro",
+			"base": "vehicles/dinka-enduro",
 			"status": "confirmed",
 			"aliases": ["Dinka Flipside Enduro"],
 			"sources": []
@@ -1247,6 +1359,7 @@
 			"id": "vehicles/canis-gunrunner-kamacho",
 			"set": "all-terrain",
 			"name": "Gunrunner Kamacho",
+			"base": "vehicles/canis-kamacho",
 			"status": "confirmed",
 			"aliases": ["Canis Gunrunner Kamacho"],
 			"sources": []
@@ -1263,6 +1376,7 @@
 			"id": "vehicles/bf-muckspreader-bandito",
 			"set": "all-terrain",
 			"name": "Muckspreader Bandito",
+			"base": "vehicles/bf-bandito-77",
 			"status": "confirmed",
 			"aliases": ["BF Muckspreader Bandito"],
 			"sources": []
@@ -1271,6 +1385,7 @@
 			"id": "vehicles/canis-nancys-crawler",
 			"set": "all-terrain",
 			"name": "Nancy's Crawler",
+			"base": "vehicles/canis-crawler-82",
 			"status": "confirmed",
 			"aliases": ["Canis Nancy's Crawler"],
 			"sources": []
@@ -1279,6 +1394,7 @@
 			"id": "vehicles/western-sandblasted-cliffhanger",
 			"set": "all-terrain",
 			"name": "Sandblasted Cliffhanger",
+			"base": "vehicles/western-cliffhanger-72",
 			"status": "confirmed",
 			"aliases": ["Western Sandblasted Cliffhanger"],
 			"sources": []
@@ -1287,6 +1403,7 @@
 			"id": "vehicles/bf-sludge-wraith-injection",
 			"set": "all-terrain",
 			"name": "Sludge Wraith Injection",
+			"base": "vehicles/bf-injection-73",
 			"status": "confirmed",
 			"aliases": ["BF Sludge Wraith Injection"],
 			"sources": []
@@ -1295,6 +1412,7 @@
 			"id": "vehicles/vapid-smuggler-caracara",
 			"set": "all-terrain",
 			"name": "Smuggler Caracara",
+			"base": "vehicles/vapid-caracara",
 			"status": "confirmed",
 			"aliases": ["Vapid Smuggler Caracara"],
 			"sources": []
@@ -1303,6 +1421,7 @@
 			"id": "vehicles/vapid-survivor-riata",
 			"set": "all-terrain",
 			"name": "Survivor Riata",
+			"base": "vehicles/vapid-riata",
 			"status": "confirmed",
 			"aliases": ["Vapid Survivor Riata"],
 			"edition": "ultimate",
@@ -1321,6 +1440,7 @@
 			"id": "vehicles/maibatsu-tactical-caddy",
 			"set": "all-terrain",
 			"name": "Tactical Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Tactical Caddy"],
 			"sources": []
@@ -1329,6 +1449,7 @@
 			"id": "vehicles/principe-thicc-esskey",
 			"set": "all-terrain",
 			"name": "Thicc Esskey",
+			"base": "vehicles/principe-esskey",
 			"status": "confirmed",
 			"aliases": ["Principe Thicc Esskey"],
 			"sources": []
@@ -1337,6 +1458,7 @@
 			"id": "vehicles/bravado-driveshaft-banshee",
 			"set": "driveshaft-famous",
 			"name": "DriveShaft Banshee",
+			"base": "vehicles/bravado-banshee",
 			"status": "confirmed",
 			"aliases": ["Bravado DriveShaft Banshee"],
 			"sources": []
@@ -1345,6 +1467,7 @@
 			"id": "vehicles/albany-driveshaft-devanity",
 			"set": "driveshaft-famous",
 			"name": "DriveShaft Devanity",
+			"base": "vehicles/albany-devanity-59",
 			"status": "confirmed",
 			"aliases": ["Albany DriveShaft Devanity"],
 			"sources": []
@@ -1361,6 +1484,7 @@
 			"id": "vehicles/vapid-driveshaft-hustler",
 			"set": "driveshaft-famous",
 			"name": "DriveShaft Hustler",
+			"base": "vehicles/vapid-hustler-32",
 			"status": "confirmed",
 			"aliases": ["Vapid DriveShaft Hustler"],
 			"sources": []
@@ -1369,6 +1493,7 @@
 			"id": "vehicles/osprey-driveshaft-journey",
 			"set": "driveshaft-famous",
 			"name": "DriveShaft Journey",
+			"base": "vehicles/osprey-journey-78",
 			"status": "confirmed",
 			"aliases": ["Osprey DriveShaft Journey"],
 			"sources": []
@@ -1377,6 +1502,7 @@
 			"id": "vehicles/vapid-driveshaft-marshall",
 			"set": "driveshaft-famous",
 			"name": "DriveShaft Marshall",
+			"base": "vehicles/vapid-marshall",
 			"status": "confirmed",
 			"aliases": ["Vapid DriveShaft Marshall"],
 			"sources": []
@@ -1385,6 +1511,7 @@
 			"id": "vehicles/western-driveshaft-sovereign",
 			"set": "driveshaft-famous",
 			"name": "DriveShaft Sovereign",
+			"base": "vehicles/western-sovereign",
 			"status": "confirmed",
 			"aliases": ["Western DriveShaft Sovereign"],
 			"sources": []
@@ -1401,6 +1528,7 @@
 			"id": "vehicles/western-cultist-nightblade",
 			"set": "chopper",
 			"name": "Cultist Nightblade",
+			"base": "vehicles/western-nightblade",
 			"status": "confirmed",
 			"aliases": ["Western Cultist Nightblade"],
 			"sources": []
@@ -1409,6 +1537,7 @@
 			"id": "vehicles/western-emerald-zombie-bobber",
 			"set": "chopper",
 			"name": "Emerald Zombie Bobber",
+			"base": "vehicles/western-zombie-chopper",
 			"status": "confirmed",
 			"aliases": ["Western Emerald Zombie Bobber"],
 			"sources": []
@@ -1417,6 +1546,7 @@
 			"id": "vehicles/lcc-final-chapter-avarus",
 			"set": "chopper",
 			"name": "Final Chapter Avarus",
+			"base": "vehicles/lcc-avarus",
 			"status": "confirmed",
 			"aliases": ["LCC Final Chapter Avarus"],
 			"sources": []
@@ -1425,6 +1555,7 @@
 			"id": "vehicles/lcc-hellraiser-avarus",
 			"set": "chopper",
 			"name": "Hellraiser Avarus",
+			"base": "vehicles/lcc-avarus",
 			"status": "confirmed",
 			"aliases": ["LCC Hellraiser Avarus"],
 			"sources": []
@@ -1433,6 +1564,7 @@
 			"id": "vehicles/lcc-midnight-sun-avarus",
 			"set": "chopper",
 			"name": "Midnight Sun Avarus",
+			"base": "vehicles/lcc-avarus",
 			"status": "confirmed",
 			"aliases": ["LCC Midnight Sun Avarus"],
 			"sources": []
@@ -1441,6 +1573,7 @@
 			"id": "vehicles/lcc-monarch-avarus",
 			"set": "chopper",
 			"name": "Monarch Avarus",
+			"base": "vehicles/lcc-avarus",
 			"status": "confirmed",
 			"aliases": ["LCC Monarch Avarus"],
 			"sources": []
@@ -1449,6 +1582,7 @@
 			"id": "vehicles/western-searing-zombie-bobber",
 			"set": "chopper",
 			"name": "Searing Zombie Bobber",
+			"base": "vehicles/western-zombie-chopper",
 			"status": "confirmed",
 			"aliases": ["Western Searing Zombie Bobber"],
 			"sources": [
@@ -1462,6 +1596,7 @@
 			"id": "vehicles/brute-cherry-popper-boxville",
 			"set": "topper",
 			"name": "Cherry Popper Boxville",
+			"base": "vehicles/brute-boxville",
 			"status": "confirmed",
 			"aliases": ["Brute Cherry Popper Boxville"],
 			"sources": []
@@ -1470,6 +1605,7 @@
 			"id": "vehicles/declasse-cousin-carlos-akane",
 			"set": "topper",
 			"name": "Cousin Carlo's Akane",
+			"base": "vehicles/declasse-akane",
 			"status": "confirmed",
 			"aliases": ["Declasse Cousin Carlo's Akane"],
 			"sources": []
@@ -1478,6 +1614,7 @@
 			"id": "vehicles/declasse-fruit-outlet-walton",
 			"set": "topper",
 			"name": "Fruit Outlet Walton",
+			"base": "vehicles/declasse-walton-81",
 			"status": "confirmed",
 			"aliases": ["Declasse Fruit Outlet Walton"],
 			"sources": []
@@ -1486,6 +1623,7 @@
 			"id": "vehicles/declasse-red-apple-orchard-rancher",
 			"set": "topper",
 			"name": "Red Apple Orchard Rancher",
+			"base": "vehicles/declasse-rancher",
 			"status": "confirmed",
 			"aliases": ["Declasse Red Apple Orchard Rancher"],
 			"sources": []
@@ -1494,6 +1632,7 @@
 			"id": "vehicles/vapid-shrimp-and-save-shifter",
 			"set": "topper",
 			"name": "Shrimp and Save Shifter",
+			"base": "vehicles/vapid-shifter",
 			"status": "confirmed",
 			"aliases": ["Vapid Shrimp and Save Shifter"],
 			"sources": []
@@ -1502,6 +1641,7 @@
 			"id": "vehicles/vapid-smush-ganado",
 			"set": "topper",
 			"name": "Smush! Ganado",
+			"base": "vehicles/vapid-ganado",
 			"status": "confirmed",
 			"aliases": ["Vapid Smush! Ganado"],
 			"sources": []
@@ -1510,6 +1650,7 @@
 			"id": "vehicles/calder-ambergris-torlan",
 			"set": "blinged-up",
 			"name": "Ambergris Torlan",
+			"base": "vehicles/calder-torlan",
 			"status": "confirmed",
 			"aliases": ["Calder Ambergris Torlan"],
 			"sources": []
@@ -1518,6 +1659,7 @@
 			"id": "vehicles/gallivanter-big-shot-baller-std",
 			"set": "blinged-up",
 			"name": "Big Shot Baller-STD",
+			"base": "vehicles/gallivanter-baller-st-d",
 			"status": "confirmed",
 			"aliases": ["Gallivanter Big Shot Baller-STD"],
 			"sources": []
@@ -1526,6 +1668,7 @@
 			"id": "vehicles/ubermacht-booty-fcr-1000",
 			"set": "blinged-up",
 			"name": "Booty FCR 1000",
+			"base": "vehicles/ubermacht-fcr-1000",
 			"status": "confirmed",
 			"aliases": ["Ubermacht Booty FCR 1000"],
 			"sources": []
@@ -1542,6 +1685,7 @@
 			"id": "vehicles/benefactor-freddies-dubsta",
 			"set": "blinged-up",
 			"name": "Freddie's Dubsta",
+			"base": "vehicles/benefactor-dubsta",
 			"status": "confirmed",
 			"aliases": ["Benefactor Freddie's Dubsta"],
 			"sources": []
@@ -1550,6 +1694,7 @@
 			"id": "vehicles/benefactor-gilded-dubsta",
 			"set": "blinged-up",
 			"name": "Gilded Dubsta",
+			"base": "vehicles/benefactor-dubsta",
 			"status": "confirmed",
 			"aliases": ["Benefactor Gilded Dubsta"],
 			"sources": []
@@ -1558,6 +1703,7 @@
 			"id": "vehicles/maibatsu-glamor-caddy",
 			"set": "blinged-up",
 			"name": "Glamor Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Glamor Caddy"],
 			"sources": []
@@ -1566,6 +1712,7 @@
 			"id": "vehicles/pegassi-gold-rope-infernus",
 			"set": "blinged-up",
 			"name": "Gold Rope Infernus",
+			"base": "vehicles/pegassi-infernus-classic",
 			"status": "confirmed",
 			"aliases": ["Pegassi Gold Rope Infernus"],
 			"sources": []
@@ -1574,6 +1721,7 @@
 			"id": "vehicles/pegassi-gold-rush-tempesta",
 			"set": "blinged-up",
 			"name": "Gold Rush Tempesta",
+			"base": "vehicles/pegassi-tempesta",
 			"status": "confirmed",
 			"aliases": ["Pegassi Gold Rush Tempesta"],
 			"sources": []
@@ -1582,6 +1730,7 @@
 			"id": "vehicles/buckingham-gold-scarab-windsor",
 			"set": "blinged-up",
 			"name": "Gold Scarab Windsor",
+			"base": "vehicles/buckingham-windsor-drop",
 			"status": "confirmed",
 			"aliases": ["Buckingham Gold Scarab Windsor"],
 			"sources": []
@@ -1590,6 +1739,7 @@
 			"id": "vehicles/pegassi-lustrous-toros",
 			"set": "blinged-up",
 			"name": "Lustrous Toros",
+			"base": "vehicles/pegassi-toros",
 			"status": "confirmed",
 			"aliases": ["Pegassi Lustrous Toros"],
 			"sources": []
@@ -1598,6 +1748,7 @@
 			"id": "vehicles/maibatsu-nugget-boomazoom",
 			"set": "blinged-up",
 			"name": "Nugget Boomazoom",
+			"base": "vehicles/maibatsu-boomazoom",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Nugget Boomazoom"],
 			"sources": []
@@ -1606,6 +1757,7 @@
 			"id": "vehicles/gallivanter-pink-sunset-baller",
 			"set": "blinged-up",
 			"name": "Pink Sunset Baller",
+			"base": "vehicles/gallivanter-baller",
 			"status": "confirmed",
 			"aliases": ["Gallivanter Pink Sunset Baller"],
 			"sources": []
@@ -1614,6 +1766,7 @@
 			"id": "vehicles/ascot-queen-bee-paragon",
 			"set": "blinged-up",
 			"name": "Queen Bee Paragon",
+			"base": "vehicles/ascot-paragon",
 			"status": "confirmed",
 			"aliases": ["Ascot Queen Bee Paragon"],
 			"sources": []
@@ -1622,6 +1775,7 @@
 			"id": "vehicles/benefactor-red-queen-dubsta",
 			"set": "blinged-up",
 			"name": "Red Queen Dubsta",
+			"base": "vehicles/benefactor-dubsta",
 			"status": "confirmed",
 			"aliases": ["Benefactor Red Queen Dubsta"],
 			"sources": []
@@ -1630,6 +1784,7 @@
 			"id": "vehicles/nagasaki-azalea-street-blazer",
 			"set": "girlypop",
 			"name": "Azalea Street Blazer",
+			"base": "vehicles/nagasaki-blazer",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Azalea Street Blazer"],
 			"sources": []
@@ -1646,6 +1801,7 @@
 			"id": "vehicles/pfister-bubblegum-growler",
 			"set": "girlypop",
 			"name": "Bubblegum Growler",
+			"base": "vehicles/pfister-growler",
 			"status": "confirmed",
 			"aliases": ["Pfister Bubblegum Growler"],
 			"sources": []
@@ -1654,6 +1810,7 @@
 			"id": "vehicles/albany-cotton-candy-devanity",
 			"set": "girlypop",
 			"name": "Cotton Candy Devanity",
+			"base": "vehicles/albany-devanity-59",
 			"status": "confirmed",
 			"aliases": ["Albany Cotton Candy Devanity"],
 			"sources": []
@@ -1662,6 +1819,7 @@
 			"id": "vehicles/buckingham-gilf-windsor",
 			"set": "girlypop",
 			"name": "GILF Windsor",
+			"base": "vehicles/buckingham-windsor-drop",
 			"status": "confirmed",
 			"aliases": ["Buckingham GILF Windsor"],
 			"sources": []
@@ -1670,6 +1828,7 @@
 			"id": "vehicles/ubermacht-glitterbomb-apoc",
 			"set": "girlypop",
 			"name": "Glitterbomb APOC",
+			"base": "vehicles/ubermacht-apoc",
 			"status": "confirmed",
 			"aliases": ["Ubermacht Glitterbomb APOC"],
 			"sources": []
@@ -1678,6 +1837,7 @@
 			"id": "vehicles/pegassi-lipgloss-vitello",
 			"set": "girlypop",
 			"name": "Lipgloss Vitello",
+			"base": "vehicles/pegassi-vitello",
 			"status": "confirmed",
 			"aliases": ["Pegassi Lipgloss Vitello"],
 			"sources": []
@@ -1686,6 +1846,7 @@
 			"id": "vehicles/calder-ocean-pearl-cb69",
 			"set": "girlypop",
 			"name": "Ocean Pearl CB69",
+			"base": "vehicles/calder-cb69",
 			"status": "confirmed",
 			"aliases": ["Calder Ocean Pearl CB69"],
 			"sources": []
@@ -1694,6 +1855,7 @@
 			"id": "vehicles/maibatsu-party-girl-penumbra",
 			"set": "girlypop",
 			"name": "Party Girl Penumbra",
+			"base": "vehicles/maibatsu-penumbra",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Party Girl Penumbra"],
 			"sources": []
@@ -1702,6 +1864,7 @@
 			"id": "vehicles/maibatsu-pink-champagne-caddy",
 			"set": "girlypop",
 			"name": "Pink Champagne Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Pink Champagne Caddy"],
 			"sources": []
@@ -1710,6 +1873,7 @@
 			"id": "vehicles/pfister-pink-licorice-astron",
 			"set": "girlypop",
 			"name": "Pink Licorice Astron",
+			"base": "vehicles/pfister-astron",
 			"status": "confirmed",
 			"aliases": ["Pfister Pink Licorice Astron"],
 			"sources": []
@@ -1718,6 +1882,7 @@
 			"id": "vehicles/buckingham-princess-jubilee",
 			"set": "girlypop",
 			"name": "Princess Jubilee",
+			"base": "vehicles/buckingham-jubilee",
 			"status": "confirmed",
 			"aliases": ["Buckingham Princess Jubilee"],
 			"sources": []
@@ -1726,6 +1891,7 @@
 			"id": "vehicles/lapwing-pussycat-mammatus",
 			"set": "girlypop",
 			"name": "Pussycat Mammatus",
+			"base": "vehicles/lapwing-mammatus",
 			"status": "confirmed",
 			"aliases": ["Lapwing Pussycat Mammatus"],
 			"sources": []
@@ -1734,6 +1900,7 @@
 			"id": "vehicles/maibatsu-seashell-boomazoom",
 			"set": "girlypop",
 			"name": "Seashell Boomazoom",
+			"base": "vehicles/maibatsu-boomazoom",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Seashell Boomazoom"],
 			"sources": []
@@ -1742,6 +1909,7 @@
 			"id": "vehicles/dinka-shes-all-that-blista",
 			"set": "girlypop",
 			"name": "She's All That Blista",
+			"base": "vehicles/dinka-blista-85",
 			"status": "confirmed",
 			"aliases": ["Dinka She's All That Blista"],
 			"sources": []
@@ -1750,6 +1918,7 @@
 			"id": "vehicles/pfister-vanessas-growler",
 			"set": "girlypop",
 			"name": "Vanessa's Growler",
+			"base": "vehicles/pfister-growler",
 			"status": "confirmed",
 			"aliases": ["Pfister Vanessa's Growler"],
 			"sources": []
@@ -1758,6 +1927,7 @@
 			"id": "vehicles/jobuilt-1776-phantom",
 			"set": "patriot",
 			"name": "1776 Phantom",
+			"base": "vehicles/jobuilt-phantom",
 			"status": "confirmed",
 			"aliases": ["JoBuilt 1776 Phantom"],
 			"sources": []
@@ -1766,6 +1936,7 @@
 			"id": "vehicles/bravado-allegiance-dorado",
 			"set": "patriot",
 			"name": "Allegiance Dorado",
+			"base": "vehicles/bravado-dorado",
 			"status": "confirmed",
 			"aliases": ["Bravado Allegiance Dorado"],
 			"sources": []
@@ -1774,6 +1945,7 @@
 			"id": "vehicles/bf-beer-buggy-bandito",
 			"set": "patriot",
 			"name": "Beer Buggy Bandito",
+			"base": "vehicles/bf-bandito-77",
 			"status": "confirmed",
 			"aliases": ["BF Beer Buggy Bandito"],
 			"sources": []
@@ -1782,6 +1954,7 @@
 			"id": "vehicles/vapid-beer-monster-marshall",
 			"set": "patriot",
 			"name": "Beer Monster Marshall",
+			"base": "vehicles/vapid-marshall",
 			"status": "confirmed",
 			"aliases": ["Vapid Beer Monster Marshall"],
 			"sources": []
@@ -1790,6 +1963,7 @@
 			"id": "vehicles/schyster-born-free-deviant",
 			"set": "patriot",
 			"name": "Born Free Deviant",
+			"base": "vehicles/schyster-deviant-72",
 			"status": "confirmed",
 			"aliases": ["Schyster Born Free Deviant"],
 			"edition": "ultimate",
@@ -1808,6 +1982,7 @@
 			"id": "vehicles/rugger-henshaw-rhode",
 			"set": "patriot",
 			"name": "Henshaw Rhode",
+			"base": "vehicles/rugger-rhode",
 			"status": "confirmed",
 			"aliases": ["Rugger Henshaw Rhode"],
 			"sources": []
@@ -1816,6 +1991,7 @@
 			"id": "vehicles/maibatsu-independence-boomazoom",
 			"set": "patriot",
 			"name": "Independence Boomazoom",
+			"base": "vehicles/maibatsu-boomazoom",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Independence Boomazoom"],
 			"sources": []
@@ -1824,6 +2000,7 @@
 			"id": "vehicles/vapid-old-glory-caracara",
 			"set": "patriot",
 			"name": "Old Glory Caracara",
+			"base": "vehicles/vapid-caracara",
 			"status": "confirmed",
 			"aliases": ["Vapid Old Glory Caracara"],
 			"sources": []
@@ -1832,6 +2009,7 @@
 			"id": "vehicles/seashark-revolutionary-azure",
 			"set": "patriot",
 			"name": "Revolutionary Azure",
+			"base": "vehicles/seashark-azure",
 			"status": "confirmed",
 			"aliases": ["Seashark Revolutionary Azure"],
 			"sources": []
@@ -1840,6 +2018,7 @@
 			"id": "vehicles/shitzu-shining-sea-squalo",
 			"set": "patriot",
 			"name": "Shining Sea Squalo",
+			"base": "vehicles/shitzu-squalo",
 			"status": "confirmed",
 			"aliases": ["Shitzu Shining Sea Squalo"],
 			"sources": []
@@ -1848,6 +2027,7 @@
 			"id": "vehicles/maibatsu-sweet-land-caddy",
 			"set": "patriot",
 			"name": "Sweet Land Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Sweet Land Caddy"],
 			"sources": []
@@ -1856,6 +2036,7 @@
 			"id": "vehicles/vapid-truth-justice-caracara",
 			"set": "patriot",
 			"name": "Truth & Justice Caracara",
+			"base": "vehicles/vapid-caracara",
 			"status": "confirmed",
 			"aliases": ["Vapid Truth & Justice Caracara"],
 			"sources": []
@@ -1864,6 +2045,7 @@
 			"id": "vehicles/airgator-big-game-airboat",
 			"set": "swamp-style",
 			"name": "Big Game Airboat",
+			"base": "vehicles/airgator-airboat-09",
 			"status": "confirmed",
 			"aliases": ["Airgator Big Game Airboat"],
 			"sources": []
@@ -1872,6 +2054,7 @@
 			"id": "vehicles/nagasaki-bogskimmer-sea-sparrow",
 			"set": "swamp-style",
 			"name": "Bogskimmer Sea Sparrow",
+			"base": "vehicles/sea-sparrow",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Bogskimmer Sea Sparrow"],
 			"sources": []
@@ -1880,6 +2063,7 @@
 			"id": "vehicles/maibatsu-camo-caddy",
 			"set": "swamp-style",
 			"name": "Camo Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Camo Caddy"],
 			"sources": []
@@ -1888,6 +2072,7 @@
 			"id": "vehicles/airgator-dr-sheehans-airboat",
 			"set": "swamp-style",
 			"name": "Dr Sheehan's Airboat",
+			"base": "vehicles/airgator-airboat-09",
 			"status": "confirmed",
 			"aliases": ["Airgator Dr Sheehan's Airboat"],
 			"sources": []
@@ -1896,6 +2081,7 @@
 			"id": "vehicles/bravado-gator-shack-bison",
 			"set": "swamp-style",
 			"name": "Gator Shack Bison",
+			"base": "vehicles/bravado-bison",
 			"status": "confirmed",
 			"aliases": ["Bravado Gator Shack Bison"],
 			"sources": []
@@ -1904,6 +2090,7 @@
 			"id": "vehicles/airgator-kowaachobee-airboat",
 			"set": "swamp-style",
 			"name": "Kowaachobee Airboat",
+			"base": "vehicles/airgator-airboat-09",
 			"status": "confirmed",
 			"aliases": ["Airgator Kowaachobee Airboat"],
 			"sources": []
@@ -1912,6 +2099,7 @@
 			"id": "vehicles/airgator-naughty-boy-airboat",
 			"set": "swamp-style",
 			"name": "Naughty Boy Airboat",
+			"base": "vehicles/airgator-airboat-09",
 			"status": "confirmed",
 			"aliases": ["Airgator Naughty Boy Airboat"],
 			"sources": []
@@ -1920,6 +2108,7 @@
 			"id": "vehicles/maibatsu-spec-ops-boomazoom",
 			"set": "swamp-style",
 			"name": "Spec Ops Boomazoom",
+			"base": "vehicles/maibatsu-boomazoom",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Spec Ops Boomazoom"],
 			"sources": []
@@ -1928,6 +2117,7 @@
 			"id": "vehicles/maibatsu-swampy-sals-caddy",
 			"set": "swamp-style",
 			"name": "Swampy Sal's Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Swampy Sal's Caddy"],
 			"sources": []
@@ -1936,6 +2126,7 @@
 			"id": "vehicles/airgator-will-o-the-wisp-airboat",
 			"set": "swamp-style",
 			"name": "Will O' The Wisp Airboat",
+			"base": "vehicles/airgator-airboat-09",
 			"status": "confirmed",
 			"aliases": ["Airgator Will O' The Wisp Airboat"],
 			"sources": []
@@ -1944,6 +2135,7 @@
 			"id": "vehicles/maibatsu-audacity-sanchez",
 			"set": "leonida-man",
 			"name": "AudaCity Sanchez",
+			"base": "vehicles/maibatsu-sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu AudaCity Sanchez"],
 			"sources": []
@@ -1968,6 +2160,7 @@
 			"id": "vehicles/maibatsu-berserker-sanchez",
 			"set": "leonida-man",
 			"name": "Berserker Sanchez",
+			"base": "vehicles/maibatsu-sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Berserker Sanchez"],
 			"sources": []
@@ -1976,6 +2169,7 @@
 			"id": "vehicles/piccia-big-cat-furia",
 			"set": "leonida-man",
 			"name": "Big Cat Furia",
+			"base": "vehicles/grotti-furia",
 			"status": "confirmed",
 			"aliases": ["Piccia Big Cat Furia"],
 			"sources": []
@@ -1984,6 +2178,7 @@
 			"id": "vehicles/lapwing-black-dragon-mallard",
 			"set": "leonida-man",
 			"name": "Black Dragon Mallard",
+			"base": "vehicles/lapwing-mallard",
 			"status": "confirmed",
 			"aliases": ["Lapwing Black Dragon Mallard"],
 			"sources": []
@@ -1992,6 +2187,7 @@
 			"id": "vehicles/buckingham-black-dragon-maverick",
 			"set": "leonida-man",
 			"name": "Black Dragon Maverick",
+			"base": "vehicles/buckingham-maverick",
 			"status": "confirmed",
 			"aliases": ["Buckingham Black Dragon Maverick"],
 			"sources": []
@@ -2000,6 +2196,7 @@
 			"id": "vehicles/karin-busted-cheater-rebel",
 			"set": "leonida-man",
 			"name": "Busted Cheater Rebel",
+			"base": "vehicles/karin-rebel-84",
 			"status": "confirmed",
 			"aliases": ["Karin Busted Cheater Rebel"],
 			"sources": []
@@ -2008,6 +2205,7 @@
 			"id": "vehicles/maibatsu-celebration-caddy",
 			"set": "leonida-man",
 			"name": "Celebration Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Celebration Caddy"],
 			"sources": []
@@ -2016,6 +2214,7 @@
 			"id": "vehicles/maibatsu-cellerica-caddy",
 			"set": "leonida-man",
 			"name": "Cellerica Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Cellerica Caddy"],
 			"sources": []
@@ -2024,6 +2223,7 @@
 			"id": "vehicles/dinka-diy-chavos",
 			"set": "leonida-man",
 			"name": "DIY Chavos",
+			"base": "vehicles/dinka-chavos-xs",
 			"status": "confirmed",
 			"aliases": ["Dinka DIY Chavos"],
 			"sources": []
@@ -2032,6 +2232,7 @@
 			"id": "vehicles/maibatsu-donk-boomazoom",
 			"set": "leonida-man",
 			"name": "Donk Boomazoom",
+			"base": "vehicles/maibatsu-boomazoom",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Donk Boomazoom"],
 			"sources": []
@@ -2040,6 +2241,7 @@
 			"id": "vehicles/maibatsu-donk-caddy",
 			"set": "leonida-man",
 			"name": "Donk Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Donk Caddy"],
 			"sources": []
@@ -2048,6 +2250,7 @@
 			"id": "vehicles/dinka-donk-verus",
 			"set": "leonida-man",
 			"name": "Donk Verus",
+			"base": "vehicles/dinka-verus",
 			"status": "confirmed",
 			"aliases": ["Dinka Donk Verus"],
 			"sources": []
@@ -2056,6 +2259,7 @@
 			"id": "vehicles/osprey-erotic-journey",
 			"set": "leonida-man",
 			"name": "Erotic Journey",
+			"base": "vehicles/osprey-journey-78",
 			"status": "confirmed",
 			"aliases": ["Osprey Erotic Journey"],
 			"sources": []
@@ -2064,6 +2268,7 @@
 			"id": "vehicles/vapid-finns-reclaimer",
 			"set": "leonida-man",
 			"name": "Finns Reclaimer",
+			"base": "vehicles/vapid-reclaimer",
 			"status": "confirmed",
 			"aliases": ["Vapid Finns Reclaimer"],
 			"sources": []
@@ -2080,6 +2285,7 @@
 			"id": "vehicles/declasse-ghosts-exposed-parkland",
 			"set": "leonida-man",
 			"name": "Ghosts Exposed Parkland",
+			"base": "vehicles/declasse-parkland-71",
 			"status": "confirmed",
 			"aliases": ["Declasse Ghosts Exposed Parkland"],
 			"sources": []
@@ -2088,6 +2294,7 @@
 			"id": "vehicles/maibatsu-lowrider-boomazoom",
 			"set": "leonida-man",
 			"name": "Lowrider Boomazoom",
+			"base": "vehicles/maibatsu-boomazoom",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Lowrider Boomazoom"],
 			"sources": []
@@ -2096,6 +2303,7 @@
 			"id": "vehicles/maibatsu-lowrider-caddy",
 			"set": "leonida-man",
 			"name": "Lowrider Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Lowrider Caddy"],
 			"sources": []
@@ -2104,6 +2312,7 @@
 			"id": "vehicles/karin-monster-futo",
 			"set": "leonida-man",
 			"name": "Monster Futo",
+			"base": "vehicles/karin-futo",
 			"status": "confirmed",
 			"aliases": ["Karin Monster Futo"],
 			"sources": []
@@ -2112,6 +2321,7 @@
 			"id": "vehicles/maibatsu-myways-manchez",
 			"set": "leonida-man",
 			"name": "MyWays Manchez",
+			"base": "vehicles/maibatsu-manchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu MyWays Manchez"],
 			"sources": []
@@ -2120,6 +2330,7 @@
 			"id": "vehicles/maibatsu-partytime-caddy",
 			"set": "leonida-man",
 			"name": "Partytime Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Partytime Caddy"],
 			"sources": []
@@ -2128,6 +2339,7 @@
 			"id": "vehicles/willard-preachers-moocher",
 			"set": "leonida-man",
 			"name": "Preacher's Moocher",
+			"base": "vehicles/willard-moocher-83",
 			"status": "confirmed",
 			"aliases": ["Willard Preacher's Moocher"],
 			"sources": []
@@ -2136,6 +2348,7 @@
 			"id": "vehicles/maibatsu-punk-putter-caddy",
 			"set": "leonida-man",
 			"name": "Punk Putter Caddy",
+			"base": "vehicles/nagasaki-caddy",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Punk Putter Caddy"],
 			"sources": []
@@ -2144,6 +2357,7 @@
 			"id": "vehicles/nagasaki-rudolph-tao",
 			"set": "leonida-man",
 			"name": "Rudolph Tao",
+			"base": "vehicles/nagasaki-tao",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Rudolph Tao"],
 			"sources": []
@@ -2152,6 +2366,7 @@
 			"id": "vehicles/maibatsu-speedy-boomazoom",
 			"set": "leonida-man",
 			"name": "Speedy Boomazoom",
+			"base": "vehicles/maibatsu-boomazoom",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Speedy Boomazoom"],
 			"sources": []
@@ -2160,6 +2375,7 @@
 			"id": "vehicles/declasse-truther-burrito",
 			"set": "leonida-man",
 			"name": "Truther Burrito",
+			"base": "vehicles/declasse-burrito",
 			"status": "confirmed",
 			"aliases": ["Declasse Truther Burrito"],
 			"sources": []
@@ -2168,6 +2384,7 @@
 			"id": "vehicles/seashark-westbound-azure",
 			"set": "leonida-man",
 			"name": "Westbound Azure",
+			"base": "vehicles/seashark-azure",
 			"status": "confirmed",
 			"aliases": ["Seashark Westbound Azure"],
 			"sources": []
@@ -2176,6 +2393,7 @@
 			"id": "vehicles/maibatsu-yesteryear-boomazoom",
 			"set": "leonida-man",
 			"name": "Yesteryear Boomazoom",
+			"base": "vehicles/maibatsu-boomazoom",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Yesteryear Boomazoom"],
 			"sources": []
@@ -2192,6 +2410,7 @@
 			"id": "vehicles/dinka-ahol-blista",
 			"set": "fine-art",
 			"name": "Ahol Blista",
+			"base": "vehicles/dinka-blista-85",
 			"status": "confirmed",
 			"aliases": ["Dinka Ahol Blista"],
 			"sources": []
@@ -2208,6 +2427,7 @@
 			"id": "vehicles/calder-dot-matrix-dibnah",
 			"set": "fine-art",
 			"name": "Dot Matrix Dibnah",
+			"base": "vehicles/calder-dibnah",
 			"status": "confirmed",
 			"aliases": ["Calder Dot Matrix Dibnah"],
 			"sources": []
@@ -2224,6 +2444,7 @@
 			"id": "vehicles/schyster-flower-child-woodland",
 			"set": "fine-art",
 			"name": "Flower Child Woodland",
+			"base": "vehicles/schyster-woodland-85",
 			"status": "confirmed",
 			"aliases": ["Schyster Flower Child Woodland"],
 			"sources": []
@@ -2232,6 +2453,7 @@
 			"id": "vehicles/declasse-flower-powered-rancher",
 			"set": "fine-art",
 			"name": "Flower Powered Rancher",
+			"base": "vehicles/declasse-rancher",
 			"status": "confirmed",
 			"aliases": ["Declasse Flower Powered Rancher"],
 			"sources": []
@@ -2240,6 +2462,7 @@
 			"id": "vehicles/nagasaki-hung-carbon-rs",
 			"set": "fine-art",
 			"name": "Hung Carbon RS",
+			"base": "vehicles/nagasaki-carbon-rs",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Hung Carbon RS"],
 			"sources": []
@@ -2264,6 +2487,7 @@
 			"id": "vehicles/ubermacht-pop-art-cypher",
 			"set": "fine-art",
 			"name": "Pop Art Cypher",
+			"base": "vehicles/ubermacht-cypher",
 			"status": "confirmed",
 			"aliases": ["Ubermacht Pop Art Cypher"],
 			"sources": []
@@ -2272,6 +2496,7 @@
 			"id": "vehicles/pegassi-splattered-vitello",
 			"set": "fine-art",
 			"name": "Splattered Vitello",
+			"base": "vehicles/pegassi-vitello",
 			"status": "confirmed",
 			"aliases": ["Pegassi Splattered Vitello"],
 			"sources": []
@@ -2280,6 +2505,7 @@
 			"id": "vehicles/shitzu-street-art-squalo",
 			"set": "fine-art",
 			"name": "Street Art Squalo",
+			"base": "vehicles/shitzu-squalo",
 			"status": "confirmed",
 			"aliases": ["Shitzu Street Art Squalo"],
 			"sources": []
@@ -2288,6 +2514,7 @@
 			"id": "vehicles/declasse-tap-tap-walton",
 			"set": "fine-art",
 			"name": "Tap-Tap Walton",
+			"base": "vehicles/declasse-walton-81",
 			"status": "confirmed",
 			"aliases": ["Declasse Tap-Tap Walton"],
 			"sources": []
@@ -2304,6 +2531,7 @@
 			"id": "vehicles/declasse-trippin-picador",
 			"set": "fine-art",
 			"name": "Trippin' Picador",
+			"base": "vehicles/declasse-picador-72",
 			"status": "confirmed",
 			"aliases": ["Declasse Trippin' Picador"],
 			"sources": []
@@ -2320,6 +2548,7 @@
 			"id": "vehicles/bravado-alpha-bison",
 			"set": "law-order",
 			"name": "Alpha Bison",
+			"base": "vehicles/bravado-bison",
 			"status": "confirmed",
 			"aliases": ["Bravado Alpha Bison"],
 			"sources": []
@@ -2328,6 +2557,7 @@
 			"id": "vehicles/lure-predator-cold-case-l35p",
 			"set": "law-order",
 			"name": "Cold Case L35P",
+			"base": "vehicles/lure-predator-l35p",
 			"status": "confirmed",
 			"aliases": ["Lure Predator Cold Case L35P"],
 			"sources": []
@@ -2336,6 +2566,7 @@
 			"id": "vehicles/invetero-enforcer-coquette",
 			"set": "law-order",
 			"name": "Enforcer Coquette",
+			"base": "vehicles/invetero-coquette",
 			"status": "confirmed",
 			"aliases": ["Invetero Enforcer Coquette"],
 			"sources": []
@@ -2344,6 +2575,7 @@
 			"id": "vehicles/buckingham-lacewing-maverick",
 			"set": "law-order",
 			"name": "Lacewing Maverick",
+			"base": "vehicles/buckingham-maverick",
 			"status": "confirmed",
 			"aliases": ["Buckingham Lacewing Maverick"],
 			"sources": []
@@ -2352,6 +2584,7 @@
 			"id": "vehicles/pegassi-valiant-tempesta",
 			"set": "law-order",
 			"name": "Valiant Tempesta",
+			"base": "vehicles/pegassi-tempesta",
 			"status": "confirmed",
 			"aliases": ["Pegassi Valiant Tempesta"],
 			"sources": []
@@ -2360,6 +2593,7 @@
 			"id": "vehicles/albany-booty-bang-cavalcade",
 			"set": "clout-chaser",
 			"name": "Booty Bang Cavalcade",
+			"base": "vehicles/albany-cavalcade-xl",
 			"status": "confirmed",
 			"aliases": ["Albany Booty Bang Cavalcade"],
 			"sources": []
@@ -2368,6 +2602,7 @@
 			"id": "vehicles/lapwing-booty-bang-nimbus",
 			"set": "clout-chaser",
 			"name": "Booty Bang Nimbus",
+			"base": "vehicles/buckingham-nimbus",
 			"status": "confirmed",
 			"aliases": ["Lapwing Booty Bang Nimbus"],
 			"sources": []
@@ -2384,6 +2619,7 @@
 			"id": "vehicles/benefactor-dwnplys-schutzen",
 			"set": "clout-chaser",
 			"name": "DWNPLY's Schutzen",
+			"base": "vehicles/benefactor-schutzen",
 			"status": "confirmed",
 			"aliases": ["Benefactor DWNPLY's Schutzen"],
 			"sources": []
@@ -2392,6 +2628,7 @@
 			"id": "vehicles/vapid-jackals-caracara",
 			"set": "clout-chaser",
 			"name": "Jackals Caracara",
+			"base": "vehicles/vapid-caracara",
 			"status": "confirmed",
 			"aliases": ["Vapid Jackals Caracara"],
 			"sources": []
@@ -2400,6 +2637,7 @@
 			"id": "vehicles/maibatsu-jackals-sanchez",
 			"set": "clout-chaser",
 			"name": "Jackals Sanchez",
+			"base": "vehicles/maibatsu-sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Jackals Sanchez"],
 			"sources": []
@@ -2408,6 +2646,7 @@
 			"id": "vehicles/albany-narcos-cavalcade",
 			"set": "clout-chaser",
 			"name": "Narcos Cavalcade",
+			"base": "vehicles/albany-cavalcade-xl",
 			"status": "confirmed",
 			"aliases": ["Albany Narcos Cavalcade"],
 			"sources": []
@@ -2416,6 +2655,7 @@
 			"id": "vehicles/lure-predator-rainbow-ripple-l20s",
 			"set": "clout-chaser",
 			"name": "Rainbow Ripple L20S",
+			"base": "vehicles/lure-predator-l20s",
 			"status": "confirmed",
 			"aliases": ["Lure Predator Rainbow Ripple L20S"],
 			"sources": []
@@ -2424,6 +2664,7 @@
 			"id": "vehicles/del-perro-candyman-scorcher",
 			"set": "pedal-power",
 			"name": "Candyman Scorcher",
+			"base": "vehicles/del-perro-scorcher",
 			"status": "confirmed",
 			"aliases": ["Del Perro Candyman Scorcher"],
 			"sources": []
@@ -2432,6 +2673,7 @@
 			"id": "vehicles/walter-ghost-cruiser",
 			"set": "pedal-power",
 			"name": "Ghost Cruiser",
+			"base": "vehicles/walter-cruiser",
 			"status": "confirmed",
 			"aliases": ["Walter Ghost Cruiser"],
 			"sources": []
@@ -2440,6 +2682,7 @@
 			"id": "vehicles/del-perro-glacier-erode",
 			"set": "pedal-power",
 			"name": "Glacier Erode",
+			"base": "vehicles/del-perro-erode",
 			"status": "confirmed",
 			"aliases": ["Del Perro Glacier Erode"],
 			"sources": []
@@ -2448,6 +2691,7 @@
 			"id": "vehicles/tuff-immortal-bmx",
 			"set": "pedal-power",
 			"name": "Immortal BMX",
+			"base": "vehicles/tuff-bmx",
 			"status": "confirmed",
 			"aliases": ["Tuff Immortal BMX"],
 			"sources": []
@@ -2456,6 +2700,7 @@
 			"id": "vehicles/del-perro-midsummer-erode",
 			"set": "pedal-power",
 			"name": "Midsummer Erode",
+			"base": "vehicles/del-perro-erode",
 			"status": "confirmed",
 			"aliases": ["Del Perro Midsummer Erode"],
 			"sources": []
@@ -2464,6 +2709,7 @@
 			"id": "vehicles/tuff-millionaire-bmx",
 			"set": "pedal-power",
 			"name": "Millionaire BMX",
+			"base": "vehicles/tuff-bmx",
 			"status": "confirmed",
 			"aliases": ["Tuff Millionaire BMX"],
 			"sources": []
@@ -2472,6 +2718,7 @@
 			"id": "vehicles/declasse-bugstars-burrito",
 			"set": "throwback",
 			"name": "Bugstars Burrito",
+			"base": "vehicles/declasse-burrito",
 			"status": "confirmed",
 			"aliases": ["Declasse Bugstars Burrito"],
 			"sources": []
@@ -2480,6 +2727,7 @@
 			"id": "vehicles/albany-cuban-hermes",
 			"set": "throwback",
 			"name": "Cuban Hermes",
+			"base": "vehicles/albany-hermes-50",
 			"status": "confirmed",
 			"aliases": ["Albany Cuban Hermes"],
 			"sources": []
@@ -2488,6 +2736,7 @@
 			"id": "vehicles/buckingham-love-fist-shamal",
 			"set": "throwback",
 			"name": "Love Fist Shamal",
+			"base": "vehicles/buckingham-shamal",
 			"status": "confirmed",
 			"aliases": ["Buckingham Love Fist Shamal"],
 			"sources": []
@@ -2504,6 +2753,7 @@
 			"id": "vehicles/western-malibu-zombie-bobber",
 			"set": "throwback",
 			"name": "Malibu Zombie Bobber",
+			"base": "vehicles/western-zombie-chopper",
 			"status": "confirmed",
 			"aliases": ["Western Malibu Zombie Bobber"],
 			"sources": []

@@ -16,6 +16,7 @@ import {
 	type SeedItem,
 	type Spoiler,
 	type Tip,
+	type VehicleType,
 } from "./schema"
 import { resolveTier, tierErrors, tierItemSources } from "./tiers"
 
@@ -216,7 +217,7 @@ function buildItem(
 	return ruleErrors.length > 0 ? { errors: ruleErrors } : { item, errors: [] }
 }
 
-/** Spec §8.4, §8.6, §8.7: what the schema cannot see on its own. */
+/** Spec §3, §8.4, §8.6, §8.7: what the schema cannot see on its own. */
 function extrasErrors(category: string, group: string, input: ItemInput): string[] {
 	const { id } = input
 	const errors: string[] = []
@@ -238,6 +239,14 @@ function extrasErrors(category: string, group: string, input: ItemInput): string
 			`${id}: online and platform-limited items wait for the Settings preference (spec §8.6)`
 		)
 	if (input.specs) errors.push(...specErrors(id, category, group, input.specs))
+	// Spec §3: a base model is a Standout's alone, and a type is named only where the tab does not
+	// say it, so a slip cannot give a car or a gun the words "bike" or "boat".
+	if (input.base !== undefined && `${category}/${group}` !== "vehicles/standout")
+		errors.push(`${id}: only a Standout names a base (spec §3)`)
+	if (input.type !== undefined && `${category}/${group}` !== "vehicles/service")
+		errors.push(
+			`${id}: only a Service vehicle names its type; a Standout takes its base's (spec §3)`
+		)
 	return errors
 }
 
@@ -335,6 +344,37 @@ function nameErrors(category: string, items: SeedItem[]): string[] {
 	return errors
 }
 
+/** The type a whole tab holds, which a Standout built on one of its items takes. */
+export const TAB_TYPES: Readonly<Record<string, VehicleType>> = {
+	"vehicles/bikes": "bike",
+	"vehicles/watercraft": "boat",
+	"vehicles/aircraft": "aircraft",
+}
+
+/** Spec §3: each `base` is an item in another group of the same category, so a Standout never
+ *  points at another Standout. The Standout takes its base's type: the one the base names, else
+ *  the one its tab holds. */
+function resolveBases(
+	category: string,
+	items: SeedItem[]
+): { items: SeedItem[]; errors: string[] } {
+	const byId = new Map(items.map((item) => [item.id, item]))
+	const errors: string[] = []
+	const resolved = items.map((item) => {
+		if (item.base === undefined) return item
+		const base = byId.get(item.base)
+		if (!base) errors.push(`${item.id}: base ${item.base} is not an item in ${category}`)
+		else if (base.group === item.group)
+			errors.push(`${item.id}: base ${item.base} sits in ${item.group} too; name the base model`)
+		else {
+			const type = base.type ?? TAB_TYPES[`${category}/${base.group}`]
+			if (type !== undefined) return { ...item, type }
+		}
+		return item
+	})
+	return { items: resolved, errors }
+}
+
 export function buildSeed(input: SeedInput): SeedResult {
 	const parsed = categoriesFileSchema.safeParse(input.categories)
 	if (!parsed.success)
@@ -405,7 +445,9 @@ export function buildSeed(input: SeedInput): SeedResult {
 			own.push(...built.items)
 		}
 		errors.push(...nameErrors(category.id, own))
-		items.push(...own)
+		const based = resolveBases(category.id, own)
+		errors.push(...based.errors)
+		items.push(...based.items)
 	}
 	errors.push(...duplicates(allIds).map((id) => `duplicate id ${id}`))
 	const shipped = parseShipped(input.shipped)

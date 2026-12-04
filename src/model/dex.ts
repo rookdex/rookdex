@@ -9,7 +9,7 @@ import {
 	type Translator,
 } from "../i18n"
 import type { SeedItem } from "./schema"
-import { normalize, type SearchTerms, searchFields } from "./search"
+import { type SearchTerms, searchText } from "./search"
 import { ITEM_TERMS, SEARCH_TERMS } from "./searchTerms"
 import { categoryIds, groupItems, seedGroups } from "./seed"
 import type { SeedGroup } from "./seedBuild"
@@ -95,8 +95,8 @@ export interface DexSearchRow {
 	statusWord: string
 	/** "<category> · <group>" in the page language. */
 	place: string
-	/** What searchFields gives (name, aliases, group, set and own words), normalized. One string is enough: a
-	 *  query word never holds a space after normalize, so it cannot match across two fields. */
+	/** What searchFields gives (name, aliases, group, set, type and own words), normalized into one
+	 *  string by searchText, which the tracker matches against too. */
 	search: string
 }
 
@@ -119,7 +119,7 @@ export function dexSearchRows(
 				status: item.status,
 				statusWord: item.status === "confirmed" ? t("tracker.confirmed") : t("dex.expected"),
 				place: seedPlace(t, category.id, group.id),
-				search: normalize(searchFields(item, terms, itemTerms).join(" ")),
+				search: searchText(item, terms, itemTerms),
 			}))
 		)
 	)
