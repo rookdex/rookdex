@@ -64,6 +64,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
   ```
 
 - **No `category` or `group` on an item.** The folder and file give them. `set` is optional and must match a set in the header.
+- **`base` and `type` (vehicles).** A Standout's optional `base` is the id of its base model: an item in another group of the same category with no `base` of its own. The build fails on any other id, so a Standout never names another Standout. The build gives the Standout its base's `type`, either the one the base names or the one its tab holds (bike, boat, aircraft), and search gives it that type's words: "bike" finds the Burnished Alvino. A Service vehicle whose tab does not say its type names it in `type` (`golf-cart`, `truck`, `aircraft`, `boat`).
 - **`src/seed/categories.json`** lists the category order and which category is a spoiler. Labels stay in `src/locales/{en,nb}.json` as `category.<id>`, `group.<id>` and `set.<id>`.
 - **`total`** is the game's count for the group or set. The build fails when more items are listed than the total. When fewer are listed, the view says "Listed 60 of 125".
 - **`sort: name | file`.** `name` sorts numbers by value and ignores a leading model year ("1955 ", "'70 " or "’70 ") and leading punctuation, so "'70 Vapid Ganado" and "1955 Vapid Stanier" sort under V and "Hoop 10" comes after "Hoop 9". `file` keeps the order in the file (card numbers, chapter order).

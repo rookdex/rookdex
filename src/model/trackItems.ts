@@ -16,6 +16,7 @@ export type TrackItem = Pick<
 	| "retired"
 	| "uncounted"
 	| "edition"
+	| "type"
 	| "description"
 	| "precedent"
 >

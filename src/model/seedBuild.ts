@@ -16,6 +16,7 @@ import {
 	type SeedItem,
 	type Spoiler,
 	type Tip,
+	type VehicleType,
 } from "./schema"
 import { resolveTier, tierErrors, tierItemSources } from "./tiers"
 
@@ -335,6 +336,41 @@ function nameErrors(category: string, items: SeedItem[]): string[] {
 	return errors
 }
 
+/** The type a whole tab holds, which a Standout built on one of its items takes. */
+const TAB_TYPES: Readonly<Record<string, VehicleType>> = {
+	"vehicles/bikes": "bike",
+	"vehicles/watercraft": "boat",
+	"vehicles/aircraft": "aircraft",
+}
+
+/** Spec §3: each `base` is an item in another group of the same category with no base of its
+ *  own, so a Standout never points at another Standout. The item takes its base's type: the one
+ *  the base names, else the one its tab holds. An item with a base names no type itself. */
+function resolveBases(
+	category: string,
+	items: SeedItem[]
+): { items: SeedItem[]; errors: string[] } {
+	const byId = new Map(items.map((item) => [item.id, item]))
+	const errors: string[] = []
+	const resolved = items.map((item) => {
+		if (item.base === undefined) return item
+		const base = byId.get(item.base)
+		if (item.type !== undefined)
+			errors.push(`${item.id}: an item with a base takes its type from it; drop type`)
+		if (!base) errors.push(`${item.id}: base ${item.base} is not an item in ${category}`)
+		else if (base.group === item.group)
+			errors.push(`${item.id}: base ${item.base} sits in ${item.group} too; name the base model`)
+		else if (base.base !== undefined)
+			errors.push(`${item.id}: base ${item.base} has a base of its own; name the base model`)
+		else {
+			const type = base.type ?? TAB_TYPES[`${category}/${base.group}`]
+			if (type !== undefined) return { ...item, type }
+		}
+		return item
+	})
+	return { items: resolved, errors }
+}
+
 export function buildSeed(input: SeedInput): SeedResult {
 	const parsed = categoriesFileSchema.safeParse(input.categories)
 	if (!parsed.success)
@@ -405,7 +441,9 @@ export function buildSeed(input: SeedInput): SeedResult {
 			own.push(...built.items)
 		}
 		errors.push(...nameErrors(category.id, own))
-		items.push(...own)
+		const based = resolveBases(category.id, own)
+		errors.push(...based.errors)
+		items.push(...based.items)
 	}
 	errors.push(...duplicates(allIds).map((id) => `duplicate id ${id}`))
 	const shipped = parseShipped(input.shipped)

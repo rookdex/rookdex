@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import en from "../locales/en.json"
 import nb from "../locales/nb.json"
+import { VEHICLE_TYPES } from "./schema"
 import { searchFields } from "./search"
 import { ITEM_TERMS, missingTerms, SEARCH_TERMS } from "./searchTerms"
 import { seedItems } from "./seed"
@@ -109,44 +110,31 @@ describe("search terms (spec §3.2)", () => {
 		// The old Commercial group's word, and the one truck outside the Trucks class.
 		expect(fields("vehicles/maibatsu-mule")).toContain("commercial")
 		expect(fields("vehicles/brute-stockade")).toContain("lastebil")
-		// A Standout carries its base model's type word exactly when the base is a bike, boat, aircraft
-		// or golf cart, in its own tab or in Service. The base is the item of the same make (first name
-		// word, after any year) whose model word ends the Standout's name: "Burnished Alvino" on
-		// "Principe Alvino V1".
-		const words = (name: string) =>
-			name
-				.toLowerCase()
-				.split(/[^a-z0-9]+/)
-				.filter(Boolean)
-		const TAB_TYPE: Record<string, string> = {
+		// A Standout carries its base model's type words exactly when the base is a bike, boat, aircraft
+		// or golf cart, in its own tab or in Service: the seed's `base`, resolved by seedBuild.
+		const byId = new Map(seedItems.map((item) => [item.id, item]))
+		const TAB_WORD: Record<string, string> = {
 			bikes: "motorsykkel",
 			watercraft: "båt",
 			aircraft: "fly",
 		}
-		const typeOf = (item: (typeof seedItems)[number]) =>
-			TAB_TYPE[item.group] ??
-			(item.group === "service"
-				? ["golfbil", "båt", "fly"].find((word) => ITEM_TERMS[item.id]?.includes(word))
-				: undefined)
-		const typedBases = seedItems.filter((i) => i.group !== "standout" && typeOf(i) !== undefined)
+		const TYPE_WORD: Record<string, string> = {
+			...TAB_WORD,
+			"golf-cart": "golfbil",
+			truck: "lastebil",
+		}
 		const standouts = seedItems.filter((i) => i.group === "standout")
-		const expected = standouts.flatMap((standout) => {
-			const own = words(standout.name)
-			const make = standout.id.slice("vehicles/".length).split("-")[0]
-			const base = typedBases.find((item) => {
-				const name = words(item.name)
-				const model = [name.at(-1), name.filter((word) => !/\d/.test(word)).at(-1)]
-				return (
-					name.find((word) => !/^\d+$/.test(word)) === make &&
-					model.some((word) => word !== undefined && own.includes(word))
-				)
-			})
-			return base === undefined ? [] : [[standout.id, typeOf(base)] as const]
+		const typed = standouts.flatMap((standout) => {
+			const base = standout.base === undefined ? undefined : byId.get(standout.base)
+			const word = base && (base.type ? TYPE_WORD[base.type] : TAB_WORD[base.group])
+			return word === undefined ? [] : [[standout.id, word] as const]
 		})
-		const typed = standouts.filter((i) => ITEM_TERMS[i.id] !== undefined)
-		expect(expected.length).toBeGreaterThan(90)
-		expect(typed.map((i) => i.id).sort()).toEqual(expected.map(([id]) => id).sort())
-		for (const [id, word] of expected) expect(ITEM_TERMS[id], id).toContain(word)
+		expect(typed.length).toBeGreaterThan(90)
+		for (const [id, word] of typed) expect(fields(id), id).toContain(word)
+		// A Standout of a car takes no type word, only its set's words.
+		const typedIds = new Set(typed.map(([id]) => id))
+		for (const standout of standouts.filter((i) => !typedIds.has(i.id)))
+			expect(standout.type, standout.id).toBeUndefined()
 		expect(fields("vehicles/principe-burnished-alvino")).toContain("motorsykkel")
 		expect(fields("vehicles/grotti-preziosa-cheetah")).not.toContain("boat")
 	})
@@ -163,6 +151,11 @@ describe("search terms (spec §3.2)", () => {
 		]
 		expect(sets.length).toBeGreaterThan(0)
 		expect(missingTerms(sets, SEARCH_TERMS, { en: setLabels(en), nb: setLabels(nb) })).toEqual([])
+	})
+
+	it("give every vehicle type its words, under the key searchFields reads", () => {
+		for (const type of VEHICLE_TYPES)
+			expect(SEARCH_TERMS[`type:${type}`]?.length ?? 0, type).toBeGreaterThan(0)
 	})
 
 	it("find guns and their variants by class word", () => {
