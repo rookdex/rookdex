@@ -1,0 +1,551 @@
+{
+	"group": "hunting",
+	"order": 1,
+	"total": 61,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-hunting-animals/",
+			"title": "GTA 6 All Hunting Animals"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Animals",
+			"title": "Animals - GTA 6 Guide - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "animals/albino-american-alligator",
+			"name": "Albino American Alligator",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/american-alligator",
+			"name": "American Alligator",
+			"status": "confirmed",
+			"description": "Seen in Trailer 1.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
+				},
+				{
+					"url": "https://www.gamesradar.com/gta-6-trailer-1-breakdown-things-you-missed/",
+					"title": "GTA 6 trailer breakdown - 12 things you might have missed"
+				}
+			]
+		},
+		{
+			"id": "animals/albino-spectacled-caiman",
+			"name": "Albino Spectacled Caiman",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/american-black-bear",
+			"name": "American Black Bear",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/american-crocodile",
+			"name": "American Crocodile",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/fox",
+			"name": "American Red Fox",
+			"status": "confirmed",
+			"aliases": ["Fox"],
+			"sources": []
+		},
+		{
+			"id": "animals/black-fox",
+			"name": "Black Fox",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/blue-axanthic-iguana",
+			"name": "Blue Axanthic Iguana",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/box-turtle",
+			"name": "Box Turtle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/canada-goose",
+			"name": "Canada Goose",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/cane-toad",
+			"name": "Cane Toad",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/corn-snake",
+			"name": "Corn Snake",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/eastern-coral-snake",
+			"name": "Eastern Coral Snake",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/eastern-cottontail-rabbit",
+			"name": "Eastern Cottontail Rabbit",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/snake",
+			"name": "Eastern Diamondback Rattlesnake",
+			"status": "confirmed",
+			"aliases": ["Snake"],
+			"sources": []
+		},
+		{
+			"id": "wildlife/squirrel",
+			"name": "Eastern Gray Squirrel",
+			"status": "confirmed",
+			"aliases": ["Squirrel"],
+			"sources": []
+		},
+		{
+			"id": "animals/eastern-spotted-skunk",
+			"name": "Eastern Spotted Skunk",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/gloriana-opossum",
+			"name": "Gloriana Opossum",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/golden-fox",
+			"name": "Golden Fox",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/gray-fox",
+			"name": "Gray Fox",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/green-iguana",
+			"name": "Green Iguana",
+			"status": "confirmed",
+			"description": "Seen in Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
+				},
+				{
+					"url": "https://www.pcgamer.com/games/grand-theft-auto/bodega-cats-trash-pandas-and-a-great-white-shark-the-real-stars-of-the-gta-6-reveal-are-all-the-animals-hiding-in-plain-sight/",
+					"title": "Bodega cats, trash pandas, and a great white shark - PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "animals/gulf-coast-box-turtle",
+			"name": "Gulf Coast Box Turtle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/black-bobcat",
+			"name": "Leonida Black Bobcat",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/bobcat",
+			"name": "Leonida Bobcat",
+			"status": "confirmed",
+			"aliases": ["Bobcat"],
+			"sources": []
+		},
+		{
+			"id": "animals/black-panther",
+			"name": "Leonida Black Panther",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/cottonmouth",
+			"name": "Leonida Cottonmouth",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/kingsnake",
+			"name": "Leonida Kingsnake",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/florida-panther",
+			"name": "Leonida Panther",
+			"status": "confirmed",
+			"aliases": ["Florida panther"],
+			"description": "Seen in screenshots released with Trailer 2.",
+			"sources": [
+				{
+					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
+				},
+				{
+					"url": "https://www.pcgamer.com/games/grand-theft-auto/the-gta-6-map-will-include-a-lush-national-park-in-the-mountains-featuring-hillbilly-mystics-and-paranoid-radicals/",
+					"title": "GTA 6's Mount Kalaga national park screenshots - PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "animals/wild-turkey",
+			"name": "Leonida Wild Turkey",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/wild-white-tom",
+			"name": "Leonida Wild White Tom",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/marsh-rabbit",
+			"name": "Marsh Rabbit",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/mosaic-mottled-duck",
+			"name": "Mosaic Mottled Duck",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/duck",
+			"name": "Mottled Duck",
+			"status": "confirmed",
+			"aliases": ["Duck"],
+			"sources": []
+		},
+		{
+			"id": "animals/nile-monitor",
+			"name": "Nile Monitor",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/nine-banded-armadillo",
+			"name": "Nine-Banded Armadillo",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/north-american-river-otter",
+			"name": "North American River Otter",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/northern-albino-raccoon",
+			"name": "Northern Albino Raccoon",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/northern-black-coyote",
+			"name": "Northern Black Coyote",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/northern-coyote",
+			"name": "Northern Coyote",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/raccoon",
+			"name": "Northern Raccoon",
+			"status": "confirmed",
+			"aliases": ["Raccoon"],
+			"sources": []
+		},
+		{
+			"id": "animals/northern-silver-coyote",
+			"name": "Northern Silver Coyote",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/nutria",
+			"name": "Nutria",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/piebald-whitetail-buck",
+			"name": "Piebald Whitetail Buck",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/round-tailed-muskrat",
+			"name": "Round-Tailed Muskrat",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/snapping-turtle",
+			"name": "Snapping Turtle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/softshell-turtle",
+			"name": "Softshell Turtle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/soot-spotted-cottontail-rabbit",
+			"name": "Soot-Spotted Cottontail Rabbit",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/spectacled-caiman",
+			"name": "Spectacled Caiman",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/spotted-wild-boar",
+			"name": "Spotted Wild Boar",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/super-red-iguana",
+			"name": "Super Red Iguana",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/white-river-otter",
+			"name": "White River Otter",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/deer",
+			"name": "Whitetail Deer",
+			"status": "confirmed",
+			"aliases": ["Deer"],
+			"sources": []
+		},
+		{
+			"id": "wildlife/boar",
+			"name": "Wild Boar",
+			"status": "confirmed",
+			"aliases": ["Boar"],
+			"sources": []
+		},
+		{
+			"id": "animals/unique-swamp-alligator",
+			"name": "Unique Swamp Alligator",
+			"status": "confirmed",
+			"sources": [],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, he texts a clue for each unique animal, and it only spawns after that clue.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+							"title": "GTA 6 All Unique Snapmatic Animal Locations (Legendary Animals)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "animals/unique-black-bear",
+			"name": "Unique Black Bear",
+			"status": "confirmed",
+			"sources": [],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, he texts a clue for each unique animal, and it only spawns after that clue.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+							"title": "GTA 6 All Unique Snapmatic Animal Locations (Legendary Animals)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "animals/unique-wild-boar",
+			"name": "Unique Wild Boar",
+			"status": "confirmed",
+			"sources": [],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, he texts a clue for each unique animal, and it only spawns after that clue.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+							"title": "GTA 6 All Unique Snapmatic Animal Locations (Legendary Animals)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "animals/unique-coyote",
+			"name": "Unique Coyote",
+			"status": "confirmed",
+			"sources": [],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, he texts a clue for each unique animal, and it only spawns after that clue.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+							"title": "GTA 6 All Unique Snapmatic Animal Locations (Legendary Animals)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "animals/unique-crocodile",
+			"name": "Unique Crocodile",
+			"status": "confirmed",
+			"sources": [],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, he texts a clue for each unique animal, and it only spawns after that clue.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+							"title": "GTA 6 All Unique Snapmatic Animal Locations (Legendary Animals)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "animals/unique-buck",
+			"name": "Unique Buck",
+			"status": "confirmed",
+			"sources": [],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, he texts a clue for each unique animal, and it only spawns after that clue.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+							"title": "GTA 6 All Unique Snapmatic Animal Locations (Legendary Animals)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "animals/unique-white-fox",
+			"name": "Unique White Fox",
+			"status": "confirmed",
+			"sources": [],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, he texts a clue for each unique animal, and it only spawns after that clue.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+							"title": "GTA 6 All Unique Snapmatic Animal Locations (Legendary Animals)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "animals/unique-panther",
+			"name": "Unique Panther",
+			"status": "confirmed",
+			"sources": [],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, he texts a clue for each unique animal, and it only spawns after that clue.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-unique-snapmatic-animal-locations-legendary-animals/",
+							"title": "GTA 6 All Unique Snapmatic Animal Locations (Legendary Animals)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			]
+		}
+	]
+}

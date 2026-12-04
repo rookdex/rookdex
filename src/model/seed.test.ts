@@ -166,6 +166,44 @@ describe("shipped seed", () => {
 		expect(byAlias("Western Zombie Chopper")).toBe("Western Zombie Bobber")
 		expect(byAlias("Vapid Ganado")).toBe("'70 Vapid Ganado")
 	})
+	it("lists all 255 animals in the game's eight Progress tabs, in the game's tab order", () => {
+		const tabs = seedGroups.filter((group) => group.category === "animals")
+		expect(tabs.map((group) => [group.id, group.total])).toEqual([
+			["hunting", 61],
+			["fishing", 35],
+			["mammals", 18],
+			["cats-dogs", 34],
+			["reptiles-amphibians", 6],
+			["birds", 60],
+			["aquatic", 18],
+			["other-animals", 23],
+		])
+		const animals = seedItems.filter((item) => item.category === "animals")
+		for (const tab of tabs) {
+			const live = animals.filter((item) => item.group === tab.id && !item.retired)
+			expect(live, tab.id).toHaveLength(tab.total ?? 0)
+		}
+		expect(animals.filter((item) => item.retired).map((item) => item.id)).toEqual([
+			"wildlife/beaver",
+			"wildlife/loggerhead-sea-turtle",
+			"wildlife/great-white-shark",
+		])
+	})
+	it("keeps the pre-launch animal ids under their released names, the old name as an alias", () => {
+		const item = (id: string) => seedItems.find((i) => i.id === id)
+		expect(item("wildlife/pigeon")).toMatchObject({ name: "Rock Pigeon", aliases: ["Pigeon"] })
+		expect(item("wildlife/herring-gull")).toMatchObject({
+			name: "American Herring Gull",
+			group: "birds",
+			aliases: ["Herring Gull"],
+		})
+		expect(item("wildlife/florida-panther")).toMatchObject({
+			name: "Leonida Panther",
+			group: "hunting",
+		})
+		// A case-only alias adds nothing, since search ignores case.
+		expect(item("wildlife/american-flamingo")?.aliases).toBeUndefined()
+	})
 	it("follows categories.json and keeps every shipped id", () => {
 		expect(categoryIds(seedItems)).toEqual([
 			"vehicles",
@@ -177,7 +215,7 @@ describe("shipped seed", () => {
 			"challenges",
 			"places",
 		])
-		expect(seedItems).toHaveLength(992)
+		expect(seedItems).toHaveLength(1225)
 		expect(seedItems.find((i) => i.id === "wildlife/pelican")).toMatchObject({
 			category: "animals",
 			group: "birds",
