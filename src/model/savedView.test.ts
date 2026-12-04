@@ -36,6 +36,7 @@ describe("saved tracker view", () => {
 			scroll: 640,
 			several: false,
 			cards: null,
+			closed: [],
 		})
 		expect(openingView({ search: "?phase=after", hash: "" }, saved).query).toBe("peli")
 		expect(openingView(bare, null)).toEqual({
@@ -44,6 +45,7 @@ describe("saved tracker view", () => {
 			scroll: null,
 			several: false,
 			cards: null,
+			closed: [],
 		})
 	})
 
@@ -55,6 +57,7 @@ describe("saved tracker view", () => {
 			scroll: 640,
 			several: false,
 			cards: null,
+			closed: [],
 		})
 	})
 
@@ -66,6 +69,7 @@ describe("saved tracker view", () => {
 			scroll: null,
 			several: false,
 			cards: null,
+			closed: [],
 		})
 		const item = { search: "", hash: "#item-wildlife/pelican" }
 		expect(openingView(item, saved)).toEqual({
@@ -74,6 +78,7 @@ describe("saved tracker view", () => {
 			scroll: null,
 			several: false,
 			cards: null,
+			closed: [],
 		})
 	})
 
@@ -90,6 +95,28 @@ describe("saved tracker view", () => {
 		expect(openingView(bare, withCards).cards).toBe(144)
 		expect(openingView({ search: "?show=vehicles", hash: "" }, withCards).cards).toBeNull()
 		expect(openingView({ search: "", hash: "#item-wildlife/pelican" }, withCards).cards).toBeNull()
+	})
+
+	it("parseSavedView keeps well-formed fold keys only, and leaves the field out when none are left", () => {
+		const closed = ["vehicles/cars", "collections/collectible-cards/gators"]
+		expect(parseSavedView(JSON.stringify({ ...saved, closed }))?.closed).toEqual(closed)
+		const mixed = [...closed, 3, "cars", "a/b/c/d", "<b>/x", null]
+		expect(parseSavedView(JSON.stringify({ ...saved, closed: mixed }))?.closed).toEqual(closed)
+		expect(parseSavedView(JSON.stringify({ ...saved, closed: ["x"] }))).not.toHaveProperty("closed")
+		expect(
+			parseSavedView(JSON.stringify({ ...saved, closed: "vehicles/cars" }))
+		).not.toHaveProperty("closed")
+		const many = Array.from({ length: 600 }, (_, n) => `vehicles/g-${n}`)
+		expect(parseSavedView(JSON.stringify({ ...saved, closed: many }))?.closed).toHaveLength(500)
+	})
+
+	it("openingView brings the folds back with the saved scroll, never with a fresh link", () => {
+		const withFolds = { ...saved, closed: ["wildlife/birds"] }
+		expect(openingView(bare, withFolds).closed).toEqual(["wildlife/birds"])
+		expect(openingView({ search: "?show=vehicles", hash: "" }, withFolds).closed).toEqual([])
+		expect(openingView({ search: "", hash: "#item-wildlife/pelican" }, withFolds).closed).toEqual(
+			[]
+		)
 	})
 
 	it("parseSavedView reads several as true only when it is true", () => {

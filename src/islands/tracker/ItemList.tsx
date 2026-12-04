@@ -1,4 +1,4 @@
-import { memo, useCallback, useLayoutEffect, useRef, useState } from "react"
+import { memo, useCallback, useLayoutEffect, useRef } from "react"
 import type { Translate } from "../../i18n"
 import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
@@ -58,17 +58,20 @@ export function listCards(
 }
 
 /** How many cards the list renders up to and including the card for `id`, or 0 when the list
- *  does not show it. */
-export function cardsThrough(cards: readonly CategoryCards[], id: string): number {
+ *  does not show it. A closed group renders no cards, so its cards are not counted, unless it
+ *  holds `id`: a jump opens that group first. */
+export function cardsThrough(
+	cards: readonly CategoryCards[],
+	id: string,
+	closed: ReadonlySet<string> = new Set()
+): number {
 	let count = 0
-	for (const { groups } of cards) {
-		for (const { sections } of groups) {
-			for (const { items } of sections) {
-				for (const item of items) {
-					count++
-					if (item.id === id) return count
-				}
-			}
+	for (const { category, groups } of cards) {
+		for (const { group, sections } of groups) {
+			const items = sections.flatMap((section) => section.items)
+			const at = items.findIndex((item) => item.id === id)
+			if (at >= 0) return count + at + 1
+			if (!closed.has(groupKey(category, group))) count += items.length
 		}
 	}
 	return 0
@@ -88,8 +91,10 @@ interface Props {
 	groupMeta: ReadonlyMap<string, { sets: SetMeta[]; total?: number }>
 	/** Per set, keyed by `setKey`, over every countable item. */
 	setCounts: Record<string, Count>
-	/** The search text; a new one opens every set again. */
-	query: string
+	/** Closed groups (`groupKey`) and sets (`setKey`), from `useFolds`. */
+	closed: ReadonlySet<string>
+	/** A group's or set's toggle event. */
+	onFold: (key: string, open: boolean) => void
 	setLabel: (id: string) => string
 	onToggle: (id: string, done: boolean) => void
 	/** Every category id in seed order, so a category with no card left keeps its place. */
@@ -124,7 +129,8 @@ export function ItemList({
 	groupCounts,
 	groupMeta,
 	setCounts,
-	query,
+	closed,
+	onFold,
 	setLabel,
 	onToggle,
 	order,
@@ -151,33 +157,6 @@ export function ItemList({
 		[]
 	)
 	const rowT = useCallback<Translate>((key, vars) => latest.current.t(key, vars), [])
-	const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set())
-	const [closedFor, setClosedFor] = useState(query)
-	if (closedFor !== query) {
-		// A new search opens every set again, so a match never sits in a set the reader closed.
-		setClosedFor(query)
-		setClosed(new Set())
-	}
-	// A pressed type opens its set if the reader had closed it (filters spec §3).
-	const setsKey = sets.join(",")
-	const [closedForSets, setClosedForSets] = useState(setsKey)
-	if (closedForSets !== setsKey) {
-		setClosedForSets(setsKey)
-		setClosed((prev) => {
-			if (!sets.some((key) => prev.has(key))) return prev
-			const next = new Set(prev)
-			for (const key of sets) next.delete(key)
-			return next
-		})
-	}
-	const onSetToggle = (key: string, open: boolean) =>
-		setClosed((prev) => {
-			if (open === !prev.has(key)) return prev
-			const next = new Set(prev)
-			if (open) next.delete(key)
-			else next.add(key)
-			return next
-		})
 	const listedText = (note: Listed | null) =>
 		note && <p className="item-listed">{t("tracker.listed", note)}</p>
 
@@ -193,25 +172,36 @@ export function ItemList({
 	const countText = (count: Count = none) =>
 		t("tracker.count", { done: count.done, total: count.total })
 
-	// Cards still to render in this pass. The list is cut after the `limit`th card, and a category
+	// The cut (`useFill`): the list renders its first `limit` cards, in list order, and a category
 	// or group with no card before the cut waits until the reader scrolls near it, heading and all.
-	// A category with a chip or type row always renders its title and rows, cards or not, so a chip
-	// press never unmounts the chip that has focus (R17); only its cards wait. Such a row past the
-	// cut moves down as earlier cards render. The maps below run in list order, so each call takes
-	// the next cards.
+	// A closed group renders no cards, so it spends none of the limit and the groups after it still
+	// fill; its heading shows as long as no card before it was cut. A category with a chip or type
+	// row always renders its title and rows, cards or not, so a chip press never unmounts the chip
+	// that has focus (R17); only its cards wait. Such a row past the cut moves down as earlier cards
+	// render. Planned in list order before rendering, so each group takes the next cards.
 	let left = limit
-	const take = (list: TrackItem[]) => {
-		const kept = list.slice(0, Math.max(left, 0))
-		left -= kept.length
-		return kept
-	}
+	let cut = false
+	const plan = sections.flatMap((category) => {
+		const shownGroups = (cards.get(category) ?? []).flatMap(({ group, sections: parts }) => {
+			const key = groupKey(category, group)
+			if (closed.has(key)) return cut ? [] : [{ group, key, parts: [] }]
+			const kept = parts.flatMap((section) => {
+				const items = section.items.slice(0, Math.max(left, 0))
+				left -= items.length
+				if (items.length < section.items.length) cut = true
+				return items.length > 0 ? [{ ...section, items }] : []
+			})
+			return kept.length > 0 ? [{ group, key, parts: kept }] : []
+		})
+		return shownGroups.length > 0 || hasRow(category) ? [{ category, groups: shownGroups }] : []
+	})
 
 	return (
 		<div className="item-list">
-			{sections.map((category) => {
-				if (left <= 0 && !hasRow(category)) return null
+			{plan.map(({ category, groups: shownGroups }) => {
 				const Icon = categoryIcon(category)
 				const chipRow = chips.get(category)
+				const types = typeRows(category)
 				return (
 					<section key={category} className="item-category" aria-labelledby={`cat-${category}`}>
 						{/* The count is the heading's sibling, so the heading's name is the label alone. */}
@@ -236,90 +226,112 @@ export function ItemList({
 								t={t}
 							/>
 						)}
-						{typeRows(category).map((row) => (
-							<ChipRow
-								key={groupKey(row.category, row.group)}
-								name={t("tracker.setChips", { group: groupLabel(row.group) })}
-								chips={row.sets.map((set) => ({
-									key: setKey(row.category, row.group, set),
-									label: setLabel(set),
-								}))}
-								pressed={sets}
-								counts={setCounts}
-								onToggle={onToggleSet}
-								t={t}
-							/>
-						))}
-						{cards.has(category) && left > 0 && (
+						{/* One level down from the group chips: a line above, smaller and lighter chips. */}
+						{types.length > 0 && (
+							<div className="type-rows">
+								{types.map((row) => (
+									<ChipRow
+										key={groupKey(row.category, row.group)}
+										kind="type"
+										name={t("tracker.setChips", { group: groupLabel(row.group) })}
+										chips={row.sets.map((set) => ({
+											key: setKey(row.category, row.group, set),
+											label: setLabel(set),
+										}))}
+										pressed={sets}
+										counts={setCounts}
+										onToggle={onToggleSet}
+										t={t}
+									/>
+								))}
+							</div>
+						)}
+						{shownGroups.length > 0 && (
 							<div className="item-groups">
-								{(cards.get(category) ?? []).map(({ group, sections: groupSections }) => {
-									const meta = groupMeta.get(groupKey(category, group))
-									const groupCount = groupCounts[groupKey(category, group)]
-									const parts = groupSections.flatMap((section) => {
-										const kept = take(section.items)
-										return kept.length > 0 ? [{ ...section, items: kept }] : []
-									})
-									if (parts.length === 0) return null
+								{shownGroups.map(({ group, key: groupId, parts }) => {
+									const meta = groupMeta.get(groupId)
+									const groupCount = groupCounts[groupId] ?? none
 									return (
 										<section
 											key={group}
 											className="item-group"
 											aria-labelledby={`group-${category}/${group}`}
 										>
-											<div className="group-head">
-												{/* A slash is valid in an HTML id and cannot appear in a slug, so no two ids collide. */}
-												<h3 id={`group-${category}/${group}`}>{groupLabel(group)}</h3>
-												<span className="group-count">{countText(groupCount)}</span>
-												{listedText(listedNote(groupCount?.total ?? 0, meta?.total))}
-											</div>
-											{parts.map((section) => {
-												const rows = (
-													<ul key={section.set ? undefined : "loose"}>
-														{section.items.map((item) => (
-															<ItemRow
-																key={item.id}
-																item={item}
-																done={records[item.id]?.done ?? false}
-																disabled={disabled}
-																groupName={groupLabel(group)}
-																onToggle={rowToggle}
-																dexHref={dexHref}
-																itemLang={itemLang}
-																t={rowT}
-															/>
-														))}
-													</ul>
-												)
-												if (!section.set) return rows
-												const key = setKey(category, group, section.set.id)
-												const count = setCounts[key] ?? none
-												return (
-													<details
-														key={key}
-														id={`set-${key}`}
-														className="item-set"
-														open={!closed.has(key)}
-														onToggle={(event) => onSetToggle(key, event.currentTarget.open)}
-													>
-														<summary>
-															<h4>{setLabel(section.set.id)}</h4>
-															{/* A set whose items are all uncounted (Ultimate items for a profile with
-																    no choice) has nothing to count. */}
-															{count.total > 0 && (
-																<>
-																	<span className="set-count">{countText(count)}</span>
-																	<span className="set-bar" aria-hidden="true">
-																		<span className="set-fill" style={barFill(count)} />
-																	</span>
-																</>
-															)}
-															<ChevronIcon />
-														</summary>
-														{listedText(listedNote(count.total, section.set.total))}
-														{rows}
-													</details>
-												)
-											})}
+											{/* A group folds like a set. The summary is the flex row, so the heading is
+											    its direct child and screen readers reach it. */}
+											<details
+												className="group-fold"
+												open={!closed.has(groupId)}
+												onToggle={(event) => {
+													// A set's toggle bubbles here in React; only the group's own counts.
+													if (event.target === event.currentTarget)
+														onFold(groupId, event.currentTarget.open)
+												}}
+											>
+												<summary className="group-head">
+													{/* A slash is valid in an HTML id and cannot appear in a slug, so no two ids collide. */}
+													<h3 id={`group-${category}/${group}`}>{groupLabel(group)}</h3>
+													<span className="group-count">{countText(groupCount)}</span>
+													{groupCount.total > 0 && (
+														<span className="set-bar" aria-hidden="true">
+															<span className="set-fill" style={barFill(groupCount)} />
+														</span>
+													)}
+													<ChevronIcon />
+												</summary>
+												{listedText(listedNote(groupCount.total, meta?.total))}
+												{parts.map((section) => {
+													const rows = (
+														<ul key={section.set ? undefined : "loose"}>
+															{section.items.map((item) => (
+																<ItemRow
+																	key={item.id}
+																	item={item}
+																	done={records[item.id]?.done ?? false}
+																	disabled={disabled}
+																	groupName={groupLabel(group)}
+																	onToggle={rowToggle}
+																	dexHref={dexHref}
+																	itemLang={itemLang}
+																	t={rowT}
+																/>
+															))}
+														</ul>
+													)
+													if (!section.set) return rows
+													const key = setKey(category, group, section.set.id)
+													const count = setCounts[key] ?? none
+													return (
+														<details
+															key={key}
+															id={`set-${key}`}
+															className="item-set"
+															open={!closed.has(key)}
+															onToggle={(event) => {
+																if (event.target === event.currentTarget)
+																	onFold(key, event.currentTarget.open)
+															}}
+														>
+															<summary>
+																<h4>{setLabel(section.set.id)}</h4>
+																{/* A set whose items are all uncounted (Ultimate items for a profile with
+																	    no choice) has nothing to count. */}
+																{count.total > 0 && (
+																	<>
+																		<span className="set-count">{countText(count)}</span>
+																		<span className="set-bar" aria-hidden="true">
+																			<span className="set-fill" style={barFill(count)} />
+																		</span>
+																	</>
+																)}
+																<ChevronIcon />
+															</summary>
+															{listedText(listedNote(count.total, section.set.total))}
+															{rows}
+														</details>
+													)
+												})}
+											</details>
 										</section>
 									)
 								})}

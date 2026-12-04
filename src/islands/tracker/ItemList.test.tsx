@@ -24,7 +24,7 @@ const bird: TrackItem = {
 
 /** Collections with three cards, then Animals with chips and, unless given, no card left (a
  *  search hid them). */
-function list(limit: number, extra: TrackItem[] = []) {
+function list(limit: number, extra: TrackItem[] = [], closed: ReadonlySet<string> = new Set()) {
 	return render(
 		<ItemList
 			items={[card(1), card(2), card(3), ...extra]}
@@ -36,7 +36,8 @@ function list(limit: number, extra: TrackItem[] = []) {
 			groupCounts={{}}
 			groupMeta={new Map()}
 			setCounts={{}}
-			query=""
+			closed={closed}
+			onFold={vi.fn()}
 			setLabel={(id) => id}
 			onToggle={vi.fn()}
 			order={["collections", "animals"]}
@@ -57,7 +58,8 @@ function list(limit: number, extra: TrackItem[] = []) {
 function listProps(
 	items: TrackItem[],
 	order: string[],
-	groupMeta: Map<string, { sets: { id: string }[] }>
+	groupMeta: Map<string, { sets: { id: string }[] }>,
+	closed: ReadonlySet<string> = new Set()
 ) {
 	return {
 		items,
@@ -69,7 +71,8 @@ function listProps(
 		groupCounts: {},
 		groupMeta,
 		setCounts: {},
-		query: "",
+		closed,
+		onFold: vi.fn(),
 		setLabel: (id: string) => id,
 		onToggle: vi.fn(),
 		order,
@@ -157,6 +160,82 @@ describe("listCards and cardsThrough (tracker scale)", () => {
 		expect(cardsThrough(cards, "collections/card-4")).toBe(0)
 		expect(cardsThrough(listCards(items, ["collections"], meta), "wildlife/pelican")).toBe(0)
 	})
+
+	it("skips a closed group's cards, but counts through the closed group that holds the card", () => {
+		const cards = listCards(items, ["animals", "collections"], meta)
+		expect(cardsThrough(cards, "collections/card-1", new Set(["animals/birds"]))).toBe(3)
+		// A jump opens the group it lands in, so that group's cards count.
+		expect(cardsThrough(cards, "wildlife/pelican", new Set(["animals/birds"]))).toBe(1)
+		const cardsClosed = new Set(["collections/collectible-cards"])
+		expect(cardsThrough(cards, "collections/card-1", cardsClosed)).toBe(4)
+	})
+})
+
+describe("folding a group (tracker refresh spec §4.3)", () => {
+	const fold = () =>
+		document.getElementById("group-collections/collectible-cards")?.closest("details") ?? null
+
+	it("folds each group like a set: the h3 in the summary with its count, a bar and a chevron", () => {
+		render(
+			<ItemList
+				{...listProps([card(1), card(2)], ["collections"], new Map())}
+				groupCounts={{ "collections/collectible-cards": { done: 1, total: 2 } }}
+			/>
+		)
+		const details = fold() as HTMLDetailsElement
+		expect(details.open).toBe(true)
+		expect(details.closest("section")?.getAttribute("aria-labelledby")).toBe(
+			"group-collections/collectible-cards"
+		)
+		const summary = details.querySelector(":scope > summary") as HTMLElement
+		expect(summary.querySelector(":scope > h3")?.textContent).toBe("collectible-cards")
+		expect(screen.getByRole("heading", { level: 3, name: "collectible-cards" })).toBeTruthy()
+		expect(summary.querySelector(".group-count")?.textContent).toBe("1 of 2")
+		expect(summary.querySelector(".set-bar")?.getAttribute("aria-hidden")).toBe("true")
+		expect((summary.querySelector(".set-fill") as HTMLElement).style.width).toBe("50%")
+		expect(summary.querySelector(":scope > svg")).not.toBeNull()
+	})
+
+	it("reports a group's own toggle under its groupKey", () => {
+		const onFold = vi.fn()
+		render(<ItemList {...listProps([card(1)], ["collections"], new Map())} onFold={onFold} />)
+		const details = fold() as HTMLDetailsElement
+		details.open = false
+		fireEvent(details, new Event("toggle"))
+		expect(onFold).toHaveBeenCalledWith("collections/collectible-cards", false)
+	})
+
+	it("answers only a fold's own toggle, not a set's toggle bubbling up to its group", () => {
+		const onFold = vi.fn()
+		const gators: TrackItem = { ...card(1), set: "gators" }
+		const meta = new Map([["collections/collectible-cards", { sets: [{ id: "gators" }] }]])
+		render(<ItemList {...listProps([gators], ["collections"], meta)} onFold={onFold} />)
+		const set = document.getElementById(
+			"set-collections/collectible-cards/gators"
+		) as HTMLDetailsElement
+		set.open = false
+		fireEvent(set, new Event("toggle"))
+		expect(onFold.mock.calls).toEqual([["collections/collectible-cards/gators", false]])
+	})
+
+	it("renders a closed group's head and no cards, so the next group still fills", () => {
+		list(2, [bird], new Set(["collections/collectible-cards"]))
+		expect(fold()?.open).toBe(false)
+		expect(fold()?.querySelectorAll(".item-check")).toHaveLength(0)
+		expect(screen.getAllByRole("checkbox").map((box) => box.id)).toEqual(["item-wildlife/pelican"])
+	})
+
+	it("shows a closed group's head at an exact cut, and holds it back after a cut", () => {
+		const heron: TrackItem = { ...card(9), id: "collections/heron", name: "Heron", group: "zz" }
+		const closed = new Set(["collections/zz"])
+		// Three cards fit exactly, so nothing before the closed group was cut.
+		const { unmount } = list(3, [heron], closed)
+		expect(screen.getByRole("heading", { level: 3, name: "zz" })).toBeTruthy()
+		unmount()
+		// Two fit: the third card is cut, so the closed group after it waits, heading and all.
+		list(2, [heron], closed)
+		expect(screen.queryByRole("heading", { level: 3, name: "zz" })).toBeNull()
+	})
 })
 
 describe("type rows (filters spec §3)", () => {
@@ -173,7 +252,8 @@ describe("type rows (filters spec §3)", () => {
 			["collections/collectible-cards", { sets: [{ id: "flamingos" }, { id: "gators" }] }],
 		]),
 		setCounts: { "collections/collectible-cards/gators": { done: 0, total: 1 } },
-		query: "",
+		closed: new Set<string>() as ReadonlySet<string>,
+		onFold: vi.fn(),
 		setLabel: (id: string) => id,
 		onToggle: vi.fn(),
 		order: ["collections"],
@@ -199,7 +279,10 @@ describe("type rows (filters spec §3)", () => {
 		const { container } = typedList([typedCard(1, "flamingos"), typedCard(2, "gators")], [])
 		const row = screen.getByRole("group", { name: "Types: collectible-cards" })
 		expect(row.closest(".item-groups")).toBeNull()
-		expect(row.classList.contains("group-chips")).toBe(true)
+		// Its own class, one level down from the group chips, inside the ruled-off type block.
+		expect(row.classList.contains("type-chips")).toBe(true)
+		expect(row.classList.contains("group-chips")).toBe(false)
+		expect(row.parentElement?.classList.contains("type-rows")).toBe(true)
 		expect(screen.getByRole("button", { name: "gators, 0 of 1" })).toBeInTheDocument()
 		expect(container.querySelector(".item-category")?.contains(row)).toBe(true)
 	})
@@ -210,17 +293,14 @@ describe("type rows (filters spec §3)", () => {
 		expect(screen.getByRole("group", { name: "Types: collectible-cards" })).toBeInTheDocument()
 	})
 
-	it("opens a closed set when its type is pressed", () => {
+	// Which sets are closed lives in the tracker (useFolds); its tests cover a pressed type.
+	it("renders a set closed when the tracker says so", () => {
 		const items = [typedCard(1, "flamingos"), typedCard(2, "gators")]
-		const { rerender } = render(<ItemList {...props(items, [])} />)
-		const gators = document.getElementById(
-			"set-collections/collectible-cards/gators"
-		) as HTMLDetailsElement
-		gators.open = false
-		fireEvent(gators, new Event("toggle"))
-		rerender(<ItemList {...props(items, [])} />)
-		expect(gators.open).toBe(false)
-		rerender(<ItemList {...props(items, ["collections/collectible-cards/gators"])} />)
-		expect(gators.open).toBe(true)
+		const closed = new Set(["collections/collectible-cards/gators"])
+		render(<ItemList {...props(items, [])} closed={closed} />)
+		const set = (id: string) =>
+			document.getElementById(`set-collections/collectible-cards/${id}`) as HTMLDetailsElement
+		expect(set("gators").open).toBe(false)
+		expect(set("flamingos").open).toBe(true)
 	})
 })

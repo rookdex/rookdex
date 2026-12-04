@@ -51,7 +51,7 @@ This replaces two locked rules: "There are no set chips" (category model spec, `
 - **What it holds.** One chip per set, in the seed's set order, built from the seed by `chipSets(items, seedGroups, selected, groups): Map<groupKey, SetRow>`, beside `chipGroups` in `src/model/tracker.ts`. Each chip shows the set label (`set.<id>` in the locale files) and done/total from `perSet`, the same count the set's own header shows. Counts follow the profile's edition and ignore search and Hide found, like every other chip count.
 - **What a pressed type does.** Only items whose `set` matches are inside. Items in the group without a set are outside while any type is pressed. The set's `details` in the list opens if it was closed.
 - **Where it sits.** In the category block right after the group chips, outside `.item-groups`. R17 extends to it: a category with a type row keeps its title and rows when no card is left, past the fill cut too, so a focused type chip never unmounts. `ItemList` `sections` and `Tracker` `showList` count type rows like chip rows.
-- **Look.** Type chips reuse the `.group-chips` class and look exactly as the group row does on main (44 px pills, 8 px gap). Option B from the category model spec is not on main and stays out of this change. The row wraps. Standout's 25 chips wrap to several rows at 320 px. That is still far shorter than 280 cards, and it is measured in § 6.
+- **Look.** Type chips sit one level under the group chips: a 1 px `--border` line above the type rows, and their own `.type-chips` class with smaller (13 px), muted chips on no fill, pressed as a pink-tinted pill with a pink edge and the ✓. I draw the pill 34 px tall inside a 44 px button, so the hit area stays 44 px, R19 holds and forced colors use Highlight as the group chips do. Option B from the category model spec is not on main and stays out of this change. The row wraps. Standout's 25 chips wrap to several rows at 320 px. That is still far shorter than 280 cards, and it is measured in § 6.
 - **Name.** The row is a `fieldset` labeled "Types: {group}" (nb: «Typer: {group}»), following "Groups: {category}".
 
 ## 4. Tracker: state, URL and saved view
@@ -67,6 +67,7 @@ This replaces two locked rules: "There are no set chips" (category model spec, `
   - `useRememberView`: takes `sets` and `several`.
   - `createTracker` deps, `editionView` and `selectCategories`: re-keep `sets` as they re-keep `groups`.
   - `ItemList`: a pressed type opens its set. `closed` is private `ItemList` state today, reset on a new query; it also drops the pressed sets' keys when `sets` changes.
+- **Folds (added 04.12).** Groups fold too (tracker refresh spec § 4.3), so I moved `closed` from `ItemList` to the tracker (`useFolds`). A newly pressed group or type opens its group and set, and the saved view keeps the closed keys as `closed` (two or three slugs each, capped at 500, left out when empty), so its scroll and card count hold on return; a fresh link or an item hash starts with every fold open.
 
 ## 5. Dex
 
