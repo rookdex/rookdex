@@ -742,3 +742,34 @@ VC races. A tick on one shows under Removed items in Settings.
 | collectibles/base-jumps | Base Jumps | the Base Jumps set (25) |
 
 **New:** 665 ids. gta.guide joins the press allowlist.
+
+### Collections from the Progress menu, 04.12.2026
+
+Collections now follows the game's Progress > Collections tabs: Kenton's Treasures, Collectible
+Cards, WAiNK Locations and Exploration, then the two tabs that appear after a first find, AHOL Street
+Art and 1010 Murals. The tiles inside each tab are sets, in the game's tile order. Every collectible
+the game counts is an item, 1,055 in all (1,050 Standard plus Wyman's five cars).
+
+| Tab | Sets | Items (Standard) |
+|---|---|---|
+| Kenton's Treasures | the story wreck (10 doubloons) and the 7 Kenton sets | 51 |
+| Collectible Cards | 18 card sets | 480 |
+| WAiNK Locations | Landmarks, Curiosities, Sculptures, Peewees Billboards, No Flusher Tags | 108 |
+| Exploration | Underwater Discoveries, Magazines, Book Swaps, Meditations, Cocaine Flamingos, two playlists, four style sets, Wyman's Cars | 294 (+5 Ultimate) |
+| AHOL Street Art | 11 kinds of trash | 112 |
+| 1010 Murals | none | 5 |
+
+- **Names.** Each name has a game screen or two independent sources, with three exceptions. 18
+  cards and 3 magazines are named by one source only; their cards say so. Collectibles no source
+  names are numbered: Cocaine Flamingo 1 to 125, No Flusher Tag 1 to 15, the 10 doubloons in the
+  story wreck and the 112 AHOL pieces.
+- **Retired (2).** Two umbrella items gave way to the tiles they stood for. Both stay in the seed
+  with `retired: true`, and their names are search words on their tiles.
+
+| Id | Name | Why |
+|---|---|---|
+| collectibles/sunken-treasure | Kenton's Treasures | replaced by the Kenton's Treasures tab and its 51 items |
+| collectibles/classic-car-collection | Find Cars for Wyman | replaced by the Wyman's Cars tile and its 5 cars, which carry the Ultimate mark |
+
+- **Ultimate Edition.** The mark moves from Find Cars for Wyman to its five cars, so 29 items are
+  marked in all.
