@@ -2,140 +2,133 @@
 	"group": "mammals",
 	"order": 3,
 	"total": 18,
-	"sort": "name",
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-mammals/",
+			"title": "GTA 6 All Mammals"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Animals",
+			"title": "Animals - GTA 6 Guide - IGN"
+		}
+	],
 	"items": [
 		{
-			"id": "wildlife/raccoon",
-			"name": "Raccoon",
+			"id": "animals/alpine-goat",
+			"name": "Alpine Goat",
 			"status": "confirmed",
-			"description": "Shown twice digging through a trash can in the background of a trailer 2 scene.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.pcgamer.com/games/grand-theft-auto/bodega-cats-trash-pandas-and-a-great-white-shark-the-real-stars-of-the-gta-6-reveal-are-all-the-animals-hiding-in-plain-sight/",
-					"title": "Bodega cats, trash pandas, and a great white shark - PC Gamer"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "wildlife/florida-panther",
-			"name": "Florida panther",
+			"id": "animals/american-quarter-horse",
+			"name": "American Quarter Horse",
 			"status": "confirmed",
-			"description": "Shown stalking deer in Mount Kalaga national park screenshots released alongside trailer 2; Rockstar describes the region as offering prime hunting.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.pcgamer.com/games/grand-theft-auto/the-gta-6-map-will-include-a-lush-national-park-in-the-mountains-featuring-hillbilly-mystics-and-paranoid-radicals/",
-					"title": "GTA 6's Mount Kalaga national park screenshots - PC Gamer"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "wildlife/deer",
-			"name": "Deer",
+			"id": "animals/bengal-tiger",
+			"name": "Bengal Tiger",
 			"status": "confirmed",
-			"description": "Shown grazing near a stalking Florida panther in Mount Kalaga national park screenshots released alongside trailer 2.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.pcgamer.com/games/grand-theft-auto/the-gta-6-map-will-include-a-lush-national-park-in-the-mountains-featuring-hillbilly-mystics-and-paranoid-radicals/",
-					"title": "GTA 6's Mount Kalaga national park screenshots - PC Gamer"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "wildlife/bobcat",
-			"name": "Bobcat",
+			"id": "animals/big-brown-bat",
+			"name": "Big Brown Bat",
 			"status": "confirmed",
-			"description": "Listed among the confirmed mammal species spotted across the trailers and official screenshots.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "wildlife/fox",
-			"name": "Fox",
+			"id": "wildlife/dolphin",
+			"name": "Bottlenose Dolphin",
 			"status": "confirmed",
-			"description": "Listed among the confirmed mammal species spotted across the trailers and official screenshots.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
+			"aliases": ["Dolphin"],
+			"sources": []
+		},
+		{
+			"id": "animals/brown-rat",
+			"name": "Brown Rat",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/chimpanzee",
+			"name": "Chimpanzee",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/gulf-coast-sheep",
+			"name": "Gulf Coast Sheep",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/holstein-cattle",
+			"name": "Holstein Cattle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/house-mouse",
+			"name": "House Mouse",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/humpback-whale",
+			"name": "Humpback Whale",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/manatee",
+			"name": "Leonida Manatee",
+			"status": "confirmed",
+			"aliases": ["Manatee"],
+			"sources": []
+		},
+		{
+			"id": "animals/orca",
+			"name": "Orca",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/american-yorkshire-pig",
+			"name": "American Yorkshire Pig",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/rhesus-macaque",
+			"name": "Rhesus Macaque",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/short-beaked-common-dolphin",
+			"name": "Short-Beaked Common Dolphin",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/sperm-whale",
+			"name": "Sperm Whale",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/white-headed-capuchin",
+			"name": "White-Headed Capuchin",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "wildlife/beaver",
 			"name": "Beaver",
 			"status": "confirmed",
-			"description": "Listed among the confirmed mammal species spotted across the trailers and official screenshots.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
-		},
-		{
-			"id": "wildlife/boar",
-			"name": "Boar",
-			"status": "confirmed",
-			"description": "Listed among the confirmed mammal species spotted across the trailers and official screenshots.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
-		},
-		{
-			"id": "wildlife/squirrel",
-			"name": "Squirrel",
-			"status": "confirmed",
+			"retired": true,
 			"description": "Listed among the confirmed mammal species spotted across the trailers and official screenshots.",
 			"sources": [
 				{

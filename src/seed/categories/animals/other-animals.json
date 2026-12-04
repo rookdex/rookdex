@@ -1,0 +1,156 @@
+{
+	"group": "other-animals",
+	"order": 8,
+	"total": 23,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.gtabase.com/gta-6/animals/",
+			"title": "GTA 6 Animals List & Guide: All Wildlife, Birds & Fish"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Animals",
+			"title": "Animals - GTA 6 Guide - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "animals/patriot-cat",
+			"name": "Patriot Cat",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/ride-em-chihuahua",
+			"name": "Ride 'Em Chihuahua",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/burmese-python",
+			"name": "Burmese Python",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/alien-frenchie",
+			"name": "Alien Frenchie",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/cartoon-labrador",
+			"name": "Cartoon Labrador",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/diva-poodle",
+			"name": "Diva Poodle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/dodo",
+			"name": "Dodo",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/rainbow-poodle",
+			"name": "Rainbow Poodle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/gertrude",
+			"name": "Gertrude",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/karkinos",
+			"name": "Karkinos",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/snowbird-raccoon",
+			"name": "Snowbird Raccoon",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/pretty-pig",
+			"name": "Pretty Pig",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/gomez",
+			"name": "Gomez",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/baby-bonnet-cat",
+			"name": "Baby Bonnet Cat",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/mutated-american-crocodile",
+			"name": "Mutated American Crocodile",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/mutated-eastern-brown-pelican",
+			"name": "Mutated Eastern Brown Pelican",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/mutated-american-herring-gull",
+			"name": "Mutated American Herring Gull",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/mutated-mottled-duck",
+			"name": "Mutated Mottled Duck",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/polar-bear",
+			"name": "Polar Bear",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/festive-poodle",
+			"name": "Festive Poodle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/police-poodle",
+			"name": "Police Poodle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/bob-cut-maltese",
+			"name": "Bob-Cut Maltese",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/star-spangled-raccoon",
+			"name": "Star-Spangled Raccoon",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}
