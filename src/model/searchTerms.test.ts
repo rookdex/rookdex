@@ -308,6 +308,14 @@ describe("search terms (spec §3.2)", () => {
 		expect(fieldsOf("activities/basketball-hoop-1")).toContain("sport")
 		expect(fieldsOf("activities/basketball-hoop-1")).not.toContain("utfordring")
 		expect(fieldsOf("activities/target-deck-hog-endocrine-glands")).toContain("bret")
+		// The game calls both the Race Challenges and the drone races time trials.
+		expect(fieldsOf("activities/drone-deep-roots")).toEqual(
+			expect.arrayContaining(["time trials", "tidsløp"])
+		)
+		// Each Gellhorn race carries its own series, not the venue's other two.
+		expect(fieldsOf("activities/race-full-loop-ccw")).toContain("superbikes")
+		expect(fieldsOf("activities/race-full-loop-ccw")).not.toContain("supercars")
+		expect(fieldsOf("activities/race-rallycross-loop")).toContain("keep it pg")
 	})
 
 	it("compare labels the way search does, ignoring case and accents", () => {

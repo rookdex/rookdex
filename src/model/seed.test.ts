@@ -279,7 +279,8 @@ describe("shipped seed", () => {
 	})
 	it("lists exactly the game's count in every Activities tab and tile, with no item outside a tile", () => {
 		// The build only stops a list above its total; Activities is meant to be complete, so a
-		// dropped race or stunt shows here as a short list.
+		// dropped race or stunt shows here as a short list. Sports has no tab total in the game, only
+		// tile totals, so the 665 at the end catches a tile dropped with its items.
 		const live = seedItems.filter((item) => item.category === "activities" && !item.retired)
 		const groups = seedGroups.filter((group) => group.category === "activities")
 		const listed = (group: string, set?: string) =>

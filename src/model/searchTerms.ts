@@ -174,7 +174,9 @@ export const SEARCH_TERMS: SearchTerms = {
 		"drone race",
 		"drone races",
 		"time trial",
+		"time trials",
 		"droner",
+		"tidsløp",
 		"droneløp",
 	],
 	cities: ["city", "cities", "by", "byer"],
@@ -394,11 +396,7 @@ export const SEARCH_TERMS: SearchTerms = {
 		"offroad race",
 		"terrengløp",
 	],
-	"set:gellhorn-international-raceway": [
-		"gellhorn international raceway",
-		"gellhorn raceway",
-		"keep it pg",
-	],
+	"set:gellhorn-international-raceway": ["gellhorn international raceway", "gellhorn raceway"],
 	"set:boone-speedway": ["boone speedway"],
 	"set:ambrosia-raceway": ["ambrosia raceway"],
 	"set:thrillbilly-mud-club": ["thrillbilly mud club", "mud club"],
@@ -584,6 +582,33 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 	[
 		["crab", "crabs", "krabbe", "krabber"],
 		["animals/blue-land-crab", "animals/stone-crab", "animals/karkinos"],
+	],
+	// Gellhorn's three race series share one venue set, so each race carries its own series.
+	[
+		["keep it pg"],
+		[
+			"activities/race-basic-loop",
+			"activities/race-short-loop",
+			"activities/race-intermediate-loop-ccw",
+			"activities/race-long-loop",
+			"activities/race-rallycross-loop",
+		],
+	],
+	[
+		["superbikes"],
+		[
+			"activities/race-short-loop-ccw",
+			"activities/race-long-loop-ccw",
+			"activities/race-full-loop-ccw",
+		],
+	],
+	[
+		["supercars"],
+		[
+			"activities/race-basic-loop-ccw",
+			"activities/race-intermediate-loop",
+			"activities/race-full-loop",
+		],
 	],
 ]
 
