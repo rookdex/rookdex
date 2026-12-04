@@ -52,7 +52,7 @@ import { DeletedDialog } from "./tracker/DeletedDialog"
 import { EditionDialog } from "./tracker/EditionDialog"
 import { hashItemId, hashTarget, openAncestors } from "./tracker/hash"
 import { ImportDialog } from "./tracker/ImportDialog"
-import { ItemList } from "./tracker/ItemList"
+import { cardsThrough, ItemList, listCards } from "./tracker/ItemList"
 import { jumpable, LastFound } from "./tracker/LastFound"
 import { NameDialog } from "./tracker/NameDialog"
 import { ProfileMenu } from "./tracker/ProfileMenu"
@@ -205,18 +205,27 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// The item a Dex or Sources back link points at stays visible on arrival, even if found.
 	const [arrival] = useState(() => hashItemId(window.location.hash) ?? undefined)
 	const search = useSearch(state, arrival, startView.query)
-	useRememberView(state.selected, state.groups, state.sets, search.query, state.several)
 	// Ruling 9 and I4: only categories the model revealed show cards or chips, in list order, so a
 	// late or failed chunk never paints a card above one already on screen.
 	const revealed = new Set(chunkView.revealed)
 	const shownCards = search.view.visible.filter((item) => revealed.has(item.category))
 	// The store and every needed chunk are in.
 	const dataReady = state.status === "ready" && chunkView.settled
-	// The cards render in slices after the first screen (tracker speed). A page that opens on a spot
-	// deep in the list (a saved scroll, a #item- hash) renders every card at once instead: waiting
-	// for the slices would leave it at the top, and a tap meanwhile would drop the spot.
-	const fill = useFill(shownCards.length, dataReady)
-	// Counted over every item, so a slice (a new limit) does not count them again.
+	// The first screen of cards renders at once and the rest as the reader scrolls toward them
+	// (tracker scale). A new view starts again at the first screen.
+	const fill = useFill(
+		shownCards.length,
+		JSON.stringify([state.selected, state.groups, state.sets, search.query, search.hideFound])
+	)
+	useRememberView(
+		state.selected,
+		state.groups,
+		state.sets,
+		search.query,
+		state.several,
+		Math.min(fill.limit, shownCards.length)
+	)
+	// Counted over every item, so a new step (a new limit) does not count them again.
 	const groupCounts = useMemo(
 		() => perGroup(state.items, state.records),
 		[state.items, state.records]
@@ -224,19 +233,21 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const setCounts = useMemo(() => perSet(state.items, state.records), [state.items, state.records])
 	// Back where the list was left, once it has loaded (the saved view's scroll position). Earlier
 	// categories can be read while a later one loads, so once the user has moved, the page stays.
-	// A saved spot renders every card first, then scrolls there.
+	// The cards the page had when it was left render first, or every card for a view saved without a
+	// count, so the spot is there to scroll back to.
 	const scrolled = useRef(false)
 	useEffect(() => {
 		if (scrolled.current || !dataReady) return
 		// 0 is where a fresh page already sits, so there is nothing to restore.
 		const top = startView.scroll ?? 0
-		if (top && !fill.full) {
-			fill.all()
+		const cards = startView.cards ?? Number.POSITIVE_INFINITY
+		if (top && !moved.current && fill.limit < Math.min(cards, shownCards.length)) {
+			fill.reach(cards)
 			return
 		}
 		scrolled.current = true
 		if (top && !moved.current) window.scrollTo({ top, behavior: "instant" })
-	}, [dataReady, fill.full, fill.all, startView.scroll, moved])
+	}, [dataReady, fill.limit, fill.reach, shownCards.length, startView, moved])
 	// A non-empty query was typed while the list could not be described yet.
 	const unspoken = useRef(false)
 	// The storage hint waits while a typed query is not yet described, and while one of the
@@ -316,32 +327,35 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// the card is marked and styled while the checkbox keeps that focus. Nothing here may throw
 	// into React: an uncaught error would unmount the whole Tracker, and the hash survives a reload.
 	// A user who has moved since the page opened keeps their place: neither focus nor the page
-	// jumps to the item under them. A target in a slice not yet in renders every card first; once
-	// every card is in, a target still missing is a hash for an item the list does not show.
+	// jumps to the item under them. A target past the cards on the page renders every card up to it
+	// first, worked out from the data; a target the list does not show is a hash for an item it
+	// hides.
 	const arrived = useRef(false)
 	// biome-ignore lint/correctness/useExhaustiveDependencies: runs once, when the list is ready (the `arrived` ref); `live` is a new object each render
 	useEffect(() => {
 		if (!dataReady || arrived.current) return
-		if (arrival === undefined) {
+		if (arrival === undefined || moved.current) {
 			arrived.current = true
 			return
 		}
 		const box = hashTarget(window.location.hash, document)
-		if (!box && !fill.full) {
-			fill.all()
-			return
+		if (!box) {
+			const through = cardsTo(arrival)
+			if (through > fill.limit) {
+				fill.reach(through)
+				return
+			}
 		}
 		arrived.current = true
-		if (moved.current) return
 		try {
 			if (box) return arriveAt(box)
-			// Every card is in and the target is missing: say why when the edition hides it (spec §6).
+			// The list does not show the target: say why when the edition hides it (spec §6).
 			const hidden = hiddenByEdition(allItems, arrival ?? "", tracker.getState().edition)
 			if (hidden) live.say(hiddenLine(hidden.name))
 		} catch {
 			// A hash the page cannot read leaves the page as it is.
 		}
-	}, [dataReady, arrival, fill.full, fill.all, moved])
+	}, [dataReady, arrival, fill.limit, fill.reach, moved])
 
 	// Spec §6: why a linked item is hidden. The item and both edition names are English words, so
 	// each carries its own lang on a non-English page. The visible line and the status region share it.
@@ -389,15 +403,25 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// The Last found row (spec §5.3). The card scrolls, not the checkbox: the checkbox sits 22 px
 	// below the card's top, so a focus scroll would tuck the card under the sticky search row.
 	// scroll-padding-top still clears the row for scrollIntoView. Instant: a focus move, not motion.
-	// A card in a slice not yet in renders every card first: the reader asked for it.
+	// A card past the cards on the page renders every card up to it first: the reader asked for it.
 	function jumpTo(id: string) {
-		if (!document.getElementById(`item-${id}`)) flushSync(fill.all)
+		if (!document.getElementById(`item-${id}`)) {
+			const through = cardsTo(id)
+			if (through > 0) flushSync(() => fill.reach(through))
+		}
 		const box = document.getElementById(`item-${id}`)
 		if (!(box instanceof HTMLInputElement)) return
 		openAncestors(box)
 		markCard(box)
 		box.focus({ preventScroll: true, focusVisible: true })
 		box.closest(".item")?.scrollIntoView({ block: "start", behavior: "instant" })
+	}
+
+	/** How many cards the list renders up to and including the card for `id`, or 0 when it does not
+	 *  show it. Worked out from the data, in the list's own order, so it needs no card in the DOM. */
+	function cardsTo(id: string): number {
+		const order = categories.map((c) => c.id)
+		return cardsThrough(listCards(shownCards, order, groupMeta), id)
 	}
 
 	function openDialog(kind: "new" | "rename" | "edition" | "delete" | "deleted") {
@@ -988,6 +1012,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							limit={fill.limit}
 							t={t}
 						/>
+					)}
+					{/* After the last card on the page: once it comes within a screen, more cards render. */}
+					{showList && fill.limit < shownCards.length && (
+						<div ref={fill.sentinel} className="fill-more" aria-hidden="true" />
 					)}
 					{emptyMessage && <p className="item-empty">{emptyMessage}</p>}
 					{listSettled && view.elsewhere > 0 && (

@@ -110,6 +110,7 @@ describe("Tap rules (filters spec §2)", () => {
 			query: "",
 			scroll: 0,
 			several: true,
+			cards: 1,
 		})
 		first.unmount()
 		window.history.replaceState(null, "", "/en/tracker/")
