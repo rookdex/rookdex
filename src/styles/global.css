@@ -1734,18 +1734,35 @@ html:has(.search-row) {
 	text-align: start;
 }
 
-/* Wide (All below 1024 px, every tile from there): the count rides the label's line. */
+/* Stacked, the line steps aside, so the label and the count are items of the tile's grid. Its
+   flex settings only take hold where a wide tile makes it a flex row (below). */
+.tile-line {
+	display: contents;
+	grid-area: line;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: baseline;
+	gap: 6px 10px;
+}
+
+/* Wide (All below 1024 px, every tile from there): the count rides the label's line while both
+   fit on it whole. A label and count that do not fit put the count on a line of its own at the end
+   edge, decided by their real widths, so the label never breaks inside a word to make room. */
 .tiles .tile-all button {
-	grid-template-columns: 36px minmax(0, 1fr) auto;
+	grid-template-columns: 36px minmax(0, 1fr);
 	grid-template-areas:
-		"icon label count"
-		"icon bar bar";
+		"icon line"
+		"icon bar";
 	column-gap: 10px;
 	padding: 10px;
 }
 
-.tiles .tile-all :is(.tile-name, .tile-count) {
-	align-self: baseline;
+.tiles .tile-all .tile-line {
+	display: flex;
+}
+
+.tiles .tile-all .tile-done::before {
+	display: block;
 }
 
 /* --border, not --bg-hover: the hover lift paints the tile --bg-hover and would swallow it. */
@@ -1779,6 +1796,7 @@ html:has(.search-row) {
    not anywhere: a word only breaks when it cannot fit a line on its own, and hyphens marks it. */
 .tile-name {
 	grid-area: label;
+	flex-grow: 1;
 	min-width: 0;
 	font-size: 0.75rem;
 	font-weight: 600;
@@ -1798,6 +1816,22 @@ html:has(.search-row) {
 	font-size: 1.625rem;
 	line-height: 0.9;
 	letter-spacing: 0.02em;
+}
+
+/* On a wide tile the found digits take at least the total's width (the hidden line below), so the
+   count wraps or not by its total and a tick never changes the tile's height. Stacked, the count
+   starts the line, so the reserve stays off: it would show as an indent. */
+.tile-done {
+	display: inline-block;
+	text-align: end;
+}
+
+.tile-done::before {
+	content: attr(data-total);
+	display: none;
+	height: 0;
+	overflow: hidden;
+	visibility: hidden;
 }
 
 .tile-count small {
@@ -3962,19 +3996,26 @@ html:has(.search-row) {
 	}
 
 	.tiles button {
-		grid-template-columns: 36px minmax(0, 1fr) auto;
+		grid-template-columns: 36px minmax(0, 1fr);
 		grid-template-areas:
-			"icon label count"
-			"icon bar bar";
+			"icon line"
+			"icon bar";
 		column-gap: 10px;
 		padding: 10px;
 	}
 
-	.tiles :is(.tile-name, .tile-count) {
-		align-self: baseline;
+	/* The wide line from the All tile, on every tile: a long label or a big count puts its own
+	   tile's count on a second line, and only that tile grows. */
+	.tile-line {
+		display: flex;
 	}
 
-	/* I match the All label to the other tiles here so the desktop column has one tile height. */
+	.tile-done::before {
+		display: block;
+	}
+
+	/* I match the All label to the other tiles here so All is no taller than a tile with the
+	   same lines. */
 	.tiles .tile-all .tile-name {
 		font-size: 0.75rem;
 	}
@@ -3989,8 +4030,8 @@ html:has(.search-row) {
 		height: 20px;
 	}
 
-	/* At 200 % text the count and its ✓ slot take most of the 200 px column, and the label was left
-	   11 px. Below 11rem (176 px at the default size) the count gets its own line, as on phones. */
+	/* At 200 % text the count and its ✓ slot are wider than the label's column. Below 11rem (176 px
+	   at the default size) the tile stacks as on phones, so the count gets the full tile width. */
 	@container (width < 11rem) {
 		.tiles button,
 		.tiles .tile-all button {
@@ -4001,9 +4042,14 @@ html:has(.search-row) {
 				"bar bar";
 		}
 
-		.tiles :is(.tile-name, .tile-count),
-		.tiles .tile-all :is(.tile-name, .tile-count) {
-			align-self: auto;
+		.tiles .tile-line,
+		.tiles .tile-all .tile-line {
+			display: contents;
+		}
+
+		.tiles .tile-done::before,
+		.tiles .tile-all .tile-done::before {
+			display: none;
 		}
 	}
 

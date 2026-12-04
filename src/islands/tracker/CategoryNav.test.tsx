@@ -49,6 +49,7 @@ describe("CategoryNav tiles (tracker refresh spec §4.1)", () => {
 		expect(vehicles).toHaveAttribute("aria-pressed", "false")
 		expect(vehicles.querySelector(".tile-count")).toHaveAttribute("aria-hidden", "true")
 		expect(vehicles.querySelector(".tile-count")).toHaveTextContent("40/148")
+		expect(vehicles.querySelector(".tile-done")).toHaveAttribute("data-total", "148")
 		expect(vehicles.querySelector(".tile-bar")).toHaveAttribute("aria-hidden", "true")
 		expect(vehicles.querySelector(".bar-fill")).toHaveStyle({ width: "27%" })
 		expect(vehicles.querySelector('[role="progressbar"]')).toBeNull()

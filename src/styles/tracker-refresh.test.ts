@@ -82,9 +82,27 @@ describe("tracker refresh look (spec §3, §4)", () => {
 		expect(rule(".tiles button")).toMatch(/align-content:\s*start/)
 	})
 
-	it("sets the All tile label to 12 px on desktop so every desktop tile has one height", () => {
+	it("sets the All tile label to 12 px on desktop so All is no taller than a tile with the same lines", () => {
 		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
 		expect(desktop).toMatch(/\.tiles \.tile-all \.tile-name\s*\{[^}]*font-size:\s*0\.75rem/)
+	})
+
+	it("wraps a wide tile's count to its own line instead of breaking the label to make room", () => {
+		expect(rule(".tile-line")).toMatch(/display:\s*contents/)
+		expect(rule(".tile-line")).toMatch(/flex-wrap:\s*wrap/)
+		expect(rule(".tiles .tile-all .tile-line")).toMatch(/display:\s*flex/)
+		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
+		expect(desktop).toMatch(/\.tile-line\s*\{[^}]*display:\s*flex/)
+		// A fixed count column squeezed the label until it broke mid-word ("Collectio-ns").
+		expect(css).not.toContain('"icon label count"')
+	})
+
+	it("sizes a wide tile's found digits to its total, so a tick never changes the tile's height", () => {
+		// Off by default: stacked, the count starts its line and the reserve would show as an indent.
+		expect(css).toMatch(
+			/\n\.tile-done::before\s*\{[^}]*content:\s*attr\(data-total\)[^}]*display:\s*none/
+		)
+		expect(rule(".tiles .tile-all .tile-done::before")).toMatch(/display:\s*block/)
 	})
 
 	it("leaves no .chips selector behind", () => {
