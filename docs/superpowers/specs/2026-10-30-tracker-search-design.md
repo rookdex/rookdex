@@ -38,7 +38,7 @@ GTA VI launches Thursday 19 November 2026. The target moment is launch night and
 
 ### 3.1 `src/model/search.ts` (pure, no React)
 
-- `normalize(text: string): string`: Unicode NFD, combining marks removed, lowercase, trimmed, runs of whitespace collapsed to one space. "Übermacht" becomes "ubermacht" and "Båter" becomes "bater". "ø" and "æ" are letters, not accents, so they stay as they are.
+- `normalize(text: string): string`: Unicode NFD, combining marks removed, lowercase, trimmed, runs of whitespace collapsed to one space. "Übermacht" becomes "ubermacht" and "Båter" becomes "bater". "ø" and "æ" are letters, not accents, so they stay as they are. Characters people type as an apostrophe (‘, ’, ´, the backtick and ʼ) become the straight one the seed uses, so "Morgan’s" typed on a phone finds "Morgan's" (added 03.12.2026).
 - `matches(query: string, fields: string[]): boolean`: splits the normalized query on spaces. Every word must appear as a substring in at least one normalized field, checked with `String.prototype.includes`. A `RegExp` is never built from the query, so characters like `(` or `*` are plain text. An empty query matches everything.
 - `searchView(input): SearchView` takes:
   - `items` (the seed items), `records` (the current profile's ticks), `selected` (chip ids, empty means All),
