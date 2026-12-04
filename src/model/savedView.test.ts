@@ -35,9 +35,16 @@ describe("saved tracker view", () => {
 			query: "peli",
 			scroll: 640,
 			several: false,
+			cards: null,
 		})
 		expect(openingView({ search: "?phase=after", hash: "" }, saved).query).toBe("peli")
-		expect(openingView(bare, null)).toEqual({ search: "", query: "", scroll: null, several: false })
+		expect(openingView(bare, null)).toEqual({
+			search: "",
+			query: "",
+			scroll: null,
+			several: false,
+			cards: null,
+		})
 	})
 
 	it("openingView keeps the search and scroll when the URL names the saved filters (reload, Back)", () => {
@@ -47,6 +54,7 @@ describe("saved tracker view", () => {
 			query: "peli",
 			scroll: 640,
 			several: false,
+			cards: null,
 		})
 	})
 
@@ -57,6 +65,7 @@ describe("saved tracker view", () => {
 			query: "",
 			scroll: null,
 			several: false,
+			cards: null,
 		})
 		const item = { search: "", hash: "#item-wildlife/pelican" }
 		expect(openingView(item, saved)).toEqual({
@@ -64,7 +73,23 @@ describe("saved tracker view", () => {
 			query: "",
 			scroll: null,
 			several: false,
+			cards: null,
 		})
+	})
+
+	it("parseSavedView keeps the cards on the page as a whole number, and reads a view without them", () => {
+		expect(parseSavedView(JSON.stringify({ ...saved, cards: 96 }))?.cards).toBe(96)
+		expect(parseSavedView(JSON.stringify({ ...saved, cards: 95.6 }))?.cards).toBe(96)
+		expect(parseSavedView(JSON.stringify({ ...saved, cards: -3 }))?.cards).toBe(0)
+		expect(parseSavedView(JSON.stringify({ ...saved, cards: "96" }))).not.toHaveProperty("cards")
+		expect(parseSavedView(JSON.stringify(saved))).not.toHaveProperty("cards")
+	})
+
+	it("openingView brings the card count back with the saved scroll, never with a fresh link", () => {
+		const withCards = { ...saved, cards: 144 }
+		expect(openingView(bare, withCards).cards).toBe(144)
+		expect(openingView({ search: "?show=vehicles", hash: "" }, withCards).cards).toBeNull()
+		expect(openingView({ search: "", hash: "#item-wildlife/pelican" }, withCards).cards).toBeNull()
 	})
 
 	it("parseSavedView reads several as true only when it is true", () => {

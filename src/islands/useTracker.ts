@@ -70,19 +70,21 @@ export function useSetParam(sets: string[]): void {
 }
 
 /**
- * Saves the tiles, chips, types, mode and search text for the session, with the scroll position, so the tracker
- * reopens as it was left. It writes when the page is hidden (a link, the nav, a reload, the app
- * going to the background) and on unmount, not on every scroll. Tracker page only.
+ * Saves the tiles, chips, types, mode and search text for the session, with the scroll position
+ * and the cards on the page, so the tracker reopens as it was left. It writes when the page is
+ * hidden (a link, the nav, a reload, the app going to the background) and on unmount, not on
+ * every scroll. Tracker page only.
  */
 export function useRememberView(
 	selected: string[],
 	groups: string[],
 	sets: string[],
 	query: string,
-	several: boolean
+	several: boolean,
+	cards: number
 ): void {
-	const latest = useRef({ params: "", query: "", several: false })
-	latest.current = { params: viewParams(selected, groups, sets) ?? "", query, several }
+	const latest = useRef({ params: "", query: "", several: false, cards: 0 })
+	latest.current = { params: viewParams(selected, groups, sets) ?? "", query, several, cards }
 
 	useEffect(() => {
 		const save = () => writeTrackerView({ ...latest.current, scroll: window.scrollY })
