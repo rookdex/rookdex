@@ -92,7 +92,7 @@ describe("tracker refresh look (spec §3, §4)", () => {
 		expect(rule(".tile-line")).toMatch(/flex-wrap:\s*wrap/)
 		expect(rule(".tiles .tile-all .tile-line")).toMatch(/display:\s*flex/)
 		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
-		expect(desktop).toMatch(/\.tile-line\s*\{[^}]*display:\s*flex/)
+		expect(desktop).toMatch(/\n\s*\.tile-line\s*\{[^}]*display:\s*flex/)
 		// A fixed count column squeezed the label until it broke mid-word ("Collectio-ns").
 		expect(css).not.toContain('"icon label count"')
 	})
@@ -103,6 +103,10 @@ describe("tracker refresh look (spec §3, §4)", () => {
 			/\n\.tile-done::before\s*\{[^}]*content:\s*attr\(data-total\)[^}]*display:\s*none/
 		)
 		expect(rule(".tiles .tile-all .tile-done::before")).toMatch(/display:\s*block/)
+		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
+		expect(desktop).toMatch(/\n\s*\.tile-done::before\s*\{[^}]*display:\s*block/)
+		// The found digits are their own box; the line must not break between them and the total.
+		expect(rule(".tile-num")).toMatch(/white-space:\s*nowrap/)
 	})
 
 	it("leaves no .chips selector behind", () => {

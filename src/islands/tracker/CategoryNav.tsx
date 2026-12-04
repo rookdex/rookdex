@@ -58,10 +58,12 @@ function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
 				<span className="tile-count" aria-hidden="true">
 					{/* data-total sizes the found digits to the total's, so the wrap is decided once
 					    by the total and a tile never changes height as the player ticks. */}
-					<span className="tile-done" data-total={count.total}>
-						{count.done}
+					<span className="tile-num">
+						<span className="tile-done" data-total={count.total}>
+							{count.done}
+						</span>
+						<small>/{count.total}</small>
 					</span>
-					<small>/{count.total}</small>
 					{/* Pressed is never told by color alone (filters spec §2). The slot is always
 					    there, so a press never changes the tile's width (R19). */}
 					<span className="tile-check" aria-hidden="true">

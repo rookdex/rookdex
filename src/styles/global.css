@@ -1792,7 +1792,8 @@ html:has(.search-row) {
 	height: 20px;
 }
 
-/* Wraps at 200 % text; the count sits on its own grid line, so the two never overlap. break-word,
+/* Wraps at 200 % text. Stacked, the count has its own grid row; wide, it wraps to its own flex line,
+   so the two never overlap. break-word,
    not anywhere: a word only breaks when it cannot fit a line on its own, and hyphens marks it. */
 .tile-name {
 	grid-area: label;
@@ -1816,11 +1817,19 @@ html:has(.search-row) {
 	font-size: 1.625rem;
 	line-height: 0.9;
 	letter-spacing: 0.02em;
+	/* Bebas Neue's figures are equal width already; this holds the total's reserve (below) to the
+	   found digits in a fallback font too. */
+	font-variant-numeric: tabular-nums;
 }
 
 /* On a wide tile the found digits take at least the total's width (the hidden line below), so the
    count wraps or not by its total and a tick never changes the tile's height. Stacked, the count
-   starts the line, so the reserve stays off: it would show as an indent. */
+   starts the line, so the reserve stays off: it would show as an indent. The found digits are a
+   box of their own, which the line may break after, so tile-num holds them to the total. */
+.tile-num {
+	white-space: nowrap;
+}
+
 .tile-done {
 	display: inline-block;
 	text-align: end;
