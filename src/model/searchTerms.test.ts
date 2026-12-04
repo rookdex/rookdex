@@ -86,6 +86,16 @@ describe("search terms (spec §3.2)", () => {
 		expect(fieldsOf("animals/dodo")).toContain("fugl")
 	})
 
+	it("give every animal on the Hunting and Other tabs a word for its kind", () => {
+		const kinds = ["fugl", "krypdyr", "amfibie", "pattedyr", "hund", "katt", "krabbe"]
+		const mixed = seedItems.filter(
+			(item) => item.category === "animals" && ["hunting", "other-animals"].includes(item.group)
+		)
+		expect(mixed).toHaveLength(84)
+		const bare = mixed.filter((item) => !kinds.some((kind) => fieldsOf(item.id).includes(kind)))
+		expect(bare.map((item) => item.id)).toEqual([])
+	})
+
 	it("report a group with no entry and an entry missing a label", () => {
 		const labels = {
 			en: { boats: "Boats", bikes: "Bikes" },
