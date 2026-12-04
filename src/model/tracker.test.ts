@@ -11,13 +11,19 @@ import { countItems } from "./stats"
 import { openStore, type Store, type StoreName } from "./store"
 import {
 	chipGroups,
+	chipSets,
 	createTracker,
 	groupParam,
 	listChunks,
+	namesSeveral,
 	parseGroups,
+	parseSets,
 	parseShow,
+	setParam,
 	showParam,
 	type TrackerDeps,
+	tapKey,
+	tapSpoken,
 	viewParams,
 } from "./tracker"
 import { buildExport } from "./transfer"
@@ -1109,5 +1115,138 @@ describe("edition seam (edition spec §5)", () => {
 			await vi.waitFor(() => expect(t.getState().chunks.vehicles).toBe("ready"))
 			expect(t.getState().items[0].description, `delay ${delay}`).toBe("Alpha text.")
 		}
+	})
+})
+
+// Cars lists its items out of set order on purpose (as Guns does in the seed): rows follow the
+// headers. Vans has only a retired item. Collections has one group, so it never gets group chips.
+const typedItem = (id: string, group: string, set?: string): SeedItem => ({
+	...item(`vehicles/${id}`, "vehicles"),
+	group,
+	...(set ? { set } : {}),
+})
+const typed: SeedItem[] = [
+	typedItem("comet", "cars", "coupes"),
+	typedItem("dominator", "cars", "muscle"),
+	typedItem("zion", "cars", "coupes"),
+	{ ...typedItem("old", "cars", "vans"), retired: true },
+	typedItem("ambulance", "service", "emergency"),
+	typedItem("taxi", "service", "transport"),
+	typedItem("hauler", "trucks", "rigs"),
+	typedItem("faggio", "bikes"),
+	{ ...item("collections/a", "collections"), group: "cards", set: "flamingos" },
+	{ ...item("collections/b", "collections"), group: "cards", set: "gators" },
+	{ ...item("collections/c", "collections"), group: "cards" },
+]
+const headers = [
+	{ category: "vehicles", id: "cars", sets: [{ id: "muscle" }, { id: "coupes" }, { id: "vans" }] },
+	{ category: "vehicles", id: "service", sets: [{ id: "emergency" }, { id: "transport" }] },
+	{ category: "vehicles", id: "trucks", sets: [{ id: "rigs" }] },
+	{ category: "vehicles", id: "bikes", sets: [] },
+	{ category: "collections", id: "cards", sets: [{ id: "flamingos" }, { id: "gators" }] },
+]
+
+describe("type chips (filters spec §3, §4)", () => {
+	const rowsOf = (selected: string[], groups: string[]) =>
+		[...chipSets(typed, headers, selected, groups)].map(([key, row]) => [key, row.sets])
+
+	it("offers a row under each pressed group with two sets or more, in the headers' set order", () => {
+		expect(rowsOf([], [])).toEqual([])
+		// No group pressed in a category with group chips: no row.
+		expect(rowsOf(["vehicles"], [])).toEqual([])
+		// Retired Vans drops out; Trucks has one set, so one chip would filter nothing.
+		expect(rowsOf(["vehicles"], ["vehicles/cars", "vehicles/service", "vehicles/trucks"])).toEqual([
+			["vehicles/cars", ["muscle", "coupes"]],
+			["vehicles/service", ["emergency", "transport"]],
+		])
+	})
+
+	it("offers a lone group's row as soon as its category is pressed", () => {
+		expect(rowsOf(["collections"], [])).toEqual([["collections/cards", ["flamingos", "gators"]]])
+	})
+
+	it("ignores a pressed group whose category is not pressed", () => {
+		expect(rowsOf(["collections"], ["vehicles/cars"])).toEqual([
+			["collections/cards", ["flamingos", "gators"]],
+		])
+	})
+
+	it("parseSets keeps offered keys in list order and drops the rest", () => {
+		const rows = chipSets(typed, headers, ["vehicles"], ["vehicles/cars", "vehicles/service"])
+		expect(
+			parseSets(
+				"?set=vehicles/service/transport,vehicles/cars/coupes,vehicles/cars/vans,vehicles/bikes/x,evil",
+				rows
+			)
+		).toEqual(["vehicles/cars/coupes", "vehicles/service/transport"])
+		expect(parseSets("", rows)).toEqual([])
+		expect(setParam(["vehicles/cars/coupes"])).toBe("vehicles/cars/coupes")
+		expect(setParam([])).toBeNull()
+	})
+
+	it("drops a type whose group the link does not press (Review Focus 2)", () => {
+		const search = "?show=vehicles&set=vehicles/cars/coupes"
+		const selected = parseShow(search, ["vehicles", "collections"])
+		const groups = parseGroups(search, chipGroups(typed, selected))
+		expect(parseSets(search, chipSets(typed, headers, selected, groups))).toEqual([])
+	})
+
+	it("round-trips show, group and set through viewParams in any param order", () => {
+		const search = "?set=vehicles/cars/coupes&group=vehicles/cars,vehicles/service&show=vehicles"
+		const selected = parseShow(search, ["vehicles", "collections"])
+		const groups = parseGroups(search, chipGroups(typed, selected))
+		const sets = parseSets(search, chipSets(typed, headers, selected, groups))
+		expect([selected, groups, sets]).toEqual([
+			["vehicles"],
+			["vehicles/cars", "vehicles/service"],
+			["vehicles/cars/coupes"],
+		])
+		const again = `?${viewParams(selected, groups, sets)}`
+		expect(parseSets(again, chipSets(typed, headers, selected, groups))).toEqual(sets)
+		expect(viewParams([], [], [])).toBeNull()
+	})
+})
+
+describe("tap rule (filters spec §2)", () => {
+	const row = ["a", "b", "c"]
+
+	it("shows only the tapped key, and a tap on the one shown alone goes back a level", () => {
+		expect(tapKey([], "b", row, false)).toEqual(["b"])
+		expect(tapKey(["b"], "c", row, false)).toEqual(["c"])
+		expect(tapKey(["c"], "c", row, false)).toEqual([])
+		// Two shown after Select several was turned off: a plain tap shows one of them.
+		expect(tapKey(["a", "c"], "a", row, false)).toEqual(["a"])
+	})
+
+	it("toggles in Select several and keeps the row's order", () => {
+		expect(tapKey(["c"], "a", row, true)).toEqual(["a", "c"])
+		expect(tapKey(["a", "c"], "c", row, true)).toEqual(["a"])
+	})
+
+	it("leaves keys outside the tapped row alone", () => {
+		expect(tapKey(["x/1", "y/1"], "y/2", ["y/1", "y/2"], false)).toEqual(["x/1", "y/2"])
+	})
+
+	it("speaks a tap that unpresses another key, All or goes back, never a plain add", () => {
+		expect(tapSpoken([], ["vehicles"], "vehicles", true)).toBe(true)
+		expect(tapSpoken([], ["v/cars"], "v/cars")).toBe(false)
+		expect(tapSpoken(["v/cars"], ["v/service"], "v/service")).toBe(true)
+		expect(tapSpoken(["v/cars"], [], "v/cars")).toBe(true)
+		expect(tapSpoken(["v/cars"], ["v/cars", "v/service"], "v/service")).toBe(false)
+	})
+
+	it("namesSeveral: two tiles, or two chips or types in one row", () => {
+		expect(namesSeveral(["vehicles"], [], [])).toBe(false)
+		expect(namesSeveral(["vehicles", "weapons"], [], [])).toBe(true)
+		expect(namesSeveral(["vehicles"], ["vehicles/cars", "vehicles/service"], [])).toBe(true)
+		expect(namesSeveral(["vehicles"], ["vehicles/cars"], ["vehicles/cars/coupes"])).toBe(false)
+		expect(
+			namesSeveral(
+				["vehicles"],
+				["vehicles/cars"],
+				["vehicles/cars/coupes", "vehicles/cars/muscle"]
+			)
+		).toBe(true)
+		expect(namesSeveral([], ["a/b", "c/d"], ["a/b/x", "c/d/y"])).toBe(false)
 	})
 })
