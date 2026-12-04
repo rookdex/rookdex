@@ -10,7 +10,7 @@ GTA VI launches Thursday 19.11.2026. The freeze is Thursday 12.11.2026, so both 
 - **PR 2, the structure:** the icon-lead card, the slim stats rail with relative times, the phone "Last found" row and the profile button in the title row. Since 04.11 it also takes the wide-screen steps (§14.2).
 - **PR 3, group chips (added 04.11):** toggle chips under each pressed category's title that filter the list by group (§14.1).
 
-PR 1 changes styling and markup only. Card behaviour, the rail and profiles work exactly as today. If PR 2 is not green by 10.11, it waits until after launch week and PR 1 ships alone. PR 3 follows the same rule: cut from main after PR 2 merges, merged by 10.11 or held until after launch week.
+PR 1 changes styling and markup only. Card behavior, the rail and profiles work exactly as today. If PR 2 is not green by 10.11, it waits until after launch week and PR 1 ships alone. PR 3 follows the same rule: cut from main after PR 2 merges, merged by 10.11 or held until after launch week.
 
 ### Non-goals
 
@@ -25,7 +25,7 @@ PR 1 changes styling and markup only. Card behaviour, the rail and profiles work
 | --- | --- | --- |
 | Sidebar | Count cards (Q1 A) with an icon per category | Her pick; tiles across the top would undo layout B |
 | Phone tiles | All as a full-width hero row, the four categories in a 2×2 grid (Q2 P2) | One tile component, layouts in CSS only |
-| Filters | Stay multi-select toggle buttons with `aria-pressed` (replaced 04.12: a tap shows one, "Select several" combines, `2026-12-04-filters-design.md`) | Unchanged behaviour, unchanged tests |
+| Filters | Stay multi-select toggle buttons with `aria-pressed` (replaced 04.12: a tap shows one, "Select several" combines, `2026-12-04-filters-design.md`) | Unchanged behavior, unchanged tests |
 | Profile placement | Tracker title row, top right (Q3 T), initial avatar | Fits before the freeze; the header version is December |
 | Card | Icon lead (Q4 B): icon tile, name, one meta line, round check top right, book and flag in the footer, description clamped to 2 lines | 164 px tall against 231 px today |
 | Rail | Big overall % and Recent finds with icons and relative times (Q5 R1); the four category bars go | The tiles carry per-category counts now |
@@ -222,7 +222,7 @@ Everything else reuses existing keys: `tracker.count`, `tracker.overall`, `track
 
 **PR 1**
 
-- `CategoryNav`: each tile's accessible name includes its count; `aria-pressed` and multi-select behaviour unchanged; Sources stays a link without `aria-pressed`.
+- `CategoryNav`: each tile's accessible name includes its count; `aria-pressed` and multi-select behavior unchanged; Sources stays a link without `aria-pressed`.
 - `ItemList`: every category and group title shows its count from all items, not the filtered view (search for one item, the count stays the same).
 - `categoryIcon`: every category in the seed has its own icon; an unknown id gets the fallback.
 - Category and group heading names are the label alone ("Vehicles"), with the count beside them.
