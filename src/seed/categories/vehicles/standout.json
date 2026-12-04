@@ -506,6 +506,22 @@
 			"name": "Highwayman Sanchez",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Highwayman Sanchez"],
+			"tips": [
+				{
+					"text": "An optional Chapter 2 side mission in Port Gellhorn hands you this dirt bike. It opens by text a few in-game hours after the earlier mission in the same chain. The game does not keep it for you: park it in a garage after the job and register it.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.gtabase.com/gta-6/strangers/twist-wrist-smash-grab",
+							"title": "Twist Wrist, Smash, Grab | GTA 6 Mission Guide & Walkthrough"
+						},
+						{
+							"url": "https://www.gtabase.com/gta-6/vehicles/highwayman-sanchez",
+							"title": "Highwayman Sanchez: GTA 6 Standout Location & How To Get"
+						}
+					]
+				}
+			],
 			"sources": []
 		},
 		{
@@ -514,6 +530,22 @@
 			"name": "KD's SFB 1000",
 			"status": "confirmed",
 			"aliases": ["Nagasaki KD's SFB 1000"],
+			"tips": [
+				{
+					"text": "Finish the Chapter 4 mission Photo/Shoot, then wait a few in-game days for a text. A marker appears in La Perle, Vice City: the bike waits in the alley behind the Pay 'n' Spray.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-fastest-bikes/",
+							"title": "The fastest bikes in GTA 6 and where to find them"
+						},
+						{
+							"url": "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
+							"title": "GTA 6 Dre’Quan’s Gift Walkthrough"
+						}
+					]
+				}
+			],
 			"sources": []
 		},
 		{
@@ -1161,6 +1193,22 @@
 			"name": "Bret's Rebel",
 			"status": "confirmed",
 			"aliases": ["Karin Bret's Rebel"],
+			"tips": [
+				{
+					"text": "Play as Jason. Once Bret's hunts open in Chapter 2, finish all his target decks in order. The last asks for a unique white fox near Emerald Springs; hand it in to Bret and the truck is yours. If you never register it, it stays at his shop.",
+					"spoiler": "gate",
+					"sources": [
+						{
+							"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+							"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+						},
+						{
+							"url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/",
+							"title": "GTA 6: All Unique Snapmatic Animal locations for Bret"
+						}
+					]
+				}
+			],
 			"sources": []
 		},
 		{
