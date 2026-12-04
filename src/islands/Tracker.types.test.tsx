@@ -97,6 +97,27 @@ describe("Tap rules (filters spec §2)", () => {
 		await renderReady(<Tracker locale="en" />, "Comet")
 		expect(button("Select several")).toHaveAttribute("aria-pressed", "true")
 	})
+
+	it("saves Select several and a pressed type, and brings both back on a bare URL", async () => {
+		const first = await ready()
+		press("Select several")
+		press(/^Vehicles,/)
+		press(/^Cars,/)
+		press(/^Coupes,/)
+		window.dispatchEvent(new Event("pagehide"))
+		expect(JSON.parse(sessionStorage.getItem("rookdex.tracker-view") ?? "null")).toEqual({
+			params: "show=vehicles&group=vehicles%2Fcars&set=vehicles%2Fcars%2Fcoupes",
+			query: "",
+			scroll: 0,
+			several: true,
+		})
+		first.unmount()
+		window.history.replaceState(null, "", "/en/tracker/")
+		await renderReady(<Tracker locale="en" />, "Comet")
+		expect(button("Select several")).toHaveAttribute("aria-pressed", "true")
+		expect(param("set")).toBe("vehicles/cars/coupes")
+		expect(names()).toEqual(["item-vehicles/comet"])
+	})
 })
 
 describe("Type chips (filters spec §3)", () => {
@@ -156,6 +177,7 @@ describe("Type chips (filters spec §3)", () => {
 		press(/^Collections,/)
 		button(/^gators,/).focus()
 		press(/^gators,/)
+		expect(names()).toEqual([])
 		expect(screen.getByRole("group", { name: /^Types:/ })).toBeInTheDocument()
 		expect(document.activeElement).toBe(button(/^gators,/))
 	})
@@ -176,7 +198,7 @@ describe("Type chips (filters spec §3)", () => {
 		window.history.replaceState(
 			null,
 			"",
-			"/en/tracker/?show=vehicles&group=vehicles/cars&set=vehicles/cars/coupes,vehicles/service/taxi,evil"
+			"/en/tracker/?show=vehicles&group=vehicles/cars&set=vehicles/cars/coupes,vehicles/service/transport,evil"
 		)
 		render(<Tracker locale="en" />)
 		const box = await screen.findByRole("checkbox", { name: "Comet" })

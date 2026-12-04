@@ -706,7 +706,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		)
 	}
 
-	// Clears the tiles and the chips together (the model drops chips with their category); Hide
+	// Clears the tiles, chips and types together (the model drops chips with their category); Hide
 	// found and the query stay. The button disappears with its line, so focus goes to the field
 	// rather than to <body>.
 	function clearFilters() {
