@@ -185,3 +185,12 @@ test("Settings backs up the ticks to a file", async ({ page }) => {
 	// The date stamp the tracker's backup reminder reads is written after the download.
 	await expect(page.locator("[data-backup-status]")).toHaveText(/^Backup saved as rookdex-backup-/)
 })
+
+test("a Dex type link lands its set's summary in view", async ({ page }) => {
+	await page.goto("/en/dex/vehicles/")
+	await page
+		.getByRole("list", { name: "Types: Cars" })
+		.getByRole("link", { name: /Supercars/ })
+		.click()
+	await expect(page.locator('[id="set-vehicles/cars/supercars"] > summary')).toBeInViewport()
+})

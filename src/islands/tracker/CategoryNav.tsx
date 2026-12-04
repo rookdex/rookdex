@@ -15,7 +15,12 @@ interface Props {
 	/** The whole seed, for the All tile. Counts never follow search or Hide found (spec §2). */
 	overall: Count
 	selected: string[]
-	onSelect: (ids: string[]) => void
+	/** Select several (filters spec §2). */
+	several: boolean
+	/** A category tile tap. The tracker decides whether it shows one or toggles. */
+	onPick: (id: string) => void
+	onAll: () => void
+	onSeveral: () => void
 	allLabel: string
 	navLabel: string
 	t: Translate
@@ -50,6 +55,11 @@ function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
 			<span className="tile-count" aria-hidden="true">
 				{count.done}
 				<small>/{count.total}</small>
+				{/* Pressed is never told by color alone (filters spec §2). The slot is always there,
+				    so a press never changes the tile's width (R19). */}
+				<span className="tile-check" aria-hidden="true">
+					{pressed ? "✓" : ""}
+				</span>
 			</span>
 			<span className="tile-bar" aria-hidden="true">
 				{/* React writes this through the CSSOM, which the CSP allows. */}
@@ -59,32 +69,47 @@ function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
 	)
 }
 
-/** Multi-select toggles with an explicit All, so a screen reader never hears "all, not pressed". */
+/** Filter tiles with an explicit All, so a screen reader never hears "all, not pressed". A tap
+ *  shows one category unless Select several is on (filters spec §2). */
 export function CategoryNav({
 	categories,
 	overall,
 	selected,
-	onSelect,
+	several,
+	onPick,
+	onAll,
+	onSeveral,
 	allLabel,
 	navLabel,
 	t,
 }: Props) {
-	function toggle(id: string) {
-		const next = new Set(selected)
-		if (next.has(id)) next.delete(id)
-		else next.add(id)
-		onSelect(categories.filter((c) => next.has(c.id)).map((c) => c.id))
-	}
-
 	return (
 		<nav className="cat-nav" aria-label={navLabel}>
+			<div className="cat-nav-head">
+				<button
+					type="button"
+					className="search-toggle several-toggle"
+					aria-pressed={several}
+					onClick={onSeveral}
+				>
+					{/* On is never told by the fill alone; the slot is always there, so the pill never
+					    changes width. The name stays "Select several". One inline run, so a wrapped
+					    label centers line by line with the ✓ in the first line. */}
+					<span className="several-label">
+						<span className="tile-check" aria-hidden="true">
+							{several ? "✓" : ""}
+						</span>
+						{t("tracker.selectSeveral")}
+					</span>
+				</button>
+			</div>
 			<ul className="tiles" data-columns={tileColumns(categories.length)}>
 				<li className="tile-all">
 					<Tile
 						label={allLabel}
 						count={overall}
 						pressed={selected.length === 0}
-						onClick={() => onSelect([])}
+						onClick={onAll}
 						Icon={AllIcon}
 						t={t}
 					/>
@@ -95,7 +120,7 @@ export function CategoryNav({
 							label={c.label}
 							count={c}
 							pressed={selected.includes(c.id)}
-							onClick={() => toggle(c.id)}
+							onClick={() => onPick(c.id)}
 							Icon={categoryIcon(c.id)}
 							t={t}
 						/>

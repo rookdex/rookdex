@@ -7,6 +7,9 @@ import { activeProfileStorage, countBackupTick, HINT_SEEN_KEY, readFlag } from "
 export interface BuildOptions {
 	selected?: string[]
 	groups?: string[]
+	sets?: string[]
+	/** Select several as the page opens with it (filters spec §2). */
+	several?: boolean
 	/** Load card text chunks. The tracker page shows cards; the hub shows none. */
 	chunks?: boolean
 }
@@ -36,6 +39,8 @@ export function buildTracker(
 		defaultProfileName,
 		selected: options.selected ?? [],
 		groups: options.groups ?? [],
+		sets: options.sets ?? [],
+		several: options.several ?? false,
 		persist:
 			typeof navigator.storage?.persist === "function"
 				? () => navigator.storage.persist()

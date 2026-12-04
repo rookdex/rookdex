@@ -19,6 +19,7 @@ import {
 } from "./profiles"
 import { countDoneSince as countDoneRecords, listRecords, writeDone } from "./progress"
 import type { ExportFile, Profile, ProgressRecord } from "./schema"
+import { type SetMeta, setKey } from "./sets"
 import { countItems, groupKey, type Records, shown } from "./stats"
 import type { Store } from "./store"
 import { categoryIds, groupItems, type TrackItem, withText } from "./trackItems"
@@ -74,6 +75,10 @@ export interface TrackerState {
 	selected: string[]
 	/** Pressed group chips as `groupKey`s, in list order, only under pressed categories (spec §14.1). */
 	groups: string[]
+	/** Pressed type chips as `setKey`s, in list order, only in rows on screen (filters spec §4). */
+	sets: string[]
+	/** Select several (filters spec §2): taps toggle instead of showing one. Not a URL param. */
+	several: boolean
 	pendingImport?: ExportFile
 	persistHint: boolean
 	announcement?: Announcement
@@ -91,6 +96,8 @@ export interface TrackerDeps {
 	defaultProfileName: string
 	selected?: string[]
 	groups?: string[]
+	sets?: string[]
+	several?: boolean
 	now?: () => Date
 	newId?: () => string
 	/** `navigator.storage.persist`; leave undefined when unsupported. */
@@ -129,8 +136,15 @@ export interface Tracker {
 	refresh(options?: { follow?: boolean; retry?: boolean | "offline" }): Promise<void>
 	tick(itemId: string): Promise<void>
 	untick(itemId: string): Promise<void>
+	/** Sets the pressed tiles as given: All, Clear filters. */
 	selectCategories(ids: string[]): void
+	/** A tile tap (filters spec §2): shows only `id`, or toggles it in Select several. */
+	pickCategory(id: string): void
+	/** A group chip tap, by the same rule within its category. */
 	toggleGroup(key: string): void
+	/** A type chip tap, by the same rule within its group. */
+	toggleSet(key: string): void
+	setSeveral(on: boolean): void
 	switchProfile(id: string): Promise<void>
 	createProfile(name: string): Promise<void>
 	renameProfile(id: string, name: string): Promise<void>
@@ -269,14 +283,151 @@ export function groupParam(groups: string[]): string | null {
 	return groups.length > 0 ? groups.join(",") : null
 }
 
-/** The pressed tiles and chips as one query string, the form the tracker saves for the session. */
-export function viewParams(selected: string[], groups: string[]): string | null {
+/** The pressed tiles, chips and types as one query string, the form the tracker saves for the session. */
+export function viewParams(
+	selected: string[],
+	groups: string[],
+	sets: string[] = []
+): string | null {
 	const params = new URLSearchParams()
 	const show = showParam(selected)
 	const group = groupParam(groups)
+	const set = setParam(sets)
 	if (show) params.set("show", show)
 	if (group) params.set("group", group)
-	return show || group ? params.toString() : null
+	if (set) params.set("set", set)
+	return show || group || set ? params.toString() : null
+}
+
+/** One row of type chips (filters spec §3): a group's sets that have a shown item, in the seed's
+ *  set order. */
+export interface SetRow {
+	category: string
+	group: string
+	/** Set ids, two or more: one chip would filter nothing. */
+	sets: string[]
+}
+
+/** What chipSets reads of a group header. The headers hold the seed's set order; the items do not
+ *  (Guns and Variants list their items out of set order). */
+export type SetSource = { category: string; id: string; sets: readonly SetMeta[] }
+
+/**
+ * The type chip rows on screen (filters spec §3), keyed by `groupKey`, in the headers' order: one
+ * under each pressed group, and one under a pressed category whose only group has sets. None under
+ * All. A Map, so an id such as "constructor" never reads Object.prototype (R16).
+ */
+export function chipSets(
+	items: TrackItem[],
+	seedGroups: readonly SetSource[],
+	selected: string[],
+	groups: string[]
+): Map<string, SetRow> {
+	const live = shown(items)
+	const pressed = new Set(groups)
+	const chips = chipGroups(items, selected)
+	const rows = new Map<string, SetRow>()
+	for (const header of seedGroups) {
+		const { category, id: group } = header
+		if (!selected.includes(category)) continue
+		const key = groupKey(category, group)
+		// A category with group chips shows types under its pressed groups; a lone group has no
+		// chip, so its category being pressed is enough.
+		if (chips.has(category) && !pressed.has(key)) continue
+		const used = new Set(
+			live.flatMap((item) =>
+				item.category === category && item.group === group && item.set !== undefined
+					? [item.set]
+					: []
+			)
+		)
+		const sets = header.sets.map((set) => set.id).filter((id) => used.has(id))
+		if (sets.length > 1) rows.set(key, { category, group, sets })
+	}
+	return rows
+}
+
+/** The keys of the chip row that offers `key`, in list order, or undefined when none does. */
+function chipRow(key: string, chips: Map<string, string[]>): string[] | undefined {
+	for (const [category, groups] of chips) {
+		const row = groups.map((group) => groupKey(category, group))
+		if (row.includes(key)) return row
+	}
+	return undefined
+}
+
+/** The keys in `keys` that a type chip offers, in list order. */
+function keepSets(keys: Iterable<string>, rows: Map<string, SetRow>): string[] {
+	const wanted = new Set(keys)
+	return [...rows.values()].flatMap((row) =>
+		row.sets.map((set) => setKey(row.category, row.group, set)).filter((key) => wanted.has(key))
+	)
+}
+
+/** Set keys named in `?set=`, read after `?show=` and `?group=`: only types a shown row offers,
+ *  in list order. Anything else is dropped, so the raw value is never echoed. */
+export function parseSets(search: string, rows: Map<string, SetRow>): string[] {
+	const raw = new URLSearchParams(search).get("set") ?? ""
+	return keepSets(
+		raw.split(",").map((s) => s.trim()),
+		rows
+	)
+}
+
+export function setParam(sets: string[]): string | null {
+	return sets.length > 0 ? sets.join(",") : null
+}
+
+/**
+ * What a tap on `key` leaves pressed (filters spec §2). `row` is the tapped button's row in list
+ * order. In Select several the tap toggles `key`. Otherwise it shows `key` alone in its row, and a
+ * tap on the one already shown alone unpresses it, one level back. Keys outside the row stay.
+ */
+export function tapKey(
+	pressed: readonly string[],
+	key: string,
+	row: readonly string[],
+	several: boolean
+): string[] {
+	const inRow = new Set(row)
+	const own = pressed.filter((k) => inRow.has(k))
+	let next: Set<string>
+	if (several) {
+		next = new Set(own)
+		if (next.has(key)) next.delete(key)
+		else next.add(key)
+	} else {
+		next = own.length === 1 && own[0] === key ? new Set() : new Set([key])
+	}
+	return [...pressed.filter((k) => !inRow.has(k)), ...row.filter((k) => next.has(k))]
+}
+
+/**
+ * Whether a plain tap gets "Showing …" (filters spec §2). aria-pressed tells only the tapped
+ * button, so a tap that also unpresses another (All among the tiles, when `all`) or goes back a
+ * level is spoken. A tap that only adds the tapped key is not.
+ */
+export function tapSpoken(
+	before: readonly string[],
+	after: readonly string[],
+	key: string,
+	all = false
+): boolean {
+	const added =
+		after.length === before.length + 1 &&
+		after.includes(key) &&
+		before.every((k) => after.includes(k))
+	return !added || (all && before.length === 0)
+}
+
+/** A view with more than one tile, or two chips or types in one row, can only be shown in Select
+ *  several (filters spec §2, Opening). */
+export function namesSeveral(selected: string[], groups: string[], sets: string[]): boolean {
+	const twice = (keys: string[]) => {
+		const parents = keys.map((key) => key.slice(0, key.lastIndexOf("/")))
+		return new Set(parents).size < parents.length
+	}
+	return selected.length > 1 || twice(groups) || twice(sets)
 }
 
 /** What the store says about the shown profile. Its edition's items are worked out when it is set. */
@@ -324,6 +475,7 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	// Every item with the card text that has landed. state.items is this list after the edition
 	// seam, so text merges here and hidden items still get theirs for when they come back.
 	let all: TrackItem[] = deps.items
+	const groups = keepChips(deps.groups ?? [], chipGroups(deps.items, selected))
 	let state: TrackerState = {
 		status: "loading",
 		profiles: [],
@@ -335,7 +487,9 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		revealed: [],
 		records: {},
 		selected,
-		groups: keepChips(deps.groups ?? [], chipGroups(deps.items, selected)),
+		groups,
+		sets: keepSets(deps.sets ?? [], chipSets(deps.items, seedGroups, selected, groups)),
+		several: deps.several ?? false,
 		persistHint: false,
 	}
 
@@ -352,15 +506,31 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	/** Items, group headers and chips for `edition`, worked out from every item (spec §5). */
 	function editionView(edition: Edition | undefined): Partial<TrackerState> {
 		const view = forEdition(all, seedGroups, edition)
+		const groups = keepChips(state.groups, chipGroups(view.items, state.selected))
 		return {
 			edition,
 			items: view.items,
 			seedGroups: view.groups,
-			groups: keepChips(state.groups, chipGroups(view.items, state.selected)),
+			groups,
+			sets: keepSets(state.sets, chipSets(view.items, view.groups, state.selected, groups)),
 		}
 	}
 
 	const order = [...known]
+
+	/** Unpressing a category drops its chips and types, so pressing it again starts with none
+	 *  (spec §14.1, filters spec §2). */
+	function applySelected(ids: string[]): void {
+		const selected = ids.filter((id) => known.has(id))
+		const groups = keepChips(state.groups, chipGroups(state.items, selected))
+		set({
+			selected,
+			groups,
+			sets: keepSets(state.sets, chipSets(state.items, state.seedGroups, selected, groups)),
+			revealed: revealNow(state.chunks, selected),
+		})
+		loadChunks(selected)
+	}
 
 	/** Plan ruling 9, as changed on 27.11: a needed category shows once its text is in and every
 	 *  needed category before it in list order has landed or failed. Worked out afresh on each
@@ -672,23 +842,31 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		},
 		tick: (itemId) => setDoneFor(itemId, true),
 		untick: (itemId) => setDoneFor(itemId, false),
-		// Unpressing a category drops its chips, so pressing it again starts with none (spec §14.1).
-		selectCategories(ids) {
-			const selected = ids.filter((id) => known.has(id))
-			set({
-				selected,
-				groups: keepChips(state.groups, chipGroups(state.items, selected)),
-				revealed: revealNow(state.chunks, selected),
-			})
-			loadChunks(selected)
+		selectCategories: (ids) => applySelected(ids),
+		pickCategory(id) {
+			if (!known.has(id)) return
+			applySelected(tapKey(state.selected, id, order, state.several))
 		},
 		toggleGroup(key) {
 			const chips = chipGroups(state.items, state.selected)
-			if (keepChips([key], chips).length === 0) return
-			const next = new Set(state.groups)
-			if (next.has(key)) next.delete(key)
-			else next.add(key)
-			set({ groups: keepChips(next, chips) })
+			const row = chipRow(key, chips)
+			if (!row) return
+			const groups = keepChips(tapKey(state.groups, key, row, state.several), chips)
+			set({
+				groups,
+				sets: keepSets(state.sets, chipSets(state.items, state.seedGroups, state.selected, groups)),
+			})
+		},
+		toggleSet(key) {
+			const rows = chipSets(state.items, state.seedGroups, state.selected, state.groups)
+			const row = [...rows.values()]
+				.map((r) => r.sets.map((s) => setKey(r.category, r.group, s)))
+				.find((keys) => keys.includes(key))
+			if (!row) return
+			set({ sets: keepSets(tapKey(state.sets, key, row, state.several), rows) })
+		},
+		setSeveral(on) {
+			if (on !== state.several) set({ several: on })
 		},
 		switchProfile: (id) =>
 			guard(async () => {

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest"
 import type { Records } from "../../model/stats"
 import { categoryIds } from "../../model/trackItems"
 import { fixtures } from "../../test/tracker-fixtures"
-import { HIDE_FOUND_KEY } from "../seenFlag"
+import { HIDE_FOUND_KEY, writeFlag } from "../seenFlag"
 import { type SearchSource, useSearch } from "./useSearch"
 
 const PELICAN = "wildlife/pelican"
@@ -23,6 +23,7 @@ const base: SearchSource = {
 	records: {},
 	selected: [],
 	groups: [],
+	sets: [],
 	revealed: categoryIds(fixtures),
 }
 
@@ -51,6 +52,17 @@ describe("useSearch (tracker search spec §3.4)", () => {
 		expect(localStorage.getItem(HIDE_FOUND_KEY)).toBe("1")
 		act(() => result.current.toggleHideFound())
 		expect(localStorage.getItem(HIDE_FOUND_KEY)).toBeNull()
+	})
+
+	it("retakes the Hide found snapshot when a type is pressed (filters spec §4)", () => {
+		writeFlag(HIDE_FOUND_KEY)
+		const { result, rerender } = setup({ records: found(PELICAN) })
+		expect(visibleIds(result)).not.toContain(PELICAN)
+		// A tick alone keeps the snapshot, so the alligator stays where the finger is.
+		rerender({ ...base, records: found(PELICAN, GATOR) })
+		expect(visibleIds(result)).toContain(GATOR)
+		rerender({ ...base, records: found(PELICAN, GATOR), sets: ["animals/birds/x"] })
+		expect(visibleIds(result)).not.toContain(GATOR)
 	})
 
 	it("hides nothing while Hide found is off", () => {

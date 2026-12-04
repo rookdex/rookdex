@@ -5,9 +5,10 @@ import { itemReportUrl } from "../../model/report"
 import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
 import { dexStatus } from "../../model/status"
+import type { SetRow } from "../../model/tracker"
 import { categoryIds, groupItems, type TrackItem } from "../../model/trackItems"
 import { NAME_SLOT, Named } from "../Named"
-import { GroupChips } from "./GroupChips"
+import { ChipRow } from "./ChipRow"
 import { BookIcon, ChevronIcon, categoryIcon, FlagIcon } from "./icons"
 import { useCut } from "./useCut"
 import { usePanel } from "./usePanel"
@@ -39,6 +40,11 @@ interface Props {
 	/** Pressed chips as `groupKey`s. */
 	groups: string[]
 	onToggleGroup: (key: string) => void
+	/** The type chip rows on screen (`chipSets`), keyed by `groupKey`; empty under All. */
+	setChips: Map<string, SetRow>
+	/** Pressed types as `setKey`s. */
+	sets: string[]
+	onToggleSet: (key: string) => void
 	/** The Dex; each book link adds "<category>/#<item id>". */
 	dexHref: string
 	/** "en" on a page that is not English: seed text stays English. */
@@ -66,6 +72,9 @@ export function ItemList({
 	chips,
 	groups,
 	onToggleGroup,
+	setChips,
+	sets,
+	onToggleSet,
 	dexHref,
 	itemLang,
 	limit,
@@ -90,6 +99,18 @@ export function ItemList({
 		setClosedFor(query)
 		setClosed(new Set())
 	}
+	// A pressed type opens its set if the reader had closed it (filters spec §3).
+	const setsKey = sets.join(",")
+	const [closedForSets, setClosedForSets] = useState(setsKey)
+	if (closedForSets !== setsKey) {
+		setClosedForSets(setsKey)
+		setClosed((prev) => {
+			if (!sets.some((key) => prev.has(key))) return prev
+			const next = new Set(prev)
+			for (const key of sets) next.delete(key)
+			return next
+		})
+	}
 	const onSetToggle = (key: string, open: boolean) =>
 		setClosed((prev) => {
 			if (open === !prev.has(key)) return prev
@@ -103,9 +124,12 @@ export function ItemList({
 
 	const live = items.filter((item) => !item.retired)
 	const withCards = new Set(categoryIds(live))
-	// A category with a chip row keeps its title and chips when no card is left (R17), so a chip
+	const typeRows = (category: string) =>
+		[...setChips.values()].filter((row) => row.category === category)
+	// A category with a chip or type row keeps its title and rows when no card is left (R17), so a
 	// press never unmounts the chip that has focus.
-	const sections = order.filter((id) => withCards.has(id) || chips.has(id))
+	const hasRow = (id: string) => chips.has(id) || typeRows(id).length > 0
+	const sections = order.filter((id) => withCards.has(id) || hasRow(id))
 	if (sections.length === 0) return <p className="item-empty">{t("tracker.empty")}</p>
 
 	const countText = (count: Count = none) =>
@@ -113,7 +137,7 @@ export function ItemList({
 
 	// Cards still to render in this pass. The list is cut after the `limit`th card, and a category
 	// or group with no card before the cut waits for a later slice, heading and all. A category with
-	// a chip row always renders its title and chips, cards or not, so a chip press during the fill
+	// a chip or type row always renders its title and rows, cards or not, so a chip press during the fill
 	// never unmounts the chip that has focus (R17); only its cards wait. Such a row past the cut
 	// moves down as earlier cards fill in. The maps below run in list order, so each call takes the
 	// next cards.
@@ -127,7 +151,7 @@ export function ItemList({
 	return (
 		<div className="item-list">
 			{sections.map((category) => {
-				if (left <= 0 && !chips.has(category)) return null
+				if (left <= 0 && !hasRow(category)) return null
 				const Icon = categoryIcon(category)
 				const chipRow = chips.get(category)
 				return (
@@ -142,17 +166,32 @@ export function ItemList({
 							<span className="cat-rule" aria-hidden="true" />
 						</div>
 						{chipRow && (
-							<GroupChips
-								category={category}
-								categoryLabel={categoryLabel(category)}
-								groups={chipRow}
+							<ChipRow
+								name={t("tracker.groupChips", { category: categoryLabel(category) })}
+								chips={chipRow.map((group) => ({
+									key: groupKey(category, group),
+									label: groupLabel(group),
+								}))}
 								pressed={groups}
 								counts={groupCounts}
-								groupLabel={groupLabel}
 								onToggle={onToggleGroup}
 								t={t}
 							/>
 						)}
+						{typeRows(category).map((row) => (
+							<ChipRow
+								key={groupKey(row.category, row.group)}
+								name={t("tracker.setChips", { group: groupLabel(row.group) })}
+								chips={row.sets.map((set) => ({
+									key: setKey(row.category, row.group, set),
+									label: setLabel(set),
+								}))}
+								pressed={sets}
+								counts={setCounts}
+								onToggle={onToggleSet}
+								t={t}
+							/>
+						))}
 						{withCards.has(category) && left > 0 && (
 							<div className="item-groups">
 								{[...groupItems(live.filter((item) => item.category === category))].map(

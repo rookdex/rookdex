@@ -17,7 +17,16 @@ import { openingView } from "../model/savedView"
 import { type EmptyState, emptyState, type SearchView } from "../model/search"
 import { perSet } from "../model/sets"
 import { countItems, groupKey, perCategory, perGroup, recentFinds, shown } from "../model/stats"
-import { chipGroups, listChunks, parseGroups, parseShow } from "../model/tracker"
+import {
+	chipGroups,
+	chipSets,
+	listChunks,
+	namesSeveral,
+	parseGroups,
+	parseSets,
+	parseShow,
+	tapSpoken,
+} from "../model/tracker"
 import { categoryIds, indexItems, type SeedIndex } from "../model/trackItems"
 import type { ImportResult } from "../model/transfer"
 import { downloadJson } from "../scripts/download"
@@ -52,7 +61,13 @@ import { StatsRail } from "./tracker/StatsRail"
 import { useFill } from "./tracker/useFill"
 import { useLiveStatus } from "./tracker/useLiveStatus"
 import { useSearch } from "./tracker/useSearch"
-import { useGroupParam, useRememberView, useShowParam, useTrackerState } from "./useTracker"
+import {
+	useGroupParam,
+	useRememberView,
+	useSetParam,
+	useShowParam,
+	useTrackerState,
+} from "./useTracker"
 
 export const HINT_KEY = HINT_SEEN_KEY
 
@@ -162,9 +177,14 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const [allItems] = useState(() => indexItems(index))
 	const [tracker] = useState(() => {
 		const selected = parseShow(startView.search, categoryIds(allItems))
+		const groups = parseGroups(startView.search, chipGroups(allItems, selected))
+		const sets = parseSets(startView.search, chipSets(allItems, index.groups, selected, groups))
 		return buildTracker(t("profile.defaultName"), index, {
 			selected,
-			groups: parseGroups(startView.search, chipGroups(allItems, selected)),
+			groups,
+			sets,
+			// A view that names several opens in Select several, so the screen matches the link.
+			several: startView.several || namesSeveral(selected, groups, sets),
 			chunks: true,
 		})
 	})
@@ -181,10 +201,11 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const chunkView = listChunks(state)
 	useShowParam(state.selected)
 	useGroupParam(state.groups)
+	useSetParam(state.sets)
 	// The item a Dex or Sources back link points at stays visible on arrival, even if found.
 	const [arrival] = useState(() => hashItemId(window.location.hash) ?? undefined)
 	const search = useSearch(state, arrival, startView.query)
-	useRememberView(state.selected, state.groups, search.query)
+	useRememberView(state.selected, state.groups, state.sets, search.query, state.several)
 	// Ruling 9 and I4: only categories the model revealed show cards or chips, in list order, so a
 	// late or failed chunk never paints a card above one already on screen.
 	const revealed = new Set(chunkView.revealed)
@@ -567,17 +588,64 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		return resultsText(view, query)
 	}
 
-	// A typing result still pending would describe the old tiles.
-	function selectCategories(ids: string[]) {
-		live.cancel()
-		tracker.selectCategories(ids)
+	/** "Showing {name}" for a plain tap that unpresses another or goes back a level (spec §2). */
+	function sayShowing(before: string[], after: string[], key: string, name: string, all = false) {
+		if (!state.several && tapSpoken(before, after, key, all)) {
+			live.say(t("tracker.showing", { name }))
+		}
 	}
 
-	// A chip toggle cancels a pending typing result, as a tile does. The list change itself is not
-	// announced: aria-pressed carries the state (spec §14.1).
+	// A typing result still pending would describe the old tiles.
+	function pickCategory(id: string) {
+		live.cancel()
+		const before = state.selected
+		tracker.pickCategory(id)
+		const after = tracker.getState().selected
+		const name = after.includes(id) ? seedLabel(t, "category", id) : t("tracker.all")
+		sayShowing(before, after, id, name, true)
+	}
+
+	function pickAll() {
+		live.cancel()
+		const before = state.selected
+		tracker.selectCategories([])
+		if (!state.several && before.length > 0) {
+			live.say(t("tracker.showing", { name: t("tracker.all") }))
+		}
+	}
+
+	// A chip tap cancels a pending typing result, as a tile does. Ids are slugs, so a key splits
+	// on "/" without ambiguity.
 	function toggleGroup(key: string) {
 		live.cancel()
+		const before = state.groups
 		tracker.toggleGroup(key)
+		const after = tracker.getState().groups
+		const [category, group] = key.split("/")
+		const categoryName = seedLabel(t, "category", category)
+		const name = after.includes(key)
+			? `${categoryName}: ${seedLabel(t, "group", group)}`
+			: categoryName
+		sayShowing(before, after, key, name)
+	}
+
+	function toggleSet(key: string) {
+		live.cancel()
+		const before = state.sets
+		tracker.toggleSet(key)
+		const after = tracker.getState().sets
+		const [category, group, set] = key.split("/")
+		const groupName = seedLabel(t, "group", group)
+		const name = after.includes(key)
+			? `${groupName}: ${seedLabel(t, "set", set)}`
+			: `${seedLabel(t, "category", category)}: ${groupName}`
+		sayShowing(before, after, key, name)
+	}
+
+	function toggleSeveral() {
+		const on = !state.several
+		tracker.setSeveral(on)
+		live.say(t(on ? "tracker.severalOn" : "tracker.severalOff"))
 	}
 
 	function onQuery(query: string) {
@@ -638,7 +706,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		)
 	}
 
-	// Clears the tiles and the chips together (the model drops chips with their category); Hide
+	// Clears the tiles, chips and types together (the model drops chips with their category); Hide
 	// found and the query stay. The button disappears with its line, so focus goes to the field
 	// rather than to <body>.
 	function clearFilters() {
@@ -650,7 +718,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		const next = tracker.getState()
 		const nextChunks = listChunks(next)
 		if (nextChunks.settled) {
-			const view = search.viewFor({ selected: [], groups: [], revealed: next.revealed })
+			const view = search.viewFor({ selected: [], groups: [], sets: [], revealed: next.revealed })
 			const text = spoken(nextChunks, view, search.query)
 			if (text) live.say(text)
 		} else if (search.query.trim() !== "") {
@@ -734,6 +802,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const { view } = search
 	const chips = chipGroups(state.items, state.selected)
 	const shownChips = new Map([...chips].filter(([id]) => revealed.has(id)))
+	const setChips = chipSets(state.items, state.seedGroups, state.selected, state.groups)
+	const shownSetChips = new Map([...setChips].filter(([, row]) => revealed.has(row.category)))
 	// Spec §6: a profile with no choice and an Ultimate item in a category on screen is asked, until
 	// it chooses. It reads categories, not search results, so typing never moves the list.
 	const showEditionNudge =
@@ -759,10 +829,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		else live.cancel()
 	}, [chunkView.settled])
 	const emptyMessage = listSettled ? emptyText(empty, search.query) : undefined
-	// A chip row keeps its category on screen when no card is left (R17). A failed or loading view
-	// with no chips shows only the notice and the reserve, never "Nothing here yet." (amendment 6).
+	// A chip or type row keeps its category on screen when no card is left (R17). A failed or
+	// loading view with no chips shows only the notice and the reserve, never "Nothing here yet."
+	// (amendment 6).
 	const showList =
-		shownChips.size > 0 || (empty === "none" && (shownCards.length > 0 || listSettled))
+		shownChips.size > 0 ||
+		shownSetChips.size > 0 ||
+		(empty === "none" && (shownCards.length > 0 || listSettled))
 
 	if (state.status === "error") {
 		return (
@@ -831,7 +904,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					categories={categories}
 					overall={overall}
 					selected={state.selected}
-					onSelect={selectCategories}
+					several={state.several}
+					onPick={pickCategory}
+					onAll={pickAll}
+					onSeveral={toggleSeveral}
 					allLabel={t("tracker.all")}
 					navLabel={t("tracker.categories")}
 					t={t}
@@ -904,6 +980,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							chips={shownChips}
 							groups={state.groups}
 							onToggleGroup={toggleGroup}
+							setChips={shownSetChips}
+							sets={state.sets}
+							onToggleSet={toggleSet}
 							dexHref={dexHref}
 							itemLang={itemLang}
 							limit={fill.limit}

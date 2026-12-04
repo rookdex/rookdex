@@ -6,12 +6,15 @@ export const MAX_QUERY = 100
 
 /**
  * What the tracker saves for the session (sessionStorage), so leaving for the Dex and coming back
- * keeps it: the pressed tiles and chips as `viewParams`, the search text and the scroll position.
+ * keeps it: the pressed tiles, chips and types as `viewParams`, the search text, the scroll
+ * position and Select several.
  */
 export interface SavedView {
 	params: string
 	query: string
 	scroll: number
+	/** Select several (filters spec §2). A view saved before it existed reads as off. */
+	several: boolean
 }
 
 /** The saved view, or null when it is missing or malformed. The query is capped like the field. */
@@ -24,10 +27,15 @@ export function parseSavedView(raw: string | null): SavedView | null {
 		return null
 	}
 	if (typeof value !== "object" || value === null) return null
-	const { params, query, scroll } = value as Record<string, unknown>
+	const { params, query, scroll, several } = value as Record<string, unknown>
 	if (typeof params !== "string" || typeof query !== "string") return null
 	if (typeof scroll !== "number" || !Number.isFinite(scroll)) return null
-	return { params, query: query.slice(0, MAX_QUERY), scroll: Math.max(0, Math.round(scroll)) }
+	return {
+		params,
+		query: query.slice(0, MAX_QUERY),
+		scroll: Math.max(0, Math.round(scroll)),
+		several: several === true,
+	}
 }
 
 export interface OpeningView {
@@ -36,26 +44,28 @@ export interface OpeningView {
 	query: string
 	/** Where to scroll once the list is ready, or null to leave the page where it is. */
 	scroll: number | null
+	/** Select several as saved. The tracker also turns it on for a view that `namesSeveral`. */
+	several: boolean
 }
 
 /**
  * What the tracker opens with. A bare tracker URL (the nav tab) gets the whole saved view. A URL
- * naming the same tiles and chips as the saved view (a reload, or Back) keeps the saved search and
- * scroll too. A link that names other tiles or chips, or an item hash from a Sources back link,
- * starts fresh. Whatever comes back still goes through parseShow and parseGroups, so the saved
- * params are never echoed raw.
+ * naming the same tiles, chips and types as the saved view (a reload, or Back) keeps the saved
+ * search and scroll too. A link that names other tiles, chips or types, or an item hash from a
+ * Sources back link, starts fresh. Whatever comes back still goes through parseShow, parseGroups
+ * and parseSets, so the saved params are never echoed raw.
  */
 export function openingView(
 	location: { search: string; hash: string },
 	saved: SavedView | null
 ): OpeningView {
-	const fresh = { search: location.search, query: "", scroll: null }
+	const fresh = { search: location.search, query: "", scroll: null, several: false }
 	if (location.hash !== "" || !saved) return fresh
 	const url = new URLSearchParams(location.search)
-	if (!url.has("show") && !url.has("group")) {
-		return { search: saved.params, query: saved.query, scroll: saved.scroll }
-	}
+	const named = ["show", "group", "set"]
+	const keep = { query: saved.query, scroll: saved.scroll, several: saved.several }
+	if (!named.some((name) => url.has(name))) return { search: saved.params, ...keep }
 	const kept = new URLSearchParams(saved.params)
-	const same = url.get("show") === kept.get("show") && url.get("group") === kept.get("group")
-	return same ? { search: location.search, query: saved.query, scroll: saved.scroll } : fresh
+	const same = named.every((name) => url.get(name) === kept.get(name))
+	return same ? { search: location.search, ...keep } : fresh
 }

@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest"
 import { openingView, parseSavedView } from "./savedView"
+import { namesSeveral, parseShow } from "./tracker"
 
 describe("saved tracker view", () => {
-	const saved = { params: "show=wildlife&group=wildlife%2Fbirds", query: "peli", scroll: 640 }
+	const saved = {
+		params: "show=wildlife&group=wildlife%2Fbirds",
+		query: "peli",
+		scroll: 640,
+		several: false,
+	}
 	const bare = { search: "", hash: "" }
 
 	it("parseSavedView keeps a well-formed view and rejects anything else", () => {
@@ -28,20 +34,74 @@ describe("saved tracker view", () => {
 			search: saved.params,
 			query: "peli",
 			scroll: 640,
+			several: false,
 		})
 		expect(openingView({ search: "?phase=after", hash: "" }, saved).query).toBe("peli")
-		expect(openingView(bare, null)).toEqual({ search: "", query: "", scroll: null })
+		expect(openingView(bare, null)).toEqual({ search: "", query: "", scroll: null, several: false })
 	})
 
 	it("openingView keeps the search and scroll when the URL names the saved filters (reload, Back)", () => {
 		const url = { search: "?show=wildlife&group=wildlife%2Fbirds", hash: "" }
-		expect(openingView(url, saved)).toEqual({ search: url.search, query: "peli", scroll: 640 })
+		expect(openingView(url, saved)).toEqual({
+			search: url.search,
+			query: "peli",
+			scroll: 640,
+			several: false,
+		})
 	})
 
 	it("openingView starts fresh when a link names other filters or an item", () => {
 		const other = { search: "?show=vehicles", hash: "" }
-		expect(openingView(other, saved)).toEqual({ search: other.search, query: "", scroll: null })
+		expect(openingView(other, saved)).toEqual({
+			search: other.search,
+			query: "",
+			scroll: null,
+			several: false,
+		})
 		const item = { search: "", hash: "#item-wildlife/pelican" }
-		expect(openingView(item, saved)).toEqual({ search: "", query: "", scroll: null })
+		expect(openingView(item, saved)).toEqual({
+			search: "",
+			query: "",
+			scroll: null,
+			several: false,
+		})
+	})
+
+	it("parseSavedView reads several as true only when it is true", () => {
+		const base = { params: "show=vehicles", query: "", scroll: 0 }
+		expect(parseSavedView(JSON.stringify(base))?.several).toBe(false)
+		expect(parseSavedView(JSON.stringify({ ...base, several: "yes" }))?.several).toBe(false)
+		expect(parseSavedView(JSON.stringify({ ...base, several: true }))?.several).toBe(true)
+	})
+
+	it("openingView brings the saved mode back with the saved view, never with a fresh link", () => {
+		const saved = { params: "show=vehicles", query: "x", scroll: 10, several: true }
+		expect(openingView({ search: "", hash: "" }, saved).several).toBe(true)
+		expect(openingView({ search: "?show=vehicles", hash: "" }, saved).several).toBe(true)
+		expect(openingView({ search: "?show=weapons", hash: "" }, saved).several).toBe(false)
+		expect(openingView({ search: "", hash: "" }, null).several).toBe(false)
+	})
+
+	it("openingView treats ?set= as naming a view and compares it too", () => {
+		const saved = {
+			params: "show=vehicles&group=vehicles%2Fcars&set=vehicles%2Fcars%2Fcoupes",
+			query: "x",
+			scroll: 10,
+			several: false,
+		}
+		const same = "?show=vehicles&group=vehicles/cars&set=vehicles/cars/coupes"
+		expect(openingView({ search: same, hash: "" }, saved).query).toBe("x")
+		const other = "?show=vehicles&group=vehicles/cars&set=vehicles/cars/muscle"
+		expect(openingView({ search: other, hash: "" }, saved).query).toBe("")
+		expect(openingView({ search: "?set=vehicles/cars/coupes", hash: "" }, saved).query).toBe("")
+	})
+
+	it("a saved view that names two tiles opens in Select several even if saved off", () => {
+		const view = openingView(
+			{ search: "", hash: "" },
+			{ params: "show=vehicles,weapons", query: "", scroll: 0, several: false }
+		)
+		const selected = parseShow(view.search, ["vehicles", "weapons"])
+		expect(view.several || namesSeveral(selected, [], [])).toBe(true)
 	})
 })

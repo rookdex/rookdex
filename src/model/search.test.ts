@@ -11,6 +11,7 @@ import {
 } from "./search"
 import { ITEM_TERMS, SEARCH_TERMS } from "./searchTerms"
 import type { Records } from "./stats"
+import type { TrackItem } from "./trackItems"
 
 const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
 
@@ -341,5 +342,71 @@ describe("searchFields and editions (edition spec §7)", () => {
 	it("adds 'ultimate' for an Ultimate item, and nothing for any other", () => {
 		expect(searchFields({ ...base, edition: "ultimate" }, {}, {})).toContain("ultimate")
 		expect(searchFields(base, {}, {})).not.toContain("ultimate")
+	})
+})
+
+describe("type chips narrow the view (filters spec §4)", () => {
+	const entry = (id: string, category: string, group: string, set?: string): TrackItem => ({
+		id: `${category}/${id}`,
+		category,
+		group,
+		name: id,
+		status: "confirmed",
+		...(set ? { set } : {}),
+	})
+	const items = [
+		entry("comet", "vehicles", "cars", "coupes"),
+		entry("dominator", "vehicles", "cars", "muscle"),
+		entry("loose", "vehicles", "cars"),
+		entry("taxi", "vehicles", "service", "transport"),
+		entry("flamingo", "collections", "cards", "flamingos"),
+		entry("gator", "collections", "cards", "gators"),
+	]
+	const run = (input: Partial<Parameters<typeof searchView>[0]>) =>
+		searchView({
+			items,
+			selected: [],
+			groups: [],
+			query: "",
+			hidden: new Set(),
+			terms: {},
+			itemTerms: {},
+			...input,
+		})
+	const ids = (view: ReturnType<typeof run>) => view.visible.map((item) => item.name)
+
+	it("keeps only the pressed types in their group; items without a set drop out", () => {
+		const view = run({
+			selected: ["vehicles"],
+			groups: ["vehicles/cars"],
+			sets: ["vehicles/cars/coupes"],
+		})
+		expect(ids(view)).toEqual(["comet"])
+	})
+
+	it("leaves a pressed group without a pressed type whole", () => {
+		const view = run({
+			selected: ["vehicles"],
+			groups: ["vehicles/cars", "vehicles/service"],
+			sets: ["vehicles/cars/coupes"],
+		})
+		expect(ids(view)).toEqual(["comet", "taxi"])
+	})
+
+	it("narrows a lone group with only its category pressed", () => {
+		expect(ids(run({ selected: ["collections"], sets: ["collections/cards/gators"] }))).toEqual([
+			"gator",
+		])
+	})
+
+	it("counts a match a type hides as elsewhere", () => {
+		const view = run({
+			selected: ["vehicles"],
+			groups: ["vehicles/cars"],
+			sets: ["vehicles/cars/coupes"],
+			query: "dominator",
+		})
+		expect(view.visible).toEqual([])
+		expect(view.elsewhere).toBe(1)
 	})
 })

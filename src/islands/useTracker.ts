@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react"
 import {
 	groupParam,
+	setParam,
 	showParam,
 	type Tracker,
 	type TrackerState,
@@ -63,14 +64,25 @@ export function useGroupParam(groups: string[]): void {
 	useSearchParam("group", groupParam(groups))
 }
 
+/** Mirrors the type chips to `?set=`, beside `?show=` and `?group=` (filters spec §4). Tracker page only. */
+export function useSetParam(sets: string[]): void {
+	useSearchParam("set", setParam(sets))
+}
+
 /**
- * Saves the tiles, chips and search text for the session, with the scroll position, so the tracker
+ * Saves the tiles, chips, types, mode and search text for the session, with the scroll position, so the tracker
  * reopens as it was left. It writes when the page is hidden (a link, the nav, a reload, the app
  * going to the background) and on unmount, not on every scroll. Tracker page only.
  */
-export function useRememberView(selected: string[], groups: string[], query: string): void {
-	const latest = useRef({ params: "", query: "" })
-	latest.current = { params: viewParams(selected, groups) ?? "", query }
+export function useRememberView(
+	selected: string[],
+	groups: string[],
+	sets: string[],
+	query: string,
+	several: boolean
+): void {
+	const latest = useRef({ params: "", query: "", several: false })
+	latest.current = { params: viewParams(selected, groups, sets) ?? "", query, several }
 
 	useEffect(() => {
 		const save = () => writeTrackerView({ ...latest.current, scroll: window.scrollY })
