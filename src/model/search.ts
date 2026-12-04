@@ -148,7 +148,7 @@ export function searchView({
 	const pressedSets = new Set(sets)
 	const typeOf = (item: TrackItem) =>
 		item.set === undefined ? undefined : setKey(item.category, item.group, item.set)
-	// The groups a type chip narrows: there, only items in a pressed type are inside (filters spec ง4).
+	// The groups a type chip narrows: there, only items in a pressed type are inside (filters spec ยง4).
 	const typed = new Set(
 		items.flatMap((item) => {
 			const key = typeOf(item)

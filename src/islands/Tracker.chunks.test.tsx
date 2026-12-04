@@ -181,6 +181,7 @@ describe("the list while chunks arrive (amendment 6, ruling 9)", () => {
 		const results = () => container.querySelector(".tracker-results")
 		const alligator = await screen.findByRole("checkbox", { name: "American alligator" })
 		await waitFor(() => expect(alligator).toBeEnabled())
+		fireEvent.click(tile(/^Select several$/))
 		// The background load (amendment 5) asks for Vehicles once Animals is in; it is held.
 		await waitFor(() => expect(chunks.requested("vehicles")).toBe(true))
 		expect(box("Bike")).toBeNull()
@@ -202,6 +203,7 @@ describe("the list while chunks arrive (amendment 6, ruling 9)", () => {
 		render(<Tracker locale="en" />)
 		const bike = await screen.findByRole("checkbox", { name: "Bike" })
 		await waitFor(() => expect(bike).toBeEnabled())
+		fireEvent.click(tile(/^Select several$/))
 		await waitFor(() => expect(chunks.requested("animals")).toBe(true))
 		fireEvent.click(tile(/^Animals,/))
 		expect(document.getElementById("cat-animals")).toBeNull()
@@ -218,6 +220,7 @@ describe("the list while chunks arrive (amendment 6, ruling 9)", () => {
 		window.history.replaceState(null, "", "/en/tracker/?show=vehicles")
 		render(<Tracker locale="en" />)
 		await screen.findByRole("button", { name: "Profile: Player 1" })
+		fireEvent.click(tile(/^Select several$/))
 		await waitFor(() => expect(chunks.requested("vehicles")).toBe(true))
 		fireEvent.click(tile(/^Animals,/))
 		await waitFor(() => expect(chunks.requested("animals")).toBe(true))

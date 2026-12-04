@@ -22,6 +22,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 describe("Group chips (tracker refresh spec §14.1)", () => {
 	it("shows chips under a pressed category with more than one group, never under All", async () => {
 		await ready()
+		press("Select several")
 		expect(screen.queryByRole("group", { name: /^Groups:/ })).toBeNull()
 		press(/^Animals,/)
 		press(/^Vehicles,/)
@@ -36,6 +37,7 @@ describe("Group chips (tracker refresh spec §14.1)", () => {
 
 	it("narrows only its own category and mirrors the chips to ?group=", async () => {
 		await ready()
+		press("Select several")
 		press(/^Animals,/)
 		press(/^Birds,/)
 		expect(names()).toEqual(["item-wildlife/pelican"])
@@ -119,6 +121,7 @@ describe("Group chips (tracker refresh spec §14.1)", () => {
 
 	it("keeps an unmatched chip category on screen while another pressed category matches (R17)", async () => {
 		await ready()
+		press("Select several")
 		press(/^Vehicles,/)
 		press(/^Animals,/)
 		type("bike")
@@ -170,6 +173,7 @@ describe("Remembered filters (leave the tracker and come back)", () => {
 
 	it("opens a bare tracker URL with the tiles and chips pressed before", async () => {
 		const first = await ready()
+		press("Select several")
 		press(/^Animals,/)
 		press(/^Vehicles,/)
 		press(/^Birds,/)
@@ -223,6 +227,7 @@ describe("Remembered filters (leave the tracker and come back)", () => {
 			params: "show=vehicles",
 			query: "bike",
 			scroll: 0,
+			several: false,
 		})
 	})
 
