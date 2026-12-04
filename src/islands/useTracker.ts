@@ -1,4 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from "react"
+import type { SavedView } from "../model/savedView"
 import {
 	groupParam,
 	setParam,
@@ -81,10 +82,17 @@ export function useRememberView(
 	sets: string[],
 	query: string,
 	several: boolean,
-	cards: number
+	cards: number,
+	closed: ReadonlySet<string>
 ): void {
-	const latest = useRef({ params: "", query: "", several: false, cards: 0 })
-	latest.current = { params: viewParams(selected, groups, sets) ?? "", query, several, cards }
+	const latest = useRef<Omit<SavedView, "scroll">>({ params: "", query: "", several: false })
+	latest.current = {
+		params: viewParams(selected, groups, sets) ?? "",
+		query,
+		several,
+		cards,
+		...(closed.size > 0 ? { closed: [...closed] } : {}),
+	}
 
 	useEffect(() => {
 		const save = () => writeTrackerView({ ...latest.current, scroll: window.scrollY })

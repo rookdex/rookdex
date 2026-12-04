@@ -52,7 +52,7 @@ import { DeletedDialog } from "./tracker/DeletedDialog"
 import { EditionDialog } from "./tracker/EditionDialog"
 import { hashItemId, hashTarget, openAncestors } from "./tracker/hash"
 import { ImportDialog } from "./tracker/ImportDialog"
-import { cardsSpanned, cardsThrough, ItemList, listCards } from "./tracker/ItemList"
+import { cardsThrough, ItemList, listCards } from "./tracker/ItemList"
 import { jumpable, LastFound } from "./tracker/LastFound"
 import { NameDialog } from "./tracker/NameDialog"
 import { ProfileMenu } from "./tracker/ProfileMenu"
@@ -214,7 +214,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const dataReady = state.status === "ready" && chunkView.settled
 	// Closed groups and sets. A closed group renders no cards, so the fill counts only the cards in
 	// open groups.
-	const folds = useFolds(search.query, state.groups, state.sets)
+	const folds = useFolds(search.query, state.groups, state.sets, startView.closed)
 	const openCards =
 		folds.closed.size === 0
 			? shownCards.length
@@ -232,14 +232,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		state.sets,
 		search.query,
 		state.several,
-		folds.closed.size === 0
-			? Math.min(fill.limit, shownCards.length)
-			: cardsSpanned(
-					// In the tiles' order (`categories` below), which the list renders in.
-					listCards(shownCards, categoryIds(shown(state.items)), groupMeta),
-					fill.limit,
-					folds.closed
-				)
+		Math.min(fill.limit, openCards),
+		folds.closed
 	)
 	// Counted over every item, so a new step (a new limit) does not count them again.
 	const groupCounts = useMemo(

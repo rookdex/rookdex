@@ -2224,7 +2224,9 @@ html:has(.search-row) {
 .group-head {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
+	/* The name and the count share a baseline; the lines sit in the middle of the 44 px row. */
+	align-items: baseline;
+	align-content: center;
 	gap: var(--space-1) 10px;
 	min-height: var(--tap);
 	margin-bottom: 2px;
@@ -2235,6 +2237,10 @@ html:has(.search-row) {
 
 .group-head::-webkit-details-marker {
 	display: none;
+}
+
+.group-head > :is(.set-bar, svg) {
+	align-self: center;
 }
 
 /* A label, so it stands apart from the count by weight, size and ink. */

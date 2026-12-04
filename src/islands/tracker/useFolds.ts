@@ -16,14 +16,20 @@ export interface Folds {
  * Which groups and sets the reader has closed (filters spec §3). The tracker holds it rather than
  * the list, because a closed group renders no cards: the fill total, a jump and a hash arrival all
  * need to know which groups are closed. A new search opens everything again, so a match never sits
- * in a fold the reader closed. Pressing a group chip opens its group, and pressing a type chip
+ * in a fold the reader closed. A saved view keeps the folds, so its scroll spot holds on return. Pressing a group chip opens its group, and pressing a type chip
  * opens its set and the group around it.
  */
-export function useFolds(query: string, groups: readonly string[], sets: readonly string[]): Folds {
+export function useFolds(
+	query: string,
+	groups: readonly string[],
+	sets: readonly string[],
+	/** The folds a saved view comes back with. Read on the first render only. */
+	initial: readonly string[] = []
+): Folds {
 	const groupsKey = groups.join(",")
 	const setsKey = sets.join(",")
 	const [state, setState] = useState(() => ({
-		closed: new Set<string>() as ReadonlySet<string>,
+		closed: new Set(initial) as ReadonlySet<string>,
 		query,
 		groupsKey,
 		setsKey,

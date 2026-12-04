@@ -77,35 +77,6 @@ export function cardsThrough(
 	return 0
 }
 
-/**
- * How many cards an all-open list renders to reach the spot this one reaches: the first `limit`
- * open cards, plus the cards of every closed group before the cut. The folds are not saved, so a
- * restored view opens every group, and this is the count that brings the saved scroll spot back.
- */
-export function cardsSpanned(
-	cards: readonly CategoryCards[],
-	limit: number,
-	closed: ReadonlySet<string>
-): number {
-	let open = 0
-	let spanned = 0
-	for (const { category, groups } of cards) {
-		for (const { group, sections } of groups) {
-			const size = sections.reduce((sum, section) => sum + section.items.length, 0)
-			if (closed.has(groupKey(category, group))) {
-				spanned += size
-				continue
-			}
-			const kept = Math.min(size, Math.max(limit - open, 0))
-			open += kept
-			spanned += kept
-			// The cut: nothing after it renders, closed heads included.
-			if (kept < size) return spanned
-		}
-	}
-	return spanned
-}
-
 interface Props {
 	items: TrackItem[]
 	records: Records

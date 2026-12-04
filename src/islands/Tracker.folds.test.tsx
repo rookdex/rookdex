@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { SeedItem } from "../model/schema"
 import { scrollNear, stubIntersection } from "../test/intersection"
 import { installSeed, renderReady, resetBrowser } from "../test/tracker-fixtures"
-import { TRACKER_VIEW_KEY } from "./seenFlag"
+import { TRACKER_VIEW_KEY, writeTrackerView } from "./seenFlag"
 import { Tracker } from "./Tracker"
 import { FILL_FIRST } from "./tracker/useFill"
 
@@ -187,14 +187,28 @@ describe("A closed group and the scroll fill (tracker scale)", () => {
 		expect(document.querySelector(".fill-more")).toBeNull()
 	})
 
-	it("saves the count an all-open list needs, closed groups included, since folds are not saved", async () => {
+	it("saves the folds with the view, and the cards on the page with them closed", async () => {
 		await renderReady(<Tracker locale="en" />, "Car-000")
 		close(fold("cars") as HTMLDetailsElement)
 		await waitFor(() => expect(document.getElementById("item-vehicles/taxi")).not.toBeNull())
 		window.dispatchEvent(new Event("pagehide"))
 		const saved = JSON.parse(sessionStorage.getItem(TRACKER_VIEW_KEY) ?? "null")
-		// One open card (the taxi) after every closed car: the restore renders through it.
-		expect(saved).toMatchObject({ cards: FILL_FIRST + 10 + 1 })
+		expect(saved).toMatchObject({ cards: 1, closed: ["vehicles/cars"] })
+	})
+
+	it("comes back with the saved folds, so the saved spot is the same list", async () => {
+		writeTrackerView({
+			params: "",
+			query: "",
+			scroll: 0,
+			several: false,
+			cards: 1,
+			closed: ["vehicles/cars"],
+		})
+		await renderReady(<Tracker locale="en" />, "Taxi")
+		expect(fold("cars")?.open).toBe(false)
+		expect(boxes(fold("cars"))).toBe(0)
+		expect(document.getElementById("item-vehicles/taxi")).not.toBeNull()
 	})
 
 	it("renders the cards of a reopened group as the reader scrolls, as before", async () => {
