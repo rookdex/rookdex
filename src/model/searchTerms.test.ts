@@ -296,6 +296,20 @@ describe("search terms (spec §3.2)", () => {
 		])
 	})
 
+	it("find the activities the retired pre-launch guesses stood for by the guesses' names", () => {
+		// Street Races, Off-Road Races, Time Trials, Stunt Jumps and Base Jumps were retired for the
+		// venue, tab or tile that holds them.
+		expect(fieldsOf("activities/race-shoreline")).toContain("street races")
+		expect(fieldsOf("activities/race-wetlands-circuit")).toContain("off-road races")
+		expect(fieldsOf("activities/gellhorn-raceway-trial")).toContain("time trials")
+		expect(fieldsOf("activities/stunt-jump-gellhorn-pylons")).toContain("stunt jumps")
+		expect(fieldsOf("activities/base-jump-mount-kalaga")).toContain("base jumps")
+		// Activities' Sports tab shares Challenges' id, without the challenge words.
+		expect(fieldsOf("activities/basketball-hoop-1")).toContain("sport")
+		expect(fieldsOf("activities/basketball-hoop-1")).not.toContain("utfordring")
+		expect(fieldsOf("activities/target-deck-hog-endocrine-glands")).toContain("bret")
+	})
+
 	it("compare labels the way search does, ignoring case and accents", () => {
 		const labels = { en: { boats: "Boats" }, nb: { boats: "Båter" } }
 		expect(missingTerms(["boats"], { boats: ["BOATS", "bater"] }, labels)).toEqual([])

@@ -1,0 +1,203 @@
+{
+	"group": "race-challenges",
+	"order": 3,
+	"total": 13,
+	"sort": "file",
+	"items": [
+		{
+			"id": "activities/ambrosia-raceway-trial",
+			"name": "Ambrosia Raceway Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/hamlet-bmx-stunt-run",
+			"name": "Hamlet BMX Stunt Run",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/boone-speedway-trial",
+			"name": "Boone Speedway Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/gellhorn-raceway-trial",
+			"name": "Gellhorn Raceway Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Activities", "Race Challenges"]
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				}
+			]
+		},
+		{
+			"id": "activities/gellhorn-dragway-trial",
+			"name": "Gellhorn Dragway Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/kalaga-cycling-trial",
+			"name": "Kalaga Cycling Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/mud-club-air-time-stunt-run",
+			"name": "Mud Club Air Time Stunt Run",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/mud-club-drag-trial",
+			"name": "Mud Club Drag Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/mud-club-hill-climb-trial",
+			"name": "Mud Club Hill Climb Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/mud-club-dirt-track-trial",
+			"name": "Mud Club Dirt Track Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/mud-club-oval-trial",
+			"name": "Mud Club Oval Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/mud-club-swamp-run-trial",
+			"name": "Mud Club Swamp Run Trial",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/waning-sands-motocross-stunt-run",
+			"name": "Waning Sands Motocross Stunt Run",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/",
+					"title": "GTA 6 All Race Challenge Locations & Gold Medals"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/race-challenges",
+					"title": "Race Challenges in GTA 6: All 13 and Medal Targets | gta.guide"
+				}
+			]
+		}
+	]
+}

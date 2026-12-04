@@ -1,0 +1,738 @@
+{
+	"group": "top-fun-drones",
+	"order": 7,
+	"total": 42,
+	"sort": "file",
+	"sets": [
+		{
+			"id": "drones-ambrosia",
+			"total": 3
+		},
+		{
+			"id": "drones-balsero",
+			"total": 3
+		},
+		{
+			"id": "drones-buckskin-swamp",
+			"total": 3
+		},
+		{
+			"id": "drones-capri",
+			"total": 3
+		},
+		{
+			"id": "drones-dalton-island",
+			"total": 3
+		},
+		{
+			"id": "drones-downtown",
+			"total": 3
+		},
+		{
+			"id": "drones-draper-island",
+			"total": 3
+		},
+		{
+			"id": "drones-hamlet",
+			"total": 3
+		},
+		{
+			"id": "drones-millport",
+			"total": 3
+		},
+		{
+			"id": "drones-moreau",
+			"total": 3
+		},
+		{
+			"id": "drones-port-gellhorn",
+			"total": 3
+		},
+		{
+			"id": "drones-vc-beach",
+			"total": 3
+		},
+		{
+			"id": "drones-waning-sands",
+			"total": 3
+		},
+		{
+			"id": "drones-watson-bay",
+			"total": 3
+		}
+	],
+	"items": [
+		{
+			"id": "activities/drone-captain-omalley-marina",
+			"set": "drones-ambrosia",
+			"name": "Captain O'Malley Marina",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-allied-crystal",
+			"set": "drones-ambrosia",
+			"name": "Allied Crystal",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-waste-transfer-services",
+			"set": "drones-ambrosia",
+			"name": "Waste Transfer Services",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-navitrak",
+			"set": "drones-balsero",
+			"name": "Navitrak",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-apollo-aggregates",
+			"set": "drones-balsero",
+			"name": "Apollo Aggregates",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-tisha-wocka-flea-market",
+			"set": "drones-balsero",
+			"name": "Tisha-Wocka Flea Market",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-kowaachobee-village",
+			"set": "drones-buckskin-swamp",
+			"name": "Kowaachobee Village",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-swampy-sals-safari-park",
+			"set": "drones-buckskin-swamp",
+			"name": "Swampy Sal's Safari Park",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-camp-moonflower",
+			"set": "drones-buckskin-swamp",
+			"name": "Camp Moonflower",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-capri-train-station",
+			"set": "drones-capri",
+			"name": "Capri Train Station",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-ravella-drive",
+			"set": "drones-capri",
+			"name": "Ravella Drive",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-capri-lake",
+			"set": "drones-capri",
+			"name": "Capri Lake",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-avarice-petroleum",
+			"set": "drones-dalton-island",
+			"name": "Avarice Petroleum",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-the-jamaica",
+			"set": "drones-dalton-island",
+			"name": "The Jamaica",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-ivory-tower",
+			"set": "drones-dalton-island",
+			"name": "Ivory Tower",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-future-art-museum",
+			"set": "drones-downtown",
+			"name": "Future Leonida Art Museum",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-shoreline-market",
+			"set": "drones-downtown",
+			"name": "Shoreline Market",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-wildland-zoo",
+			"set": "drones-downtown",
+			"name": "Wildland Zoo",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-draper-island-terminal",
+			"set": "drones-draper-island",
+			"name": "Draper Island Terminal",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-draper-refinery-east",
+			"set": "drones-draper-island",
+			"name": "Draper Refinery East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-draper-refinery-west",
+			"set": "drones-draper-island",
+			"name": "Draper Refinery West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-deep-roots",
+			"set": "drones-hamlet",
+			"name": "Deep Roots",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-power-station-south",
+			"set": "drones-hamlet",
+			"name": "Power Station South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-power-station-north",
+			"set": "drones-hamlet",
+			"name": "Power Station North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-millport",
+			"set": "drones-millport",
+			"name": "Millport",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-rushwood-logging",
+			"set": "drones-millport",
+			"name": "Rushwood Logging",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-tallaloko-lakeside-resort",
+			"set": "drones-millport",
+			"name": "Tallaloko Lakeside Resort",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-abandoned-mining-pit",
+			"set": "drones-moreau",
+			"name": "Abandoned Mining Pit",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-adler-creek",
+			"set": "drones-moreau",
+			"name": "Adler Creek",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-macalister-gold-mine",
+			"set": "drones-moreau",
+			"name": "Macalister Gold Mine",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-manifest-canyon",
+			"set": "drones-port-gellhorn",
+			"name": "Manifest Canyon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-red-apple-orchard",
+			"set": "drones-port-gellhorn",
+			"name": "Red Apple Orchard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-port-gellhorn",
+			"set": "drones-port-gellhorn",
+			"name": "Port Gellhorn",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-leaf-links",
+			"set": "drones-vc-beach",
+			"name": "Leaf Links",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-vc-regal-hotel",
+			"set": "drones-vc-beach",
+			"name": "Vice Regal Hotel",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-st-vitus-medical-center",
+			"set": "drones-vc-beach",
+			"name": "St. Vitus Medical Center",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-hot-skidz",
+			"set": "drones-waning-sands",
+			"name": "Hot Skidz",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-thundergolf",
+			"set": "drones-waning-sands",
+			"name": "Thundergolf",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-evergreen-mall",
+			"set": "drones-waning-sands",
+			"name": "Evergreen Mall",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-rc-raceway",
+			"set": "drones-watson-bay",
+			"name": "Leonida RC Raceway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-watson-bay",
+			"set": "drones-watson-bay",
+			"name": "Watson Bay",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/drone-marshland-animal-park",
+			"set": "drones-watson-bay",
+			"name": "Marshland Animal Park",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/",
+					"title": "GTA 6 All Top Fun Drone Race Time Trial Locations"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/drone-races",
+					"title": "Drone Races in GTA 6: All 42 Races and Par Times | gta.guide"
+				}
+			]
+		}
+	]
+}

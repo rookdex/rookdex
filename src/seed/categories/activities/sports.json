@@ -1,0 +1,2085 @@
+{
+	"group": "sports",
+	"order": 1,
+	"sort": "file",
+	"sets": [
+		{
+			"id": "hunting",
+			"total": 15
+		},
+		{
+			"id": "mini-golf",
+			"total": 3
+		},
+		{
+			"id": "golf",
+			"total": 2
+		},
+		{
+			"id": "basketball",
+			"total": 100
+		},
+		{
+			"id": "pool",
+			"total": 7
+		}
+	],
+	"items": [
+		{
+			"id": "activities/target-deck-adrenal-glands-and-venison",
+			"set": "hunting",
+			"name": "Adrenal Glands and Venison",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-hog-endocrine-glands",
+			"set": "hunting",
+			"name": "Hog Endocrine Glands",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-cane-toad-venom-glands",
+			"set": "hunting",
+			"name": "Cane Toad Venom Glands",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-rattlesnake-venom-and-an-armadillo-shell",
+			"set": "hunting",
+			"name": "Rattlesnake Venom and an Armadillo Shell",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-black-fur-and-predator-glands",
+			"set": "hunting",
+			"name": "Black Fur and Predator Glands",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-crocodile-meat-and-cottonmouth-glands",
+			"set": "hunting",
+			"name": "Crocodile Meat and Cottonmouth Glands",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-white-fur-and-feathers",
+			"set": "hunting",
+			"name": "White Fur and Feathers",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-boar-meat-and-bear-meat",
+			"set": "hunting",
+			"name": "Boar Meat and Bear Meat",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-turtle-shells-and-iguana-genes",
+			"set": "hunting",
+			"name": "Turtle Shells and Iguana Genes",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-musk-glands-and-gator-skin",
+			"set": "hunting",
+			"name": "Musk Glands and Gator Skin",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-iguana-glands-and-turtle-meat",
+			"set": "hunting",
+			"name": "Iguana Glands and Turtle Meat",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-rare-pelts-and-rarer-glands",
+			"set": "hunting",
+			"name": "Rare Pelts and Rarer Glands",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-snapmatic-panther",
+			"set": "hunting",
+			"name": "Snapmatic Panther",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-snapmatic-coyote",
+			"set": "hunting",
+			"name": "Snapmatic Coyote",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/target-deck-snapmatic-white-fox",
+			"set": "hunting",
+			"name": "Snapmatic White Fox",
+			"status": "confirmed",
+			"description": "Only one guide names this deck so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
+					"title": "GTA 6 All Bret's Target Decks Locations (Bret's Hunts)"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-brets-hunting-target-deck-locations",
+					"title": "GTA 6: Bret's Hunting Target Deck Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/king-gator-adventure-golf",
+			"set": "mini-golf",
+			"name": "King Gator Adventure Golf",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
+					"title": "GTA 6 All Golf Course Locations"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+					"title": "All GTA 6 Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/frontier-adventure-golf",
+			"set": "mini-golf",
+			"name": "Frontier Adventure Golf",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
+					"title": "GTA 6 All Golf Course Locations"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+					"title": "All GTA 6 Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/dino-golf-challenge",
+			"set": "mini-golf",
+			"name": "Dino Golf Challenge",
+			"status": "confirmed",
+			"description": "Only one guide names this course so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
+					"title": "GTA 6 All Golf Course Locations"
+				},
+				{
+					"url": "https://www.ign.com/maps/gta-6/leonida",
+					"title": "Grand Theft Auto 6 Interactive Map - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/leaf-links-golf-challenge",
+			"set": "golf",
+			"name": "Leaf Links Golf Challenge",
+			"status": "confirmed",
+			"description": "A full-size golf course, not on the 100 % list. Only one guide uses this name so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
+					"title": "GTA 6 All Golf Course Locations"
+				},
+				{
+					"url": "https://www.ign.com/maps/gta-6/leonida",
+					"title": "Grand Theft Auto 6 Interactive Map - IGN"
+				}
+			],
+			"aliases": ["Leaf Links Golf Club"]
+		},
+		{
+			"id": "activities/mount-hailes-golf-challenge",
+			"set": "golf",
+			"name": "Mount Hailes Golf Challenge",
+			"status": "confirmed",
+			"description": "A full-size golf course, not on the 100 % list. Only one guide uses this name so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
+					"title": "GTA 6 All Golf Course Locations"
+				},
+				{
+					"url": "https://www.ign.com/maps/gta-6/leonida",
+					"title": "Grand Theft Auto 6 Interactive Map - IGN"
+				}
+			],
+			"aliases": ["Mount Hailes Country Club"]
+		},
+		{
+			"id": "activities/basketball-hoop-1",
+			"set": "basketball",
+			"name": "Basketball Hoop 1",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-2",
+			"set": "basketball",
+			"name": "Basketball Hoop 2",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-3",
+			"set": "basketball",
+			"name": "Basketball Hoop 3",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-4",
+			"set": "basketball",
+			"name": "Basketball Hoop 4",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-5",
+			"set": "basketball",
+			"name": "Basketball Hoop 5",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-6",
+			"set": "basketball",
+			"name": "Basketball Hoop 6",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-7",
+			"set": "basketball",
+			"name": "Basketball Hoop 7",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-8",
+			"set": "basketball",
+			"name": "Basketball Hoop 8",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-9",
+			"set": "basketball",
+			"name": "Basketball Hoop 9",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-10",
+			"set": "basketball",
+			"name": "Basketball Hoop 10",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-11",
+			"set": "basketball",
+			"name": "Basketball Hoop 11",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-12",
+			"set": "basketball",
+			"name": "Basketball Hoop 12",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-13",
+			"set": "basketball",
+			"name": "Basketball Hoop 13",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-14",
+			"set": "basketball",
+			"name": "Basketball Hoop 14",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-15",
+			"set": "basketball",
+			"name": "Basketball Hoop 15",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-16",
+			"set": "basketball",
+			"name": "Basketball Hoop 16",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-17",
+			"set": "basketball",
+			"name": "Basketball Hoop 17",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-18",
+			"set": "basketball",
+			"name": "Basketball Hoop 18",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-19",
+			"set": "basketball",
+			"name": "Basketball Hoop 19",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-20",
+			"set": "basketball",
+			"name": "Basketball Hoop 20",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-21",
+			"set": "basketball",
+			"name": "Basketball Hoop 21",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-22",
+			"set": "basketball",
+			"name": "Basketball Hoop 22",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-23",
+			"set": "basketball",
+			"name": "Basketball Hoop 23",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-24",
+			"set": "basketball",
+			"name": "Basketball Hoop 24",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-25",
+			"set": "basketball",
+			"name": "Basketball Hoop 25",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-26",
+			"set": "basketball",
+			"name": "Basketball Hoop 26",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-27",
+			"set": "basketball",
+			"name": "Basketball Hoop 27",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-28",
+			"set": "basketball",
+			"name": "Basketball Hoop 28",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-29",
+			"set": "basketball",
+			"name": "Basketball Hoop 29",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-30",
+			"set": "basketball",
+			"name": "Basketball Hoop 30",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-31",
+			"set": "basketball",
+			"name": "Basketball Hoop 31",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-32",
+			"set": "basketball",
+			"name": "Basketball Hoop 32",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-33",
+			"set": "basketball",
+			"name": "Basketball Hoop 33",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-34",
+			"set": "basketball",
+			"name": "Basketball Hoop 34",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-35",
+			"set": "basketball",
+			"name": "Basketball Hoop 35",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-36",
+			"set": "basketball",
+			"name": "Basketball Hoop 36",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-37",
+			"set": "basketball",
+			"name": "Basketball Hoop 37",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-38",
+			"set": "basketball",
+			"name": "Basketball Hoop 38",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-39",
+			"set": "basketball",
+			"name": "Basketball Hoop 39",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-40",
+			"set": "basketball",
+			"name": "Basketball Hoop 40",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-41",
+			"set": "basketball",
+			"name": "Basketball Hoop 41",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-42",
+			"set": "basketball",
+			"name": "Basketball Hoop 42",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-43",
+			"set": "basketball",
+			"name": "Basketball Hoop 43",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-44",
+			"set": "basketball",
+			"name": "Basketball Hoop 44",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-45",
+			"set": "basketball",
+			"name": "Basketball Hoop 45",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-46",
+			"set": "basketball",
+			"name": "Basketball Hoop 46",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-47",
+			"set": "basketball",
+			"name": "Basketball Hoop 47",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-48",
+			"set": "basketball",
+			"name": "Basketball Hoop 48",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-49",
+			"set": "basketball",
+			"name": "Basketball Hoop 49",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-50",
+			"set": "basketball",
+			"name": "Basketball Hoop 50",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-51",
+			"set": "basketball",
+			"name": "Basketball Hoop 51",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-52",
+			"set": "basketball",
+			"name": "Basketball Hoop 52",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-53",
+			"set": "basketball",
+			"name": "Basketball Hoop 53",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-54",
+			"set": "basketball",
+			"name": "Basketball Hoop 54",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-55",
+			"set": "basketball",
+			"name": "Basketball Hoop 55",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-56",
+			"set": "basketball",
+			"name": "Basketball Hoop 56",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-57",
+			"set": "basketball",
+			"name": "Basketball Hoop 57",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-58",
+			"set": "basketball",
+			"name": "Basketball Hoop 58",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-59",
+			"set": "basketball",
+			"name": "Basketball Hoop 59",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-60",
+			"set": "basketball",
+			"name": "Basketball Hoop 60",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-61",
+			"set": "basketball",
+			"name": "Basketball Hoop 61",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-62",
+			"set": "basketball",
+			"name": "Basketball Hoop 62",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-63",
+			"set": "basketball",
+			"name": "Basketball Hoop 63",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-64",
+			"set": "basketball",
+			"name": "Basketball Hoop 64",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-65",
+			"set": "basketball",
+			"name": "Basketball Hoop 65",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-66",
+			"set": "basketball",
+			"name": "Basketball Hoop 66",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-67",
+			"set": "basketball",
+			"name": "Basketball Hoop 67",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-68",
+			"set": "basketball",
+			"name": "Basketball Hoop 68",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-69",
+			"set": "basketball",
+			"name": "Basketball Hoop 69",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-70",
+			"set": "basketball",
+			"name": "Basketball Hoop 70",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-71",
+			"set": "basketball",
+			"name": "Basketball Hoop 71",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-72",
+			"set": "basketball",
+			"name": "Basketball Hoop 72",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-73",
+			"set": "basketball",
+			"name": "Basketball Hoop 73",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-74",
+			"set": "basketball",
+			"name": "Basketball Hoop 74",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-75",
+			"set": "basketball",
+			"name": "Basketball Hoop 75",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-76",
+			"set": "basketball",
+			"name": "Basketball Hoop 76",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-77",
+			"set": "basketball",
+			"name": "Basketball Hoop 77",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-78",
+			"set": "basketball",
+			"name": "Basketball Hoop 78",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-79",
+			"set": "basketball",
+			"name": "Basketball Hoop 79",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-80",
+			"set": "basketball",
+			"name": "Basketball Hoop 80",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-81",
+			"set": "basketball",
+			"name": "Basketball Hoop 81",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-82",
+			"set": "basketball",
+			"name": "Basketball Hoop 82",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-83",
+			"set": "basketball",
+			"name": "Basketball Hoop 83",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-84",
+			"set": "basketball",
+			"name": "Basketball Hoop 84",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-85",
+			"set": "basketball",
+			"name": "Basketball Hoop 85",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-86",
+			"set": "basketball",
+			"name": "Basketball Hoop 86",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-87",
+			"set": "basketball",
+			"name": "Basketball Hoop 87",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-88",
+			"set": "basketball",
+			"name": "Basketball Hoop 88",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-89",
+			"set": "basketball",
+			"name": "Basketball Hoop 89",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-90",
+			"set": "basketball",
+			"name": "Basketball Hoop 90",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-91",
+			"set": "basketball",
+			"name": "Basketball Hoop 91",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-92",
+			"set": "basketball",
+			"name": "Basketball Hoop 92",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-93",
+			"set": "basketball",
+			"name": "Basketball Hoop 93",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-94",
+			"set": "basketball",
+			"name": "Basketball Hoop 94",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-95",
+			"set": "basketball",
+			"name": "Basketball Hoop 95",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-96",
+			"set": "basketball",
+			"name": "Basketball Hoop 96",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-97",
+			"set": "basketball",
+			"name": "Basketball Hoop 97",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-98",
+			"set": "basketball",
+			"name": "Basketball Hoop 98",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-99",
+			"set": "basketball",
+			"name": "Basketball Hoop 99",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/basketball-hoop-100",
+			"set": "basketball",
+			"name": "Basketball Hoop 100",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/",
+					"title": "GTA 6 All Basketball Hoop Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-basketball-hoop-locations",
+					"title": "GTA 6: Basketball Hoop Locations | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/pool-the-rusty-anchor",
+			"set": "pool",
+			"name": "The Rusty Anchor",
+			"status": "confirmed",
+			"description": "A pool opponent at The Rusty Anchor in Key Lento, Mariana County.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+					"title": "GTA 6 All Pool Opponent Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough",
+					"title": "GTA 6: Key Lento Collectibles & Secrets Walkthrough | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/pool-skeeters",
+			"set": "pool",
+			"name": "Skeeter's",
+			"status": "confirmed",
+			"description": "A pool opponent at Skeeter's in Hamlet, Vice-Dale County. Only one guide places an opponent here so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+					"title": "GTA 6 All Pool Opponent Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide",
+					"title": "GTA 6 100 Percent Guide - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/pool-zoticos",
+			"set": "pool",
+			"name": "Zotico's",
+			"status": "confirmed",
+			"description": "A pool opponent at Zotico's in Balsero, Vice City. Only one guide places an opponent here so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+					"title": "GTA 6 All Pool Opponent Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide",
+					"title": "GTA 6 100 Percent Guide - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/pool-the-thirsty-wolf",
+			"set": "pool",
+			"name": "The Thirsty Wolf",
+			"status": "confirmed",
+			"description": "A pool opponent at The Thirsty Wolf in Belville, Leonard County. Only one guide places an opponent here so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+					"title": "GTA 6 All Pool Opponent Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide",
+					"title": "GTA 6 100 Percent Guide - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/pool-jacobs-tavern",
+			"set": "pool",
+			"name": "Jacob's Tavern",
+			"status": "confirmed",
+			"description": "A pool opponent at Jacob's Tavern in Millport, Lummox County. Only one guide places an opponent here so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+					"title": "GTA 6 All Pool Opponent Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide",
+					"title": "GTA 6 100 Percent Guide - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/pool-delights-cabaret",
+			"set": "pool",
+			"name": "Delights Cabaret",
+			"status": "confirmed",
+			"description": "A pool opponent at Delights Cabaret in Port Gellhorn, Kelly County. Only one guide places an opponent here so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+					"title": "GTA 6 All Pool Opponent Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide",
+					"title": "GTA 6 100 Percent Guide - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/pool-kowaachobee-cafe-and-bar",
+			"set": "pool",
+			"name": "Kowaachobee Cafe & Bar",
+			"status": "confirmed",
+			"description": "A pool opponent at Kowaachobee Cafe & Bar in Buckskin Swamp, Kelly County. Only one guide places an opponent here so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+					"title": "GTA 6 All Pool Opponent Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide",
+					"title": "GTA 6 100 Percent Guide - GTA 6 Guide - IGN"
+				}
+			]
+		}
+	]
+}

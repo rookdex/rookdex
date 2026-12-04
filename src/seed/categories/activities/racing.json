@@ -1,8 +1,704 @@
 {
 	"group": "racing",
 	"order": 2,
-	"sort": "name",
+	"total": 40,
+	"sort": "file",
+	"sets": [
+		{
+			"id": "hit-n-run-vc",
+			"total": 9
+		},
+		{
+			"id": "animal-crackers",
+			"total": 8
+		},
+		{
+			"id": "gellhorn-international-raceway",
+			"total": 11
+		},
+		{
+			"id": "boone-speedway",
+			"total": 2
+		},
+		{
+			"id": "ambrosia-raceway",
+			"total": 2
+		},
+		{
+			"id": "thrillbilly-mud-club",
+			"total": 8
+		}
+	],
 	"items": [
+		{
+			"id": "activities/race-little-cuba-run",
+			"set": "hit-n-run-vc",
+			"name": "Little Cuba Run",
+			"status": "confirmed",
+			"description": "A street race in La Perle.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-mural-tour",
+			"set": "hit-n-run-vc",
+			"name": "Mural Tour",
+			"status": "confirmed",
+			"description": "A street race in La Perle.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-rialto-run",
+			"set": "hit-n-run-vc",
+			"name": "Rialto Run",
+			"status": "confirmed",
+			"description": "A street race in Ocean Beach.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-beach-blast",
+			"set": "hit-n-run-vc",
+			"name": "Beach Blast",
+			"status": "confirmed",
+			"description": "A street race in Ocean Beach.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-shoreline",
+			"set": "hit-n-run-vc",
+			"name": "Shoreline",
+			"status": "confirmed",
+			"description": "A street race in Salton.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-freeway-run",
+			"set": "hit-n-run-vc",
+			"name": "Freeway Run",
+			"status": "confirmed",
+			"description": "A street race in Salton.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-airport-run",
+			"set": "hit-n-run-vc",
+			"name": "Airport Run",
+			"status": "confirmed",
+			"description": "A street race in Salton.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-port-cruise",
+			"set": "hit-n-run-vc",
+			"name": "Port Cruise",
+			"status": "confirmed",
+			"description": "A street race in Gloriana Key.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-the-tunnel",
+			"set": "hit-n-run-vc",
+			"name": "The Tunnel",
+			"status": "confirmed",
+			"description": "A street race in Gloriana Key.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-wetlands-circuit",
+			"set": "animal-crackers",
+			"name": "Wetlands Circuit",
+			"status": "confirmed",
+			"description": "An off-road race from the Big Pine meet point.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-landfill",
+			"set": "animal-crackers",
+			"name": "Landfill",
+			"status": "confirmed",
+			"description": "An off-road race from the Big Pine meet point.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-red-canyon-run",
+			"set": "animal-crackers",
+			"name": "Red Canyon Run",
+			"status": "confirmed",
+			"description": "An off-road race from the Grayson meet point.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-farm-tour",
+			"set": "animal-crackers",
+			"name": "Farm Tour",
+			"status": "confirmed",
+			"description": "An off-road race from the Grayson meet point.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-golf-tour",
+			"set": "animal-crackers",
+			"name": "Golf Tour",
+			"status": "confirmed",
+			"description": "An off-road race from the Ranchers meet point.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-log-jam",
+			"set": "animal-crackers",
+			"name": "Log Jam",
+			"status": "confirmed",
+			"description": "An off-road race from the Ranchers meet point.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-strip-mine",
+			"set": "animal-crackers",
+			"name": "Strip Mine",
+			"status": "confirmed",
+			"description": "An off-road race from the Redshaw's meet point.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-mountainside",
+			"set": "animal-crackers",
+			"name": "Mountainside",
+			"status": "confirmed",
+			"description": "An off-road race from the Redshaw's meet point.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-basic-loop",
+			"set": "gellhorn-international-raceway",
+			"name": "Basic Loop",
+			"status": "confirmed",
+			"description": "Race 1 of the Keep It PG series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-short-loop",
+			"set": "gellhorn-international-raceway",
+			"name": "Short Loop",
+			"status": "confirmed",
+			"description": "Race 2 of the Keep It PG series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-intermediate-loop-ccw",
+			"set": "gellhorn-international-raceway",
+			"name": "Intermediate Loop CCW",
+			"status": "confirmed",
+			"description": "Race 3 of the Keep It PG series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-long-loop",
+			"set": "gellhorn-international-raceway",
+			"name": "Long Loop",
+			"status": "confirmed",
+			"description": "Race 4 of the Keep It PG series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-rallycross-loop",
+			"set": "gellhorn-international-raceway",
+			"name": "Rallycross Loop",
+			"status": "confirmed",
+			"description": "Race 5 of the Keep It PG series, an off-road loop that opens after the other four.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			],
+			"aliases": ["Rally Cross Loop"]
+		},
+		{
+			"id": "activities/race-short-loop-ccw",
+			"set": "gellhorn-international-raceway",
+			"name": "Short Loop CCW",
+			"status": "confirmed",
+			"description": "Race 1 of the Superbikes series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-long-loop-ccw",
+			"set": "gellhorn-international-raceway",
+			"name": "Long Loop CCW",
+			"status": "confirmed",
+			"description": "Race 2 of the Superbikes series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-full-loop-ccw",
+			"set": "gellhorn-international-raceway",
+			"name": "Full Loop CCW",
+			"status": "confirmed",
+			"description": "Race 3 of the Superbikes series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-basic-loop-ccw",
+			"set": "gellhorn-international-raceway",
+			"name": "Basic Loop CCW",
+			"status": "confirmed",
+			"description": "Race 1 of the Supercars series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-intermediate-loop",
+			"set": "gellhorn-international-raceway",
+			"name": "Intermediate Loop",
+			"status": "confirmed",
+			"description": "Race 2 of the Supercars series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-full-loop",
+			"set": "gellhorn-international-raceway",
+			"name": "Full Loop",
+			"status": "confirmed",
+			"description": "Race 3 of the Supercars series.",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-boone-speedway-oval",
+			"set": "boone-speedway",
+			"name": "Boone Speedway Oval",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-boone-speedway-figure-8",
+			"set": "boone-speedway",
+			"name": "Boone Speedway Figure 8",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-ambrosia-raceway-oval",
+			"set": "ambrosia-raceway",
+			"name": "Ambrosia Raceway Oval",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-ambrosia-raceway-figure-8",
+			"set": "ambrosia-raceway",
+			"name": "Ambrosia Raceway Figure 8",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-trash-dash",
+			"set": "thrillbilly-mud-club",
+			"name": "Trash Dash",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-sludge-rush",
+			"set": "thrillbilly-mud-club",
+			"name": "Sludge Rush",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-dirt-slam",
+			"set": "thrillbilly-mud-club",
+			"name": "Dirt Slam",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-muck-scramble",
+			"set": "thrillbilly-mud-club",
+			"name": "Muck Scramble",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-hog-hustle",
+			"set": "thrillbilly-mud-club",
+			"name": "Hog Hustle",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-big-mud",
+			"set": "thrillbilly-mud-club",
+			"name": "Big Mud",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-skid-loop",
+			"set": "thrillbilly-mud-club",
+			"name": "Skid Loop",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/race-figure-8-blitz",
+			"set": "thrillbilly-mud-club",
+			"name": "Figure 8 Blitz",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/all-races",
+					"title": "All races in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Racing",
+					"title": "All Race Locations in GTA 6 - GTA 6 Guide - IGN"
+				}
+			]
+		},
 		{
 			"id": "collectibles/time-trials",
 			"name": "Time Trials",
@@ -25,6 +721,7 @@
 			"id": "collectibles/street-races",
 			"name": "Street Races",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA V",
 			"description": "Five night-time street races in GTA V, each unlocking the next, with a medal in every race needed for 100% completion. Street racing is confirmed for GTA 6, so a similar race set is expected.",
 			"sources": [
@@ -46,6 +743,7 @@
 			"id": "collectibles/off-road-races",
 			"name": "Off-Road Races",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA V",
 			"description": "Six off-road races for trucks and bikes in GTA V, with a top-three finish in each needed for 100% completion. Off-road racing is confirmed for GTA 6, so a similar race set is expected.",
 			"sources": [

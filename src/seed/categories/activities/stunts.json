@@ -1,12 +1,6387 @@
 {
 	"group": "stunts",
 	"order": 6,
+	"total": 397,
 	"sort": "name",
+	"sets": [
+		{
+			"id": "stunt-jumps",
+			"total": 130
+		},
+		{
+			"id": "under-the-bridges",
+			"total": 202
+		},
+		{
+			"id": "knife-flights",
+			"total": 40
+		},
+		{
+			"id": "base-jumps",
+			"total": 25
+		}
+	],
 	"items": [
+		{
+			"id": "activities/stunt-jump-mile-zero-air-station-south",
+			"set": "stunt-jumps",
+			"name": "Mile Zero Air Station South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-mile-zero-air-station-southeast",
+			"set": "stunt-jumps",
+			"name": "Mile Zero Air Station Southeast",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-saltrock-bridge-west",
+			"set": "stunt-jumps",
+			"name": "Saltrock Bridge West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-saltrock-bridge-east",
+			"set": "stunt-jumps",
+			"name": "Saltrock Bridge East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-key-lento-bridge-west",
+			"set": "stunt-jumps",
+			"name": "Key Lento Bridge West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-key-lento-bridge-east",
+			"set": "stunt-jumps",
+			"name": "Key Lento Bridge East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-schlott-construction-key-lento",
+			"set": "stunt-jumps",
+			"name": "Schlott Construction Key Lento",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-ocean-sound-road",
+			"set": "stunt-jumps",
+			"name": "Ocean Sound Road",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-southpoint-airfield",
+			"set": "stunt-jumps",
+			"name": "Southpoint Airfield",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-longneck-trail",
+			"set": "stunt-jumps",
+			"name": "Longneck Trail",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-us-route-82-construction",
+			"set": "stunt-jumps",
+			"name": "US Route 82 Construction",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-goliath-global-quarry-railroad",
+			"set": "stunt-jumps",
+			"name": "Goliath Global Quarry Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-goliath-global-quarry-storage",
+			"set": "stunt-jumps",
+			"name": "Goliath Global Quarry Storage",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-goliath-global-quarry-heap",
+			"set": "stunt-jumps",
+			"name": "Goliath Global Quarry Heap",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-goliath-global-quarry-lakeside",
+			"set": "stunt-jumps",
+			"name": "Goliath Global Quarry Lakeside",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-goliath-global-quarry-conveyor",
+			"set": "stunt-jumps",
+			"name": "Goliath Global Quarry Conveyor",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-nehrling-river",
+			"set": "stunt-jumps",
+			"name": "Nehrling River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-peregrine-bay-coastal",
+			"set": "stunt-jumps",
+			"name": "Peregrine Bay Coastal",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-hamlet-backyard",
+			"set": "stunt-jumps",
+			"name": "Hamlet Backyard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-anderson-murphy-construction",
+			"set": "stunt-jumps",
+			"name": "Anderson Murphy Construction",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-apollo-aggregates-quarry",
+			"set": "stunt-jumps",
+			"name": "Apollo Aggregates Quarry",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-gator-plaza-parking",
+			"set": "stunt-jumps",
+			"name": "Gator Plaza Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-peacock-estate",
+			"set": "stunt-jumps",
+			"name": "Peacock Estate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-skorpen-brothers-recycling",
+			"set": "stunt-jumps",
+			"name": "Skorpen Brothers Recycling",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-cargo-road-construction",
+			"set": "stunt-jumps",
+			"name": "Cargo Road Construction",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-go-postal",
+			"set": "stunt-jumps",
+			"name": "Go Postal",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-west-vicedale-county-broken-bridge",
+			"set": "stunt-jumps",
+			"name": "West Vice-Dale County Broken Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-schlott-construction-west-vicedale-county",
+			"set": "stunt-jumps",
+			"name": "Schlott Construction West Vice-Dale County",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-interstate-404",
+			"set": "stunt-jumps",
+			"name": "Interstate 404",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-west-vicedale-county-landfill",
+			"set": "stunt-jumps",
+			"name": "West Vice-Dale County Landfill",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vcia-north-central-gate",
+			"set": "stunt-jumps",
+			"name": "VCIA North Central Gate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vcia-gator-parking",
+			"set": "stunt-jumps",
+			"name": "VCIA Gator Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vcia-concourse",
+			"set": "stunt-jumps",
+			"name": "VCIA Concourse",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-banner-hotel-and-spa-parking",
+			"set": "stunt-jumps",
+			"name": "Banner Hotel & Spa Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-dth-depot-parking",
+			"set": "stunt-jumps",
+			"name": "DTH Depot Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vcia-storage-facility",
+			"set": "stunt-jumps",
+			"name": "VCIA Storage Facility",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vc-city-parking-department-salton",
+			"set": "stunt-jumps",
+			"name": "Vice City Parking Department Salton",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vc-city-parking-department-tequesta",
+			"set": "stunt-jumps",
+			"name": "Vice City Parking Department Tequesta",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-tequesta-mvp-park",
+			"set": "stunt-jumps",
+			"name": "Tequesta MVP Park",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-tequesta-park-in",
+			"set": "stunt-jumps",
+			"name": "Tequesta Park In",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-sw-4th-avenue-construction",
+			"set": "stunt-jumps",
+			"name": "SW 4th Avenue Construction",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vc-city-parking-department-downtown",
+			"set": "stunt-jumps",
+			"name": "Vice City Parking Department Downtown",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-valdemar-on-the-river-parking-north",
+			"set": "stunt-jumps",
+			"name": "Valdemar on the River Parking North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-valdemar-on-the-river-parking-south",
+			"set": "stunt-jumps",
+			"name": "Valdemar on the River Parking South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-downtown-mvp-park",
+			"set": "stunt-jumps",
+			"name": "Downtown MVP Park",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-shoreline-park-amphitheater",
+			"set": "stunt-jumps",
+			"name": "Shoreline Park Amphitheater",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-mariners-highway",
+			"set": "stunt-jumps",
+			"name": "Mariner's Highway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-port-vc-city-plus-parking",
+			"set": "stunt-jumps",
+			"name": "Port Vice City Plus Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-dalton-island-sculpture-park",
+			"set": "stunt-jumps",
+			"name": "Dalton Island Sculpture Park",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-ocean-beach-marina",
+			"set": "stunt-jumps",
+			"name": "Ocean Beach Marina",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-harrison-harbor-parking",
+			"set": "stunt-jumps",
+			"name": "Harrison Harbor Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vc-beach-police-headquarters",
+			"set": "stunt-jumps",
+			"name": "Vice Beach Police Headquarters",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-cruda-y-asi",
+			"set": "stunt-jumps",
+			"name": "Cruda Y Asi",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-sixth-and-harper-parking",
+			"set": "stunt-jumps",
+			"name": "Sixth & Harper Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-ocean-beach-plus-parking",
+			"set": "stunt-jumps",
+			"name": "Ocean Beach Plus Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-ocean-beach-mvp-park-south",
+			"set": "stunt-jumps",
+			"name": "Ocean Beach MVP Park South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vc-city-parking-department-ocean-beach",
+			"set": "stunt-jumps",
+			"name": "Vice City Parking Department Ocean Beach",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vc-beach-park-in",
+			"set": "stunt-jumps",
+			"name": "Vice Beach Park In",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-7777-ocean-beach-parking",
+			"set": "stunt-jumps",
+			"name": "7777 Ocean Beach Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-nolan-center-parking",
+			"set": "stunt-jumps",
+			"name": "Nolan Center Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-ocean-beach-mvp-park-north",
+			"set": "stunt-jumps",
+			"name": "Ocean Beach MVP Park North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-hoopla-construction",
+			"set": "stunt-jumps",
+			"name": "Hoopla Construction",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-dolly-and-darrel-zimmermann-parking",
+			"set": "stunt-jumps",
+			"name": "Dolly and Darrel Zimmermann Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-opulence-construction",
+			"set": "stunt-jumps",
+			"name": "Opulence Construction",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-interstate-97-west",
+			"set": "stunt-jumps",
+			"name": "Interstate 97 West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-interstate-97-east",
+			"set": "stunt-jumps",
+			"name": "Interstate 97 East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-mastodon-usa",
+			"set": "stunt-jumps",
+			"name": "Mastodon U.S.A",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-blackwell-sandrock",
+			"set": "stunt-jumps",
+			"name": "Blackwell Sandrock",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-la-perle-parking-lot",
+			"set": "stunt-jumps",
+			"name": "La Perle Parking Lot",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-vicedale-police-parking",
+			"set": "stunt-jumps",
+			"name": "Vice-Dale Police Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-apollo-aggregates-south",
+			"set": "stunt-jumps",
+			"name": "Apollo Aggregates South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-leone-street",
+			"set": "stunt-jumps",
+			"name": "Leone Street",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-lake-lock-south",
+			"set": "stunt-jumps",
+			"name": "Lake Leonida Lock South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-waste-transfer-services-lake",
+			"set": "stunt-jumps",
+			"name": "Waste Transfer Services Lake",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-waste-transfer-services-pond",
+			"set": "stunt-jumps",
+			"name": "Waste Transfer Services Pond",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-waste-transfer-services-north",
+			"set": "stunt-jumps",
+			"name": "Waste Transfer Services North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-waste-transfer-services-south",
+			"set": "stunt-jumps",
+			"name": "Waste Transfer Services South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-lake-bonner-construction-east",
+			"set": "stunt-jumps",
+			"name": "Lake Bonner Construction East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-lake-bonner-construction-west",
+			"set": "stunt-jumps",
+			"name": "Lake Bonner Construction West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-thundergolf",
+			"set": "stunt-jumps",
+			"name": "Thundergolf",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			],
+			"aliases": ["Thundergulf"]
+		},
+		{
+			"id": "activities/stunt-jump-lake-lock-east",
+			"set": "stunt-jumps",
+			"name": "Lake Leonida Lock East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-richard-barebone-overpass-south",
+			"set": "stunt-jumps",
+			"name": "Richard Barebone Overpass South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-richard-barebone-overpass-north",
+			"set": "stunt-jumps",
+			"name": "Richard Barebone Overpass North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-the-free-state-of-henry-perculay",
+			"set": "stunt-jumps",
+			"name": "The Free State of Henry Perculay",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-kalaga-river",
+			"set": "stunt-jumps",
+			"name": "Kalaga River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-the-hog-house",
+			"set": "stunt-jumps",
+			"name": "The Hog House",
+			"status": "confirmed",
+			"description": "Only one guide names this jump so far.",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-gellhorn-pylons",
+			"set": "stunt-jumps",
+			"name": "Gellhorn Pylons",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-gellhorn-international-raceway",
+			"set": "stunt-jumps",
+			"name": "Gellhorn International Raceway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-gellhorn-hilltop",
+			"set": "stunt-jumps",
+			"name": "Gellhorn Hilltop",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-gellhorn-campsite",
+			"set": "stunt-jumps",
+			"name": "Gellhorn Campsite",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-abandoned-radio-station",
+			"set": "stunt-jumps",
+			"name": "Abandoned Radio Station",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-axiom-house",
+			"set": "stunt-jumps",
+			"name": "Axiom House",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-draper-island",
+			"set": "stunt-jumps",
+			"name": "Draper Island",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-gellhorn-drive-in-theatre",
+			"set": "stunt-jumps",
+			"name": "Gellhorn Drive-In Theatre",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-prairie-court",
+			"set": "stunt-jumps",
+			"name": "Prairie Court",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-port-gellhorn-center-of-praise-and-purpose",
+			"set": "stunt-jumps",
+			"name": "Port Gellhorn Center of Praise & Purpose",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-gellhorn-roadworks-west",
+			"set": "stunt-jumps",
+			"name": "Gellhorn Roadworks West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-gellhorn-roadworks-east",
+			"set": "stunt-jumps",
+			"name": "Gellhorn Roadworks East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-starlet-motel-construction",
+			"set": "stunt-jumps",
+			"name": "Starlet Motel Construction",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-howe-dairy",
+			"set": "stunt-jumps",
+			"name": "Howe Dairy",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-county-route-62-roadworks",
+			"set": "stunt-jumps",
+			"name": "County Route 62 Roadworks",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-kelly-river",
+			"set": "stunt-jumps",
+			"name": "Kelly River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-south-ambrosia-broken-bridge",
+			"set": "stunt-jumps",
+			"name": "South Ambrosia Broken Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-south-ambrosia-water-treatment",
+			"set": "stunt-jumps",
+			"name": "South Ambrosia Water Treatment",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-saputka-river",
+			"set": "stunt-jumps",
+			"name": "Saputka River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-manifest-canyon-trail-east",
+			"set": "stunt-jumps",
+			"name": "Manifest Canyon Trail East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-manifest-canyon-trail-west",
+			"set": "stunt-jumps",
+			"name": "Manifest Canyon Trail West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-north-kelly-county-railroad",
+			"set": "stunt-jumps",
+			"name": "North Kelly County Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-north-kelly-county-ledge",
+			"set": "stunt-jumps",
+			"name": "North Kelly County Ledge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-mud-club-pond",
+			"set": "stunt-jumps",
+			"name": "Mud Club Pond",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-manifest-canyon",
+			"set": "stunt-jumps",
+			"name": "Manifest Canyon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-lake-lock-northwest",
+			"set": "stunt-jumps",
+			"name": "Lake Leonida Lock Northwest",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-lake-lock-west",
+			"set": "stunt-jumps",
+			"name": "Lake Leonida Lock West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-lake-lock-southwest",
+			"set": "stunt-jumps",
+			"name": "Lake Leonida Lock Southwest",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-mount-kalaga-lookout-point",
+			"set": "stunt-jumps",
+			"name": "Mount Kalaga Lookout Point",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-kalaga-roadside",
+			"set": "stunt-jumps",
+			"name": "Kalaga Roadside",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-millport-harbor",
+			"set": "stunt-jumps",
+			"name": "Millport Harbor",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-mount-kalaga-visitor-center",
+			"set": "stunt-jumps",
+			"name": "Mount Kalaga Visitor Center",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-west-kalaga-logging",
+			"set": "stunt-jumps",
+			"name": "West Kalaga Logging",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-kalaga-pond",
+			"set": "stunt-jumps",
+			"name": "Kalaga Pond",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-kalaga-ramp",
+			"set": "stunt-jumps",
+			"name": "Kalaga Ramp",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-kalaga-ridge",
+			"set": "stunt-jumps",
+			"name": "Kalaga Ridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-grayson-rail-tunnel",
+			"set": "stunt-jumps",
+			"name": "Grayson Rail Tunnel",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-dock-coal-company-freeway",
+			"set": "stunt-jumps",
+			"name": "Dock Coal Company Freeway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-moreau-coal-mound",
+			"set": "stunt-jumps",
+			"name": "Moreau Coal Mound",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-us-route-628",
+			"set": "stunt-jumps",
+			"name": "US Route 628",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-moreau-broken-bridge",
+			"set": "stunt-jumps",
+			"name": "Moreau Broken Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-north-moreau-broken-bridge",
+			"set": "stunt-jumps",
+			"name": "North Moreau Broken Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-bonanza-harbor",
+			"set": "stunt-jumps",
+			"name": "Bonanza Harbor",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/stunt-jump-macalister-gold-mine",
+			"set": "stunt-jumps",
+			"name": "Macalister Gold Mine",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+					"title": "GTA 6 All Stunt Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Stunt_Jumps",
+					"title": "All GTA 6 Stunt Jumps and Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saltrock-bridge",
+			"set": "under-the-bridges",
+			"name": "Saltrock Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-permit-causeway",
+			"set": "under-the-bridges",
+			"name": "Permit Causeway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-keylime-causeway",
+			"set": "under-the-bridges",
+			"name": "Keylime Causeway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-old-fort-road-bridge",
+			"set": "under-the-bridges",
+			"name": "Old Fort Road Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-lento-causeway",
+			"set": "under-the-bridges",
+			"name": "Lento Causeway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-key-lento",
+			"set": "under-the-bridges",
+			"name": "North Key Lento",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-south-isla-maldia",
+			"set": "under-the-bridges",
+			"name": "South Isla Maldia",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-isla-maldia",
+			"set": "under-the-bridges",
+			"name": "Isla Maldia",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-isla-maldia",
+			"set": "under-the-bridges",
+			"name": "North Isla Maldia",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-atlee-river",
+			"set": "under-the-bridges",
+			"name": "Atlee River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-bluegrass-south",
+			"set": "under-the-bridges",
+			"name": "Bluegrass South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-fuzzard-drain-canal-railroad-west",
+			"set": "under-the-bridges",
+			"name": "Fuzzard Drain Canal Railroad West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-bluegrass-north",
+			"set": "under-the-bridges",
+			"name": "Bluegrass North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-seabell-avenue",
+			"set": "under-the-bridges",
+			"name": "Seabell Avenue",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-mariana-county-railroad-southeast",
+			"set": "under-the-bridges",
+			"name": "North Mariana County Railroad Southeast",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-mariana-county-railroad-southwest",
+			"set": "under-the-bridges",
+			"name": "North Mariana County Railroad Southwest",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-mariana-county-overpass",
+			"set": "under-the-bridges",
+			"name": "North Mariana County Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-east-big-pine",
+			"set": "under-the-bridges",
+			"name": "East Big Pine",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-east-watson-bay",
+			"set": "under-the-bridges",
+			"name": "East Watson Bay",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-watson-bay",
+			"set": "under-the-bridges",
+			"name": "Watson Bay",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-gavins-creek-east",
+			"set": "under-the-bridges",
+			"name": "Gavin's Creek East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-watson-bay",
+			"set": "under-the-bridges",
+			"name": "North Watson Bay",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-gavins-creek-west",
+			"set": "under-the-bridges",
+			"name": "Gavin's Creek West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-bobcat-key-south",
+			"set": "under-the-bridges",
+			"name": "Bobcat Key South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-bobcat-key-central",
+			"set": "under-the-bridges",
+			"name": "Bobcat Key Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-snd-station-footbridge",
+			"set": "under-the-bridges",
+			"name": "SND Station Footbridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-goliath-global-quarry",
+			"set": "under-the-bridges",
+			"name": "Goliath Global Quarry",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-caprice-city-canal",
+			"set": "under-the-bridges",
+			"name": "Caprice City Canal",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-breakwater-quarry",
+			"set": "under-the-bridges",
+			"name": "Breakwater Quarry",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-mariana-county-railroad-west",
+			"set": "under-the-bridges",
+			"name": "North Mariana County Railroad West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-bobcat-key-north",
+			"set": "under-the-bridges",
+			"name": "Bobcat Key North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-nehrling-river-west",
+			"set": "under-the-bridges",
+			"name": "Nehrling River West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-nehrling-river-railroad",
+			"set": "under-the-bridges",
+			"name": "Nehrling River Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-nehrling-river-east",
+			"set": "under-the-bridges",
+			"name": "Nehrling River East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-capri-island",
+			"set": "under-the-bridges",
+			"name": "Capri Island",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-muspachee-river-east",
+			"set": "under-the-bridges",
+			"name": "Muspachee River East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-cargo-road",
+			"set": "under-the-bridges",
+			"name": "Cargo Road",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-vicedale-county-northeast",
+			"set": "under-the-bridges",
+			"name": "West Vice-Dale County Northeast",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-vicedale-county-south",
+			"set": "under-the-bridges",
+			"name": "West Vice-Dale County South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-vicedale-county-north",
+			"set": "under-the-bridges",
+			"name": "West Vice-Dale County North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-salton-overpass",
+			"set": "under-the-bridges",
+			"name": "Salton Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tisha-wocka-flea-market-bridge",
+			"set": "under-the-bridges",
+			"name": "Tisha-Wocka Flea Market Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-balsero-overpass-west",
+			"set": "under-the-bridges",
+			"name": "Balsero Overpass West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-balsero-overpass-central",
+			"set": "under-the-bridges",
+			"name": "Balsero Overpass Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tisha-wocka-flea-market-west",
+			"set": "under-the-bridges",
+			"name": "Tisha-Wocka Flea Market West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tisha-wocka-flea-market-central",
+			"set": "under-the-bridges",
+			"name": "Tisha-Wocka Flea Market Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tisha-wocka-flea-market-east",
+			"set": "under-the-bridges",
+			"name": "Tisha-Wocka Flea Market East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-balsero-overpass-north",
+			"set": "under-the-bridges",
+			"name": "Balsero Overpass North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-auto-world",
+			"set": "under-the-bridges",
+			"name": "Leonida Auto World",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-omega-parkway",
+			"set": "under-the-bridges",
+			"name": "Omega Parkway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-s-17-canal-swing-bridge",
+			"set": "under-the-bridges",
+			"name": "S-17 Canal Swing Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-power-and-light",
+			"set": "under-the-bridges",
+			"name": "Leonida Power and Light",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-canal-southeast",
+			"set": "under-the-bridges",
+			"name": "Leonida Canal Southeast",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-canal-southwest",
+			"set": "under-the-bridges",
+			"name": "Leonida Canal Southwest",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-balsero-overpass-east",
+			"set": "under-the-bridges",
+			"name": "Balsero Overpass East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-ron-gas-balsero",
+			"set": "under-the-bridges",
+			"name": "RON Gas - Balsero",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-fleeca-field-stadium",
+			"set": "under-the-bridges",
+			"name": "Fleeca Field Stadium",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-vc-river-north",
+			"set": "under-the-bridges",
+			"name": "Vice River North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-vc-river-south",
+			"set": "under-the-bridges",
+			"name": "Vice River South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-royale-street",
+			"set": "under-the-bridges",
+			"name": "West Royale Street",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-fuzzard-drain-canal-railroad-east",
+			"set": "under-the-bridges",
+			"name": "Fuzzard Drain Canal Railroad East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-southside-west",
+			"set": "under-the-bridges",
+			"name": "Southside West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-bluegrass-railroad-bridge",
+			"set": "under-the-bridges",
+			"name": "Bluegrass Railroad Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-fuzzard-drain-canal",
+			"set": "under-the-bridges",
+			"name": "Fuzzard Drain Canal",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-pelican-river",
+			"set": "under-the-bridges",
+			"name": "Pelican River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-hamlet-overpass",
+			"set": "under-the-bridges",
+			"name": "Hamlet Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-bright-maw-pass",
+			"set": "under-the-bridges",
+			"name": "Bright Maw Pass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-emory-avenue",
+			"set": "under-the-bridges",
+			"name": "Emory Avenue",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-south-vicedale-county-overpass",
+			"set": "under-the-bridges",
+			"name": "South Vice-Dale County Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-catalan-key-west",
+			"set": "under-the-bridges",
+			"name": "Catalan Key West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tequesta-bridge",
+			"set": "under-the-bridges",
+			"name": "Tequesta Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-downtown-southeast",
+			"set": "under-the-bridges",
+			"name": "Downtown Southeast",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-downtown-southwest",
+			"set": "under-the-bridges",
+			"name": "Downtown Southwest",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-port-vc-bridge",
+			"set": "under-the-bridges",
+			"name": "Port VC Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-gloriana-key-north",
+			"set": "under-the-bridges",
+			"name": "Gloriana Key North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-catalan-key-east",
+			"set": "under-the-bridges",
+			"name": "Catalan Key East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-gloriana-key-west",
+			"set": "under-the-bridges",
+			"name": "Gloriana Key West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-catalan-key-south",
+			"set": "under-the-bridges",
+			"name": "Catalan Key South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-waxman-island-east",
+			"set": "under-the-bridges",
+			"name": "Waxman Island East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-starfish-island",
+			"set": "under-the-bridges",
+			"name": "Starfish Island",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-macalister-causeway",
+			"set": "under-the-bridges",
+			"name": "Macalister Causeway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-rivo-bridge",
+			"set": "under-the-bridges",
+			"name": "Rivo Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-casanova-island-bridge",
+			"set": "under-the-bridges",
+			"name": "Casanova Island Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-ajax-gym-lawton-theater",
+			"set": "under-the-bridges",
+			"name": "Ajax Gym / Lawton Theater",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-vineyard-drive-west",
+			"set": "under-the-bridges",
+			"name": "Vineyard Drive West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-oleander-boulevard",
+			"set": "under-the-bridges",
+			"name": "Oleander Boulevard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-washington-beach-footbridge",
+			"set": "under-the-bridges",
+			"name": "Washington Beach Footbridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-bonita-court-footbridge",
+			"set": "under-the-bridges",
+			"name": "Bonita Court Footbridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-vineyard-drive-east",
+			"set": "under-the-bridges",
+			"name": "Vineyard Drive East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-mariposa-avenue",
+			"set": "under-the-bridges",
+			"name": "Mariposa Avenue",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-washington-beach-west",
+			"set": "under-the-bridges",
+			"name": "Washington Beach West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-oleander-bridge",
+			"set": "under-the-bridges",
+			"name": "Oleander Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-atlantic-avenue",
+			"set": "under-the-bridges",
+			"name": "Atlantic Avenue",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-flamingo-parkway-south",
+			"set": "under-the-bridges",
+			"name": "Flamingo Parkway South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-flamingo-parkway-north",
+			"set": "under-the-bridges",
+			"name": "Flamingo Parkway North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tidal-avenue",
+			"set": "under-the-bridges",
+			"name": "Tidal Avenue",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-delamore-bridge",
+			"set": "under-the-bridges",
+			"name": "Delamore Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-atlantic-causeway",
+			"set": "under-the-bridges",
+			"name": "Atlantic Causeway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-catalan-boulevard",
+			"set": "under-the-bridges",
+			"name": "Catalan Boulevard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-del-rio-boulevard",
+			"set": "under-the-bridges",
+			"name": "Del Rio Boulevard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-s-17-canal-drawbridge-central",
+			"set": "under-the-bridges",
+			"name": "S-17 Canal Drawbridge Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-s-17-canal-drawbridge-south",
+			"set": "under-the-bridges",
+			"name": "S-17 Canal Drawbridge South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-s-17-canal-drawbridge-north",
+			"set": "under-the-bridges",
+			"name": "S-17 Canal Drawbridge North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-belville-canal-east",
+			"set": "under-the-bridges",
+			"name": "Belville Canal East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-caledonia-boulevard",
+			"set": "under-the-bridges",
+			"name": "Caledonia Boulevard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-belville-town-overpass",
+			"set": "under-the-bridges",
+			"name": "Belville Town Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-belville-east-overpass",
+			"set": "under-the-bridges",
+			"name": "Belville East Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-belville-east-railroad",
+			"set": "under-the-bridges",
+			"name": "Belville East Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-belville-north-railroad",
+			"set": "under-the-bridges",
+			"name": "Belville North Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tybee-channel-mouth-east",
+			"set": "under-the-bridges",
+			"name": "Tybee Channel Mouth East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tybee-channel-south",
+			"set": "under-the-bridges",
+			"name": "Tybee Channel South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-evergreen-mall-bridge",
+			"set": "under-the-bridges",
+			"name": "Evergreen Mall Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tybee-channel-railroad-south",
+			"set": "under-the-bridges",
+			"name": "Tybee Channel Railroad South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-mall-drive",
+			"set": "under-the-bridges",
+			"name": "West Mall Drive",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tybee-channel-central",
+			"set": "under-the-bridges",
+			"name": "Tybee Channel Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-waning-sands-central",
+			"set": "under-the-bridges",
+			"name": "Waning Sands Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-leith-river-south",
+			"set": "under-the-bridges",
+			"name": "Leith River South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-leith-river-central",
+			"set": "under-the-bridges",
+			"name": "Leith River Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-leith-river-north",
+			"set": "under-the-bridges",
+			"name": "Leith River North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-waning-sands-overpass",
+			"set": "under-the-bridges",
+			"name": "Waning Sands Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-waning-sands-railroad",
+			"set": "under-the-bridges",
+			"name": "Waning Sands Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-richard-barebone-overpass-west",
+			"set": "under-the-bridges",
+			"name": "Richard Barebone Overpass West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-richard-barebone-overpass-east",
+			"set": "under-the-bridges",
+			"name": "Richard Barebone Overpass East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-leonard-county-overpass",
+			"set": "under-the-bridges",
+			"name": "North Leonard County Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-leonard-county-railway",
+			"set": "under-the-bridges",
+			"name": "North Leonard County Railway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tybee-channel-north",
+			"set": "under-the-bridges",
+			"name": "Tybee Channel North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tybee-channel-railroad-north",
+			"set": "under-the-bridges",
+			"name": "Tybee Channel Railroad North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-belville-canal-north",
+			"set": "under-the-bridges",
+			"name": "Belville Canal North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-belville-canal-railroad",
+			"set": "under-the-bridges",
+			"name": "Belville Canal Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-belville-canal-south",
+			"set": "under-the-bridges",
+			"name": "Belville Canal South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-county-route-62",
+			"set": "under-the-bridges",
+			"name": "County Route 62",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-ambrosia-east-railroad-south",
+			"set": "under-the-bridges",
+			"name": "Ambrosia East Railroad South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-south-leonard-county-railroad-north",
+			"set": "under-the-bridges",
+			"name": "South Leonard County Railroad North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-south-leonard-county-railroad-south",
+			"set": "under-the-bridges",
+			"name": "South Leonard County Railroad South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-leonard-county-overpass-north",
+			"set": "under-the-bridges",
+			"name": "North Leonard County Overpass North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kalaga-river",
+			"set": "under-the-bridges",
+			"name": "Kalaga River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kalaga-river-railroad",
+			"set": "under-the-bridges",
+			"name": "Kalaga River Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kalaga-river-mouth",
+			"set": "under-the-bridges",
+			"name": "Kalaga River Mouth",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-kelly-county-overpass-east",
+			"set": "under-the-bridges",
+			"name": "North Kelly County Overpass East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saputka-river-mouth",
+			"set": "under-the-bridges",
+			"name": "Saputka River Mouth",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-frogswater-railroad",
+			"set": "under-the-bridges",
+			"name": "North Frogswater Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saputka-river-railroad-east",
+			"set": "under-the-bridges",
+			"name": "Saputka River Railroad East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-kelly-county-overpass-west",
+			"set": "under-the-bridges",
+			"name": "North Kelly County Overpass West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-allied-crystal-pipeline",
+			"set": "under-the-bridges",
+			"name": "Allied Crystal Pipeline",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-ambrosia-east-railroad-north",
+			"set": "under-the-bridges",
+			"name": "Ambrosia East Railroad North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kelly-river-railroad-west",
+			"set": "under-the-bridges",
+			"name": "Kelly River Railroad West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kelly-river-railroad-east",
+			"set": "under-the-bridges",
+			"name": "Kelly River Railroad East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-canal-north",
+			"set": "under-the-bridges",
+			"name": "Leonida Canal North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-canal",
+			"set": "under-the-bridges",
+			"name": "Leonida Canal",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-canal-south",
+			"set": "under-the-bridges",
+			"name": "Leonida Canal South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-canal-railroad",
+			"set": "under-the-bridges",
+			"name": "Leonida Canal Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-buckskin-swamp-southeast",
+			"set": "under-the-bridges",
+			"name": "Buckskin Swamp Southeast",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-buckskin-swamp-southwest",
+			"set": "under-the-bridges",
+			"name": "Buckskin Swamp Southwest",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-buckskin-swamp-channels",
+			"set": "under-the-bridges",
+			"name": "Buckskin Swamp Channels",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-gellhorn-overpass",
+			"set": "under-the-bridges",
+			"name": "North Gellhorn Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kelly-river-south",
+			"set": "under-the-bridges",
+			"name": "Kelly River South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-graffiti-bridge",
+			"set": "under-the-bridges",
+			"name": "Graffiti Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kelly-river-north",
+			"set": "under-the-bridges",
+			"name": "Kelly River North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saputka-river-railroad",
+			"set": "under-the-bridges",
+			"name": "Saputka River Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saputka-river-east",
+			"set": "under-the-bridges",
+			"name": "Saputka River East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-providence-canyon-railroad",
+			"set": "under-the-bridges",
+			"name": "Providence Canyon Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-draper-island-east",
+			"set": "under-the-bridges",
+			"name": "Draper Island East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saputka-river",
+			"set": "under-the-bridges",
+			"name": "Saputka River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saputka-river-west",
+			"set": "under-the-bridges",
+			"name": "Saputka River West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saputka-river-railroad-west",
+			"set": "under-the-bridges",
+			"name": "Saputka River Railroad West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-saputka-river-railroad-north",
+			"set": "under-the-bridges",
+			"name": "Saputka River Railroad North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-draper-island-bridge",
+			"set": "under-the-bridges",
+			"name": "Draper Island Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-draper-island-south",
+			"set": "under-the-bridges",
+			"name": "Draper Island South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-gowing-railroad-bridge",
+			"set": "under-the-bridges",
+			"name": "Gowing Railroad Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-raceway-overpass-east",
+			"set": "under-the-bridges",
+			"name": "Raceway Overpass East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-gellhorn-international-raceway",
+			"set": "under-the-bridges",
+			"name": "Gellhorn International Raceway",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-raceway-paddock-bridge",
+			"set": "under-the-bridges",
+			"name": "Raceway Paddock Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-raceway-parking",
+			"set": "under-the-bridges",
+			"name": "Raceway Parking",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-gellhorn-rally-x",
+			"set": "under-the-bridges",
+			"name": "Gellhorn Rally X",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-raceway-stands",
+			"set": "under-the-bridges",
+			"name": "Raceway Stands",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-xero-billboard",
+			"set": "under-the-bridges",
+			"name": "Xero Billboard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-chepalle-billboard",
+			"set": "under-the-bridges",
+			"name": "Chepalle Billboard",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-south-kelly-county-overpass",
+			"set": "under-the-bridges",
+			"name": "South Kelly County Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-raceway-overpass-south",
+			"set": "under-the-bridges",
+			"name": "Raceway Overpass South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-raceway-overpass-central",
+			"set": "under-the-bridges",
+			"name": "Raceway Overpass Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-raceway-overpass-north",
+			"set": "under-the-bridges",
+			"name": "Raceway Overpass North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-muspachee-river-west",
+			"set": "under-the-bridges",
+			"name": "Muspachee River West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-terrapin-road",
+			"set": "under-the-bridges",
+			"name": "Terrapin Road",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-emerald-bridge",
+			"set": "under-the-bridges",
+			"name": "Emerald Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-capri-bay-railroad",
+			"set": "under-the-bridges",
+			"name": "Capri Bay Railroad",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-kalaga-overpass-west",
+			"set": "under-the-bridges",
+			"name": "West Kalaga Overpass West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-kalaga-overpass-south",
+			"set": "under-the-bridges",
+			"name": "West Kalaga Overpass South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-kalaga-overpass-north",
+			"set": "under-the-bridges",
+			"name": "West Kalaga Overpass North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-moreau-railroad-south",
+			"set": "under-the-bridges",
+			"name": "West Moreau Railroad South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-moreau-railroad-north",
+			"set": "under-the-bridges",
+			"name": "West Moreau Railroad North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-west-moreau-overpass",
+			"set": "under-the-bridges",
+			"name": "West Moreau Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-macalister-gold-mine",
+			"set": "under-the-bridges",
+			"name": "Macalister Gold Mine",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kalaga-reservoir",
+			"set": "under-the-bridges",
+			"name": "Kalaga Reservoir",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-south-kalaga-overpass",
+			"set": "under-the-bridges",
+			"name": "South Kalaga Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-kalaga-river-south",
+			"set": "under-the-bridges",
+			"name": "Kalaga River South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-north-kalaga-bridge",
+			"set": "under-the-bridges",
+			"name": "North Kalaga Bridge",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-macalister-river-central",
+			"set": "under-the-bridges",
+			"name": "Macalister River Central",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-macalister-river-north",
+			"set": "under-the-bridges",
+			"name": "Macalister River North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-interstate-297-overpass",
+			"set": "under-the-bridges",
+			"name": "Interstate 297 Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-east-lummox-county-overpass",
+			"set": "under-the-bridges",
+			"name": "East Lummox County Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-tallaloko-river",
+			"set": "under-the-bridges",
+			"name": "Tallaloko River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/under-the-bridge-millport-overpass",
+			"set": "under-the-bridges",
+			"name": "Millport Overpass",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/",
+					"title": "GTA 6 All Under the Bridges Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Under_the_Bridge",
+					"title": "All GTA 6 Under the Bridge Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-peacock-bay-luxury-condominiums-south",
+			"set": "knife-flights",
+			"name": "Peacock Bay Luxury Condominiums South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-peacock-bay-luxury-condominiums-north",
+			"set": "knife-flights",
+			"name": "Peacock Bay Luxury Condominiums North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-fitz-gerald",
+			"set": "knife-flights",
+			"name": "The Fitz-Gerald",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-fitz-gerald-north",
+			"set": "knife-flights",
+			"name": "The Fitz-Gerald North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-peacock-bay-luxury-condominiums-east",
+			"set": "knife-flights",
+			"name": "Peacock Bay Luxury Condominiums East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-fitz-gerald-south",
+			"set": "knife-flights",
+			"name": "The Fitz-Gerald South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-grand-majestic-aparthotel",
+			"set": "knife-flights",
+			"name": "Grand Majestic Aparthotel",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-one-stracathro-tower",
+			"set": "knife-flights",
+			"name": "One Stracathro Tower",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-dock-of-the-bay-condominiums",
+			"set": "knife-flights",
+			"name": "Dock of the Bay Condominiums",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-neo-paloma-apartments",
+			"set": "knife-flights",
+			"name": "Neo Paloma Apartments",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-tequesta-on-the-water-apartments",
+			"set": "knife-flights",
+			"name": "Tequesta on the Water Apartments",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-aurum-condominiums",
+			"set": "knife-flights",
+			"name": "Aurum Condominiums",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			],
+			"aliases": ["Aurium Condominiums"]
+		},
+		{
+			"id": "activities/knife-flight-tequesta-tides-hotel-and-spa-south",
+			"set": "knife-flights",
+			"name": "Tequesta Tides Hotel & Spa South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-tequesta-tides-hotel-and-spa-north",
+			"set": "knife-flights",
+			"name": "Tequesta Tides Hotel & Spa North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-moon",
+			"set": "knife-flights",
+			"name": "Moon",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-rico-huxley-hotels",
+			"set": "knife-flights",
+			"name": "Rico Huxley Hotels",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-clarissa-hotel-east",
+			"set": "knife-flights",
+			"name": "The Clarissa Hotel East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-clarissa-hotel-north",
+			"set": "knife-flights",
+			"name": "The Clarissa Hotel North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-pj-butlin-baron",
+			"set": "knife-flights",
+			"name": "PJ Butlin Baron",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-bam1-condominiums",
+			"set": "knife-flights",
+			"name": "BAM1 Condominiums",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-shorefront-hq",
+			"set": "knife-flights",
+			"name": "Shorefront HQ",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-clarissa-hotel-south",
+			"set": "knife-flights",
+			"name": "The Clarissa Hotel South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-lnb-hq",
+			"set": "knife-flights",
+			"name": "LNB HQ",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-point-apartments",
+			"set": "knife-flights",
+			"name": "Leonida Point Apartments",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-arcadia-towers-apartments",
+			"set": "knife-flights",
+			"name": "Arcadia Towers Apartments",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-nauticus-condominiums",
+			"set": "knife-flights",
+			"name": "Nauticus Condominiums",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-derwent-towers",
+			"set": "knife-flights",
+			"name": "Derwent Towers",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-flora-hotel",
+			"set": "knife-flights",
+			"name": "Flora Hotel",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-aida-towers",
+			"set": "knife-flights",
+			"name": "Aida Towers",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-archipelago-apartments",
+			"set": "knife-flights",
+			"name": "Archipelago Apartments",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-tidemark",
+			"set": "knife-flights",
+			"name": "Tidemark",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-positano-towers",
+			"set": "knife-flights",
+			"name": "Positano Towers",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-harrison-harbor",
+			"set": "knife-flights",
+			"name": "Harrison Harbor",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-amalfi",
+			"set": "knife-flights",
+			"name": "The Amalfi",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-lampedusa",
+			"set": "knife-flights",
+			"name": "Lampedusa",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-zaffre",
+			"set": "knife-flights",
+			"name": "The Zaffre",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-jia-luxury-condos",
+			"set": "knife-flights",
+			"name": "Jia Luxury Condos",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-the-wash-haus",
+			"set": "knife-flights",
+			"name": "The Wash Haus",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-maison-estaque",
+			"set": "knife-flights",
+			"name": "Maison Estaque",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/knife-flight-brandy-carmine",
+			"set": "knife-flights",
+			"name": "Brandy Carmine",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://gta.guide/gta-6/guides/knife-flight-locations",
+					"title": "Where to find all Knife Flights in GTA 6 | gta.guide"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Knife_Flights",
+					"title": "All GTA 6 Knife Flights Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-bluegrass-antenna-mast",
+			"set": "base-jumps",
+			"name": "Bluegrass Antenna Mast",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-eternity-apartments",
+			"set": "base-jumps",
+			"name": "Eternity Apartments",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-the-borough-condominiums",
+			"set": "base-jumps",
+			"name": "The Borough Condominiums",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-sahara-tower",
+			"set": "base-jumps",
+			"name": "Sahara Tower",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-fenestra-plaza",
+			"set": "base-jumps",
+			"name": "Fenestra Plaza",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-tequesta-tides-hotel-and-spa-south",
+			"set": "base-jumps",
+			"name": "Tequesta Tides Hotel & Spa South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-tequesta-tides-hotel-and-spa-west",
+			"set": "base-jumps",
+			"name": "Tequesta Tides Hotel & Spa West",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-tequesta-tides-hotel-and-spa-north",
+			"set": "base-jumps",
+			"name": "Tequesta Tides Hotel & Spa North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-rico-huxley-hotels",
+			"set": "base-jumps",
+			"name": "Rico Huxley Hotels",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-pike-financial-center",
+			"set": "base-jumps",
+			"name": "Pike Financial Center",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-heath-bank",
+			"set": "base-jumps",
+			"name": "Heath Bank",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-valdemar-on-the-river",
+			"set": "base-jumps",
+			"name": "Valdemar on the River",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-vc-civic-center",
+			"set": "base-jumps",
+			"name": "Vice Civic Center",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-arcadia-towers-south",
+			"set": "base-jumps",
+			"name": "Arcadia Towers South",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-arcadia-towers-east",
+			"set": "base-jumps",
+			"name": "Arcadia Towers East",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-maven-residences",
+			"set": "base-jumps",
+			"name": "Maven Residences",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-the-sumerian",
+			"set": "base-jumps",
+			"name": "The Sumerian",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-one-stracathro-tower",
+			"set": "base-jumps",
+			"name": "One Stracathro Tower",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-archipelago-apartments-north",
+			"set": "base-jumps",
+			"name": "Archipelago Apartments North",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-high-life-hotel",
+			"set": "base-jumps",
+			"name": "High Life Hotel",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-la-villette",
+			"set": "base-jumps",
+			"name": "La Villette",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-crimson-palms",
+			"set": "base-jumps",
+			"name": "Crimson Palms",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-providence-canyon-antenna-mast",
+			"set": "base-jumps",
+			"name": "Providence Canyon Antenna Mast",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-mount-kalaga",
+			"set": "base-jumps",
+			"name": "Mount Kalaga",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "activities/base-jump-kalaga-outcrop",
+			"set": "base-jumps",
+			"name": "Kalaga Outcrop",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-base-jump-locations/",
+					"title": "GTA 6 All Base Jump Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/BASE_Jumps",
+					"title": "All GTA 6 BASE Jump Locations - GTA 6 Guide - IGN"
+				}
+			]
+		},
 		{
 			"id": "collectibles/stunt-jumps",
 			"name": "Stunt Jumps",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA V",
 			"description": "Fifty marked ramps to launch a vehicle from for a checklist reward in GTA V; press coverage expects stunt jumps to return in GTA 6.",
 			"sources": [
@@ -24,6 +6399,7 @@
 			"id": "collectibles/base-jumps",
 			"name": "Base Jumps",
 			"status": "expected",
+			"retired": true,
 			"precedent": "GTA V",
 			"description": "Parachute jumps onto a landing target in GTA V, some through checkpoints, and all of them needed for 100% completion. Base jumping is confirmed for GTA 6, so a similar set of jumps is expected.",
 			"sources": [
