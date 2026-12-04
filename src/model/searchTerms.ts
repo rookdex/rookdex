@@ -63,7 +63,32 @@ export const SEARCH_TERMS: SearchTerms = {
 		"rare",
 		"sjelden",
 	],
+	// The Animals tabs, in the game's order. Each carries the category word, so "animal" and "dyr"
+	// find all eight.
+	hunting: ["hunting", "hunt", "animal", "animals", "jakt", "dyr"],
+	fishing: ["fishing", "fish", "animal", "animals", "fiske", "fisk", "dyr"],
 	mammals: ["mammal", "mammals", "animal", "animals", "pattedyr", "dyr"],
+	// A group word matches every item in the group, so "cat" also lists the dogs here. The tab
+	// mixes them with no split in the game, so there is no set to hang the words on instead.
+	"cats-dogs": [
+		"cats & dogs",
+		"cats and dogs",
+		"cat",
+		"cats",
+		"dog",
+		"dogs",
+		"pet",
+		"pets",
+		"animal",
+		"animals",
+		"katter og hunder",
+		"katt",
+		"katter",
+		"hund",
+		"hunder",
+		"kjæledyr",
+		"dyr",
+	],
 	"reptiles-amphibians": [
 		"reptiles & amphibians",
 		"reptile",
@@ -91,6 +116,9 @@ export const SEARCH_TERMS: SearchTerms = {
 		"hav",
 		"dyr",
 	],
+	// The Other tab's id is other-animals: a label key "group.other" would read as the plural form of
+	// "group" in the locale bundles (bundles.test.ts).
+	"other-animals": ["other", "animal", "animals", "annet", "dyr"],
 	exploration: [
 		"exploration",
 		"hidden",
@@ -328,6 +356,26 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 		["weapons/hillinger-boomer", "weapons/deever-tech-glr40"],
 	],
 	[["rocket launcher", "rakettkaster", "rpg", "bazooka"], ["weapons/hauners-h-at"]],
+	// The pets on the Animals Other tab, whose names do not all say dog or cat, so "hund" finds them
+	// next to the Cats & Dogs tab. Gertrude is a poodle and Gomez a cat (GTABase's entry pages).
+	[
+		["dog", "hund"],
+		[
+			"animals/ride-em-chihuahua",
+			"animals/alien-frenchie",
+			"animals/cartoon-labrador",
+			"animals/diva-poodle",
+			"animals/rainbow-poodle",
+			"animals/gertrude",
+			"animals/festive-poodle",
+			"animals/police-poodle",
+			"animals/bob-cut-maltese",
+		],
+	],
+	[
+		["cat", "katt"],
+		["animals/patriot-cat", "animals/gomez", "animals/baby-bonnet-cat"],
+	],
 ]
 
 export const ITEM_TERMS: SearchTerms = BY_TYPE.reduce<Record<string, string[]>>(

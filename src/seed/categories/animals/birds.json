@@ -2,13 +2,41 @@
 	"group": "birds",
 	"order": 6,
 	"total": 60,
-	"sort": "name",
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-birds/",
+			"title": "GTA 6 All Birds"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Animals",
+			"title": "Animals - GTA 6 Guide - IGN"
+		}
+	],
 	"items": [
 		{
-			"id": "wildlife/american-flamingo",
-			"name": "American flamingo",
+			"id": "animals/american-anhinga",
+			"name": "American Anhinga",
 			"status": "confirmed",
-			"description": "Flamingos appear in trailer 1, scattered by an airboat racing through wetlands that mirror the real Florida Everglades.",
+			"sources": []
+		},
+		{
+			"id": "animals/american-barn-owl",
+			"name": "American Barn Owl",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/american-crow",
+			"name": "American Crow",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/american-flamingo",
+			"name": "American Flamingo",
+			"status": "confirmed",
+			"description": "Seen in Trailer 1.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -21,10 +49,17 @@
 			]
 		},
 		{
-			"id": "wildlife/herring-gull",
-			"name": "Herring gull",
+			"id": "animals/american-goldfinch",
+			"name": "American Goldfinch",
 			"status": "confirmed",
-			"description": "Visible at the very opening of trailer 1, a common coastal bird identified by trailer analysts and covered in the press.",
+			"sources": []
+		},
+		{
+			"id": "wildlife/herring-gull",
+			"name": "American Herring Gull",
+			"status": "confirmed",
+			"aliases": ["Herring Gull"],
+			"description": "Seen in Trailer 1.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -37,117 +72,333 @@
 			]
 		},
 		{
-			"id": "wildlife/pelican",
-			"name": "Pelican",
+			"id": "animals/american-pekin-duck",
+			"name": "American Pekin Duck",
 			"status": "confirmed",
-			"description": "Pelicans are shown flying overhead as trailer 2 opens.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.pcgamer.com/games/grand-theft-auto/bodega-cats-trash-pandas-and-a-great-white-shark-the-real-stars-of-the-gta-6-reveal-are-all-the-animals-hiding-in-plain-sight/",
-					"title": "Bodega cats, trash pandas, and a great white shark - PC Gamer"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "wildlife/duck",
-			"name": "Duck",
+			"id": "animals/american-robin",
+			"name": "American Robin",
 			"status": "confirmed",
-			"description": "Listed among the confirmed bird species spotted across the trailers and official screenshots.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
+			"sources": []
+		},
+		{
+			"id": "animals/american-white-ibis",
+			"name": "American White Ibis",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/american-white-pelican",
+			"name": "American White Pelican",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/bald-eagle",
+			"name": "Bald Eagle",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/black-capped-chickadee",
+			"name": "Black-Capped Chickadee",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/black-vulture",
+			"name": "Black Vulture",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/blue-jay",
+			"name": "Blue Jay",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/blue-and-yellow-macaw",
+			"name": "Blue-and-Yellow Macaw",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/caspian-tern",
+			"name": "Caspian Tern",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/common-loon",
+			"name": "Common Loon",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/crested-caracara",
+			"name": "Crested Caracara",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/cubalaya-chicken",
+			"name": "Cubalaya Chicken",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/double-crested-cormorant",
+			"name": "Double-Crested Cormorant",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/pelican",
+			"name": "Eastern Brown Pelican",
+			"status": "confirmed",
+			"aliases": ["Pelican"],
+			"sources": []
+		},
+		{
+			"id": "animals/eastern-great-horned-owl",
+			"name": "Eastern Great Horned Owl",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/glossy-ibis",
+			"name": "Glossy Ibis",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/golden-eagle",
+			"name": "Golden Eagle",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "wildlife/heron",
-			"name": "Heron",
+			"name": "Great Blue Heron",
 			"status": "confirmed",
-			"description": "Listed among the confirmed bird species spotted across the trailers and official screenshots.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
+			"aliases": ["Heron"],
+			"sources": []
 		},
 		{
-			"id": "wildlife/spoonbill",
-			"name": "Spoonbill",
+			"id": "animals/great-egret",
+			"name": "Great Egret",
 			"status": "confirmed",
-			"description": "Listed among the confirmed bird species spotted across the trailers and official screenshots.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
+			"sources": []
 		},
 		{
-			"id": "wildlife/crane",
-			"name": "Crane",
+			"id": "animals/house-finch",
+			"name": "House Finch",
 			"status": "confirmed",
-			"description": "Listed among the confirmed bird species spotted across the trailers and official screenshots.",
-			"sources": [
-				{
-					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
-					"title": "Grand Theft Auto VI Trailer 1 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
-					"title": "Grand Theft Auto VI Trailer 2 (Rockstar Games)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
+			"sources": []
+		},
+		{
+			"id": "animals/house-sparrow",
+			"name": "House Sparrow",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/indian-peacock",
+			"name": "Indian Peacock",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/killdeer",
+			"name": "Killdeer",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/laughing-gull",
+			"name": "Laughing Gull",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/leghorn-chicken",
+			"name": "Leghorn Chicken",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/magnificent-frigatebird",
+			"name": "Magnificent Frigatebird",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/monk-parakeet",
+			"name": "Monk Parakeet",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/new-world-oriole",
+			"name": "New World Oriole",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/northern-cardinal",
+			"name": "Northern Cardinal",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/northern-gannet",
+			"name": "Northern Gannet",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/northern-mockingbird",
+			"name": "Northern Mockingbird",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/orchard-oriole",
+			"name": "Orchard Oriole",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/peregrine-falcon",
+			"name": "Peregrine Falcon",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/purple-gallinule",
+			"name": "Purple Gallinule",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/red-bellied-woodpecker",
+			"name": "Red-Bellied Woodpecker",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/red-cockaded-woodpecker",
+			"name": "Red-Cockaded Woodpecker",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/red-crowned-parrot",
+			"name": "Red-Crowned Parrot",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/red-shouldered-hawk",
+			"name": "Red-Shouldered Hawk",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/red-tailed-hawk",
+			"name": "Red-Tailed Hawk",
+			"status": "confirmed",
+			"sources": []
 		},
 		{
 			"id": "wildlife/pigeon",
-			"name": "Pigeon",
-			"status": "expected",
-			"precedent": "GTA V",
-			"description": "Edge's hands-on preview describes a flock of pigeons bursting into the air on a city sidewalk. Rockstar has not shown them in its own material yet.",
-			"sources": [
-				{
-					"url": "https://www.gamesradar.com/edge/gtavi-cover/",
-					"title": "Grand Theft Auto VI exclusive: The state that never sleeps (Edge)"
-				},
-				{
-					"url": "https://www.gtabase.com/gta-6/animals/",
-					"title": "GTA 6 Animals List: All Animals, Birds and Fish Confirmed"
-				}
-			]
+			"name": "Rock Pigeon",
+			"status": "confirmed",
+			"aliases": ["Pigeon"],
+			"sources": []
+		},
+		{
+			"id": "wildlife/spoonbill",
+			"name": "Roseate Spoonbill",
+			"status": "confirmed",
+			"aliases": ["Spoonbill"],
+			"sources": []
+		},
+		{
+			"id": "animals/sanderling",
+			"name": "Sanderling",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/scarlet-macaw",
+			"name": "Scarlet Macaw",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/scrub-jay",
+			"name": "Scrub Jay",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/spot-breasted-oriole",
+			"name": "Spot-Breasted Oriole",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/spotted-sandpiper",
+			"name": "Spotted Sandpiper",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/tricolored-heron",
+			"name": "Tricolored Heron",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/trumpeter-swan",
+			"name": "Trumpeter Swan",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/turkey-vulture",
+			"name": "Turkey Vulture",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/western-osprey",
+			"name": "Western Osprey",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/crane",
+			"name": "Whooping Crane",
+			"status": "confirmed",
+			"aliases": ["Crane"],
+			"sources": []
+		},
+		{
+			"id": "animals/wood-stork",
+			"name": "Wood Stork",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/yellow-crested-cockatoo",
+			"name": "Yellow-Crested Cockatoo",
+			"status": "confirmed",
+			"sources": []
 		}
 	]
 }

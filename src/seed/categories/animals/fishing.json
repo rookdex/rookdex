@@ -1,0 +1,233 @@
+{
+	"group": "fishing",
+	"order": 2,
+	"total": 35,
+	"sort": "file",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-fish-fishing/",
+			"title": "GTA 6 All Fish (Fishing)"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Animals",
+			"title": "Animals - GTA 6 Guide - IGN"
+		},
+		{
+			"url": "https://www.gtabase.com/gta-6/articles/how-to-fish-in-gta-6",
+			"title": "How to Fish in GTA 6: Controls, Lures & All 35 Fish"
+		}
+	],
+	"items": [
+		{
+			"id": "animals/american-eel",
+			"name": "American Eel",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/atlantic-spadefish",
+			"name": "Atlantic Spadefish",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/atlantic-spanish-mackerel",
+			"name": "Atlantic Spanish Mackerel",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/atlantic-tarpon",
+			"name": "Atlantic Tarpon",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/atlantic-thread-herring",
+			"name": "Atlantic Thread Herring",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/black-drum",
+			"name": "Black Drum",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/black-grouper",
+			"name": "Black Grouper",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/bluegill",
+			"name": "Bluegill",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/bluestriped-grunt",
+			"name": "Bluestriped Grunt",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/candy-fish",
+			"name": "Candy Fish",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/channel-catfish",
+			"name": "Channel Catfish",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/cobia",
+			"name": "Cobia",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/common-snook",
+			"name": "Common Snook",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/great-barracuda",
+			"name": "Great Barracuda",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/greater-amberjack",
+			"name": "Greater Amberjack",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "wildlife/eel",
+			"name": "Green Moray Eel",
+			"status": "confirmed",
+			"aliases": ["Eel"],
+			"sources": []
+		},
+		{
+			"id": "animals/hogfish",
+			"name": "Hogfish",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/lake-chubsucker",
+			"name": "Lake Chubsucker",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/largemouth-bass",
+			"name": "Largemouth Bass",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/gar",
+			"name": "Leonida Gar",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/littlehead-porgy",
+			"name": "Littlehead Porgy",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/mahi-mahi",
+			"name": "Mahi-Mahi",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/northern-red-snapper",
+			"name": "Northern Red Snapper",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/permit",
+			"name": "Permit",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/red-lionfish",
+			"name": "Red Lionfish",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/redbreast-sunfish",
+			"name": "Redbreast Sunfish",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/redfin-pickerel",
+			"name": "Redfin Pickerel",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/rock-sea-bass",
+			"name": "Rock Sea Bass",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/salt-fish",
+			"name": "Salt Fish",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/spotted-moray-eel",
+			"name": "Spotted Moray Eel",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/stoplight-parrotfish",
+			"name": "Stoplight Parrotfish",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/striped-bass",
+			"name": "Striped Bass",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/tiger-grouper",
+			"name": "Tiger Grouper",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/yellowfin-tuna",
+			"name": "Yellowfin Tuna",
+			"status": "confirmed",
+			"sources": []
+		},
+		{
+			"id": "animals/yellowtail-snapper",
+			"name": "Yellowtail Snapper",
+			"status": "confirmed",
+			"sources": []
+		}
+	]
+}

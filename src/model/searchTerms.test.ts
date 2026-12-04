@@ -64,6 +64,22 @@ describe("search terms (spec §3.2)", () => {
 		}
 	})
 
+	it("give every animal the category word, and every pet on the Other tab its dog or cat word", () => {
+		const animals = seedItems.filter((item) => item.category === "animals" && !item.retired)
+		expect(animals).toHaveLength(255)
+		for (const item of animals) {
+			const words = fieldsOf(item.id)
+			expect(words, item.id).toContain("animal")
+			expect(words, item.id).toContain("dyr")
+		}
+		expect(fieldsOf("wildlife/duck")).toContain("jakt")
+		expect(fieldsOf("animals/american-eel")).toContain("fisk")
+		expect(fieldsOf("animals/border-collie")).toContain("hund")
+		expect(fieldsOf("animals/gertrude")).toContain("hund")
+		expect(fieldsOf("animals/gomez")).toContain("katt")
+		expect(fieldsOf("animals/dodo")).not.toContain("hund")
+	})
+
 	it("report a group with no entry and an entry missing a label", () => {
 		const labels = {
 			en: { boats: "Boats", bikes: "Bikes" },
