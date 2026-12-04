@@ -30,6 +30,33 @@ export function searchFields(
 	]
 }
 
+// Each item's search text, normalized once and kept while the item object lives. Keyed by the terms
+// too, since tests and the Dex may pass their own. Items never change in place: the tracker swaps in
+// new objects when card text or an edition lands, and their text is worked out again then.
+const texts = new WeakMap<SearchTerms, WeakMap<SearchTerms, WeakMap<TrackItem, string>>>()
+
+/** What searchFields gives, as one normalized string, worked out once per item. One string is
+ *  enough: a query word holds no space after normalize, so it cannot match across two fields. So
+ *  each keystroke normalizes only the query, never every item's fields again. */
+export function searchText(item: TrackItem, terms: SearchTerms, itemTerms: SearchTerms): string {
+	let byItemTerms = texts.get(terms)
+	if (!byItemTerms) {
+		byItemTerms = new WeakMap()
+		texts.set(terms, byItemTerms)
+	}
+	let byItem = byItemTerms.get(itemTerms)
+	if (!byItem) {
+		byItem = new WeakMap()
+		byItemTerms.set(itemTerms, byItem)
+	}
+	let text = byItem.get(item)
+	if (text === undefined) {
+		text = normalize(searchFields(item, terms, itemTerms).join(" "))
+		byItem.set(item, text)
+	}
+	return text
+}
+
 export interface SearchInput {
 	items: TrackItem[]
 	/** Category tile ids; empty means All. */
@@ -120,7 +147,11 @@ export function searchView({
 	for (const item of items) {
 		// The list never shows a retired item, so no count may include one.
 		if (item.retired) continue
-		if (queryWords.length > 0 && !hasAll(queryWords, searchFields(item, terms, itemTerms))) continue
+		if (
+			queryWords.length > 0 &&
+			!hasAllNormalized(queryWords, [searchText(item, terms, itemTerms)])
+		)
+			continue
 		// A category under All is never narrowed by chips.
 		const inside =
 			all ||
