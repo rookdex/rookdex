@@ -13,6 +13,13 @@ function groupLabels(bundle: Record<string, string>): Record<string, string> {
 	)
 }
 
+// One seed item's search words, lowercased, by id.
+function fieldsOf(id: string): string[] {
+	const item = seedItems.find((i) => i.id === id)
+	if (!item) throw new Error(`no seed item ${id}`)
+	return searchFields(item, SEARCH_TERMS, ITEM_TERMS).map((word) => word.toLowerCase())
+}
+
 describe("search terms (spec §3.2)", () => {
 	it("cover every seed group with both of its labels", () => {
 		// The key searchFields reads: "category/group" when that entry exists, else the group id.
@@ -89,11 +96,7 @@ describe("search terms (spec §3.2)", () => {
 	})
 
 	it("find a vehicle by its type outside its type's tab", () => {
-		const fields = (id: string) => {
-			const item = seedItems.find((i) => i.id === id)
-			if (!item) throw new Error(`no seed item ${id}`)
-			return searchFields(item, SEARCH_TERMS, ITEM_TERMS)
-		}
+		const fields = fieldsOf
 		// Military aircraft sit in Service, and Standouts take the type of their base model.
 		expect(fields("vehicles/nagasaki-buzzard-attack-chopper")).toContain("helikopter")
 		expect(fields("vehicles/buckingham-valkyrie")).toContain("helicopter")
@@ -163,11 +166,7 @@ describe("search terms (spec §3.2)", () => {
 	})
 
 	it("find guns and their variants by class word", () => {
-		const fields = (id: string) => {
-			const item = seedItems.find((i) => i.id === id)
-			if (!item) throw new Error(`no seed item ${id}`)
-			return searchFields(item, SEARCH_TERMS, ITEM_TERMS).map((word) => word.toLowerCase())
-		}
+		const fields = fieldsOf
 		expect(fields("weapons/klose-k17")).toContain("pistol")
 		expect(fields("weapons/nite-raptor-k17")).toContain("pistol")
 		expect(fields("weapons/duke-mustang-357")).toContain("revolver")
