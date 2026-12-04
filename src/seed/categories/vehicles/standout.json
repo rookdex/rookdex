@@ -239,7 +239,16 @@
 			"status": "confirmed",
 			"aliases": ["Grotti Preziosa Cheetah"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/preziosa-cheetah",
+					"title": "Preziosa Cheetah: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/progen-purple-drank-emerus",
@@ -272,7 +281,16 @@
 			"status": "confirmed",
 			"aliases": ["Shitzu Typhoon Squalo"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/typhoon-squalo",
+					"title": "Typhoon Squalo: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/ubermacht-bareback-cypher",
@@ -545,7 +563,16 @@
 			"status": "confirmed",
 			"aliases": ["Maibatsu Tropical Manchez"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/tropical-manchez",
+					"title": "Tropical Manchez: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/classique-apocalypse-stallion",
@@ -642,7 +669,16 @@
 			"status": "confirmed",
 			"aliases": ["Vapid Wyman's '67 Dominator Buggy"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/wymans-dominator-buggy",
+					"title": "Wyman's Dominator Buggy: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/declasse-blue-silk-walton",
@@ -824,7 +860,16 @@
 			"status": "confirmed",
 			"aliases": ["Sirius Axanthic Transgressor"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/axanthic-transgressor",
+					"title": "Axanthic Transgressor: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/imponte-blazin-phoenix",
@@ -953,7 +998,16 @@
 			"status": "confirmed",
 			"aliases": ["Declasse Endurance Mamba GT"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/endurance-mamba-gt",
+					"title": "Endurance Mamba GT: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/vapid-gradys-slamvan",
@@ -1034,7 +1088,16 @@
 			"status": "confirmed",
 			"aliases": ["Reynolds Revival Kit Car"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/revival-kit-car",
+					"title": "Revival Kit Car: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/dundreary-sals-chino",
@@ -1195,7 +1258,16 @@
 			"status": "confirmed",
 			"aliases": ["Vapid Survivor Riata"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/survivor-riata",
+					"title": "Survivor Riata: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/maibatsu-tactical-caddy",
@@ -1673,7 +1745,16 @@
 			"status": "confirmed",
 			"aliases": ["Schyster Born Free Deviant"],
 			"edition": "ultimate",
-			"sources": []
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/",
+					"title": "GTA 6 Rare Cars: Every Standout Vehicle and Where to Find It"
+				},
+				{
+					"url": "https://www.gtabase.com/gta-6/vehicles/born-free-deviant",
+					"title": "Born Free Deviant: GTA 6 Standout Location & How To Get"
+				}
+			]
 		},
 		{
 			"id": "vehicles/rugger-henshaw-rhode",
