@@ -46,7 +46,7 @@ const close = (details: HTMLDetailsElement) => {
 const boxes = (details: HTMLDetailsElement | null) =>
 	details?.querySelectorAll(".item-check").length
 
-describe("Folding a group (filters spec §3)", () => {
+describe("Folding a group (tracker refresh spec §4.3)", () => {
 	beforeEach(() => {
 		resetBrowser()
 		installSeed(items, meta)

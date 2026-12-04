@@ -225,7 +225,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		openCards,
 		JSON.stringify([state.selected, state.groups, state.sets, search.query, search.hideFound])
 	)
-	// The folds are not saved, so the count is the one an all-open list needs to reach the same spot.
+	// The folds are saved with the view, so the count is the cards on the page with those groups closed.
 	useRememberView(
 		state.selected,
 		state.groups,

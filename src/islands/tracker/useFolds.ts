@@ -13,7 +13,8 @@ export interface Folds {
 }
 
 /**
- * Which groups and sets the reader has closed (filters spec §3). The tracker holds it rather than
+ * Which groups and sets the reader has closed (tracker refresh spec §4.3 for groups, filters spec
+ * §3 and §4 for sets and the saved view). The tracker holds it rather than
  * the list, because a closed group renders no cards: the fill total, a jump and a hash arrival all
  * need to know which groups are closed. A new search opens everything again, so a match never sits
  * in a fold the reader closed. A saved view keeps the folds, so its scroll spot holds on return. Pressing a group chip opens its group, and pressing a type chip

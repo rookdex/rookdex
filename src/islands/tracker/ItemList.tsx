@@ -262,7 +262,11 @@ export function ItemList({
 											<details
 												className="group-fold"
 												open={!closed.has(groupId)}
-												onToggle={(event) => onFold(groupId, event.currentTarget.open)}
+												onToggle={(event) => {
+													// A set's toggle bubbles here in React; only the group's own counts.
+													if (event.target === event.currentTarget)
+														onFold(groupId, event.currentTarget.open)
+												}}
 											>
 												<summary className="group-head">
 													{/* A slash is valid in an HTML id and cannot appear in a slug, so no two ids collide. */}
@@ -303,7 +307,10 @@ export function ItemList({
 															id={`set-${key}`}
 															className="item-set"
 															open={!closed.has(key)}
-															onToggle={(event) => onFold(key, event.currentTarget.open)}
+															onToggle={(event) => {
+																if (event.target === event.currentTarget)
+																	onFold(key, event.currentTarget.open)
+															}}
 														>
 															<summary>
 																<h4>{setLabel(section.set.id)}</h4>

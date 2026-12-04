@@ -67,6 +67,7 @@ This replaces two locked rules: "There are no set chips" (category model spec, `
   - `useRememberView`: takes `sets` and `several`.
   - `createTracker` deps, `editionView` and `selectCategories`: re-keep `sets` as they re-keep `groups`.
   - `ItemList`: a pressed type opens its set. `closed` is private `ItemList` state today, reset on a new query; it also drops the pressed sets' keys when `sets` changes.
+- **Folds (added 04.12).** Groups fold too (tracker refresh spec § 4.3), so I moved `closed` from `ItemList` to the tracker (`useFolds`). A newly pressed group or type opens its group and set, and the saved view keeps the closed keys as `closed` (two or three slugs each, capped at 500, left out when empty), so its scroll and card count hold on return; a fresh link or an item hash starts with every fold open.
 
 ## 5. Dex
 

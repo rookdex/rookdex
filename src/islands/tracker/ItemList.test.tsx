@@ -171,7 +171,7 @@ describe("listCards and cardsThrough (tracker scale)", () => {
 	})
 })
 
-describe("folding a group (filters spec §3)", () => {
+describe("folding a group (tracker refresh spec §4.3)", () => {
 	const fold = () =>
 		document.getElementById("group-collections/collectible-cards")?.closest("details") ?? null
 
@@ -203,6 +203,19 @@ describe("folding a group (filters spec §3)", () => {
 		details.open = false
 		fireEvent(details, new Event("toggle"))
 		expect(onFold).toHaveBeenCalledWith("collections/collectible-cards", false)
+	})
+
+	it("answers only a fold's own toggle, not a set's toggle bubbling up to its group", () => {
+		const onFold = vi.fn()
+		const gators: TrackItem = { ...card(1), set: "gators" }
+		const meta = new Map([["collections/collectible-cards", { sets: [{ id: "gators" }] }]])
+		render(<ItemList {...listProps([gators], ["collections"], meta)} onFold={onFold} />)
+		const set = document.getElementById(
+			"set-collections/collectible-cards/gators"
+		) as HTMLDetailsElement
+		set.open = false
+		fireEvent(set, new Event("toggle"))
+		expect(onFold.mock.calls).toEqual([["collections/collectible-cards/gators", false]])
 	})
 
 	it("renders a closed group's head and no cards, so the next group still fills", () => {
