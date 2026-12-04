@@ -59,6 +59,7 @@ import { ProfileMenu } from "./tracker/ProfileMenu"
 import { SearchBar } from "./tracker/SearchBar"
 import { StatsRail } from "./tracker/StatsRail"
 import { useFill } from "./tracker/useFill"
+import { useFolds } from "./tracker/useFolds"
 import { useLiveStatus } from "./tracker/useLiveStatus"
 import { useSearch } from "./tracker/useSearch"
 import {
@@ -211,10 +212,17 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	const shownCards = search.view.visible.filter((item) => revealed.has(item.category))
 	// The store and every needed chunk are in.
 	const dataReady = state.status === "ready" && chunkView.settled
+	// Closed groups and sets. A closed group renders no cards, so the fill counts only the cards in
+	// open groups.
+	const folds = useFolds(search.query, state.groups, state.sets)
+	const openCards =
+		folds.closed.size === 0
+			? shownCards.length
+			: shownCards.filter((item) => !folds.closed.has(groupKey(item.category, item.group))).length
 	// The first screen of cards renders at once and the rest as the reader scrolls toward them
-	// (tracker scale). A new view starts again at the first screen.
+	// (tracker scale). A new view starts again at the first screen. Folding a group is not a new view.
 	const fill = useFill(
-		shownCards.length,
+		openCards,
 		JSON.stringify([state.selected, state.groups, state.sets, search.query, search.hideFound])
 	)
 	useRememberView(
@@ -223,7 +231,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		state.sets,
 		search.query,
 		state.several,
-		Math.min(fill.limit, shownCards.length)
+		Math.min(fill.limit, openCards)
 	)
 	// Counted over every item, so a new step (a new limit) does not count them again.
 	const groupCounts = useMemo(
@@ -241,13 +249,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		// 0 is where a fresh page already sits, so there is nothing to restore.
 		const top = startView.scroll ?? 0
 		const cards = startView.cards ?? Number.POSITIVE_INFINITY
-		if (top && !moved.current && fill.limit < Math.min(cards, shownCards.length)) {
+		if (top && !moved.current && fill.limit < Math.min(cards, openCards)) {
 			fill.reach(cards)
 			return
 		}
 		scrolled.current = true
 		if (top && !moved.current) window.scrollTo({ top, behavior: "instant" })
-	}, [dataReady, fill.limit, fill.reach, shownCards.length, startView, moved])
+	}, [dataReady, fill.limit, fill.reach, openCards, startView, moved])
 	// A non-empty query was typed while the list could not be described yet.
 	const unspoken = useRef(false)
 	// The storage hint waits while a typed query is not yet described, and while one of the
@@ -387,7 +395,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		savedEdition.current = undefined
 		if (arriveAfterSave.current) {
 			arriveAfterSave.current = false
-			const box = hashTarget(window.location.hash, document)
+			const id = hashItemId(window.location.hash)
+			const box = id === null ? null : reveal(id)
 			if (box) arriveAt(box)
 		}
 		if (!edition) return
@@ -405,23 +414,36 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// scroll-padding-top still clears the row for scrollIntoView. Instant: a focus move, not motion.
 	// A card past the cards on the page renders every card up to it first: the reader asked for it.
 	function jumpTo(id: string) {
-		if (!document.getElementById(`item-${id}`)) {
-			const through = cardsTo(id)
-			if (through > 0) flushSync(() => fill.reach(through))
-		}
-		const box = document.getElementById(`item-${id}`)
-		if (!(box instanceof HTMLInputElement)) return
+		const box = reveal(id)
+		if (!box) return
 		openAncestors(box)
 		markCard(box)
 		box.focus({ preventScroll: true, focusVisible: true })
 		box.closest(".item")?.scrollIntoView({ block: "start", behavior: "instant" })
 	}
 
-	/** How many cards the list renders up to and including the card for `id`, or 0 when it does not
-	 *  show it. Worked out from the data, in the list's own order, so it needs no card in the DOM. */
+	/** How many cards the list renders up to and including the card for `id`, once its group is
+	 *  open, or 0 when it does not show it. Worked out from the data, in the list's own order, so it
+	 *  needs no card in the DOM. */
 	function cardsTo(id: string): number {
 		const order = categories.map((c) => c.id)
-		return cardsThrough(listCards(shownCards, order, groupMeta), id)
+		return cardsThrough(listCards(shownCards, order, groupMeta), id, folds.closed)
+	}
+
+	/** Puts the card for `id` on the page at once: opens its group if the reader closed it, then
+	 *  renders every card up to it. Returns its checkbox, or null when the list does not show it.
+	 *  The set around it is opened by `openAncestors`, through the set's own toggle event. */
+	function reveal(id: string): HTMLInputElement | null {
+		const item = shownCards.find((card) => card.id === id)
+		if (!item) return null
+		const group = groupKey(item.category, item.group)
+		if (folds.closed.has(group)) flushSync(() => folds.open([group]))
+		if (!document.getElementById(`item-${id}`)) {
+			const through = cardsTo(id)
+			if (through > 0) flushSync(() => fill.reach(through))
+		}
+		const box = document.getElementById(`item-${id}`)
+		return box instanceof HTMLInputElement ? box : null
 	}
 
 	function openDialog(kind: "new" | "rename" | "edition" | "delete" | "deleted") {
@@ -997,7 +1019,8 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							groupCounts={groupCounts}
 							groupMeta={groupMeta}
 							setCounts={setCounts}
-							query={search.query}
+							closed={folds.closed}
+							onFold={folds.onFold}
 							setLabel={(id) => seedLabel(t, "set", id)}
 							onToggle={toggleItem}
 							order={categories.map((c) => c.id)}
@@ -1014,7 +1037,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 						/>
 					)}
 					{/* After the last card on the page: once it comes within a screen, more cards render. */}
-					{showList && fill.limit < shownCards.length && (
+					{showList && fill.limit < openCards && (
 						<div ref={fill.sentinel} className="fill-more" aria-hidden="true" />
 					)}
 					{emptyMessage && <p className="item-empty">{emptyMessage}</p>}

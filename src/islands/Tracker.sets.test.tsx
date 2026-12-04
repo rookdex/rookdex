@@ -67,7 +67,7 @@ describe("Sets in the tracker (spec §3)", () => {
 		expect(set("flamingos")?.children[1]).toBe(note)
 		expect(set("gators")?.querySelector(".item-listed")).toBeNull()
 		const group = document.getElementById("group-collections/collectible-cards")?.closest("section")
-		expect(group?.querySelector(":scope > .group-head .item-listed")?.textContent).toBe(
+		expect(group?.querySelector(":scope > details > .item-listed")?.textContent).toBe(
 			"Listed 4 of 480"
 		)
 	})
