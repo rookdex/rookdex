@@ -80,6 +80,7 @@
 			"id": "gangs/stash-house",
 			"name": "Stash House",
 			"status": "confirmed",
+			"description": "In Port Gellhorn.",
 			"sources": [
 				{
 					"url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",

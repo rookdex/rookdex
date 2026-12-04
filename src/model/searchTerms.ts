@@ -303,8 +303,6 @@ export const SEARCH_TERMS: SearchTerms = {
 		"independent bank",
 		"uavhengige banker",
 	],
-	"set:small-banks": ["small banks", "small bank", "små banker", "liten bank"],
-	"set:vault-banks": ["vault banks", "vault", "vaults", "big bank", "banker med hvelv", "hvelv"],
 	// Challenges' tabs. "category/group" keys win over a bare group id, so Challenges' Exploration
 	// tab does not take Collections' "hidden" and "collectible" words.
 	combat: [...CHALLENGE, "combat", "fight", "kamp"],
@@ -462,12 +460,15 @@ export const SEARCH_TERMS: SearchTerms = {
 	"set:clout-chaser": ["clout chaser"],
 	"set:pedal-power": ["pedal power"],
 	"set:throwback": ["throwback"],
-	// Places' county sets: the Pay 'n' Sprays and mod shops in each county.
+	// County sets, shared by Places' Pay 'n' Sprays and mod shops and the five Robberies store tabs.
 	"set:mariana-county": ["mariana county"],
 	"set:vicedale-county": ["vice-dale county", "vice dale county"],
 	"set:leonard-county": ["leonard county"],
 	"set:kelly-county": ["kelly county"],
 	"set:lummox-county": ["lummox county"],
+	// Robberies' bank tabs, split as IGN's map splits them.
+	"set:small-banks": ["small banks", "small bank", "små banker", "liten bank"],
+	"set:vault-banks": ["vault banks", "vault", "vaults", "big bank", "banker med hvelv", "hvelv"],
 	// Activities' tiles. Sports: Bret's Target Decks sit under the Hunting tile.
 	"set:hunting": ["hunting", "hunt", "jakt", "bret", "target deck", "target decks"],
 	"set:mini-golf": ["mini golf", "minigolf", "golf"],

@@ -788,16 +788,18 @@ Three categories get their first items: 211 new ids, plus the PTT raid moved in 
   1 of 10 until the spoiler switch lands.
 - **Gangs:** one group per gang in PowerPyx's order, which the game's first tile (Kingfishers)
   matches. M7's second operation is Nova Auto Junkyard, the name IGN and GamesRadar use; PowerPyx's
-  Weed Grow is a search word. Sound4Sound Studio follows GTABase over PowerPyx's Sound4Sond.
+  Weed Grow is a search word. Sound4Sound Studio follows GTABase over PowerPyx's Sound4Sond, and its
+  description names both spellings.
 - **PTT raid moved:** `places/ptt-youngins-illegal-goods-store` moves from Places' Businesses to the
   PTT Youngin$ group, keeps its id and its Ultimate mark, and is renamed Illegal Goods Store. It
   stays uncounted, so the group's total is the Standard 2. Businesses has 8 live items.
 - **Robberies:** the game's 11 tiles less ATMs, which no source gives a total for. The five store
   tabs use the five counties as sets; the bank tabs split into Small Banks and Vault Banks, as IGN's
-  map does (14 and 8). Three Ocean Beach bank names repeat, so their names carry "(small)",
-  "(vault)", "(vault 1)" or "(vault 2)". Fast Food Joints holds the 21 that two sources list;
-  PowerPyx's type page says the menu tracks 23.
-- **One guide only (178 names):** 24 gang operations and 154 robbery names. Each says so in its
+  map does (14 and 8). The seed sets hold 12 small and 8 vault banks: IGN's other two small banks
+  are the two Independent Banks, whose tab has no sets. Three Ocean Beach bank names repeat, so
+  their names carry "(small)", "(vault)", "(vault 1)" or "(vault 2)". Fast Food Joints holds
+  the 21 that two sources list; PowerPyx's type page says the menu tracks 23.
+- **One guide only (177 names):** 23 gang operations and 154 robbery names. Each says so in its
   description. The group's second source (IGN's map) backs the count, not the name.
 - **Stick Ups:** the three Stick Ups tabs hold 107 stores (72 + 14 + 21), while the published
   100 % line says 91. There is no checklist file yet, so nothing changes; the gap is noted here.
