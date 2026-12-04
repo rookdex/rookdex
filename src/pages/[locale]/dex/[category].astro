@@ -58,6 +58,21 @@ const more = categoryIds(live)
 					{seedLabel(t, "group", group.id)} <span class="count">{group.items.length}</span>
 				</h2>
 				{group.note && <p class="item-listed">{t("tracker.listed", group.note)}</p>}
+				{(() => {
+					const sets = group.sections.flatMap((section) => (section.set ? [section] : []))
+					// One link would only jump to the set below it, so a group needs two sets.
+					return sets.length > 1 ? (
+						<ChipNav
+							landmark={false}
+							label={t("dex.setNav", { group: seedLabel(t, "group", group.id) })}
+							chips={sets.map((section) => ({
+								href: `#set-${setKey(dex.id, group.id, section.set?.id ?? "")}`,
+								label: seedLabel(t, "set", section.set?.id ?? ""),
+								count: section.items.length,
+							}))}
+						/>
+					) : null
+				})()}
 				{group.sections.map((section) =>
 					section.set ? (
 						<details class="item-set" id={`set-${setKey(dex.id, group.id, section.set.id)}`} open>

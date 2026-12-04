@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from "vitest"
-import { translator } from "../i18n"
+import { seedLabel, translator } from "../i18n"
 import { dexCategory } from "../model/dex"
 import { categoryIds, seedGroups, seedItems } from "../model/seed"
 import { isGameSource } from "../model/tiers"
 import Page from "../pages/[locale]/dex/[category].astro"
+import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
 const live = seedItems.filter((item) => !item.retired)
@@ -181,5 +182,40 @@ describe("Dex category page (category pages spec §5)", () => {
 
 	it("refuses a category the seed does not have", async () => {
 		await expect(page("en", "boats")).rejects.toThrow('"boats"')
+	})
+})
+
+describe("Dex type rows (filters spec §5)", () => {
+	it("gives each group with two sets or more a list of jump links, one per set, not a nav", async () => {
+		const doc = await page("en", "vehicles")
+		const dex = dexCategory(live, "vehicles")
+		for (const group of dex.groups) {
+			const sets = group.sections.flatMap((s) => (s.set ? [s.set.id] : []))
+			const label = `Types: ${seedLabel(translator("en").t, "group", group.id)}`
+			const list = doc.querySelector(`ul[aria-label="${label}"]`)
+			if (sets.length < 2) {
+				expect(list).toBeNull()
+				continue
+			}
+			expect(list?.closest("nav")).toBeNull()
+			expect([...(list?.querySelectorAll("a") ?? [])].map((a) => a.getAttribute("href"))).toEqual(
+				sets.map((id) => `#set-vehicles/${group.id}/${id}`)
+			)
+		}
+		expect(doc.querySelectorAll('ul[aria-label^="Types:"]').length).toBe(3)
+	})
+
+	it("keeps Vehicles to its two nav landmarks and passes axe", async () => {
+		const doc = await page("en", "vehicles")
+		expect(doc.querySelectorAll("main nav")).toHaveLength(2)
+		// The card grids are cut first: axe over every vehicle card takes minutes in jsdom, and the
+		// cards have their own axe test. What stays is the page's landmarks, headings and type rows.
+		for (const grid of doc.querySelectorAll(".dex-grid")) grid.remove()
+		expect(await axeViolations(doc.documentElement.outerHTML)).toEqual([])
+	})
+
+	it("names the row in Norwegian on nb", async () => {
+		const doc = await page("nb", "vehicles")
+		expect(doc.querySelector('ul[aria-label^="Typer: "]')).not.toBeNull()
 	})
 })

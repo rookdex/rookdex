@@ -6,32 +6,48 @@ interface Chip {
 }
 
 interface Props {
-	/** The nav's name. With `headingId` it is also shown, as an H2 the nav is labeled by. */
+	/** The row's name. With `headingId` it is also shown, as an H2 the nav is labeled by. */
 	label: string
 	chips: Chip[]
 	headingId?: string
+	/** False renders the list alone, named by `label`: a row inside a section, not a landmark
+	 *  (filters spec §5). */
+	landmark?: boolean
 }
 
 // A row of 44 px chip links (category pages spec §5.1, the Sources page's chips). Used for in-page
 // jumps and for links between pages.
-const { label, chips, headingId } = Astro.props
+const { label, chips, headingId, landmark = true } = Astro.props
 ---
 
-<nav class="chip-nav" aria-label={headingId ? undefined : label} aria-labelledby={headingId}>
-	{headingId && <h2 id={headingId} class="chip-heading">{label}</h2>}
-	<ul class="chip-list">
-		{
-			chips.map((chip) => (
+{
+	landmark ? (
+		<nav class="chip-nav" aria-label={headingId ? undefined : label} aria-labelledby={headingId}>
+			{headingId && <h2 id={headingId} class="chip-heading">{label}</h2>}
+			<ul class="chip-list">
+				{chips.map((chip) => (
+					<li>
+						<a href={chip.href}>
+							{chip.label}
+							{chip.count !== undefined && <span class="count">{chip.count}</span>}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	) : (
+		<ul class="chip-list" aria-label={label}>
+			{chips.map((chip) => (
 				<li>
 					<a href={chip.href}>
 						{chip.label}
 						{chip.count !== undefined && <span class="count">{chip.count}</span>}
 					</a>
 				</li>
-			))
-		}
-	</ul>
-</nav>
+			))}
+		</ul>
+	)
+}
 
 <style>
 	.chip-heading {
