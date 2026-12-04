@@ -61,7 +61,7 @@ The Vehicles PR re-ran the two-source test on the six vehicle rows above and on 
 | marked | `vehicles/schyster-deviant-72`, `vehicles/sirius-transgressor-67`, `vehicles/reynolds-kit-car`, `vehicles/vapid-riata-70` | Wyman's Classic Car Collection, Ultimate only |
 | marked | `vehicles/grotti-preziosa-cheetah`, `vehicles/shitzu-typhoon-squalo`, `vehicles/maibatsu-tropical-manchez`, `vehicles/vapid-wymans-67-dominator-buggy`, `vehicles/sirius-axanthic-transgressor`, `vehicles/declasse-endurance-mamba-gt`, `vehicles/reynolds-revival-kit-car`, `vehicles/vapid-survivor-riata`, `vehicles/schyster-born-free-deviant` | Standouts that are one-off Ultimate rewards |
 
-A Standout that is the Ultimate version of a base model (Typhoon Squalo, Preziosa Cheetah) is marked, and its base model is not. That is how § 2's version rule reads for a version with its own Progress tile.
+A Standout that is the Ultimate version of a base model (Typhoon Squalo, Preziosa Cheetah) is marked. Its base model is marked only when it passes the two-source test on its own. The Squalo and the '95 Cheetah fail it: the world has copies. Wyman's four base cars pass it: AllThingsHow labels each base model Ultimate, and GTABase's unlock text ties it to Wyman's Ultimate-only questline. That is how § 2's version rule reads for a version with its own Progress tile.
 
 ## 3. Totals
 
@@ -147,13 +147,13 @@ All new keys exist in `en.json` and `nb.json`.
 ## 9. Delivery
 
 1. **This PR:** the build and delivery changes (`edition` in `TrackItem` and `indexItem`, the two checks), the `forEdition` seam, profile and backup version 3 with every reader in § 4, the label, the dialog, the nudge line, the hidden-item line, the search term, the marked items with their descriptions, and the totals left as they are, and tests. It also brings stale text up to date: category spec § 8.5 and its "not edition-only" line in § 3 point here, and the comments at `sets.ts` and `ItemList.tsx` that call edition items uncounted for good say what § 5 says. Players with no choice see the labels and the nudge. Their category counts drop by the marked items (§ 1), and the release notes say so.
-2. **Content PRs** mark their own Ultimate items as they land: four weapon variants (the signature Duval Signature ES9, Caminos Signature K17 and Eris Fresh DSG, plus Jack Sheepe H&L .38), the base Hawk & Little Morgan, and the Vehicles PR's 13 (Wyman's cars and their Standouts, § 2).
+2. **Content PRs** mark their own Ultimate items as they land: four weapon variants (the signature Duval Signature ES9, Caminos Signature K17 and Eris Fresh DSG, plus Jack Sheepe H&L .38), the base Hawk & Little Morgan, and the Vehicles PR's 13 (Wyman's four base cars and nine one-off Ultimate Standouts, § 2).
 
 The PR runs `/code-review xhigh`, since it changes the backup format.
 
 ## 10. Open points
 
-- **Vehicle totals.** The Vehicles PR takes the class totals from my Ultimate screens and subtracts the marked vehicles (§ 3): Muscle Cars 26 to 24, Sports Cars and SUVs one less each, and the Standout sets Ultra-Luxe, Race Bikes, Mudder, Ripped & Shredded, Retro, All-Terrain and Patriot the same way. No source publishes a Standard copy's screens, so these are computed. A Standard owner's Off-Road, Watercraft and Muscle Cars tiles and the Ultra-Luxe set would confirm them.
+- **Vehicle totals.** The Vehicles PR takes the class totals from my Ultimate screens and subtracts the marked vehicles (§ 3): Muscle Cars 26 to 24, Sports Cars and SUVs one less each, Ultra-Luxe and Retro two less each, and Race Bikes, Mudder, Ripped & Shredded, All-Terrain and Patriot one less each. No source publishes a Standard copy's screens, so these are computed. A Standard owner's Off-Road, Watercraft and Muscle Cars tiles and the Ultra-Luxe set would confirm them.
 - **Dominator Buggy and Kayak.** The press names both as Ultimate bonuses by the base model's name, and no source says whether a Standard copy has the base model. Unmarked until a Standard owner's Off-Road or Watercraft screen shows one, or shows one missing.
 - **Deviant and Transgressor sightings.** Two GTABase user comments report a '72 Schyster Deviant and a '67 Sirius Transgressor in the world. Comments are not an allowed source and the edition of those copies is unknown. If a Standard player confirms either, the mark comes off.
 - **Base Hawk & Little Morgan.** Two guides tag the base revolver Ultimate (AllThingsHow, GamesRadar), another implies anyone can buy it. The Weapons PR marks it on the two tags (my call, 03.12.2026). No variant list has a Morgan variant, so the guides' "Morgan revolvers for Jason and Lucia" most likely name this one gun in both lockers. A Standard player's Guns tab would settle it.
