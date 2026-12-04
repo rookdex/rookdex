@@ -615,3 +615,67 @@ Vehicles. Each replaces an umbrella item from "Moved to Places" above.
   them. Their item words stay too: "garage", "shop", "workshop" and "verksted" find both the Pay 'n'
   Sprays and the mod shops.
 - **New:** 39 ids (41 items less the two moved shops). OutputLag joins the press allowlist.
+
+### Animals from the Progress menu, 04.12.2026
+
+The animal groups now follow the game's Progress menu: 255 animals in its eight tabs, in the game's
+tab order. Hunting 61, Fishing 35, Mammals 18, Cats & Dogs 34, Reptiles & Amphibians 6, Birds 60,
+Aquatic 18 and Other 23. The tab totals are the game's own counters.
+
+- **Names and tabs:** every name has two sources. PowerPyx's seven tab lists and IGN's 255-row
+  animal table put each name in the same tab. Other has no PowerPyx list: GTABase's entry page for
+  each of the 23 states "In-Game Group: Other", and IGN agrees. Each group header cites its sources.
+- **Order:** the game's tile order. PowerPyx and IGN share it, and the found tiles in my 23.11
+  Progress photos sit where that order puts them at 10 positions. Other follows IGN's order, since
+  no other source lists it. American Herring Gull sits where IGN puts it (sixth in Birds), because
+  PowerPyx lists it under the shorter "Herring Gull" further down.
+- **Spellings:** Balinese and Australian Shepherd (PowerPyx has typos), Portuguese Man O' War and
+  Snowbird Raccoon (IGN writes "Racoon"). Bob-Cut Maltese and Ride 'Em Chihuahua take the game's
+  title case for hyphens and apostrophes, as in Black-Capped Chickadee.
+- **Unique animals:** the eight Unique entries close Hunting. Each has a folded tip on how Bret's
+  hunts unlock them.
+- **Not added:** a Juvenile American Alligator and a Red Junglefowl (named in two guides, but in no
+  list of 255), and a ninth golf course Unique animal that has no tab entry of its own.
+- **Kept:** the 22 seed animals that match an entry keep their ids, so ticks stay. 13 of them move
+  to another tab. The old name stays as a search alias where it differs by more than case. Four
+  exact trailer species keep their trailer sources and a "Seen in Trailer" line; the generic
+  sightings ("Duck") drop their trailer text, which says nothing about the species they now name.
+- **New:** 233 ids, all `animals/<name>`.
+
+| Id | Was | Now |
+|---|---|---|
+| wildlife/american-alligator | American alligator (Reptiles & Amphibians) | American Alligator (Hunting) |
+| wildlife/boar | Boar (Mammals) | Wild Boar (Hunting) |
+| wildlife/bobcat | Bobcat (Mammals) | Leonida Bobcat (Hunting) |
+| wildlife/deer | Deer (Mammals) | Whitetail Deer (Hunting) |
+| wildlife/duck | Duck (Birds) | Mottled Duck (Hunting) |
+| wildlife/florida-panther | Florida panther (Mammals) | Leonida Panther (Hunting) |
+| wildlife/fox | Fox (Mammals) | American Red Fox (Hunting) |
+| wildlife/green-iguana | Green iguana (Reptiles & Amphibians) | Green Iguana (Hunting) |
+| wildlife/raccoon | Raccoon (Mammals) | Northern Raccoon (Hunting) |
+| wildlife/snake | Snake (Reptiles & Amphibians) | Eastern Diamondback Rattlesnake (Hunting) |
+| wildlife/squirrel | Squirrel (Mammals) | Eastern Gray Squirrel (Hunting) |
+| wildlife/eel | Eel (Aquatic) | Green Moray Eel (Fishing) |
+| wildlife/dolphin | Dolphin (Aquatic) | Bottlenose Dolphin (Mammals) |
+| wildlife/manatee | Manatee (Aquatic) | Leonida Manatee (Mammals) |
+| wildlife/american-flamingo | American flamingo (Birds) | American Flamingo (Birds) |
+| wildlife/crane | Crane (Birds) | Whooping Crane (Birds) |
+| wildlife/heron | Heron (Birds) | Great Blue Heron (Birds) |
+| wildlife/herring-gull | Herring gull (Birds) | American Herring Gull (Birds) |
+| wildlife/pelican | Pelican (Birds) | Eastern Brown Pelican (Birds) |
+| wildlife/pigeon | Pigeon, expected (Birds) | Rock Pigeon (Birds) |
+| wildlife/spoonbill | Spoonbill (Birds) | Roseate Spoonbill (Birds) |
+| wildlife/ray | Ray (Aquatic) | Atlantic Stingray (Aquatic) |
+
+Where a generic name had more than one match (Snake, Fox, Eel, Duck, Pelican, Heron), I picked one
+species for the id. A tick on the old item now ticks that species.
+
+**Retired (3).** None of these is among the 255 in any source, and the only sea turtle entry is the
+Green Sea Turtle. They stay in the seed with `retired: true`, and a tick on one shows under Removed
+items in Settings.
+
+| Id | Name | Why |
+|---|---|---|
+| wildlife/great-white-shark | Great white shark | no Progress entry; the Aquatic sharks are Blacktip, Bull, Great Hammerhead, Nurse and Tiger |
+| wildlife/beaver | Beaver | no Progress entry |
+| wildlife/loggerhead-sea-turtle | Loggerhead sea turtle | no Progress entry; the only sea turtle is the Green Sea Turtle |
