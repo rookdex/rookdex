@@ -138,8 +138,8 @@
 			"nb": "Gratis kart over Leonida på den offisielle nettsiden"
 		},
 		"summary": {
-			"en": "Since launch day the official site has a free printable cover art poster and a full map of Leonida. A double-sided printed version follows from the Rockstar Store shortly after launch, for $0.99 or free with any order.",
-			"nb": "Fra lanseringsdagen ligger en gratis plakat med coverbildet og et fullt kart over Leonida på den offisielle nettsiden, klar til utskrift. En tosidig trykt versjon kommer i Rockstar Store kort tid etter lansering, til 0,99 dollar eller gratis ved et kjøp."
+			"en": "Since launch day the official site has a free printable cover art poster and a full map of Leonida. From 3 December the Rockstar Store also sells the double-sided printed version for $0.99, and adds it free to any order with a physical item.",
+			"nb": "Fra lanseringsdagen ligger en gratis plakat med coverbildet og et fullt kart over Leonida på den offisielle nettsiden, klar til utskrift. Fra 3. desember selger Rockstar Store også den tosidige trykte versjonen for 0,99 dollar, og den følger gratis med alle bestillinger med en fysisk vare."
 		},
 		"announced": "2026-11-03",
 		"sources": [
@@ -150,6 +150,10 @@
 			{
 				"url": "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10",
 				"title": "Grand Theft Auto VI Pre-Load Begins on November 10"
+			},
+			{
+				"url": "https://www.rockstargames.com/newswire/article/759127o57o8148/shop-new-additions-to-the-grand-theft-auto-vi-collection-at-the-rockst",
+				"title": "Shop New Additions to the Grand Theft Auto VI Collection at the Rockstar Store"
 			}
 		]
 	},
