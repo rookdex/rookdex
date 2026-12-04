@@ -308,14 +308,21 @@ describe("search terms (spec §3.2)", () => {
 		expect(fieldsOf("activities/basketball-hoop-1")).toContain("sport")
 		expect(fieldsOf("activities/basketball-hoop-1")).not.toContain("utfordring")
 		expect(fieldsOf("activities/target-deck-hog-endocrine-glands")).toContain("bret")
+	})
+
+	it("let the drone races answer to time trials and the Keep It PG races to their series", () => {
 		// The game calls both the Race Challenges and the drone races time trials.
 		expect(fieldsOf("activities/drone-deep-roots")).toEqual(
 			expect.arrayContaining(["time trials", "tidsløp"])
 		)
-		// Each Gellhorn race carries its own series, not the venue's other two.
-		expect(fieldsOf("activities/race-full-loop-ccw")).toContain("superbikes")
-		expect(fieldsOf("activities/race-full-loop-ccw")).not.toContain("supercars")
 		expect(fieldsOf("activities/race-rallycross-loop")).toContain("keep it pg")
+		// The venue's other series stay without it, and no race answers to "bike" or "car".
+		expect(fieldsOf("activities/race-full-loop-ccw")).not.toContain("keep it pg")
+		const racing = seedItems.filter((i) => i.category === "activities" && i.group === "racing")
+		const hits = racing.filter((i) =>
+			searchFields(i, SEARCH_TERMS, ITEM_TERMS).some((w) => /bike|car(?!d)/i.test(w))
+		)
+		expect(hits.map((i) => i.id)).toEqual([])
 	})
 
 	it("compare labels the way search does, ignoring case and accents", () => {

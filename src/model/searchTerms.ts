@@ -583,7 +583,9 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 		["crab", "crabs", "krabbe", "krabber"],
 		["animals/blue-land-crab", "animals/stone-crab", "animals/karkinos"],
 	],
-	// Gellhorn's three race series share one venue set, so each race carries its own series.
+	// Gellhorn's three race series share one venue set, so each Keep It PG race carries the series
+	// name. Superbikes and Supercars stay off: search matches inside words, so "bike" and "car"
+	// would list those races next to the vehicles.
 	[
 		["keep it pg"],
 		[
@@ -592,22 +594,6 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 			"activities/race-intermediate-loop-ccw",
 			"activities/race-long-loop",
 			"activities/race-rallycross-loop",
-		],
-	],
-	[
-		["superbikes"],
-		[
-			"activities/race-short-loop-ccw",
-			"activities/race-long-loop-ccw",
-			"activities/race-full-loop-ccw",
-		],
-	],
-	[
-		["supercars"],
-		[
-			"activities/race-basic-loop-ccw",
-			"activities/race-intermediate-loop",
-			"activities/race-full-loop",
 		],
 	],
 ]
