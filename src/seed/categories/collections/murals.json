@@ -1,0 +1,118 @@
+{
+	"group": "murals",
+	"order": 6,
+	"total": 5,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+			"title": "GTA 6 All 1010 Mural Locations"
+		},
+		{
+			"url": "https://beebom.com/gta-6-1010-mural-locations/",
+			"title": "GTA 6 1010 Mural Locations"
+		},
+		{
+			"url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+			"title": "1010 Murals - GTA 6 Guide - IGN"
+		}
+	],
+	"sets": [],
+	"items": [
+		{
+			"id": "collections/mural-loophole-architecture",
+			"name": "Loophole Architecture",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+					"title": "GTA 6 All 1010 Mural Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-1010-mural-locations/",
+					"title": "GTA 6 1010 Mural Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+					"title": "1010 Murals - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/mural-extraction-service",
+			"name": "Extraction Service",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+					"title": "GTA 6 All 1010 Mural Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-1010-mural-locations/",
+					"title": "GTA 6 1010 Mural Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+					"title": "1010 Murals - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/mural-compliance-theater",
+			"name": "Compliance Theater",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+					"title": "GTA 6 All 1010 Mural Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-1010-mural-locations/",
+					"title": "GTA 6 1010 Mural Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+					"title": "1010 Murals - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/mural-privatized-pains-socialized-gains",
+			"name": "Privatized Pains Socialized Gains",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+					"title": "GTA 6 All 1010 Mural Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-1010-mural-locations/",
+					"title": "GTA 6 1010 Mural Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+					"title": "1010 Murals - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "collections/mural-you-signed-the-terms-and-conditions",
+			"name": "You Signed the Terms & Conditions",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-1010-mural-locations/",
+					"title": "GTA 6 All 1010 Mural Locations"
+				},
+				{
+					"url": "https://beebom.com/gta-6-1010-mural-locations/",
+					"title": "GTA 6 1010 Mural Locations"
+				},
+				{
+					"url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+					"title": "1010 Murals - GTA 6 Guide - IGN"
+				}
+			]
+		}
+	]
+}

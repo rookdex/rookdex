@@ -215,7 +215,7 @@ describe("shipped seed", () => {
 			"challenges",
 			"places",
 		])
-		expect(seedItems).toHaveLength(1890)
+		expect(seedItems).toHaveLength(2945)
 		expect(seedItems.find((i) => i.id === "wildlife/pelican")).toMatchObject({
 			category: "animals",
 			group: "birds",
@@ -299,6 +299,37 @@ describe("shipped seed", () => {
 			live.filter((item) => tiled.has(item.group) && item.set === undefined).map((item) => item.id)
 		).toEqual([])
 		expect(live).toHaveLength(665)
+	})
+
+	it("mirrors the game's Collections tabs, with every set listed in full", () => {
+		const groups = seedGroups.filter((g) => g.category === "collections")
+		expect(groups.map((g) => [g.id, g.total])).toEqual([
+			["kentons-treasures", 51],
+			["collectible-cards", 480],
+			["waink", 108],
+			["exploration", 294],
+			["ahol-street-art", 112],
+			["murals", 5],
+		])
+		const live = seedItems.filter((i) => i.category === "collections" && !i.retired)
+		for (const group of groups) {
+			const own = live.filter((i) => i.group === group.id)
+			expect(
+				own.filter((i) => !i.uncounted),
+				group.id
+			).toHaveLength(group.total ?? 0)
+			for (const set of group.sets) {
+				const listed = own.filter((i) => i.set === set.id && !i.uncounted)
+				expect(listed, `${group.id}/${set.id}`).toHaveLength(set.total ?? 0)
+			}
+			// Every collectible sits in one of its tab's tiles, unless the tab has none.
+			if (group.sets.length > 0)
+				expect(own.filter((i) => i.set === undefined).map((i) => i.id)).toEqual([])
+		}
+		// Wyman's five cars are the Ultimate Edition's own tile, so the set has no Standard total.
+		const wyman = live.filter((i) => i.set === "wymans-cars")
+		expect(wyman).toHaveLength(5)
+		expect(wyman.every((i) => i.edition === "ultimate")).toBe(true)
 	})
 	it("keeps brand tokens out of item, rumour and fact ids (whole segment only)", () => {
 		const banned = ["gta", "gta6", "gtavi", "rockstar", "leonida", "vice"]

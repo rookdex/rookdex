@@ -33,7 +33,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
 | `weapons` Weapons | guns, melee, explosives, variants | 66 standard + 130 variants |
 | `animals` Animals | hunting, fishing, mammals, cats-dogs, reptiles-amphibians, birds, aquatic, other-animals (`group.other` would clash with the plural keys) | 255 |
 | `equipment` Equipment | equipment | 12 |
-| `collections` Collections | kentons-treasures (treasures as sets, doubloons as items), collectible-cards (18 sets), waink (5 sets), exploration (one set per type) | per group |
+| `collections` Collections | kentons-treasures (the story wreck and 7 Kenton sets; treasures and doubloons as items), collectible-cards (18 sets), waink (5 sets), exploration (one set per tile; the playlists and Discovered Styles split into their own sets), ahol-street-art (11 sets), murals | 51, 480, 108, 294, 112, 5 |
 | `activities` Activities | sports, racing, race-challenges, shooting-ranges, games, stunts, top-fun-drones | per group |
 | `contacts` Contacts | contacts | 10 |
 | `gangs` Gangs | one group per gang (9), operations as items | 39 operations |
@@ -42,7 +42,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
 | `places` Places | regions, cities, neighborhoods, keys, landmarks, businesses, pay-n-sprays, mod-shops, garages | my own; 19, 12 (14 on Ultimate) and 8 for the last three |
 | `story` Story (spoiler) | one group per chapter | not seeded yet |
 
-- **Sub-parts become items.** Shooting golds are items per course and tier, with the course as the set. Meditations are items per spot and character, with the spot as the set. The two playlists each get their own set, with the posters that build them as items. Styles' four sub-groups are sets.
+- **Sub-parts become items.** Shooting golds are items per course and tier, with the course as the set. Meditations are items per spot and character in one Meditations set, since the game shows them as one tile with a single counter (04.12). The two playlists each get their own set, with the posters that build them as items. Styles' four sub-groups are sets.
 - **Places businesses.** The 11 business items stay in Places' existing `businesses` group. The map legend's shop and service layers belong to the map spec. Rideout Customs and One-Eyed Willie's exist twice today: the `vehicles/service` copies are retired. Mount Kalaga and Kelly County move to `regions`. The PTT raid item is retired. The Places PR of 04.12.2026 gives three map types a group each, one item per location: `pay-n-sprays` (19), `mod-shops` (14, Rideout Customs and One-Eyed Willie's among them) and `garages` (the 8 sold in the Vice City Real Estate app). The three umbrella items they replace are retired, which leaves Businesses with 9 live items.
 - **Totals that are not settled yet** (Kenton treasures, Exploration types, WAiNK sub-groups, Robberies pairing, Sports items) ship only in the content PR for that group, once a game screen or two sources settle them (§9).
 

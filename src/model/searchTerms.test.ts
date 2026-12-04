@@ -329,6 +329,20 @@ describe("search terms (spec §3.2)", () => {
 		expect(hits.map((i) => i.id)).toEqual([])
 	})
 
+	it("find Collections by the old umbrella items' names and by tile words", () => {
+		const fields = fieldsOf
+		// The retired Kenton's Treasures and Find Cars for Wyman items left their names to the tiles.
+		expect(fields("collections/kenton-golden-chalice")).toContain("sunken treasure")
+		expect(fields("collections/kenton-ocio-doubloon-1")).toContain("sunken treasure")
+		expect(fields("collections/wyman-riata-70")).toContain("classic car collection")
+		expect(fields("collections/wyman-riata-70")).toContain("ultimate")
+		expect(fields("collections/card-vc-flamingos-1")).toContain("samlekort")
+		expect(fields("collections/cocaine-flamingo-12")).toContain("kokainflamingo")
+		expect(fields("collections/watch-crowex-submerge")).toContain("klokke")
+		// Right Wing's last nine cards keep the character names as aliases.
+		expect(fields("collections/card-right-wing-29")).toContain("right wing vs left wing (white)")
+	})
+
 	it("compare labels the way search does, ignoring case and accents", () => {
 		const labels = { en: { boats: "Boats" }, nb: { boats: "Båter" } }
 		expect(missingTerms(["boats"], { boats: ["BOATS", "bater"] }, labels)).toEqual([])

@@ -68,7 +68,8 @@ describe("Dex category page (category pages spec §5)", () => {
 		const { t } = translator("en")
 		for (const item of live.filter((i) => i.category === "collections")) {
 			const card = doc.getElementById(item.id)
-			expect(text(card?.querySelector("h3"))).toBe(item.name)
+			// A card inside a set takes an h4 under the set's h3.
+			expect(text(card?.querySelector("h3, h4"))).toBe(item.name)
 			const status = card?.querySelector(".status")
 			expect(status?.classList.contains(item.status)).toBe(true)
 			const word =
