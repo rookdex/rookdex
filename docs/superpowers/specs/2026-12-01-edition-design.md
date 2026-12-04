@@ -69,6 +69,15 @@ The Vehicles PR re-ran the two-source test on the six vehicle rows above and on 
 
 The Mod Shops group's total is 12, the Standard count. An Ultimate profile sees 14.
 
+### Changed by the Collections PR
+
+| Change | Ids | Why |
+|---|---|---|
+| retired | `collectibles/classic-car-collection` | Find Cars for Wyman gave way to the Wyman's Cars tile and its five cars |
+| marked | `collections/wyman-transgressor-67`, `collections/wyman-riata-70`, `collections/wyman-mamba-gt-64`, `collections/wyman-reynolds-kit-car`, `collections/wyman-deviant-72` | the five finds of Wyman's Cars, Ultimate only, the tile the retired item stood for |
+
+That leaves 29 marked items. Exploration's total is 294, the Standard count. An Ultimate profile sees 299.
+
 A Standout that is the Ultimate version of a base model (Typhoon Squalo, Preziosa Cheetah) is marked. Its base model is marked only when it passes the two-source test on its own. The Squalo and the '95 Cheetah fail it: the world has copies. Wyman's four base cars pass it: AllThingsHow labels each base model Ultimate, and GTABase's page for each one ties it to Wyman's restorations, the Classic Car Collection that GTABase marks Ultimate Edition only. That is how § 2's version rule reads for a version with its own Progress tile.
 
 ## 3. Totals
@@ -76,7 +85,7 @@ A Standout that is the Ultimate version of a base model (Typhoon Squalo, Prezios
 - A group's or set's `total` in the seed is the **Standard** count. The build keeps marking edition items `uncounted` (§ 5), so the existing total check (`totalErrors` in `seedBuild.ts`) already compares the Standard items with the Standard total and stays as it is.
 - The Ultimate total is the Standard total plus that group's or set's Ultimate items that are not retired. It is computed on the client (§ 5), never stored.
 - **A number read off my own screens is an Ultimate number.** Before it goes in the seed, the group's Ultimate items are subtracted. The same holds for a 100 % checklist line's `need` once that view ships. The Weapons PR does this for weapon variants (130 on my screen, 126 in the seed) and guns (53 and 52).
-- Of the groups in § 2's table, only cars (157), bikes (29), watercraft (28) and service (47) have a total today; exploration, businesses and landmarks have none. Mod Shops (Places PR) has 12, the 14 shops less the two marked ones. The PR checks for each of the four whether its total came from an Ultimate screen and subtracts the marked items if it did. Where the origin is unclear, the PR says so in its body and leaves the total.
+- Of the groups in § 2's table, only cars (157), bikes (29), watercraft (28) and service (47) have a total today; businesses and landmarks have none. Exploration (Collections PR) has 294, the Standard count: Wyman's five cars are its Ultimate items. Mod Shops (Places PR) has 12, the 14 shops less the two marked ones. The PR checks for each of the four whether its total came from an Ultimate screen and subtracts the marked items if it did. Where the origin is unclear, the PR says so in its body and leaves the total.
 
 ## 4. Profile and backup
 

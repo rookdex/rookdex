@@ -759,10 +759,10 @@ the game counts is an item, 1,055 in all (1,050 Standard plus Wyman's five cars)
 | AHOL Street Art | 11 kinds of trash | 112 |
 | 1010 Murals | none | 5 |
 
-- **Names.** Each name has a game screen or two independent sources, with three exceptions. 18
+- **Names.** Each name has a game screen or two independent sources, with two exceptions. 18
   cards and 3 magazines are named by one source only; their cards say so. Collectibles no source
   names are numbered: Cocaine Flamingo 1 to 125, No Flusher Tag 1 to 15, the 10 doubloons in the
-  story wreck and the 112 AHOL pieces.
+  story wreck, the 112 AHOL pieces and Luxury Watch 34, whose model the guides disagree on.
 - **Retired (2).** Two umbrella items gave way to the tiles they stood for. Both stay in the seed
   with `retired: true`, and their names are search words on their tiles.
 
