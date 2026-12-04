@@ -107,9 +107,9 @@ describe("Settings page (spec §7)", () => {
 			const block = doc.getElementById("retired-items")
 			expect(block?.getAttribute("type")).toBe("application/json")
 			// The placeholders the released game never had (content research of 02.12.2026), the three
-			// animals with no Progress entry, the 37 pre-launch vehicles with no Progress entry, read
-			// straight from the vehicle files, and the three Places umbrella items that each became a
-			// group of their own.
+			// animals with no Progress entry, the four Activities guesses its venues and Stunts tiles
+			// replaced (04.12.2026), the 37 pre-launch vehicles with no Progress entry, read straight from
+			// the vehicle files, and the three Places umbrella items that each became a group of their own.
 			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
 			const retiredVehicles = readdirSync("src/seed/categories/vehicles")
 				.filter((file) => file.endsWith(".json"))
@@ -125,10 +125,14 @@ describe("Settings page (spec §7)", () => {
 			expect(retiredVehicles).toHaveLength(37)
 			expect(ids.sort()).toEqual(
 				[
+					"collectibles/base-jumps",
 					"collectibles/hidden-packages",
 					"collectibles/letter-scraps",
+					"collectibles/off-road-races",
 					"collectibles/sea-races",
 					"collectibles/spaceship-parts",
+					"collectibles/street-races",
+					"collectibles/stunt-jumps",
 					"collectibles/time-trials",
 					"vehicles/pay-n-spray",
 					"vehicles/vehicle-customization",

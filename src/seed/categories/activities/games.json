@@ -1,0 +1,77 @@
+{
+	"group": "games",
+	"order": 5,
+	"total": 4,
+	"sort": "name",
+	"items": [
+		{
+			"id": "activities/street-trash-iii",
+			"name": "Street Trash III",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Activities", "Games"]
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+					"title": "GTA 6 All Video Game Locations (Arcade Games)"
+				}
+			],
+			"aliases": ["Street Trash 3: Dezombifier"]
+		},
+		{
+			"id": "activities/tenebrae-lux",
+			"name": "Tenebrae Lux",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Activities", "Games"]
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+					"title": "GTA 6 All Video Game Locations (Arcade Games)"
+				}
+			]
+		},
+		{
+			"id": "activities/time-jackers-rewind",
+			"name": "Time Jackers Rewind",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+					"title": "GTA 6 All Video Game Locations (Arcade Games)"
+				}
+			]
+		},
+		{
+			"id": "activities/bang-for-your-buck",
+			"name": "Bang For Your Buck",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+					"title": "GTA 6 All Video Game Locations (Arcade Games)"
+				}
+			]
+		}
+	]
+}

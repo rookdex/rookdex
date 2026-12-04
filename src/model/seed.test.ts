@@ -215,7 +215,7 @@ describe("shipped seed", () => {
 			"challenges",
 			"places",
 		])
-		expect(seedItems).toHaveLength(1225)
+		expect(seedItems).toHaveLength(1890)
 		expect(seedItems.find((i) => i.id === "wildlife/pelican")).toMatchObject({
 			category: "animals",
 			group: "birds",
@@ -276,6 +276,29 @@ describe("shipped seed", () => {
 			return base === undefined || classOf.get(base) !== variant.set
 		})
 		expect(wrong.map((item) => item.id)).toEqual([])
+	})
+	it("lists exactly the game's count in every Activities tab and tile, with no item outside a tile", () => {
+		// The build only stops a list above its total; Activities is meant to be complete, so a
+		// dropped race or stunt shows here as a short list. Sports has no tab total in the game, only
+		// tile totals, so the 665 at the end catches a tile dropped with its items.
+		const live = seedItems.filter((item) => item.category === "activities" && !item.retired)
+		const groups = seedGroups.filter((group) => group.category === "activities")
+		const listed = (group: string, set?: string) =>
+			live.filter((item) => item.group === group && (set === undefined || item.set === set)).length
+		const short = groups.flatMap((group) => [
+			...(group.total === undefined || listed(group.id) === group.total
+				? []
+				: [`${group.id}: ${listed(group.id)} of ${group.total}`]),
+			...group.sets
+				.filter((set) => listed(group.id, set.id) !== set.total)
+				.map((set) => `${group.id}/${set.id}: ${listed(group.id, set.id)} of ${set.total}`),
+		])
+		expect(short).toEqual([])
+		const tiled = new Set(groups.filter((group) => group.sets.length > 0).map((group) => group.id))
+		expect(
+			live.filter((item) => tiled.has(item.group) && item.set === undefined).map((item) => item.id)
+		).toEqual([])
+		expect(live).toHaveLength(665)
 	})
 	it("keeps brand tokens out of item, rumour and fact ids (whole segment only)", () => {
 		const banned = ["gta", "gta6", "gtavi", "rockstar", "leonida", "vice"]

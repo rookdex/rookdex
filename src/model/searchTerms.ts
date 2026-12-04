@@ -132,8 +132,53 @@ export const SEARCH_TERMS: SearchTerms = {
 		"skjult gjenstand",
 		"skjulte gjenstander",
 	],
-	racing: ["racing", "race", "races", "time trial", "løp", "tidsløp"],
-	stunts: ["stunt", "stunts", "jump", "base jump", "hopp"],
+	// Activities' seven tabs. Sports shares its id with Challenges' Sports tab, so it takes a
+	// "category/group" key and leaves the challenge words behind. The game calls the Race Challenges
+	// time trials, so the retired Time Trials guess is found there.
+	"activities/sports": ["sports", "sport", "idrett"],
+	racing: ["racing", "race", "races", "løp"],
+	"race-challenges": [
+		"race challenge",
+		"race challenges",
+		"time trial",
+		"time trials",
+		"løpsutfordring",
+		"løpsutfordringer",
+		"tidsløp",
+	],
+	"shooting-ranges": [
+		"shooting range",
+		"shooting ranges",
+		"shooting",
+		"gold medal",
+		"skytebane",
+		"skytebaner",
+		"skyting",
+	],
+	games: [
+		"games",
+		"game",
+		"video game",
+		"video games",
+		"arcade",
+		"spill",
+		"videospill",
+		"tv-spill",
+	],
+	stunts: ["stunt", "stunts", "jump", "hopp"],
+	"top-fun-drones": [
+		"top fun drones",
+		"top fun",
+		"drone",
+		"drones",
+		"drone race",
+		"drone races",
+		"time trial",
+		"time trials",
+		"droner",
+		"tidsløp",
+		"droneløp",
+	],
 	cities: ["city", "cities", "by", "byer"],
 	keys: ["keys", "island", "islands", "øy", "øyer"],
 	regions: ["region", "regions", "regioner"],
@@ -328,6 +373,73 @@ export const SEARCH_TERMS: SearchTerms = {
 	"set:leonard-county": ["leonard county"],
 	"set:kelly-county": ["kelly county"],
 	"set:lummox-county": ["lummox county"],
+	// Activities' tiles. Sports: Bret's Target Decks sit under the Hunting tile.
+	"set:hunting": ["hunting", "hunt", "jakt", "bret", "target deck", "target decks"],
+	"set:mini-golf": ["mini golf", "minigolf", "golf"],
+	"set:golf": ["golf", "golf course", "golf courses", "golfbane", "golfbaner"],
+	"set:basketball": ["basketball", "hoop", "hoops", "basketballkurv", "kurv"],
+	"set:pool": ["pool", "pool opponent", "billiards", "biljard"],
+	// Racing venues keep the game's names in both languages. The retired Street Races and Off-Road
+	// Races guesses are these two venues, so their names are found here.
+	"set:hit-n-run-vc": [
+		"hit 'n' run vc",
+		"hit 'n run",
+		"hit n run",
+		"street race",
+		"street races",
+		"gateløp",
+	],
+	"set:animal-crackers": [
+		"animal crackers",
+		"off-road race",
+		"off-road races",
+		"offroad race",
+		"terrengløp",
+	],
+	"set:gellhorn-international-raceway": ["gellhorn international raceway", "gellhorn raceway"],
+	"set:boone-speedway": ["boone speedway"],
+	"set:ambrosia-raceway": ["ambrosia raceway"],
+	"set:thrillbilly-mud-club": ["thrillbilly mud club", "mud club"],
+	// Shooting courses, with the range that holds them.
+	"set:saloon-range": ["saloon range", "rodgers ranch"],
+	"set:hunting-range": ["hunting range", "rodgers ranch"],
+	"set:zombie-range": ["zombie range", "rodgers ranch"],
+	"set:cops-and-robbers-range": ["cops & robbers range", "cops and robbers", "rodgers ranch"],
+	"set:market-range": ["market range", "rodgers ranch"],
+	"set:alien-range": ["alien range", "rodgers ranch"],
+	"set:three-point-range": ["3-point range", "3 point", "three point", "griffin"],
+	"set:hook-range": ["hook range", "griffin"],
+	"set:loop-range": ["loop range", "griffin"],
+	"set:maze-range": ["maze range", "griffin"],
+	"set:compound-range": ["compound range", "griffin"],
+	"set:villa-range": ["villa range", "griffin"],
+	// Stunts' tiles. The retired Stunt Jumps and Base Jumps guesses are the first and the last.
+	"set:stunt-jumps": ["stunt jumps", "stunt jump", "stunthopp"],
+	"set:under-the-bridges": [
+		"under the bridges",
+		"under the bridge",
+		"under broene",
+		"under broen",
+		"bridge",
+		"bridges",
+	],
+	"set:knife-flights": ["knife flights", "knife flight", "knivflyging"],
+	"set:base-jumps": ["base jumps", "base jump", "basehopp", "parachute", "fallskjerm"],
+	// Top Fun Drones locations keep the game's names in both languages.
+	"set:drones-ambrosia": ["ambrosia"],
+	"set:drones-balsero": ["balsero"],
+	"set:drones-buckskin-swamp": ["buckskin swamp"],
+	"set:drones-capri": ["capri"],
+	"set:drones-dalton-island": ["dalton island"],
+	"set:drones-downtown": ["downtown"],
+	"set:drones-draper-island": ["draper island"],
+	"set:drones-hamlet": ["hamlet"],
+	"set:drones-millport": ["millport"],
+	"set:drones-moreau": ["moreau", "moreau sawmill"],
+	"set:drones-port-gellhorn": ["port gellhorn"],
+	"set:drones-vc-beach": ["vice beach"],
+	"set:drones-waning-sands": ["waning sands"],
+	"set:drones-watson-bay": ["watson bay"],
 }
 
 // Words true of one item only, keyed by item id. A group or set word matches every item in it, so
@@ -470,6 +582,19 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 	[
 		["crab", "crabs", "krabbe", "krabber"],
 		["animals/blue-land-crab", "animals/stone-crab", "animals/karkinos"],
+	],
+	// Gellhorn's three race series share one venue set, so each Keep It PG race carries the series
+	// name. Superbikes and Supercars stay off: search matches inside words, so "bike" and "car"
+	// would list those races next to the vehicles.
+	[
+		["keep it pg"],
+		[
+			"activities/race-basic-loop",
+			"activities/race-short-loop",
+			"activities/race-intermediate-loop-ccw",
+			"activities/race-long-loop",
+			"activities/race-rallycross-loop",
+		],
 	],
 ]
 

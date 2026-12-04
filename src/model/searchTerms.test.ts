@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import en from "../locales/en.json"
 import nb from "../locales/nb.json"
 import { VEHICLE_TYPES, type VehicleType } from "./schema"
-import { searchFields } from "./search"
+import { normalize, searchFields } from "./search"
 import { ITEM_TERMS, missingTerms, SEARCH_TERMS } from "./searchTerms"
 import { seedItems } from "./seed"
 import { TAB_TYPES } from "./seedBuild"
@@ -294,6 +294,39 @@ describe("search terms (spec §3.2)", () => {
 			"vehicles/vehicle-customization",
 			"vehicles/vehicle-garages",
 		])
+	})
+
+	it("find the activities the retired pre-launch guesses stood for by the guesses' names", () => {
+		// Street Races, Off-Road Races, Time Trials, Stunt Jumps and Base Jumps were retired for the
+		// venue, tab or tile that holds them.
+		expect(fieldsOf("activities/race-shoreline")).toContain("street races")
+		expect(fieldsOf("activities/race-wetlands-circuit")).toContain("off-road races")
+		expect(fieldsOf("activities/gellhorn-raceway-trial")).toContain("time trials")
+		expect(fieldsOf("activities/stunt-jump-gellhorn-pylons")).toContain("stunt jumps")
+		expect(fieldsOf("activities/base-jump-mount-kalaga")).toContain("base jumps")
+		// Activities' Sports tab shares Challenges' id, without the challenge words.
+		expect(fieldsOf("activities/basketball-hoop-1")).toContain("sport")
+		expect(fieldsOf("activities/basketball-hoop-1")).not.toContain("utfordring")
+		expect(fieldsOf("activities/target-deck-hog-endocrine-glands")).toContain("bret")
+	})
+
+	it("let the drone races answer to time trials and the Keep It PG races to their series", () => {
+		// The game calls both the Race Challenges and the drone races time trials.
+		expect(fieldsOf("activities/drone-deep-roots")).toEqual(
+			expect.arrayContaining(["time trials", "tidsløp"])
+		)
+		expect(fieldsOf("activities/race-rallycross-loop")).toContain("keep it pg")
+		// The venue's other series stay without it, and no race answers to "bike" or "car".
+		expect(fieldsOf("activities/race-full-loop-ccw")).not.toContain("keep it pg")
+		// Search matches inside words, so this checks the joined text the way a query does.
+		const races = seedItems.filter(
+			(i) => i.category === "activities" && ["racing", "race-challenges"].includes(i.group)
+		)
+		const hits = races.filter((i) => {
+			const text = normalize(searchFields(i, SEARCH_TERMS, ITEM_TERMS).join(" "))
+			return text.includes("bike") || text.includes("car")
+		})
+		expect(hits.map((i) => i.id)).toEqual([])
 	})
 
 	it("compare labels the way search does, ignoring case and accents", () => {

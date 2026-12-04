@@ -1,0 +1,739 @@
+{
+	"group": "shooting-ranges",
+	"order": 4,
+	"total": 42,
+	"sort": "file",
+	"sets": [
+		{
+			"id": "saloon-range",
+			"total": 4
+		},
+		{
+			"id": "hunting-range",
+			"total": 4
+		},
+		{
+			"id": "zombie-range",
+			"total": 4
+		},
+		{
+			"id": "cops-and-robbers-range",
+			"total": 4
+		},
+		{
+			"id": "market-range",
+			"total": 4
+		},
+		{
+			"id": "alien-range",
+			"total": 4
+		},
+		{
+			"id": "three-point-range",
+			"total": 3
+		},
+		{
+			"id": "hook-range",
+			"total": 3
+		},
+		{
+			"id": "loop-range",
+			"total": 3
+		},
+		{
+			"id": "maze-range",
+			"total": 3
+		},
+		{
+			"id": "compound-range",
+			"total": 3
+		},
+		{
+			"id": "villa-range",
+			"total": 3
+		}
+	],
+	"items": [
+		{
+			"id": "activities/saloon-range-beginner",
+			"set": "saloon-range",
+			"name": "Saloon Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/saloon-range-intermediate",
+			"set": "saloon-range",
+			"name": "Saloon Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/saloon-range-advanced",
+			"set": "saloon-range",
+			"name": "Saloon Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/saloon-range-master",
+			"set": "saloon-range",
+			"name": "Saloon Range: Master",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/hunting-range-beginner",
+			"set": "hunting-range",
+			"name": "Hunting Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/hunting-range-intermediate",
+			"set": "hunting-range",
+			"name": "Hunting Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/hunting-range-advanced",
+			"set": "hunting-range",
+			"name": "Hunting Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/hunting-range-master",
+			"set": "hunting-range",
+			"name": "Hunting Range: Master",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/zombie-range-beginner",
+			"set": "zombie-range",
+			"name": "Zombie Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/zombie-range-intermediate",
+			"set": "zombie-range",
+			"name": "Zombie Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/zombie-range-advanced",
+			"set": "zombie-range",
+			"name": "Zombie Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/zombie-range-master",
+			"set": "zombie-range",
+			"name": "Zombie Range: Master",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/cops-and-robbers-range-beginner",
+			"set": "cops-and-robbers-range",
+			"name": "Cops & Robbers Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/cops-and-robbers-range-intermediate",
+			"set": "cops-and-robbers-range",
+			"name": "Cops & Robbers Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/cops-and-robbers-range-advanced",
+			"set": "cops-and-robbers-range",
+			"name": "Cops & Robbers Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/cops-and-robbers-range-master",
+			"set": "cops-and-robbers-range",
+			"name": "Cops & Robbers Range: Master",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/market-range-beginner",
+			"set": "market-range",
+			"name": "Market Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/market-range-intermediate",
+			"set": "market-range",
+			"name": "Market Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/market-range-advanced",
+			"set": "market-range",
+			"name": "Market Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/market-range-master",
+			"set": "market-range",
+			"name": "Market Range: Master",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/alien-range-beginner",
+			"set": "alien-range",
+			"name": "Alien Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/alien-range-intermediate",
+			"set": "alien-range",
+			"name": "Alien Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/alien-range-advanced",
+			"set": "alien-range",
+			"name": "Alien Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/alien-range-master",
+			"set": "alien-range",
+			"name": "Alien Range: Master",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/3-point-range-beginner",
+			"set": "three-point-range",
+			"name": "3-Point Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/3-point-range-intermediate",
+			"set": "three-point-range",
+			"name": "3-Point Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/3-point-range-advanced",
+			"set": "three-point-range",
+			"name": "3-Point Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/hook-range-beginner",
+			"set": "hook-range",
+			"name": "Hook Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/hook-range-intermediate",
+			"set": "hook-range",
+			"name": "Hook Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/hook-range-advanced",
+			"set": "hook-range",
+			"name": "Hook Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/loop-range-beginner",
+			"set": "loop-range",
+			"name": "Loop Range: Beginner",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/loop-range-intermediate",
+			"set": "loop-range",
+			"name": "Loop Range: Intermediate",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/loop-range-advanced",
+			"set": "loop-range",
+			"name": "Loop Range: Advanced",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				},
+				{
+					"url": "https://gta.guide/gta-6/guides/shooting-ranges",
+					"title": "GTA 6 Shooting Ranges: Exercises, Prices, Medals | gta.guide"
+				}
+			]
+		},
+		{
+			"id": "activities/maze-range-tier-1",
+			"set": "maze-range",
+			"name": "Maze Range: Tier 1",
+			"status": "confirmed",
+			"description": "The guides call this tier Beginner or Intermediate.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/maze-range-tier-2",
+			"set": "maze-range",
+			"name": "Maze Range: Tier 2",
+			"status": "confirmed",
+			"description": "The guides call this tier Intermediate or Advanced.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/maze-range-tier-3",
+			"set": "maze-range",
+			"name": "Maze Range: Tier 3",
+			"status": "confirmed",
+			"description": "The guides call this tier Master.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/compound-range-tier-1",
+			"set": "compound-range",
+			"name": "Compound Range: Tier 1",
+			"status": "confirmed",
+			"description": "The guides call this tier Beginner or Intermediate.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/compound-range-tier-2",
+			"set": "compound-range",
+			"name": "Compound Range: Tier 2",
+			"status": "confirmed",
+			"description": "The guides call this tier Intermediate or Advanced.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/compound-range-tier-3",
+			"set": "compound-range",
+			"name": "Compound Range: Tier 3",
+			"status": "confirmed",
+			"description": "The guides call this tier Master.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/villa-range-tier-1",
+			"set": "villa-range",
+			"name": "Villa Range: Tier 1",
+			"status": "confirmed",
+			"description": "The guides call this tier Beginner or Intermediate.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/villa-range-tier-2",
+			"set": "villa-range",
+			"name": "Villa Range: Tier 2",
+			"status": "confirmed",
+			"description": "The guides call this tier Intermediate or Advanced.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		},
+		{
+			"id": "activities/villa-range-tier-3",
+			"set": "villa-range",
+			"name": "Villa Range: Tier 3",
+			"status": "confirmed",
+			"description": "The guides call this tier Master.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+					"title": "GTA 6: Trophy Guide & Roadmap | Push Square"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+					"title": "GTA 6 All Shooting Range Gold Medal Challenges"
+				}
+			]
+		}
+	]
+}
