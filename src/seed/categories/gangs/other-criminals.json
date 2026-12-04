@@ -1,0 +1,133 @@
+{
+	"group": "other-criminals",
+	"order": 9,
+	"total": 13,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/",
+			"title": "GTA 6 All Illegal Gang Operations Locations"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "gangs/exotic-animals-front",
+			"name": "Exotic Animals Front",
+			"status": "confirmed",
+			"description": "In Key Lento, behind Three Sheets Liquor.",
+			"sources": [
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/exotic-animals-front-illegal-operation-gta-6/",
+					"title": "GamesRadar: GTA 6 Exotic Animals Front illegal operation"
+				},
+				{
+					"url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-safe-codes-combinations/",
+					"title": "GTA 6 safe codes and where to find them | PC Gamer"
+				}
+			]
+		},
+		{
+			"id": "gangs/mill-station-radar-base",
+			"name": "Mill Station Radar Base",
+			"status": "confirmed",
+			"description": "In the Leonida Keys. Only one guide names this operation so far.",
+			"sources": []
+		},
+		{
+			"id": "gangs/industrial-weed-grow",
+			"name": "Industrial Weed Grow",
+			"status": "confirmed",
+			"description": "In Mariana County.",
+			"sources": [
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+					"title": "Illegal Operations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "gangs/slator-towing-inc",
+			"name": "Slator Towing Inc",
+			"status": "confirmed",
+			"description": "In southern Salton.",
+			"sources": [
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-kitty-litter-labs/",
+					"title": "GamesRadar: GTA 6 Kitty Litter labs"
+				}
+			]
+		},
+		{
+			"id": "gangs/carrier-warehouse",
+			"name": "Leonida Carrier Warehouse",
+			"status": "confirmed",
+			"description": "In Vice City. Only one guide names this operation so far.",
+			"sources": []
+		},
+		{
+			"id": "gangs/cigar-import-front",
+			"name": "Cigar Import Front",
+			"status": "confirmed",
+			"description": "In Vice City. Only one guide names this operation so far.",
+			"sources": []
+		},
+		{
+			"id": "gangs/chatfield-storage-logistics",
+			"name": "Chatfield Storage & Logistics",
+			"status": "confirmed",
+			"description": "In Vice City. Only one guide names this operation so far.",
+			"sources": []
+		},
+		{
+			"id": "gangs/ocean-beach-lab",
+			"name": "Ocean Beach Lab",
+			"status": "confirmed",
+			"description": "In Vice City. Only one guide names this operation so far.",
+			"sources": []
+		},
+		{
+			"id": "gangs/vespucci-mansion",
+			"name": "Vespucci Mansion",
+			"status": "confirmed",
+			"description": "In Vice City. Only one guide names this operation so far.",
+			"sources": []
+		},
+		{
+			"id": "gangs/gas-station-meth-front",
+			"name": "Gas Station Meth Front",
+			"status": "confirmed",
+			"description": "Only one guide names this operation so far.",
+			"sources": []
+		},
+		{
+			"id": "gangs/walker-farm",
+			"name": "Walker Farm",
+			"status": "confirmed",
+			"description": "Only one guide names this operation so far.",
+			"sources": []
+		},
+		{
+			"id": "gangs/backroom-weed-front",
+			"name": "Backroom Weed Front",
+			"status": "confirmed",
+			"description": "In Port Gellhorn.",
+			"sources": [
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+					"title": "Illegal Operations - GTA 6 Guide - IGN"
+				}
+			]
+		},
+		{
+			"id": "gangs/carter-mining-boathouse",
+			"name": "Carter Mining Boathouse",
+			"status": "confirmed",
+			"description": "Only one guide names this operation so far.",
+			"sources": []
+		}
+	]
+}

@@ -1,0 +1,99 @@
+{
+	"group": "fleeca-banks",
+	"order": 8,
+	"total": 8,
+	"sort": "name",
+	"sets": [
+		{
+			"id": "small-banks"
+		},
+		{
+			"id": "vault-banks"
+		}
+	],
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-robbery-types/",
+			"title": "GTA 6 All Robbery Types"
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+			"title": "GTA 6 All Bank Jobs Locations (Bank Vaults)"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "robberies/fleeca-key-lento",
+			"set": "small-banks",
+			"name": "Fleeca - Key Lento",
+			"status": "confirmed",
+			"description": "In Key Lento, Mariana County.",
+			"sources": [
+				{
+					"url": "https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide",
+					"title": "Red Bull: GTA 6 make money fast in single player"
+				}
+			]
+		},
+		{
+			"id": "robberies/fleeca-peacock-bay",
+			"set": "small-banks",
+			"name": "Fleeca - Peacock Bay",
+			"status": "confirmed",
+			"description": "On Gloriana Key, Vice-Dale County. Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/fleeca-washington-beach",
+			"set": "small-banks",
+			"name": "Fleeca - Washington Beach",
+			"status": "confirmed",
+			"description": "Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/fleeca-ocean-beach-small",
+			"set": "small-banks",
+			"name": "Fleeca - Ocean Beach (small)",
+			"status": "confirmed",
+			"description": "Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/fleeca-vcia",
+			"set": "vault-banks",
+			"name": "Fleeca - VCIA",
+			"status": "confirmed",
+			"description": "At Vice City International Airport. Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/fleeca-tequesta",
+			"set": "vault-banks",
+			"name": "Fleeca - Tequesta",
+			"status": "confirmed",
+			"description": "Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/fleeca-downtown",
+			"set": "vault-banks",
+			"name": "Fleeca - Downtown",
+			"status": "confirmed",
+			"description": "Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/fleeca-ocean-beach-vault",
+			"set": "vault-banks",
+			"name": "Fleeca - Ocean Beach (vault)",
+			"status": "confirmed",
+			"description": "Only one guide names this bank so far.",
+			"sources": []
+		}
+	]
+}

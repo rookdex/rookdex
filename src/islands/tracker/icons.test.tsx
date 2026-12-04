@@ -11,14 +11,17 @@ import {
 	ChecklistIcon,
 	ClockIcon,
 	CollectionsIcon,
+	ContactsIcon,
 	categoryIcon,
 	EquipmentIcon,
 	FlagIcon,
+	GangsIcon,
 	guideIcon,
 	ImageIcon,
 	NewspaperIcon,
 	PlacesIcon,
 	PlayIcon,
+	RobberiesIcon,
 	VehiclesIcon,
 	WeaponsIcon,
 } from "./icons"
@@ -40,6 +43,9 @@ describe("categoryIcon (tracker refresh spec §4.2)", () => {
 		expect(categoryIcon("challenges")).toBe(ChallengesIcon)
 		expect(categoryIcon("equipment")).toBe(EquipmentIcon)
 		expect(categoryIcon("weapons")).toBe(WeaponsIcon)
+		expect(categoryIcon("contacts")).toBe(ContactsIcon)
+		expect(categoryIcon("gangs")).toBe(GangsIcon)
+		expect(categoryIcon("robberies")).toBe(RobberiesIcon)
 	})
 
 	it("keeps the Activities icon apart from the Report flag on every row", () => {

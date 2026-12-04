@@ -103,7 +103,10 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		background: var(--bg-hover);
 	}
 
+	/* The label wraps, the count never does: "Convenience Stores 72" at 200 % text kept 72 whole. */
 	.count {
+		flex: none;
+		overflow-wrap: normal;
 		color: var(--text-muted);
 		font-size: 0.75rem;
 	}
