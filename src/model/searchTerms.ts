@@ -40,6 +40,8 @@ const AIRCRAFT = [
 	"fly og helikoptre",
 ]
 const GOLF_CART = ["golf cart", "golfbil"]
+// The Trucks class's words, also on the trucks that sit in other Service classes (BY_TYPE below).
+const TRUCK = ["truck", "trucks", "lastebil", "lastebiler"]
 const COMMERCIAL = "commercial"
 
 export const SEARCH_TERMS: SearchTerms = {
@@ -224,7 +226,7 @@ export const SEARCH_TERMS: SearchTerms = {
 	"set:supercars": ["supercar", "supercars", "superbil", "superbiler"],
 	"set:suvs": ["suv", "suvs", "suv-er"],
 	"set:vans": [COMMERCIAL, "van", "vans", "varebil", "varebiler"],
-	"set:trucks": [COMMERCIAL, "truck", "trucks", "lastebil", "lastebiler"],
+	"set:trucks": [COMMERCIAL, ...TRUCK],
 	"set:utility": [COMMERCIAL, "utility", "utility vehicles", "nyttekjøretøy"],
 	"set:emergency": ["emergency", "emergency vehicles", "utrykning", "utrykningskjøretøy"],
 	"set:military": ["military", "military vehicles", "militær", "militærkjøretøy"],
@@ -300,8 +302,9 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 			"vehicles/maibatsu-punk-putter-caddy",
 		],
 	],
-	// The Stockade is a truck in the Emergency class, so the Trucks set's words miss it.
-	[["truck", "trucks", "lastebil", "lastebiler"], ["vehicles/brute-stockade"]],
+	// The Stockade is an armored truck in the Emergency class, so the Trucks set's words miss it. Other
+	// Service vehicles that may be trucks (MTL Pumper, Dump) get words once a source says what they are.
+	[TRUCK, ["vehicles/brute-stockade"]],
 	// Aircraft and boats in the Service classes, and the Standouts by the type of their base model.
 	[
 		AIRCRAFT,
@@ -405,6 +408,11 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 			"vehicles/del-perro-midsummer-erode",
 			"vehicles/tuff-millionaire-bmx",
 			"vehicles/western-malibu-zombie-bobber",
+			"vehicles/principe-burnished-alvino",
+			"vehicles/western-blood-fever-sovereign",
+			"vehicles/western-obsidian-sovereign",
+			"vehicles/western-peacock-sovereign",
+			"vehicles/western-driveshaft-sovereign",
 		],
 	],
 	[

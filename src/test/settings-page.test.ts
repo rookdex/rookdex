@@ -109,15 +109,17 @@ describe("Settings page (spec §7)", () => {
 			// The placeholders the released game never had (content research of 02.12.2026), and the
 			// 37 pre-launch vehicles with no Progress entry, read straight from the vehicle files.
 			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
-			const retiredVehicles = readdirSync("src/seed/categories/vehicles").flatMap((file) =>
-				(
-					JSON.parse(readFileSync(`src/seed/categories/vehicles/${file}`, "utf8")) as {
-						items: { id: string; retired?: boolean }[]
-					}
-				).items
-					.filter((item) => item.retired)
-					.map((item) => item.id)
-			)
+			const retiredVehicles = readdirSync("src/seed/categories/vehicles")
+				.filter((file) => file.endsWith(".json"))
+				.flatMap((file) =>
+					(
+						JSON.parse(readFileSync(`src/seed/categories/vehicles/${file}`, "utf8")) as {
+							items: { id: string; retired?: boolean }[]
+						}
+					).items
+						.filter((item) => item.retired)
+						.map((item) => item.id)
+				)
 			expect(retiredVehicles).toHaveLength(37)
 			expect(ids.sort()).toEqual(
 				[
