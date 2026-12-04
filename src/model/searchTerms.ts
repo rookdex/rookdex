@@ -442,7 +442,10 @@ export const SEARCH_TERMS: SearchTerms = {
 	"set:drones-watson-bay": ["watson bay"],
 	// Collections' tabs after Exploration, and the tiles inside each tab as sets (the game's names;
 	// card sets and Kenton's wrecks keep them in nb too). Kenton's Treasures carries "sunken treasure",
-	// the old umbrella item's alias, and Wyman's Cars the old "Classic Car Collection".
+	// the old umbrella item's alias, and Wyman's Cars the old "Classic Car Collection". Search matches
+	// inside words (tracker search spec § 3.1, which Norwegian compounds need), so the required labels
+	// "Collectible Cards" and "WAiNK Locations" make "car" list the 480 cards and "cat" the 108 WAiNK
+	// scans next to the vehicles and the cats. Kept: the labels are the game's names.
 	"kentons-treasures": [
 		"kenton's treasures",
 		"kentons skatter",
@@ -572,6 +575,8 @@ export const SEARCH_TERMS: SearchTerms = {
 		"underwater discoveries",
 		"undervannsfunn",
 		"underwater",
+		"diving",
+		"dykking",
 		"discovery",
 		"undervann",
 		"funn",
@@ -694,6 +699,7 @@ export const SEARCH_TERMS: SearchTerms = {
 		"veteranbiler",
 	],
 	"set:ahol-mattresses": ["mattresses", "madrasser", "mattress", "madrass"],
+	// "tyre" is on purpose: a search word for players who spell it the British way.
 	"set:ahol-tires": ["tires", "dekk", "tire", "tyre"],
 	"set:ahol-wheels": ["wheels", "hjul", "wheel"],
 	"set:ahol-fridges": ["fridges", "kjøleskap", "fridge", "refrigerator"],
