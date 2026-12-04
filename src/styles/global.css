@@ -1815,6 +1815,36 @@ html:has(.search-row) {
 	overflow: hidden;
 }
 
+/* Select several sits on its own row above the tiles (filters spec §2), right-aligned so it never
+   reads as a tile. */
+.cat-nav-head {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: var(--space-2);
+}
+
+/* Unlike Hide found, this label stays visible, and from 1024 px the nav column is 200 px. At 200 %
+   text it wraps inside the pill instead of overflowing the column. */
+.tracker .several-toggle {
+	height: auto;
+	min-height: var(--tap);
+	max-width: 100%;
+	white-space: normal;
+	text-align: center;
+}
+
+/* The tile's ✓ (filters spec §2): a fixed slot after the count, empty until pressed, so a press
+   never reflows the grid (R19). Body font: Bebas Neue has no check mark. */
+.tile-check {
+	display: inline-block;
+	width: 1em;
+	margin-inline-start: 6px;
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	text-align: center;
+	vertical-align: middle;
+}
+
 /* Pressed: a pink edge and a pink icon tile, as in S3. The label stays in its own ink. Hover
    previews a 50 % pink border, so I add an inset ring: the thicker edge tells pressed from hover,
    not the color alone, and an inset shadow shifts no layout on toggle. */
