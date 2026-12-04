@@ -61,7 +61,7 @@ The Vehicles PR re-ran the two-source test on the six vehicle rows above and on 
 | marked | `vehicles/schyster-deviant-72`, `vehicles/sirius-transgressor-67`, `vehicles/reynolds-kit-car`, `vehicles/vapid-riata-70` | Wyman's Classic Car Collection, Ultimate only |
 | marked | `vehicles/grotti-preziosa-cheetah`, `vehicles/shitzu-typhoon-squalo`, `vehicles/maibatsu-tropical-manchez`, `vehicles/vapid-wymans-67-dominator-buggy`, `vehicles/sirius-axanthic-transgressor`, `vehicles/declasse-endurance-mamba-gt`, `vehicles/reynolds-revival-kit-car`, `vehicles/vapid-survivor-riata`, `vehicles/schyster-born-free-deviant` | Standouts that are one-off Ultimate rewards |
 
-A Standout that is the Ultimate version of a base model (Typhoon Squalo, Preziosa Cheetah) is marked. Its base model is marked only when it passes the two-source test on its own. The Squalo and the '95 Cheetah fail it: the world has copies. Wyman's four base cars pass it: AllThingsHow labels each base model Ultimate, and GTABase's unlock text ties it to Wyman's Ultimate-only questline. That is how § 2's version rule reads for a version with its own Progress tile.
+A Standout that is the Ultimate version of a base model (Typhoon Squalo, Preziosa Cheetah) is marked. Its base model is marked only when it passes the two-source test on its own. The Squalo and the '95 Cheetah fail it: the world has copies. Wyman's four base cars pass it: AllThingsHow labels each base model Ultimate, and GTABase's page for each one ties it to Wyman's restorations, the Classic Car Collection that GTABase marks Ultimate Edition only. That is how § 2's version rule reads for a version with its own Progress tile.
 
 ## 3. Totals
 
