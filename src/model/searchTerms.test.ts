@@ -106,35 +106,44 @@ describe("search terms (spec §3.2)", () => {
 		// The old Commercial group's word, and the one truck outside the Trucks class.
 		expect(fields("vehicles/maibatsu-mule")).toContain("commercial")
 		expect(fields("vehicles/brute-stockade")).toContain("lastebil")
-		// A Standout carries type words exactly when its base model is a bike, boat, aircraft or golf
-		// cart. The base is the item of the same make (first name word, after any year) whose model
-		// word ends the Standout's name: "Burnished Alvino" on "Principe Alvino V1".
+		// A Standout carries its base model's type word exactly when the base is a bike, boat, aircraft
+		// or golf cart, in its own tab or in Service. The base is the item of the same make (first name
+		// word, after any year) whose model word ends the Standout's name: "Burnished Alvino" on
+		// "Principe Alvino V1".
 		const words = (name: string) =>
 			name
 				.toLowerCase()
 				.split(/[^a-z0-9]+/)
 				.filter(Boolean)
-		const typedBases = seedItems.filter(
-			(i) =>
-				["bikes", "watercraft", "aircraft"].includes(i.group) ||
-				(i.group === "service" && ITEM_TERMS[i.id]?.includes("golfbil"))
-		)
+		const TAB_TYPE: Record<string, string> = {
+			bikes: "motorsykkel",
+			watercraft: "båt",
+			aircraft: "fly",
+		}
+		const typeOf = (item: (typeof seedItems)[number]) =>
+			TAB_TYPE[item.group] ??
+			(item.group === "service"
+				? ["golfbil", "båt", "fly"].find((word) => ITEM_TERMS[item.id]?.includes(word))
+				: undefined)
+		const typedBases = seedItems.filter((i) => i.group !== "standout" && typeOf(i) !== undefined)
 		const standouts = seedItems.filter((i) => i.group === "standout")
-		const fromBase = standouts.filter((standout) => {
+		const expected = standouts.flatMap((standout) => {
 			const own = words(standout.name)
 			const make = standout.id.slice("vehicles/".length).split("-")[0]
-			return typedBases.some((base) => {
-				const name = words(base.name)
+			const base = typedBases.find((item) => {
+				const name = words(item.name)
 				const model = [name.at(-1), name.filter((word) => !/\d/.test(word)).at(-1)]
 				return (
 					name.find((word) => !/^\d+$/.test(word)) === make &&
 					model.some((word) => word !== undefined && own.includes(word))
 				)
 			})
+			return base === undefined ? [] : [[standout.id, typeOf(base)] as const]
 		})
 		const typed = standouts.filter((i) => ITEM_TERMS[i.id] !== undefined)
-		expect(fromBase.length).toBeGreaterThan(90)
-		expect(typed.map((i) => i.id).sort()).toEqual(fromBase.map((i) => i.id).sort())
+		expect(expected.length).toBeGreaterThan(90)
+		expect(typed.map((i) => i.id).sort()).toEqual(expected.map(([id]) => id).sort())
+		for (const [id, word] of expected) expect(ITEM_TERMS[id], id).toContain(word)
 		expect(fields("vehicles/principe-burnished-alvino")).toContain("motorsykkel")
 		expect(fields("vehicles/grotti-preziosa-cheetah")).not.toContain("boat")
 	})

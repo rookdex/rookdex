@@ -306,6 +306,8 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 	// Service vehicles that may be trucks (MTL Pumper, Dump) get words once a source says what they are.
 	[TRUCK, ["vehicles/brute-stockade"]],
 	// Aircraft and boats in the Service classes, and the Standouts by the type of their base model.
+	// A Standout takes only a tab type (bike, boat, aircraft, golf cart), never a car class word, so
+	// a Standout of a Muscle Car or a Trucks base matches its set's words and not the class's.
 	[
 		AIRCRAFT,
 		[
