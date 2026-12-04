@@ -208,21 +208,21 @@ describe("merged group words (category model spec §2)", () => {
 		sources: [src],
 	})
 	const police = seeded("vehicles/brute-police-riot", "service", "Brute Police Riot", "emergency")
-	const spray = seeded("vehicles/pay-n-spray", "service", "Pay 'n' Spray")
+	const tug = seeded("vehicles/airtug", "service", "Airtug")
 	const mule = seeded("vehicles/maibatsu-mule", "service", "Maibatsu Mule", "trucks")
 	const parts = seeded("collectibles/spaceship-parts", "exploration", "Spaceship Parts")
 
 	it("finds every service item by the merged group's own name", () => {
 		for (const query of ["service", "tjenestekjøretøy"]) {
-			const result = view({ items: [police, spray, mule], query, terms: SEARCH_TERMS })
+			const result = view({ items: [police, tug, mule], query, terms: SEARCH_TERMS })
 			expect(result.visible.map((i) => i.id).sort(), query).toEqual(
-				[police, spray, mule].map((i) => i.id).sort()
+				[police, tug, mule].map((i) => i.id).sort()
 			)
 		}
 	})
 
 	it("finds a police car by its name, not every service item by an old group word", () => {
-		const result = view({ items: [police, spray, mule], query: "police", terms: SEARCH_TERMS })
+		const result = view({ items: [police, tug, mule], query: "police", terms: SEARCH_TERMS })
 		expect(result.visible.map((i) => i.id)).toEqual([police.id])
 	})
 

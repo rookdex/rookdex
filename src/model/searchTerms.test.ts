@@ -232,8 +232,8 @@ describe("search terms (spec §3.2)", () => {
 		const live = (group: string) =>
 			seedItems.filter((i) => i.category === "places" && i.group === group && !i.retired)
 		const cases: Record<string, string[]> = {
-			"pay-n-sprays": ["pay n spray", "pay 'n' spray"],
-			"mod-shops": ["mod shop", "vehicle customization", "verksted"],
+			"pay-n-sprays": ["pay n spray", "pay 'n' spray", "garage", "shop", "workshop", "verksted"],
+			"mod-shops": ["mod shop", "vehicle customization", "verksted", "garage", "workshop"],
 			garages: ["garage", "garasje", "vehicle garage"],
 		}
 		for (const [group, queries] of Object.entries(cases)) {
