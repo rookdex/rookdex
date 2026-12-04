@@ -22,10 +22,6 @@
 	],
 	"sources": [
 		{
-			"kind": "game",
-			"screen": ["Map", "Vehicles"]
-		},
-		{
 			"url": "https://allthings.how/gta-6-pay-n-spray-locations/",
 			"title": "GTA 6 Pay ‘n’ Spray Locations: All 19 Garages Across Leonida"
 		},

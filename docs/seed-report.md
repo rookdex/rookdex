@@ -464,7 +464,8 @@ one. They stay in the seed with `retired: true`, so the ids never come back as s
 
 These are real, but they are place types on the game's map, not vehicles. Each entry moved from
 `vehicles/service.json` to `places/businesses.json` with its id kept, so a tick on it stays. The old
-name stays as a search alias.
+name stays as a search alias. (All three were retired on 04.12.2026 when each became a group of its
+own, see the last section.)
 
 | Id | Was | Now | Sources |
 |---|---|---|---|
@@ -611,5 +612,6 @@ Vehicles. Each replaces an umbrella item from "Moved to Places" above.
 - **Retired (3):** `vehicles/pay-n-spray`, `vehicles/vehicle-customization` and
   `vehicles/vehicle-garages`. A tick on one shows under Removed items in Settings. Their names and
   aliases are now the groups' search words, so "pay n spray", "mod shop" and "garasje" still find
-  them.
+  them. Their item words stay too: "garage", "shop", "workshop" and "verksted" find both the Pay 'n'
+  Sprays and the mod shops.
 - **New:** 39 ids (41 items less the two moved shops). OutputLag joins the press allowlist.
