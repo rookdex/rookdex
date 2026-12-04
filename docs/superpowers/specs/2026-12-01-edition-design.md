@@ -33,7 +33,7 @@ The phrase "Ultimate Edition" leaves the description of every marked item, since
 
 | Group file | Id | Why |
 |---|---|---|
-| collections/exploration | `collectibles/classic-car-collection` | Wyman's questline, Ultimate only |
+| collections/exploration | `collectibles/classic-car-collection` | Wyman's questline, Ultimate only. Retired by the Collections PR (04.12): the mark moved to the five cars in the `wymans-cars` set |
 | places/businesses | `places/ptt-youngins-illegal-goods-store` | Ultimate raid |
 | places/businesses | `places/rideout-customs-mod-shop` | Ultimate mod shop |
 | places/businesses | `places/saras-unisex-salon` | open only on Ultimate |
