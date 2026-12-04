@@ -19,32 +19,47 @@
 	],
 	"items": [
 		{
-			"id": "places/mitchell-auto-center",
-			"name": "Mitchell Auto Center",
+			"id": "places/mitchel-auto-center",
+			"name": "Mitchel Auto Center",
 			"status": "confirmed",
-			"aliases": ["Mitchel Auto Center"],
+			"aliases": ["Mitchell Auto Center"],
 			"description": "A garage you can buy in the Vice City Real Estate app, in Port Gellhorn, Kelly County.",
-			"sources": []
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
 		},
 		{
 			"id": "places/persistence-road-garage",
 			"name": "Persistence Road Garage",
 			"status": "confirmed",
 			"description": "A garage you can buy in the Vice City Real Estate app, in Belville.",
-			"sources": []
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
 		},
 		{
 			"id": "places/7th-avenue-garage",
 			"name": "7th Avenue Garage",
 			"status": "confirmed",
 			"description": "A garage you can buy in the Vice City Real Estate app, in Salton near the airport.",
-			"sources": []
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
 		},
 		{
 			"id": "places/store-n-bolt",
 			"name": "Store n' Bolt",
 			"status": "confirmed",
-			"description": "A garage you can buy in the Vice City Real Estate app, in the north of Ambrosia.",
+			"description": "A garage you can buy in the Vice City Real Estate app, in the north of Ambrosia. On some saves the app does not list it yet.",
 			"sources": []
 		},
 		{
@@ -52,28 +67,48 @@
 			"name": "Wyatt Motors",
 			"status": "confirmed",
 			"description": "A garage you can buy in the Vice City Real Estate app, in central Ambrosia.",
-			"sources": []
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
 		},
 		{
 			"id": "places/vela-rota-drive-garage",
 			"name": "Vela Rota Drive Garage",
 			"status": "confirmed",
 			"description": "A garage you can buy in the Vice City Real Estate app, in Capri.",
-			"sources": []
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
 		},
 		{
 			"id": "places/bonita-court-garage",
 			"name": "Bonita Court Garage",
 			"status": "confirmed",
-			"description": "A garage you can buy in the Vice City Real Estate app, in the Washington Beach area.",
-			"sources": []
+			"description": "A garage you can buy in the Vice City Real Estate app, in Washington Beach.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
 		},
 		{
 			"id": "places/atlantic-court-garage",
 			"name": "Atlantic Court Garage",
 			"status": "confirmed",
 			"description": "A garage you can buy in the Vice City Real Estate app, in Ocean Beach.",
-			"sources": []
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Phone", "Vice City Real Estate"]
+				}
+			]
 		}
 	]
 }

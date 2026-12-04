@@ -120,7 +120,7 @@ places/kelly-county
 places/ledford-motorcycle-workshop
 places/little-cuba
 places/lowballers-customs
-places/mitchell-auto-center
+places/mitchel-auto-center
 places/mount-kalaga-national-park
 places/ocean-beach
 places/one-eyed-willies-mod-shop

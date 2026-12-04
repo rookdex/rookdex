@@ -589,7 +589,7 @@ Vehicles. Each replaces an umbrella item from "Moved to Places" above.
 |---|---|---|---|---|
 | Pay 'n' Sprays | 19 | 19 / 19 | AllThingsHow's table; PowerPyx's list | two sources, all 19 |
 | Mod Shops | 14 | 12 / 14 | PowerPyx; OutputLag | two sources, all 14 |
-| Garages | 8 | 8 / 8 | VGC; AllThingsHow | two sources, all 8 |
+| Garages | 8 | 8 / 8 | VGC; AllThingsHow; the game's Vice City Real Estate app | two sources, all 8; game screen for 7 |
 
 - **Pay 'n' Sprays** are named by area, as the game's map does with a dash between the two. The
   seed writes "Pay 'n' Spray Hamlet": names are ASCII, and the area alone would read the same as the
@@ -601,8 +601,10 @@ Vehicles. Each replaces an umbrella item from "Moved to Places" above.
   stay as aliases. Vice Auto Customs and Vice Vinyl take `vc-` ids, as VC Port did.
 - **Garages** are the 8 sold in the Vice City Real Estate app, the ones the Little Boxes achievement
   asks for. Garages the story or a bonus gives are not listed, and Paradise Garage stays in
-  Landmarks. One name is split: VGC and Vice write Mitchell Auto Center, AllThingsHow and Space4Games
-  write Mitchel. The seed says Mitchell, with Mitchel as an alias, until my game screen settles it.
+  Landmarks. My game's Vice City Real Estate app shows 7 of them, with names and areas. It settles
+  two splits between the guides: the app writes Mitchel Auto Center (VGC and Vice write Mitchell,
+  now an alias) and puts Bonita Court Garage in Washington Beach. Store n' Bolt is not in the app on
+  my save yet; the four guides list it, so the total stays 8.
 - **Sets:** Pay 'n' Sprays and Mod Shops are split by county (Mariana, Vice-Dale, Leonard, Kelly,
   Lummox), as PowerPyx lists them. The other sources' areas agree. Garages have no sets: no source
   gives their counties.
