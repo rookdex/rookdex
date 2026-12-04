@@ -84,12 +84,16 @@ describe("search terms (spec §3.2)", () => {
 		expect(fieldsOf("wildlife/deer")).toContain("pattedyr")
 		expect(fieldsOf("animals/cane-toad")).toContain("amfibie")
 		expect(fieldsOf("animals/dodo")).toContain("fugl")
+		expect(fieldsOf("animals/stone-crab")).toContain("krabbe")
 	})
 
 	it("give every animal on the Hunting and Other tabs a word for its kind", () => {
 		const kinds = ["fugl", "krypdyr", "amfibie", "pattedyr", "hund", "katt", "krabbe"]
 		const mixed = seedItems.filter(
-			(item) => item.category === "animals" && ["hunting", "other-animals"].includes(item.group)
+			(item) =>
+				item.category === "animals" &&
+				!item.retired &&
+				["hunting", "other-animals"].includes(item.group)
 		)
 		expect(mixed).toHaveLength(84)
 		const bare = mixed.filter((item) => !kinds.some((kind) => fieldsOf(item.id).includes(kind)))

@@ -377,9 +377,10 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 		["animals/patriot-cat", "animals/gomez", "animals/baby-bonnet-cat"],
 	],
 	// The Hunting and Other tabs hold birds, reptiles and mammals side by side, so their tab words
-	// say nothing of kind. These rows let "fugl", "krypdyr" and "pattedyr" find them too, as the
-	// Birds, Reptiles & Amphibians and Mammals tab words do for the rest. The pets keep to their own
-	// dog and cat words, as the Cats & Dogs tab does, and Karkinos, a giant crab, takes crab words.
+	// say nothing of kind. These rows let "fugl", "krypdyr", "amfibie" and "pattedyr" find them
+	// too, as the Birds, Reptiles & Amphibians and Mammals tab words do for the rest. The pets keep
+	// to their own dog and cat words, as the Cats & Dogs tab does, and Karkinos, a giant crab,
+	// takes the crab words the two Aquatic crabs have.
 	[
 		["bird", "birds", "fugl", "fugler"],
 		[
@@ -466,7 +467,10 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 			"animals/star-spangled-raccoon",
 		],
 	],
-	[["crab", "crabs", "krabbe", "krabber"], ["animals/karkinos"]],
+	[
+		["crab", "crabs", "krabbe", "krabber"],
+		["animals/blue-land-crab", "animals/stone-crab", "animals/karkinos"],
+	],
 ]
 
 export const ITEM_TERMS: SearchTerms = BY_TYPE.reduce<Record<string, string[]>>(
