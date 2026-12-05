@@ -4035,12 +4035,14 @@ html:has(.search-row) {
 	}
 
 	/* Even the full width is too narrow at 200 % text: "1050/1050 ✓" needs 190 of the tile's 178 px.
-	   Below 6.75rem (185 % text in the 200 px rail, where it still needs only 176 px) the slot takes
-	   a line of its own in every tile. The text size decides it, not the count, so a tick that adds
-	   a digit never wraps the slot and grows the rail. */
+	   Above 185 % text (6.75rem in the 200 px rail; at 185 % it still needs only 176 px) the slot
+	   takes a line of its own in every tile. The text size decides it, not the count, so a tick that
+	   adds a digit does not wrap the slot and grow the rail. The line keeps its height when empty, so
+	   a press does not either (R19). The widths are Bebas Neue's; a fallback font is wider. */
 	@container (width < 6.75rem) {
 		.tiles .tile-check {
 			display: block;
+			height: 1lh;
 			margin-inline-start: 0;
 		}
 	}

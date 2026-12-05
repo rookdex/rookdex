@@ -109,6 +109,10 @@ describe("tracker refresh look (spec §3, §4)", () => {
 		expect(desktop).toMatch(
 			/@container \(width < 6\.75rem\)\s*\{\s*\.tiles \.tile-check\s*\{[^}]*display:\s*block/
 		)
+		// An empty slot keeps its line, so a press does not grow the rail either (R19).
+		expect(desktop).toMatch(
+			/@container \(width < 6\.75rem\)\s*\{\s*\.tiles \.tile-check\s*\{[^}]*height:\s*1lh/
+		)
 	})
 
 	it("gives the All tile's count a line of its own on a phone at large text", () => {
