@@ -82,31 +82,31 @@ describe("tracker refresh look (spec §3, §4)", () => {
 		expect(rule(".tiles button")).toMatch(/align-content:\s*start/)
 	})
 
-	it("sets the All tile label to 12 px on desktop so All is no taller than a tile with the same lines", () => {
+	it("sets the All tile label to 12 px on desktop so every desktop tile has one height", () => {
 		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
 		expect(desktop).toMatch(/\.tiles \.tile-all \.tile-name\s*\{[^}]*font-size:\s*0\.75rem/)
 	})
 
-	it("wraps a wide tile's count to its own line instead of breaking the label to make room", () => {
-		expect(rule(".tile-line")).toMatch(/display:\s*contents/)
-		expect(rule(".tile-line")).toMatch(/flex-wrap:\s*wrap/)
-		expect(rule(".tiles .tile-all .tile-line")).toMatch(/display:\s*flex/)
+	it("stacks every desktop rail tile the same way: the label, the count under it, then the bar", () => {
 		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
-		expect(desktop).toMatch(/\n\s*\.tile-line\s*\{[^}]*display:\s*flex/)
-		// A fixed count column squeezed the label until it broke mid-word ("Collectio-ns").
-		expect(css).not.toContain('"icon label count"')
+		expect(desktop).toMatch(
+			/\.tiles button,\s*\.tiles \.tile-all button\s*\{[^}]*"icon label"\s*"icon count"\s*"bar bar"/
+		)
+		// A count beside the label squeezed it until it broke mid-word ("Collectio-ns").
+		expect(desktop).not.toContain('"icon label count"')
 	})
 
-	it("sizes a wide tile's found digits to its total, so a tick never changes the tile's height", () => {
-		// Off by default: stacked, the count starts its line and the reserve would show as an indent.
-		expect(css).toMatch(
-			/\n\.tile-done::before\s*\{[^}]*content:\s*attr\(data-total\)[^}]*display:\s*none/
-		)
-		expect(rule(".tiles .tile-all .tile-done::before")).toMatch(/display:\s*block/)
+	it("gives every desktop rail tile the tallest tile's height and the bar its bottom edge", () => {
 		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
-		expect(desktop).toMatch(/\n\s*\.tile-done::before\s*\{[^}]*display:\s*block/)
-		// The found digits are their own box; the line must not break between them and the total.
-		expect(rule(".tile-num")).toMatch(/white-space:\s*nowrap/)
+		expect(desktop).toMatch(/\.tiles,\s*\.tiles\[data-columns\]\s*\{[^}]*grid-auto-rows:\s*1fr/)
+		expect(desktop).toMatch(/\n\s*\.tile-bar\s*\{[^}]*align-self:\s*end/)
+	})
+
+	it("gives the All tile's count a line of its own on a phone at large text", () => {
+		expect(rule(".cat-nav")).toMatch(/container-type:\s*inline-size/)
+		expect(css).toMatch(
+			/@container \(width < 13rem\)\s*\{\s*\.tiles \.tile-all button\s*\{[^}]*"icon label"\s*"count count"\s*"bar bar"/
+		)
 	})
 
 	it("leaves no .chips selector behind", () => {

@@ -51,24 +51,14 @@ function Tile({ label, count, pressed, onClick, Icon, t }: TileProps) {
 			<span className="tile-icon" aria-hidden="true">
 				<Icon />
 			</span>
-			{/* One line for the label and the count where they fit side by side; the count wraps to
-			    a line of its own where they do not, so the label never breaks to make room. */}
-			<span className="tile-line">
-				<span className="tile-name">{label}</span>
-				<span className="tile-count" aria-hidden="true">
-					{/* data-total sizes the found digits to the total's, so the wrap is decided once
-					    by the total and a tile never changes height as the player ticks. */}
-					<span className="tile-num">
-						<span className="tile-done" data-total={count.total}>
-							{count.done}
-						</span>
-						<small>/{count.total}</small>
-					</span>
-					{/* Pressed is never told by color alone (filters spec §2). The slot is always
-					    there, so a press never changes the tile's width (R19). */}
-					<span className="tile-check" aria-hidden="true">
-						{pressed ? "✓" : ""}
-					</span>
+			<span className="tile-name">{label}</span>
+			<span className="tile-count" aria-hidden="true">
+				{count.done}
+				<small>/{count.total}</small>
+				{/* Pressed is never told by color alone (filters spec §2). The slot is always there,
+				    so a press never changes the tile's width (R19). */}
+				<span className="tile-check" aria-hidden="true">
+					{pressed ? "✓" : ""}
 				</span>
 			</span>
 			<span className="tile-bar" aria-hidden="true">
