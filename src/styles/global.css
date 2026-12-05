@@ -4042,7 +4042,8 @@ html:has(.search-row) {
 	@container (width < 6.75rem) {
 		.tiles .tile-check {
 			display: block;
-			height: 1lh;
+			/* One line: the slot inherits the count's line-height of 0.9. */
+			height: 0.9em;
 			margin-inline-start: 0;
 		}
 	}
