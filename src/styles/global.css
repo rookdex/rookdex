@@ -1755,7 +1755,7 @@ html:has(.search-row) {
 
 /* At 200 % text on a 320 px phone the full count took 190 of All's 288 px, and "Alle" broke over
    three lines. Below 13rem (208 px at the default size) All gives the count a line of its own. The
-   desktop rail sets its own areas later in the file, so this never reaches it. */
+   200 px desktop rail matches too; its own tile rules come later in the file and win by order. */
 @container (width < 13rem) {
 	.tiles .tile-all button {
 		grid-template-columns: 36px minmax(0, 1fr);
@@ -3976,8 +3976,8 @@ html:has(.search-row) {
 	}
 
 	/* Every tile is wide here, stacked in one column, whatever row CategoryNav picked below. 1fr
-	   rows give every tile the tallest one's height, so the rail keeps one tile height even at 200 %
-	   text, where a long word hyphenates (R2) or the ✓ slot drops under a four-digit count. */
+	   rows give every tile the tallest one's height, so a word hyphenated at 200 % text (R2) grows
+	   the whole rail, not one tile. */
 	.tiles,
 	.tiles[data-columns] {
 		grid-template-columns: minmax(0, 1fr);
@@ -4023,8 +4023,7 @@ html:has(.search-row) {
 	}
 
 	/* At 200 % text the count and its ✓ slot are wider than the column beside the icon. Below 11rem
-	   (176 px at the default size) the count takes the full tile width, as on phones. "1050/1050 ✓"
-	   still needs 190 of the tile's 178 px at 200 %, so there the slot takes the next line. */
+	   (176 px at the default size) the count takes the full tile width, as on phones. */
 	@container (width < 11rem) {
 		.tiles button,
 		.tiles .tile-all button {
@@ -4032,6 +4031,17 @@ html:has(.search-row) {
 				"icon label"
 				"count count"
 				"bar bar";
+		}
+	}
+
+	/* Even the full width is too narrow at 200 % text: "1050/1050 ✓" needs 190 of the tile's 178 px.
+	   Below 6.75rem (185 % text in the 200 px rail, where it still needs only 176 px) the slot takes
+	   a line of its own in every tile. The text size decides it, not the count, so a tick that adds
+	   a digit never wraps the slot and grows the rail. */
+	@container (width < 6.75rem) {
+		.tiles .tile-check {
+			display: block;
+			margin-inline-start: 0;
 		}
 	}
 

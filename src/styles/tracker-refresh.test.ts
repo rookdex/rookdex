@@ -102,6 +102,15 @@ describe("tracker refresh look (spec §3, §4)", () => {
 		expect(desktop).toMatch(/\n\s*\.tile-bar\s*\{[^}]*align-self:\s*end/)
 	})
 
+	it("lets the text size, never the count, put the rail's ✓ slot on a line of its own", () => {
+		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
+		// "1050/1050 ✓" needs 190 px of the tile's 178 at 200 % text; a tick to 1000 found must not
+		// wrap the slot and grow the rail.
+		expect(desktop).toMatch(
+			/@container \(width < 6\.75rem\)\s*\{\s*\.tiles \.tile-check\s*\{[^}]*display:\s*block/
+		)
+	})
+
 	it("gives the All tile's count a line of its own on a phone at large text", () => {
 		expect(rule(".cat-nav")).toMatch(/container-type:\s*inline-size/)
 		expect(css).toMatch(
