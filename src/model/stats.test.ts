@@ -59,6 +59,14 @@ describe("counts", () => {
 			{ category: "vehicles", done: 0, total: 1 },
 		])
 	})
+	it("keeps a category whose items never count, at 0 of 0", () => {
+		const bonus = { ...items[0], id: "places/bonus", category: "places", uncounted: true as const }
+		expect(perCategory([...items, bonus], records)).toEqual([
+			{ category: "wildlife", done: 1, total: 2 },
+			{ category: "vehicles", done: 0, total: 1 },
+			{ category: "places", done: 0, total: 0 },
+		])
+	})
 })
 
 describe("recentFinds", () => {

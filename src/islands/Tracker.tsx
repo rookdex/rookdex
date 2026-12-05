@@ -806,14 +806,23 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		search.resnapshot()
 	}
 
-	const categories = perCategory(shown(state.items), state.records).map((c) => ({
+	// Each of these walks every item, so they are worked out again only when the items or the
+	// records change, not on every render (a scroll step, a spoken line).
+	const counted = useMemo(
+		() => ({
+			perCategory: perCategory(shown(state.items), state.records),
+			overall: countItems(state.items, state.records),
+			recent: recentFinds(state.items, state.records),
+		}),
+		[state.items, state.records]
+	)
+	const categories = counted.perCategory.map((c) => ({
 		...c,
 		id: c.category,
 		label: seedLabel(t, "category", c.category),
 	}))
-	const overall = countItems(state.items, state.records)
+	const { overall, recent } = counted
 	const categoryCounts = Object.fromEntries(categories.map((c) => [c.id, c]))
-	const recent = recentFinds(state.items, state.records)
 	const error = state.error ? t(`tracker.errors.${state.error}`) : ""
 	const nameError = state.error === "name" ? error : ""
 	// A failed edition write shows in its dialog, which stays open; the page line would sit behind it.
@@ -824,9 +833,15 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// Seed names and descriptions are English only, so a non-English page marks them as such.
 	const itemLang = seedLang(locale)
 	const { view } = search
-	const chips = chipGroups(state.items, state.selected)
+	const chips = useMemo(
+		() => chipGroups(state.items, state.selected),
+		[state.items, state.selected]
+	)
 	const shownChips = new Map([...chips].filter(([id]) => revealed.has(id)))
-	const setChips = chipSets(state.items, state.seedGroups, state.selected, state.groups)
+	const setChips = useMemo(
+		() => chipSets(state.items, state.seedGroups, state.selected, state.groups),
+		[state.items, state.seedGroups, state.selected, state.groups]
+	)
 	const shownSetChips = new Map([...setChips].filter(([, row]) => revealed.has(row.category)))
 	// Spec §6: a profile with no choice and an Ultimate item in a category on screen is asked, until
 	// it chooses. It reads categories, not search results, so typing never moves the list.

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { foundIds, type SearchView, searchView } from "../../model/search"
 import { ITEM_TERMS, SEARCH_TERMS } from "../../model/searchTerms"
 import type { TrackerState } from "../../model/tracker"
@@ -99,11 +99,28 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 	}
 
 	// Only the categories whose text has loaded are on screen, so only they count.
-	const shown = new Set(source.revealed)
+	const shown = useMemo(() => new Set(source.revealed), [source.revealed])
+	// Worked out again only when one of its inputs changes, not on every render of the tracker: a
+	// scroll step or a spoken line leaves the view as it was.
+	const view = useMemo(
+		() =>
+			searchView({
+				items: source.items,
+				selected: source.selected,
+				groups: source.groups,
+				sets: source.sets,
+				query,
+				hidden,
+				terms: SEARCH_TERMS,
+				itemTerms: ITEM_TERMS,
+				revealed: shown,
+			}),
+		[source.items, source.selected, source.groups, source.sets, query, hidden, shown]
+	)
 	return {
 		query,
 		hideFound,
-		view: viewOf(source.selected, source.groups, source.sets, query, hidden, shown),
+		view,
 		setQuery,
 		clearQuery: () => setQuery(""),
 		toggleHideFound() {

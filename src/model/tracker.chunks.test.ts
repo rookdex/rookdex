@@ -70,6 +70,37 @@ describe("chunk loading (spec §5)", () => {
 		expect(tracker.getState().items[1].precedent).toBe("GTA V")
 	})
 
+	it("tells the listeners once for chunks that land in the same task, with the text in the state at once", async () => {
+		const { loadChunk, release } = staged()
+		const tracker = make(loadChunk)
+		await tracker.init()
+		const told = vi.fn()
+		tracker.subscribe(told)
+		release("vehicles")
+		release("animals")
+		// Both landings run as microtasks, before any timer.
+		for (let i = 0; i < 5; i++) await Promise.resolve()
+		expect(tracker.getState().chunks).toEqual({ vehicles: "ready", animals: "ready" })
+		expect(tracker.getState().items[0].description).toBe("Two wheels.")
+		expect(told).not.toHaveBeenCalled()
+		await flush()
+		expect(told).toHaveBeenCalledTimes(1)
+	})
+
+	it("a change that is told at once carries a landed chunk along, and the later tell is dropped", async () => {
+		const { loadChunk, release } = staged()
+		const tracker = make(loadChunk)
+		await tracker.init()
+		const told = vi.fn()
+		tracker.subscribe(told)
+		release("vehicles")
+		for (let i = 0; i < 5; i++) await Promise.resolve()
+		tracker.selectCategories(["vehicles"])
+		expect(told).toHaveBeenCalledTimes(1)
+		await flush()
+		expect(told).toHaveBeenCalledTimes(1)
+	})
+
 	it("ends a category as offline when its loader rejects", async () => {
 		const loadChunk = vi.fn(async (): Promise<ChunkOutcome> => {
 			throw new Error("boom")
