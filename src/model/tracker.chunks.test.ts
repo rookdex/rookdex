@@ -45,6 +45,17 @@ const make = (
 	})
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
+/** Waits on microtasks only, never a timer, until every named chunk has landed in the state. */
+async function landed(
+	tracker: { getState(): { chunks: Record<string, string> } },
+	...ids: string[]
+) {
+	for (let i = 0; i < 50; i++) {
+		if (ids.every((id) => tracker.getState().chunks[id] === "ready")) return
+		await Promise.resolve()
+	}
+	throw new Error(`not landed: ${ids.join(", ")}`)
+}
 const calls = (loadChunk: { mock: { calls: [string][] } }) => loadChunk.mock.calls.map(([c]) => c)
 
 describe("chunk loading (spec §5)", () => {
@@ -79,8 +90,7 @@ describe("chunk loading (spec §5)", () => {
 		release("vehicles")
 		release("animals")
 		// Both landings run as microtasks, before any timer.
-		for (let i = 0; i < 5; i++) await Promise.resolve()
-		expect(tracker.getState().chunks).toEqual({ vehicles: "ready", animals: "ready" })
+		await landed(tracker, "vehicles", "animals")
 		expect(tracker.getState().items[0].description).toBe("Two wheels.")
 		expect(told).not.toHaveBeenCalled()
 		await flush()
@@ -94,7 +104,8 @@ describe("chunk loading (spec §5)", () => {
 		const told = vi.fn()
 		tracker.subscribe(told)
 		release("vehicles")
-		for (let i = 0; i < 5; i++) await Promise.resolve()
+		await landed(tracker, "vehicles")
+		expect(told).not.toHaveBeenCalled()
 		tracker.selectCategories(["vehicles"])
 		expect(told).toHaveBeenCalledTimes(1)
 		await flush()

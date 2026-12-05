@@ -737,12 +737,19 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		live.cancel()
 		tracker.selectCategories([])
 		searchField.current?.focus()
-		// selectCategories is synchronous: the state read here already has the new chunks and
-		// revealed categories, so only what the list will show is spoken, and nothing while it loads.
+		// selectCategories is synchronous: the state read here already has the new chunks, revealed
+		// categories and their items, so only what the list will show is spoken, and nothing while it
+		// loads.
 		const next = tracker.getState()
 		const nextChunks = listChunks(next)
 		if (nextChunks.settled) {
-			const view = search.viewFor({ selected: [], groups: [], sets: [], revealed: next.revealed })
+			const view = search.viewFor({
+				selected: [],
+				groups: [],
+				sets: [],
+				revealed: next.revealed,
+				items: next.items,
+			})
 			const text = spoken(nextChunks, view, search.query)
 			if (text) live.say(text)
 		} else if (search.query.trim() !== "") {
