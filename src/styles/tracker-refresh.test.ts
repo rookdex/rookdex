@@ -87,6 +87,50 @@ describe("tracker refresh look (spec §3, §4)", () => {
 		expect(desktop).toMatch(/\.tiles \.tile-all \.tile-name\s*\{[^}]*font-size:\s*0\.75rem/)
 	})
 
+	it("stacks every desktop rail tile the same way: the label, the count under it, then the bar", () => {
+		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
+		expect(desktop).toMatch(
+			/\.tiles button,\s*\.tiles \.tile-all button\s*\{[^}]*"icon label"\s*"icon count"\s*"bar bar"/
+		)
+		// A count beside the label squeezed it until it broke mid-word ("Collectio-ns").
+		expect(desktop).not.toContain('"icon label count"')
+		// At 200 % text the count is wider than the column beside the icon and takes the full width.
+		expect(desktop).toMatch(
+			/@container \(width < 11rem\)\s*\{\s*\.tiles button,\s*\.tiles \.tile-all button\s*\{[^}]*"icon label"\s*"count count"\s*"bar bar"/
+		)
+	})
+
+	it("gives every desktop rail tile the tallest tile's height and the bar its bottom edge", () => {
+		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
+		expect(desktop).toMatch(/\.tiles,\s*\.tiles\[data-columns\]\s*\{[^}]*grid-auto-rows:\s*1fr/)
+		expect(desktop).toMatch(/\n\s*\.tile-bar\s*\{[^}]*align-self:\s*end/)
+	})
+
+	it("lets the text size, never the count, put the rail's ✓ slot on a line of its own", () => {
+		const desktop = css.slice(css.indexOf("@media (min-width: 1024px)"))
+		// "1050/1050 ✓" needs 190 px of the tile's 178 at 200 % text; a tick to 1000 found must not
+		// wrap the slot and grow the rail.
+		expect(desktop).toMatch(
+			/@container \(width < 6\.75rem\)\s*\{\s*\.tiles \.tile-check\s*\{[^}]*display:\s*block/
+		)
+		// An empty slot keeps its line, so a press does not grow the rail either (R19).
+		expect(desktop).toMatch(
+			/@container \(width < 6\.75rem\)\s*\{\s*\.tiles \.tile-check\s*\{[^}]*height:\s*0\.9em/
+		)
+	})
+
+	it("gives the All tile's count a line of its own on a phone at large text", () => {
+		expect(rule(".cat-nav")).toMatch(/container-type:\s*inline-size/)
+		const phone = css.search(
+			/@container \(width < 13rem\)\s*\{\s*\.tiles \.tile-all button\s*\{[^}]*"icon label"\s*"count count"\s*"bar bar"/
+		)
+		expect(phone).toBeGreaterThan(-1)
+		// The 200 px rail matches 13rem too. The rail's own All rule has the same specificity and wins
+		// only by coming later in the file.
+		const rail = css.search(/\.tiles button,\s*\.tiles \.tile-all button\s*\{[^}]*"icon count"/)
+		expect(rail).toBeGreaterThan(phone)
+	})
+
 	it("leaves no .chips selector behind", () => {
 		expect(css).not.toMatch(/\.chips\b/)
 	})
