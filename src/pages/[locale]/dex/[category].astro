@@ -183,7 +183,8 @@ const more = categoryIds(live)
 	}
 
 	/* A folded set closes into a raised bar, so it reads as folded without reading the chevron. The
-	   bar's inline padding keeps the heading off its edge; the hairline would only double the box. */
+	   bar's inline padding keeps the heading off its edge. The hairline would only double the box,
+	   and display: none, not visibility, so its 2rem basis cannot wrap the chevron at 200 % text. */
 	.item-set:not([open]) > summary {
 		padding-inline: 12px;
 		border: 1px solid var(--border);
@@ -191,7 +192,7 @@ const more = categoryIds(live)
 	}
 
 	.item-set:not([open]) > summary > .set-rule {
-		visibility: hidden;
+		display: none;
 	}
 
 	.item-set:not([open]) > summary:hover {
