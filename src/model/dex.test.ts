@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { translator } from "../i18n"
 import { dexCategory, dexCopy, dexIndex, dexKeys, dexSearchRows } from "./dex"
+import { itemType } from "./itemType"
 import type { SeedItem } from "./schema"
 import { matches } from "./search"
 import { categoryIds, groupItems, seedItems } from "./seed"
 import type { SeedGroup } from "./seedBuild"
-import { dexStatus } from "./status"
 
 const live = seedItems.filter((item) => !item.retired)
 
@@ -44,9 +44,11 @@ const unsorted = [
 ]
 
 describe("dexCategory (category pages spec §4)", () => {
-	it("counts one category's items by status", () => {
+	it("counts one category's items and its Ultimate Edition items", () => {
 		const dex = dexCategory(fixture, "animals")
-		expect(dex).toMatchObject({ id: "animals", total: 3, confirmed: 2, expected: 1 })
+		expect(dex).toMatchObject({ id: "animals", total: 3, ultimate: 0 })
+		const marked = [{ ...fixture[0], edition: "ultimate" as const, uncounted: true }, ...fixture]
+		expect(dexCategory(marked, "animals")).toMatchObject({ total: 4, ultimate: 1 })
 	})
 
 	it("keeps seed order for groups and items", () => {
@@ -81,7 +83,7 @@ describe("dexIndex (category pages spec §4)", () => {
 		const index = dexIndex(live)
 		expect(index.map((c) => c.id)).toEqual(categoryIds(live))
 		expect(index.reduce((sum, c) => sum + c.total, 0)).toBe(live.length)
-		for (const c of index) expect(c.confirmed + c.expected).toBe(c.total)
+		for (const c of index) expect(c.ultimate).toBeLessThanOrEqual(c.total)
 	})
 
 	it("throws on a retired item", () => {
@@ -108,14 +110,23 @@ describe("dexCopy (category pages spec §8)", () => {
 	it("builds the title, lede and description for a category", () => {
 		const copy = dexCopy(en, dexCategory(fixture, "animals"))
 		expect(copy.title).toBe("GTA 6 animals: every species in the Dex · Rookdex")
-		expect(copy.lede).toBe("3 animals: 2 confirmed, 1 expected.")
+		expect(copy.lede).toBe("3 animals.")
 		expect(copy.description).toMatch(/^All 3 GTA 6 animals in the Dex, from hunting/)
 	})
 
-	it("picks the singular and keeps zero counts readable", () => {
+	it("picks the singular", () => {
 		const one = dexCategory([item("crane", "birds")], "animals")
-		expect(dexCopy(en, one).lede).toBe("1 animal: 1 confirmed, 0 expected.")
-		expect(dexCopy(nb, one).lede).toBe("1 dyr: 1 bekreftet, 0 forventet.")
+		expect(dexCopy(en, one).lede).toBe("1 animal.")
+		expect(dexCopy(nb, one).lede).toBe("1 dyr.")
+	})
+
+	it("adds the Ultimate sentence only when the category has Ultimate items", () => {
+		const ultimate = (i: SeedItem): SeedItem => ({ ...i, edition: "ultimate", uncounted: true })
+		const one = dexCategory([ultimate(fixture[0]), ...fixture.slice(1)], "animals")
+		expect(dexCopy(en, one).lede).toBe("3 animals. 1 of them needs the Ultimate Edition.")
+		expect(dexCopy(nb, one).lede).toBe("3 dyr. 1 av dem krever Ultimate Edition.")
+		const two = dexCategory([ultimate(fixture[0]), ultimate(fixture[1]), fixture[2]], "animals")
+		expect(dexCopy(en, two).lede).toBe("3 animals. 2 of them need the Ultimate Edition.")
 	})
 
 	it("throws on a category without copy, naming the key", () => {
@@ -124,17 +135,21 @@ describe("dexCopy (category pages spec §8)", () => {
 	})
 })
 
-describe("dexStatus (category pages spec §5.2)", () => {
-	const { t } = translator("en")
+describe("itemType", () => {
+	const en = translator("en").t
+	const nb = translator("nb").t
 
-	it("says Confirmed, or Expected with its precedent", () => {
-		expect(dexStatus(t, item("crane", "birds"))).toBe("Confirmed")
-		expect(dexStatus(t, item("ibis", "birds", "expected"))).toBe("Expected, as in GTA V")
+	it("names a set with a generic plural in the singular", () => {
+		expect(itemType(en, { set: "coupes" })).toBe("Coupe")
+		expect(itemType(nb, { set: "coupes" })).toBe("Kupé")
 	})
 
-	it("never ends in 'as in' when an expected item has no precedent", () => {
-		const bare = { ...item("ibis", "birds", "expected"), precedent: undefined }
-		expect(dexStatus(t, bare)).toBe("Expected")
+	it("uses a set with a proper name as it is", () => {
+		expect(itemType(en, { set: "ultra-luxe" })).toBe("Ultra-Luxe")
+	})
+
+	it("is undefined for an item outside any set", () => {
+		expect(itemType(en, item("crane", "birds"))).toBeUndefined()
 	})
 })
 
@@ -157,12 +172,6 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 	it("links each row to its card on the category page", () => {
 		const [crane] = dexSearchRows(t, urlFor, fixture)
 		expect(crane.href).toBe("/nb/dex/animals/#animals/crane")
-	})
-
-	it("says the short status word in the page language", () => {
-		const [crane, ibis] = dexSearchRows(t, urlFor, fixture)
-		expect([crane.status, crane.statusWord]).toEqual(["confirmed", "Bekreftet"])
-		expect([ibis.status, ibis.statusWord]).toEqual(["expected", "Forventet"])
 	})
 
 	it("names the category and group in the page language", () => {

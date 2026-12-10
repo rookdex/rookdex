@@ -32,9 +32,15 @@ describe("Dex index page (category pages spec §6)", () => {
 		for (const [i, c] of index.entries()) {
 			const a = links[i]
 			expect(a.closest("li")?.querySelectorAll("a")).toHaveLength(1)
-			expect(text(a.querySelector(".counts"))).toContain(`${c.confirmed} bekreftet`)
-			expect(text(a.querySelector(".counts"))).toContain(`${c.expected} forventet`)
-			for (const hidden of a.querySelectorAll(".dot, .sep")) {
+			const counts = a.querySelector(".counts")
+			expect(text(counts)).toContain(`${c.total} ting`)
+			if (c.ultimate > 0) {
+				expect(text(counts)).toContain(`${c.ultimate} Ultimate Edition`)
+				expect(counts?.querySelector('[lang="en"]')?.textContent).toBe(
+					`${c.ultimate} Ultimate Edition`
+				)
+			} else expect(text(counts)).not.toContain("Ultimate")
+			for (const hidden of a.querySelectorAll(".sep")) {
 				expect(hidden.getAttribute("aria-hidden")).toBe("true")
 			}
 			const line = seedGroupLine(
@@ -97,7 +103,9 @@ describe("Dex index page (category pages spec §6)", () => {
 		)
 		const first = rows[0].querySelector("a")
 		expect(first?.getAttribute("href")).toMatch(/^\/en\/dex\/[a-z-]+\/#[a-z-]+\/[a-z0-9-]+$/)
-		expect(rows[0].querySelector(".dot")?.getAttribute("aria-hidden")).toBe("true")
+		// The place only: the status word and its dot are gone from the rows.
+		expect(rows[0].querySelector(".row-meta")?.textContent).not.toMatch(/Confirmed|Expected/)
+		expect(doc.querySelector("[data-dex-results] .dot")).toBeNull()
 		expect(doc.querySelector("[data-dex-empty]")?.hasAttribute("hidden")).toBe(true)
 	})
 

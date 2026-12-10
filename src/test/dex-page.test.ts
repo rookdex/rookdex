@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 import { seedLabel, translator } from "../i18n"
 import { dexCategory } from "../model/dex"
+import { itemType } from "../model/itemType"
 import { categoryIds, seedGroups, seedItems } from "../model/seed"
 import { isGameSource } from "../model/tiers"
 import Page from "../pages/[locale]/dex/[category].astro"
@@ -24,9 +25,7 @@ describe("Dex category page (category pages spec §5)", () => {
 		const dex = dexCategory(live, "animals")
 		expect(doc.querySelectorAll("h1")).toHaveLength(1)
 		expect(text(doc.querySelector("h1"))).toBe("Animals")
-		expect(text(doc.querySelector(".lede"))).toBe(
-			`${dex.total} animals: ${dex.confirmed} confirmed, ${dex.expected} expected.`
-		)
+		expect(text(doc.querySelector(".lede"))).toBe(`${dex.total} animals.`)
 		expect(doc.title).toBe("GTA 6 animals: every species in the Dex · Rookdex")
 		const lit = doc.querySelector('nav[aria-label="Main"] [aria-current]')
 		expect(text(lit)).toBe("Dex")
@@ -63,23 +62,36 @@ describe("Dex category page (category pages spec §5)", () => {
 		}
 	)
 
-	it("shows each item's name, status word and description", async () => {
+	it("shows each item's name, type and group, and description", async () => {
 		const doc = await page("en", "collections")
 		const { t } = translator("en")
 		for (const item of live.filter((i) => i.category === "collections")) {
 			const card = doc.getElementById(item.id)
 			// A card inside a set takes an h4 under the set's h3.
 			expect(text(card?.querySelector("h3, h4"))).toBe(item.name)
-			const status = card?.querySelector(".status")
-			expect(status?.classList.contains(item.status)).toBe(true)
-			const word =
-				item.status === "confirmed"
-					? t("tracker.confirmed")
-					: t("tracker.expectedFrom", { precedent: item.precedent ?? "" })
-			expect(text(status)).toBe(item.edition ? `${word} · ${t("edition.ultimate")}` : word)
-			expect(status?.querySelector(".dot")?.getAttribute("aria-hidden")).toBe("true")
+			const meta = [itemType(t, item), seedLabel(t, "group", item.group)]
+				.filter((part) => part !== undefined)
+				.join(" · ")
+			expect(text(card?.querySelector(".meta"))).toBe(
+				item.edition ? `${meta} · ${t("edition.ultimate")}` : meta
+			)
+			expect(card?.querySelector(".status, .dot")).toBeNull()
 			expect(text(card?.querySelector(".desc")) ?? null).toBe(item.description ?? null)
 		}
+	})
+
+	it("names a vehicle's type before its group", async () => {
+		const doc = await page("nb", "vehicles")
+		const coupe = live.find((i) => i.set === "coupes")
+		expect(coupe).toBeDefined()
+		expect(text(doc.getElementById(coupe?.id ?? "")?.querySelector(".meta"))).toMatch(/^Kupé · /)
+	})
+
+	it("adds the Ultimate sentence to the lede of a category with Ultimate items", async () => {
+		const dex = dexCategory(live, "vehicles")
+		expect(dex.ultimate).toBeGreaterThan(0)
+		const lede = text((await page("en", "vehicles")).querySelector(".lede"))
+		expect(lede).toBe(`${dex.total} vehicles. ${dex.ultimate} of them need the Ultimate Edition.`)
 	})
 
 	it("keeps sources in a closed dropdown that counts them", async () => {
@@ -121,7 +133,8 @@ describe("Dex category page (category pages spec §5)", () => {
 		for (const note of doc.querySelectorAll(".new-tab-note")) {
 			expect(note.closest("[lang='en']")).toBeNull()
 		}
-		expect(text(card?.querySelector(".status"))).toMatch(/^(Bekreftet|Forventet)/)
+		// Type and group are copy keys, Norwegian on nb, so the meta line carries no lang.
+		expect(card?.querySelector(".meta")?.closest("[lang='en']")).toBeNull()
 		const en = await page("en", "animals")
 		expect(en.querySelector(".dex-group [lang='en']")).toBeNull()
 	})
