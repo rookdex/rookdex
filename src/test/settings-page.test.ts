@@ -110,8 +110,8 @@ describe("Settings page (spec §7)", () => {
 			// animals with no Progress entry, the four Activities guesses its venues and Stunts tiles
 			// replaced (04.12.2026), the two Collections umbrella items split into their tiles (Kenton's
 			// Treasures and Find Cars for Wyman), the 37 pre-launch vehicles with no Progress entry, read
-			// straight from the vehicle files, and the three Places umbrella items that each became a
-			// group of their own.
+			// straight from the vehicle files, the three Places umbrella items that each became a group of
+			// their own, and the four Places entries round 5 (10.12.2026) found in the wrong group.
 			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
 			const retiredVehicles = readdirSync("src/seed/categories/vehicles")
 				.filter((file) => file.endsWith(".json"))
@@ -138,6 +138,10 @@ describe("Settings page (spec §7)", () => {
 					"collectibles/stunt-jumps",
 					"collectibles/sunken-treasure",
 					"collectibles/time-trials",
+					"places/gambit-bay",
+					"places/kelly-county",
+					"places/paradise-garage",
+					"places/the-lake",
 					"vehicles/pay-n-spray",
 					"vehicles/vehicle-customization",
 					"vehicles/vehicle-garages",

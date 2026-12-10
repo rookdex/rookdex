@@ -86,6 +86,207 @@
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
 				}
 			]
+		},
+		{
+			"id": "places/vc-port",
+			"name": "Port Vice City",
+			"status": "confirmed",
+			"aliases": ["VC Port"],
+			"description": "A Vice City district at the port, which Rockstar bills as the cruise ship capital of the world.",
+			"sources": [
+				{
+					"url": "https://www.rockstargames.com/VI/only-in-leonida",
+					"title": "Only in Leonida - Grand Theft Auto VI - Rockstar Games"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-locations/",
+					"title": "Every GTA 6 location revealed"
+				},
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/decor-district",
+			"name": "Decor District",
+			"status": "confirmed",
+			"description": "A Vice City district next to Stockyard.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/la-perle",
+			"name": "La Perle",
+			"status": "confirmed",
+			"description": "A district in north Vice City, next to Stockyard and Bayside.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/bayside",
+			"name": "Bayside",
+			"status": "confirmed",
+			"description": "A Vice City district on the game's map, next to La Perle.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/crosstown",
+			"name": "Crosstown",
+			"status": "confirmed",
+			"description": "A Vice City district between Downtown and La Perle.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/rockridge",
+			"name": "Rockridge",
+			"status": "confirmed",
+			"description": "A Vice City district on the game's map.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/balsero",
+			"name": "Balsero",
+			"status": "confirmed",
+			"description": "A Vice City district on the game's map.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/downtown",
+			"name": "Downtown",
+			"status": "confirmed",
+			"description": "A Vice City district just east of Little Cuba.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/salton",
+			"name": "Salton",
+			"status": "confirmed",
+			"description": "A Vice City district on the game's map.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/tequesta",
+			"name": "Tequesta",
+			"status": "confirmed",
+			"description": "A Vice City district on the game's map.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/tequesta-retreat",
+			"name": "Tequesta Retreat",
+			"status": "confirmed",
+			"description": "A Vice City district on the game's map.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/peacock-bay",
+			"name": "Peacock Bay",
+			"status": "confirmed",
+			"description": "A Vice City district on the game's map.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
 		}
 	]
 }

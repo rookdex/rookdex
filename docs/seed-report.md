@@ -802,3 +802,51 @@ Three categories get their first items: 211 new ids, plus the PTT raid moved in 
   description. The group's second source (IGN's map) backs the count, not the name.
 - **Stick Ups:** the three Stick Ups tabs hold 107 stores (72 + 14 + 21), while the published
   100 % line says 91. There is no checklist file yet, so nothing changes; the gap is noted here.
+
+### Round 5 seed fixes, 10.12.2026
+
+Content research round 5 checked the open name conflicts and the Places groups against the released
+game. Every id below is kept, so a tick on it stays. Retired items stay in the seed with
+`retired: true` and show under removed items in Settings.
+
+**Renamed (2).** The old name stays as a search alias.
+
+| Id | Was | Now | Sources |
+|---|---|---|---|
+| collections/book-swap-badlands-revenge | Badlands Revenge | Badlands Revenge: Ride Like Hell | PowerPyx; IGN |
+| collections/watch-34 | Luxury Watch 34 | Crowex Ambassador 4 | Beebom; IGN |
+
+Beebom lists all 34 watches by finish: 3 Quantums, 6 Ambassadors and 4 Haute Grandeurs. IGN agrees
+on a sixth Ambassador. Only mapmaster.io has a fourth Quantum, so it is no longer a source for this
+watch. Time Jackers Rewind keeps its name (no colon, as Dork, Push Square and PowerPyx write it) and
+gains "Time Jackers: Rewind" as a search alias.
+
+**Marked Ultimate Edition (1).** `vehicles/vapid-dominator-67-buggy`, the base '67 Vapid Dominator
+Buggy. Two guides say a Standard copy never gets one and no source names a Standard copy, so the
+mark goes on. Cars drops from 153 to 152 and its Off-Road set from 8 to 7 (Standard counts; an
+Ultimate profile still sees 157 and 8). 30 items are now marked in all. The Crest Kayak stays
+unmarked: its world spawns point to a Standard copy.
+
+**Places.** The game has no counter for any Places group: no line on the 100 % list, no Progress
+tile and no map legend row. Each Places group without a `total` already reads that way, so no
+group changes. The fixes are about which group an entry sits in.
+
+- **Neighborhoods** gains the 11 Vice City districts that Rockstar's state map (read by
+  AllThingsHow) and PowerPyx's in-game map both name: Decor District, La Perle, Bayside, Crosstown,
+  Rockridge, Balsero, Downtown, Salton, Tequesta, Tequesta Retreat and Peacock Bay. The twelfth,
+  Port Vice City, is the old VC Port landmark, moved here with its id and renamed. Bluegrass is on
+  the state map only, so it waits for a second source.
+- **Keys** gains the 7 keys of the island chain that both maps name: Key Lento, Shoeless Keys,
+  Corsair Key, Abismo Key, Maroon Key, Permit Keys and Riquezas Keys. Goose Key stays and gains
+  AllThingsHow as a third source (PowerPyx's map does not name it).
+- **Watson Bay** stays in Neighborhoods. It is not in Vice City (both maps put it in the
+  south-west mainland, next to Hamlet), but the group is not Vice City only.
+
+**Retired (4).** Each sat in a group it does not belong to, and no Places group fits it.
+
+| Id | Name | Why |
+|---|---|---|
+| places/kelly-county | Kelly County | a county, not one of Rockstar's six regions |
+| places/paradise-garage | Paradise Garage | a bonus garage, not one of the 8 the Garages group counts |
+| places/the-lake | Lake Leonida | a body of water, not a landmark |
+| places/gambit-bay | Gambit Bay | a body of water, not a landmark |

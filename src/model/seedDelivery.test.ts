@@ -204,6 +204,8 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 	// them. The vehicle copies of the two Ultimate mod shops are retired; Places keeps the marked ones.
 	// The Collections PR retired the Find Cars for Wyman umbrella and marks its five cars instead.
 	// The crime PR moved the PTT raid from Places to its gang, keeping its id and its mark.
+	// Round 5 (10.12.2026) marks the base Dominator Buggy: two guides say a Standard copy never gets
+	// one, and the owner made the call.
 	const marked = [
 		"collections/wyman-transgressor-67",
 		"collections/wyman-riata-70",
@@ -220,6 +222,7 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 		"vehicles/sirius-transgressor-67",
 		"vehicles/reynolds-kit-car",
 		"vehicles/vapid-riata-70",
+		"vehicles/vapid-dominator-67-buggy",
 		"vehicles/grotti-preziosa-cheetah",
 		"vehicles/shitzu-typhoon-squalo",
 		"vehicles/maibatsu-tropical-manchez",
@@ -248,12 +251,12 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 	})
 
 	it("drops each category's countable count by exactly its marked items (R2)", () => {
-		// The 29 rows in `marked` by category: collections 5, gangs 1, places 5, vehicles 13, weapons 5.
+		// The 30 rows in `marked` by category: collections 5, gangs 1, places 5, vehicles 14, weapons 5.
 		const drop: Record<string, number> = {
 			collections: 5,
 			gangs: 1,
 			places: 5,
-			vehicles: 13,
+			vehicles: 14,
 			weapons: 5,
 		}
 		const countsFalse = new Set(

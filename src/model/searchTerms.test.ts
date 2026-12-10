@@ -290,6 +290,11 @@ describe("search terms (spec §3.2)", () => {
 				.map((i) => i.id)
 				.sort()
 		).toEqual([
+			// Round 5 (10.12.2026): a county, a garage outside the 8 for sale and two bodies of water.
+			"places/gambit-bay",
+			"places/kelly-county",
+			"places/paradise-garage",
+			"places/the-lake",
 			"vehicles/pay-n-spray",
 			"vehicles/vehicle-customization",
 			"vehicles/vehicle-garages",

@@ -1130,8 +1130,9 @@
 		{
 			"id": "collections/book-swap-badlands-revenge",
 			"set": "book-swaps",
-			"name": "Badlands Revenge",
+			"name": "Badlands Revenge: Ride Like Hell",
 			"status": "confirmed",
+			"aliases": ["Badlands Revenge"],
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/",
@@ -1141,8 +1142,7 @@
 					"url": "https://www.ign.com/wikis/gta-6/Book_Swaps",
 					"title": "Book Swaps - GTA 6 Guide - IGN"
 				}
-			],
-			"aliases": ["Badlands Revenge: Ride Like Hell"]
+			]
 		},
 		{
 			"id": "collections/meditation-first",
@@ -4563,13 +4563,13 @@
 		{
 			"id": "collections/watch-34",
 			"set": "luxury-watches",
-			"name": "Luxury Watch 34",
+			"name": "Crowex Ambassador 4",
 			"status": "confirmed",
-			"description": "The 34th watch. Guides disagree on its model: mapmaster.io lists a third B&G Ark Royal Quantum, IGN a sixth Crowex Ambassador.",
+			"aliases": ["Luxury Watch 34"],
 			"sources": [
 				{
-					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
-					"title": "Luxury Watch - GTA 6 map - mapmaster.io"
+					"url": "https://beebom.com/gta-6-luxury-watches-locations/",
+					"title": "All GTA 6 Luxury Watch Locations | Beebom"
 				},
 				{
 					"url": "https://www.ign.com/wikis/gta-6/Discovered_Styles",

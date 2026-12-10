@@ -1,7 +1,7 @@
 {
 	"group": "cars",
 	"order": 1,
-	"total": 153,
+	"total": 152,
 	"sort": "file",
 	"sources": [
 		{
@@ -28,7 +28,7 @@
 		},
 		{
 			"id": "off-road",
-			"total": 8
+			"total": 7
 		},
 		{
 			"id": "pickups",
@@ -685,7 +685,7 @@
 			"name": "'67 Vapid Dominator Buggy",
 			"status": "confirmed",
 			"aliases": ["1967 Vapid Dominator Buggy"],
-			"description": "A Mud Club off-roader styled after a lifted first-generation Ford Mustang, made for the backwoods of Mount Kalaga. The Ultimate Edition adds a bonus copy stored at the Paradise Garage in Watson Bay.",
+			"description": "A Mud Club off-roader styled after a lifted first-generation Ford Mustang, made for the backwoods of Mount Kalaga. Stored at the Paradise Garage in Watson Bay.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -711,7 +711,8 @@
 					"url": "https://www.redbull.com/int-en/gta-6-ultimate-edition-bonuses",
 					"title": "Red Bull: GTA 6 Ultimate Edition bonuses"
 				}
-			]
+			],
+			"edition": "ultimate"
 		},
 		{
 			"id": "vehicles/mer-can-blast",
