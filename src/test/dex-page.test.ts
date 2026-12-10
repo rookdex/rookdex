@@ -92,6 +92,13 @@ describe("Dex category page (category pages spec §5)", () => {
 		expect(dex.ultimate).toBeGreaterThan(0)
 		const lede = text((await page("en", "vehicles")).querySelector(".lede"))
 		expect(lede).toBe(`${dex.total} vehicles. ${dex.ultimate} of them need the Ultimate Edition.`)
+		// The product name alone is English on nb (edition spec §6).
+		const nb = (await page("nb", "vehicles")).querySelector(".lede")
+		expect(text(nb)).toBe(`${dex.total} kjøretøy. ${dex.ultimate} av dem krever Ultimate Edition.`)
+		const marked = [...(nb?.querySelectorAll("[lang]") ?? [])]
+		expect(marked.map((el) => [el.getAttribute("lang"), el.textContent])).toEqual([
+			["en", "Ultimate Edition"],
+		])
 	})
 
 	it("keeps sources in a closed dropdown that counts them", async () => {

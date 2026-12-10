@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n"
 import Chevron from "../../../components/Chevron.astro"
 import ChipNav from "../../../components/ChipNav.astro"
 import DexCard from "../../../components/dex/DexCard.astro"
-import { isLocale, type Locale, locales, seedLabel, translator } from "../../../i18n"
+import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
 import Base from "../../../layouts/Base.astro"
 import { dexCategory, dexCopy } from "../../../model/dex"
 import { categoryIds, seedItems } from "../../../model/seed"
@@ -25,6 +25,10 @@ const { t } = tr
 const live = seedItems.filter((item) => !item.retired)
 const dex = dexCategory(live, String(category))
 const copy = dexCopy(tr, dex)
+const itemLang = seedLang(locale as Locale)
+// The lede's Ultimate sentence names the product; split on it so the name alone carries lang.
+const product = tr.t("edition.ultimate")
+const ledeParts = copy.lede.split(product)
 const tracker = getRelativeLocaleUrl(locale as Locale, "tracker")
 // Only the other categories: every card already lists its own sources.
 const more = categoryIds(live)
@@ -37,7 +41,10 @@ const more = categoryIds(live)
 
 <Base locale={locale} title={copy.title} description={copy.description} path={`dex/${dex.id}`} cardsWide>
 	<h1>{seedLabel(t, "category", dex.id)}</h1>
-	<p class="lede">{copy.lede}</p>
+	{/* The product name is English on every page (edition spec §6), as on the index tile. */}
+	<p class="lede">
+		{ledeParts.map((part, i) => (i === 0 ? part : [<span lang={itemLang}>{product}</span>, part]))}
+	</p>
 	{
 		// One chip would jump to the only group, so a one-group category gets none (as the tracker).
 		dex.groups.length > 1 && (
@@ -176,8 +183,10 @@ const more = categoryIds(live)
 
 	/* The tracker's set bar as a plain hairline: it runs from the count to the chevron and marks
 	   where the set starts. No fill, since the Dex tracks nothing. */
+	/* A zero basis, so in a tight row the rule shrinks away before the chevron wraps. */
 	.set-rule {
-		flex: 1 1 2rem;
+		flex: 1 1 0;
+		min-inline-size: 0;
 		block-size: 1px;
 		background: var(--border);
 	}
@@ -195,8 +204,10 @@ const more = categoryIds(live)
 		display: none;
 	}
 
-	.item-set:not([open]) > summary:hover {
-		background: var(--bg-hover);
+	@media (hover: hover) {
+		.item-set:not([open]) > summary:hover {
+			background: var(--bg-hover);
+		}
 	}
 
 	/* Folded sets in a run sit closer, like a list of drawers. */
