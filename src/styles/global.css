@@ -2381,8 +2381,10 @@ html:has(.search-row) {
 	margin-block-start: var(--space-2);
 }
 
+/* A px basis: the bar is not text, so at 200 % text it does not push the chevron onto a line of
+   its own in a folded set at 320 px. */
 .set-bar {
-	flex: 1 1 4rem;
+	flex: 1 1 48px;
 	max-inline-size: 8rem;
 	block-size: 4px;
 	border-radius: 2px;
