@@ -1,7 +1,8 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { foundIds, type SearchView, searchView } from "../../model/search"
 import { ITEM_TERMS, SEARCH_TERMS } from "../../model/searchTerms"
 import type { TrackerState } from "../../model/tracker"
+import type { TrackItem } from "../../model/trackItems"
 import { clearFlag, HIDE_FOUND_KEY, readFlag, writeFlag } from "../seenFlag"
 
 export type SearchSource = Pick<
@@ -17,6 +18,10 @@ export interface SearchChange {
 	hideFound?: boolean
 	/** The categories on screen for this change; the current ones when left out. */
 	revealed?: string[]
+	/** The items for this change, read from the model after it; the rendered ones when left out. A
+	 *  chunk that has landed reaches the render a task later, so a handler that reads `revealed`
+	 *  from the model reads the items there too, and the two always agree. */
+	items?: TrackItem[]
 }
 
 export interface Search {
@@ -78,6 +83,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 	}
 
 	function viewOf(
+		items: TrackItem[],
 		selected: string[],
 		groups: string[],
 		sets: string[],
@@ -86,7 +92,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 		revealed?: ReadonlySet<string>
 	): SearchView {
 		return searchView({
-			items: source.items,
+			items,
 			selected,
 			groups,
 			sets,
@@ -99,11 +105,28 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 	}
 
 	// Only the categories whose text has loaded are on screen, so only they count.
-	const shown = new Set(source.revealed)
+	const shown = useMemo(() => new Set(source.revealed), [source.revealed])
+	// Worked out again only when one of its inputs changes, not on every render of the tracker: a
+	// scroll step or a spoken line leaves the view as it was.
+	const view = useMemo(
+		() =>
+			searchView({
+				items: source.items,
+				selected: source.selected,
+				groups: source.groups,
+				sets: source.sets,
+				query,
+				hidden,
+				terms: SEARCH_TERMS,
+				itemTerms: ITEM_TERMS,
+				revealed: shown,
+			}),
+		[source.items, source.selected, source.groups, source.sets, query, hidden, shown]
+	)
 	return {
 		query,
 		hideFound,
-		view: viewOf(source.selected, source.groups, source.sets, query, hidden, shown),
+		view,
 		setQuery,
 		clearQuery: () => setQuery(""),
 		toggleHideFound() {
@@ -115,6 +138,7 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 		resnapshot: () => setImports((n) => n + 1),
 		viewFor: (change) =>
 			viewOf(
+				change.items ?? source.items,
 				change.selected ?? source.selected,
 				change.groups ?? source.groups,
 				change.sets ?? source.sets,

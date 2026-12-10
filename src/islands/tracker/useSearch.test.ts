@@ -121,6 +121,18 @@ describe("useSearch (tracker search spec §3.4)", () => {
 		).toEqual([GATOR])
 	})
 
+	it("searches the items viewFor is given, not the rendered ones, when it is given them", () => {
+		const { result } = setup()
+		// Text that landed in the model a task before the render reaches it.
+		const landed = fixtures.map((item) =>
+			item.id === PELICAN ? { ...item, aliases: ["zzlanded"] } : item
+		)
+		expect(result.current.viewFor({ query: "zzlanded" }).visible).toEqual([])
+		expect(
+			result.current.viewFor({ query: "zzlanded", items: landed }).visible.map((item) => item.id)
+		).toEqual([PELICAN])
+	})
+
 	it("takes a new snapshot when Hide found is switched on", () => {
 		const { result } = setup({ records: found(PELICAN) })
 		act(() => result.current.toggleHideFound())

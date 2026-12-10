@@ -497,9 +497,25 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	// reads started before such a change drops its patch instead of putting the old view back.
 	let changes = 0
 
-	function set(patch: Partial<TrackerState>): void {
+	// Set while a quiet change waits to be told to the listeners.
+	let untold = false
+
+	/** A quiet change is in the state at once but reaches the listeners on the next task, so the
+	 *  chunks that land while the page is busy rendering cost one render together, not one each
+	 *  (tracker load time). Any other change tells the listeners at once and carries it along. */
+	function set(patch: Partial<TrackerState>, { quiet = false } = {}): void {
 		if ("records" in patch || "profiles" in patch || "profileId" in patch) changes++
 		state = { ...state, ...patch }
+		if (quiet) {
+			if (!untold) setTimeout(() => untold && tell(), 0)
+			untold = true
+			return
+		}
+		tell()
+	}
+
+	function tell(): void {
+		untold = false
 		for (const listener of listeners) listener()
 	}
 
@@ -577,11 +593,14 @@ export function createTracker(deps: TrackerDeps): Tracker {
 					[category]: outcome.ok ? "ready" : outcome.reason,
 				}
 				if (outcome.ok) all = withText(all, outcome.text)
-				set({
-					...(outcome.ok ? { items: forEdition(all, seedGroups, state.edition).items } : {}),
-					chunks,
-					revealed: revealNow(chunks, state.selected),
-				})
+				set(
+					{
+						...(outcome.ok ? { items: forEdition(all, seedGroups, state.edition).items } : {}),
+						chunks,
+						revealed: revealNow(chunks, state.selected),
+					},
+					{ quiet: true }
+				)
 				// The rest follow quietly, so a later tile press is instant. Only never-started ones:
 				// a failed chunk waits for a press, refresh() or the online event. Chunks only, not the
 				// store: the rest need not wait for it.
