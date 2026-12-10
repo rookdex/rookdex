@@ -79,6 +79,7 @@ const more = categoryIds(live)
 							<summary>
 								<h3>{seedLabel(t, "set", section.set.id)}</h3>
 								<span class="set-count">{section.items.length}</span>
+								<span class="set-rule" aria-hidden="true" />
 								<Chevron down />
 							</summary>
 							{section.note && <p class="item-listed">{t("tracker.listed", section.note)}</p>}
@@ -162,9 +163,44 @@ const more = categoryIds(live)
 		}
 	}
 
-	/* Sets reuse the global .item-set summary rules; only the grid under them is the Dex page's. */
+	/* Sets reuse the global .item-set summary rules; the rest is the Dex page's, so the tracker
+	   keeps its look. A set is spaced off the one before it by twice the 12 px between card rows,
+	   so the sets read as sections and not as more rows. */
+	.item-set {
+		margin-block-start: var(--space-4);
+	}
+
 	.item-set > .dex-grid {
-		margin-block-end: var(--space-3);
+		margin-block-end: var(--space-2);
+	}
+
+	/* The tracker's set bar as a plain hairline: it runs from the count to the chevron and marks
+	   where the set starts. No fill, since the Dex tracks nothing. */
+	.set-rule {
+		flex: 1 1 2rem;
+		block-size: 1px;
+		background: var(--border);
+	}
+
+	/* A folded set closes into a raised bar, so it reads as folded without reading the chevron. The
+	   bar's inline padding keeps the heading off its edge; the hairline would only double the box. */
+	.item-set:not([open]) > summary {
+		padding-inline: 12px;
+		border: 1px solid var(--border);
+		background: var(--bg-raised);
+	}
+
+	.item-set:not([open]) > summary > .set-rule {
+		visibility: hidden;
+	}
+
+	.item-set:not([open]) > summary:hover {
+		background: var(--bg-hover);
+	}
+
+	/* Folded sets in a run sit closer, like a list of drawers. */
+	.item-set:not([open]) + .item-set:not([open]) {
+		margin-block-start: var(--space-2);
 	}
 
 	/* The listed note keeps a gap above the cards under a group heading, as global.css gives it

@@ -19,11 +19,17 @@ function rule(prelude: string): string | undefined {
 
 const prose = ":where(.news, .privacy p, .guide > :is(p, ul, ol)) a"
 
-describe("link style: cyan, underlined only in running text", () => {
-	it("draws a link cyan with no underline by default", () => {
+describe("link style: cyan and underlined only in running text", () => {
+	it("draws a link in text ink with no underline by default", () => {
 		const body = rule("a")
-		expect(body).toContain("color: var(--link);")
+		expect(body).toContain("color: var(--text);")
 		expect(body).toContain("text-decoration: none;")
+	})
+
+	// Cyan has two jobs (tokens.css): links inside running text and the horizon in the mark.
+	it("keeps cyan for links inside running text only", () => {
+		expect(rule(prose)).toContain("color: var(--link);")
+		expect(css.match(/(?<![\w-])color: var\(--link\);/g)).toHaveLength(1)
 	})
 
 	// WCAG 1.4.1: inside a sentence, color alone does not set a link apart from the words around it.

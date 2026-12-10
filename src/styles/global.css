@@ -57,16 +57,17 @@ svg {
 	display: none !important;
 }
 
-/* Cyan, no underline. A link outside running text stands on its own line or row, where its
-   position and color mark it (Settings redesign). */
+/* Text ink, no underline. A link outside running text stands on its own line or row, where its
+   position and its chevron or ↗ mark it; cyan is kept for links inside running text. */
 a {
-	color: var(--link);
+	color: var(--text);
 	text-decoration: none;
 }
 
-/* Links inside running text keep an underline: there color alone would not set them apart from
-   the words around them (WCAG 1.4.1). :where() keeps this as light as the rule above. */
+/* Links inside running text are cyan and keep an underline: there color alone would not set them
+   apart from the words around them (WCAG 1.4.1). :where() keeps this as light as the rule above. */
 :where(.news, .privacy p, .guide > :is(p, ul, ol)) a {
+	color: var(--link);
 	text-decoration: underline;
 	text-underline-offset: 0.15em;
 	text-decoration-thickness: 1px;
@@ -638,7 +639,7 @@ p {
 		text-decoration-thickness: 2px;
 	}
 
-	/* Keeps its cyan: only the background lifts. */
+	/* Keeps its ink: only the background lifts. */
 	.go-link:hover {
 		background: var(--bg-hover);
 	}
@@ -2599,9 +2600,10 @@ html:has(.search-row) {
 	color: var(--accent);
 }
 
+/* A tint of the text ink, not --bg-hover: the card under it already lifts to --bg-hover. */
 .item .item-book:focus-visible {
-	color: var(--link);
-	background: color-mix(in srgb, var(--link) 12%, transparent);
+	color: var(--text);
+	background: color-mix(in srgb, var(--text) 10%, transparent);
 }
 
 /* data-arrived marks the card you land on from a Sources back link: Chromium does not report
@@ -2620,15 +2622,15 @@ html:has(.search-row) {
 	}
 
 	.item .item-book:hover {
-		color: var(--link);
-		background: color-mix(in srgb, var(--link) 12%, transparent);
+		color: var(--text);
+		background: color-mix(in srgb, var(--text) 10%, transparent);
 	}
 }
 
 @media (hover: none) {
 	.item .item-book:active {
-		color: var(--link);
-		background: color-mix(in srgb, var(--link) 12%, transparent);
+		color: var(--text);
+		background: color-mix(in srgb, var(--text) 10%, transparent);
 	}
 }
 
@@ -3056,7 +3058,7 @@ html:has(.search-row) {
 .link-tile .tile-title svg {
 	margin-inline-start: var(--space-1);
 	vertical-align: -0.125em;
-	color: var(--link);
+	color: var(--text-muted);
 }
 
 .link-tile .tile-body {
@@ -3398,7 +3400,7 @@ html:has(.search-row) {
 
 .ledger-row .row-chevron {
 	grid-area: chev;
-	color: var(--link);
+	color: var(--text-muted);
 }
 
 .tag {

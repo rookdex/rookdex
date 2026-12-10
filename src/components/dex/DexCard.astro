@@ -125,14 +125,14 @@ const meta = [itemType(t, item), seedLabel(t, "group", item.group)]
 		min-width: 0;
 	}
 
-	/* The card a link pointed at, as on the Sources page. */
+	/* The card a link pointed at, as on the Sources page: pink, like the tracker card you land on. */
 	.dex-card:target {
-		border-color: var(--link);
+		border-color: var(--accent);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		.dex-card:target {
-			box-shadow: 0 0 16px color-mix(in srgb, var(--link) 20%, transparent);
+			box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 20%, transparent);
 		}
 	}
 
@@ -190,7 +190,7 @@ const meta = [itemType(t, item), seedLabel(t, "group", item.group)]
 		/* Padding instead of a minimum height, so a label that wraps keeps the chevron on its first line. */
 		padding-block: calc((var(--tap) - 1lh) / 2);
 		gap: var(--space-2);
-		color: var(--link);
+		color: var(--text);
 		cursor: pointer;
 		list-style: none;
 	}
