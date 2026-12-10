@@ -52,7 +52,9 @@ beforeEach(() => {
 })
 
 const ready = () => renderReady(<Tracker locale="en" />, "Alpha")
-const groupHead = () => document.getElementById("group-vehicles/cars")?.parentElement as HTMLElement
+// The group's fold: its count sits in the summary, its listed note right under it.
+const groupHead = () =>
+	document.getElementById("group-vehicles/cars")?.closest("details") as HTMLElement
 
 describe("The Ultimate Edition label (edition spec §6)", () => {
 	it("shows on a marked card's meta line and describes its checkbox", async () => {

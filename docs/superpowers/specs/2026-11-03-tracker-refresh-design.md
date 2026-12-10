@@ -93,6 +93,7 @@ Five new icons in the existing style (24 viewBox, 2 px stroke, `currentColor`, `
 
 - **Category:** icon tile, the name as `h2` in Bebas Neue (40 px from 1024 px, 32 px below), "40 of 148" in Bebas Neue 22 px muted (a sibling of the `h2`, not inside it, so the headings list and the existing heading-name tests read just "Vehicles"), then a 2 px line with the brand gradient fading to transparent at the edge. Bebas Neue has capitals only, so "of" shows as "OF". The line is decorative (`aria-hidden`).
 - **Group:** the `h3` in 14 px, bold, white, uppercase with letter spacing, then "12 of 61" in 13 px muted, also outside the heading. A 1 px `--border` line above each group.
+- **Group folding (added 04.12):** each group folds like a set. The head is a `<details>` summary with the `h3`, the count, a bar and a chevron; a closed group renders no cards, so it spends none of the scroll fill, and a pressed group or type chip, a Last found jump or a `#item-` arrival opens it again.
 - The counts come in as props: `perCategory` (exists) and a new `perGroup` in `src/model/stats.ts`, both over `countable(items)` and the records, never over `view.visible`.
 - Heading levels and ids stay as today, so `aria-labelledby` and the search tests keep working.
 
