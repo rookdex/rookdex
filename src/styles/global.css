@@ -2023,19 +2023,19 @@ html:has(.search-row) {
 	text-align: start;
 }
 
-.group-chips .chip-check {
+:is(.group-chips, .type-chips) .chip-check {
 	flex: none;
 	width: 0.875em;
 	text-align: center;
 }
 
 /* A long Norwegian label wraps inside its chip instead of widening the row. */
-.group-chips .chip-name {
+:is(.group-chips, .type-chips) .chip-name {
 	min-width: 0;
 	overflow-wrap: break-word;
 }
 
-.group-chips .chip-count {
+:is(.group-chips, .type-chips) .chip-count {
 	flex: none;
 	color: var(--text-muted);
 	font-variant-numeric: tabular-nums;
@@ -2067,22 +2067,180 @@ html:has(.search-row) {
 	}
 }
 
+/* Type chips (filters spec §3): one level under the group chips, so they read as a sub-row. A line
+   sets the rows apart from the group chips (12 px above it, 12 px to the first pill), and the
+   chips are smaller and lighter: muted text on no fill, pressed as a pink-tinted pill with a pink
+   edge and the ✓. The pill is a 34 px ::before inside the 44 px button, so the hit area stays
+   44 px. The focus ring and hover lift draw on the pill, not on the bigger box. */
+.type-rows {
+	margin: 0 0 19px;
+	padding-top: 7px;
+	border-top: 1px solid var(--border);
+}
+
+/* Under a group chip row, the line moves up to 12 px below it. */
+.group-chips + .type-rows {
+	margin-top: -12px;
+}
+
+/* The row is a fieldset for its group role (R18), reset as .group-chips is. The wrapped lines
+   sit 10 px apart between pills: the 44 px boxes touch, each pill 5 px in from its box. */
+.type-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 6px;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+/* As on the group chips, an unpressed chip carries the ✓'s width (0.875em plus the 6 px gap) as
+   extra inline padding, so a press never changes its width (R19). */
+.type-chips button {
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	min-height: var(--tap);
+	padding: 10px calc(11px + 0.4375em);
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: var(--text-muted);
+	font: inherit;
+	font-size: 0.8125rem;
+	line-height: 1.25;
+	text-align: start;
+	transition: color 120ms;
+}
+
+.type-chips button::before {
+	content: "";
+	position: absolute;
+	inset: 5px 0;
+	z-index: -1;
+	border: 1px solid var(--border);
+	border-radius: inherit;
+	transition:
+		background-color 120ms,
+		border-color 120ms;
+}
+
+.type-chips button[aria-pressed="true"] {
+	padding-inline: 8px;
+	color: var(--text);
+}
+
+.type-chips button[aria-pressed="true"]::before {
+	border-color: var(--accent);
+	background: color-mix(in srgb, var(--accent) 20%, var(--bg));
+}
+
+.type-chips button[aria-pressed="true"] :is(.chip-check, .chip-count) {
+	color: inherit;
+}
+
+.type-chips button[aria-pressed="true"] .chip-check {
+	color: var(--accent);
+}
+
+.type-chips button:focus-visible {
+	outline: none;
+}
+
+.type-chips button:focus-visible::before {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* White on the pressed pill's pink edge, as on the pink surfaces (spec §12). */
+.type-chips button[aria-pressed="true"]:focus-visible::before {
+	outline-color: var(--text);
+}
+
+.type-chips button:not([aria-pressed="true"]):focus-visible {
+	color: var(--text);
+}
+
+.type-chips button:not([aria-pressed="true"]):focus-visible::before {
+	background: var(--bg-hover);
+}
+
+@media (hover: hover) {
+	.type-chips button:not([aria-pressed="true"]):hover {
+		color: var(--text);
+	}
+
+	.type-chips button:not([aria-pressed="true"]):hover::before {
+		border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+		background: var(--bg-hover);
+	}
+}
+
+@media (hover: none) {
+	.type-chips button:not([aria-pressed="true"]):active::before {
+		background: var(--bg-hover);
+	}
+}
+
+/* After the pressed rules above, which have the same specificity. */
+@media (forced-colors: active) {
+	.type-chips button[aria-pressed="true"] {
+		forced-color-adjust: none;
+		color: HighlightText;
+	}
+
+	.type-chips button[aria-pressed="true"]::before {
+		forced-color-adjust: none;
+		background: Highlight;
+		border-color: Highlight;
+	}
+
+	.type-chips button[aria-pressed="true"] .chip-check {
+		color: inherit;
+	}
+
+	.type-chips button[aria-pressed="true"]:focus-visible::before {
+		outline-color: CanvasText;
+	}
+}
+
 .item-groups {
 	display: grid;
 	gap: 40px;
 }
 
 .item-group {
-	padding-top: 20px;
+	padding-top: 8px;
 	border-top: 1px solid var(--border);
 }
 
+/* A group folds like a set: the head is the details' summary, a 44 px flex row with the heading as
+   its direct child, so screen readers reach it. The 8 px above and the 44 px row put the heading
+   about 20 px under the line, as before it folded. */
 .group-head {
 	display: flex;
 	flex-wrap: wrap;
+	/* The name and the count share a baseline; the lines sit in the middle of the 44 px row. */
 	align-items: baseline;
+	align-content: center;
 	gap: var(--space-1) 10px;
-	margin-bottom: 14px;
+	min-height: var(--tap);
+	margin-bottom: 2px;
+	list-style: none;
+	cursor: pointer;
+	border-radius: var(--radius);
+}
+
+.group-head::-webkit-details-marker {
+	display: none;
+}
+
+.group-head > :is(.set-bar, svg) {
+	align-self: center;
 }
 
 /* A label, so it stands apart from the count by weight, size and ink. */
@@ -2162,7 +2320,7 @@ html:has(.search-row) {
 	background: var(--accent);
 }
 
-.item-set > summary > svg {
+:is(.item-set, .group-fold) > summary > svg {
 	flex: none;
 	inline-size: 16px;
 	block-size: 16px;
@@ -2170,12 +2328,12 @@ html:has(.search-row) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.item-set > summary > svg {
+	:is(.item-set, .group-fold) > summary > svg {
 		transition: rotate 150ms;
 	}
 }
 
-.item-set[open] > summary > svg {
+:is(.item-set, .group-fold)[open] > summary > svg {
 	rotate: 180deg;
 }
 
@@ -2186,13 +2344,9 @@ html:has(.search-row) {
 	font-size: 0.8125rem;
 }
 
-.group-head .item-listed {
-	flex-basis: 100%;
-}
-
-/* Inside a set the note sits between the summary and the cards; the gap keeps it off the first
-   card, on the tracker and the Dex alike. */
-.item-set > .item-listed {
+/* Inside a group or a set the note sits between the summary and the cards; the gap keeps it off
+   the first card, on the tracker and the Dex alike. */
+:is(.item-set, .group-fold) > .item-listed {
 	margin-block-end: 12px;
 }
 

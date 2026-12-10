@@ -213,7 +213,7 @@ describe("group chips (spec §14.1)", () => {
 	it("keeps a chip's width when the ✓ appears (R19)", () => {
 		expect(rule(".group-chips button")).toMatch(/padding:\s*4px calc\(13px \+ 0\.4375em\)/)
 		expect(rule('.group-chips button[aria-pressed="true"]')).toMatch(/padding-inline:\s*10px/)
-		expect(rule(".group-chips .chip-check")).toMatch(/width:\s*0\.875em/)
+		expect(rule(":is(.group-chips, .type-chips) .chip-check")).toMatch(/width:\s*0\.875em/)
 	})
 
 	it("gives a pressed chip the white focus ring and the forced-colors Highlight", () => {
@@ -237,5 +237,32 @@ describe("group chips (spec §14.1)", () => {
 		const unpressed = states.filter((s) => !s.includes('button[aria-pressed="true"]:'))
 		expect(unpressed.length).toBeGreaterThanOrEqual(3)
 		for (const s of unpressed) expect(s).toContain(':not([aria-pressed="true"])')
+	})
+})
+
+describe("type chips (filters spec §3)", () => {
+	it("rules the type rows off from the group chips", () => {
+		expect(rule(".type-rows")).toMatch(/border-top:\s*1px solid var\(--border\)/)
+	})
+
+	it("keeps a 44 px hit area while the pill is smaller and the text lighter", () => {
+		const button = rule(".type-chips button")
+		expect(button).toMatch(/min-height:\s*var\(--tap\)/)
+		expect(button).toMatch(/font-size:\s*0\.8125rem/)
+		expect(button).toMatch(/color:\s*var\(--text-muted\)/)
+		expect(rule(".type-chips button::before")).toMatch(/inset:\s*5px 0/)
+	})
+
+	it("keeps a chip's width when the ✓ appears (R19)", () => {
+		expect(rule(".type-chips button")).toMatch(/padding:\s*10px calc\(11px \+ 0\.4375em\)/)
+		expect(rule('.type-chips button[aria-pressed="true"]')).toMatch(/padding-inline:\s*8px/)
+	})
+
+	it("puts the forced-colors Highlight after the pink pressed pill", () => {
+		const pressed = /\.type-chips button\[aria-pressed="true"\]::before\s*\{[^}]*var\(--accent\)/
+		const forced =
+			/@media \(forced-colors: active\)\s*\{\s*\.type-chips button\[aria-pressed="true"\]\s*\{[^}]*HighlightText/
+		expect(css).toMatch(forced)
+		expect(css.search(forced)).toBeGreaterThan(css.search(pressed))
 	})
 })

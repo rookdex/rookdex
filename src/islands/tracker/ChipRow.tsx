@@ -17,6 +17,8 @@ interface Props {
 	/** Keyed like the chips, over every item, never the filtered view (spec §2 Counts). */
 	counts: Record<string, Count>
 	onToggle: (key: string) => void
+	/** "type" draws the row one level down: smaller, lighter chips in `.type-chips`. */
+	kind?: "group" | "type"
 	t: Translate
 }
 
@@ -25,9 +27,9 @@ interface Props {
  * types under a pressed group (filters spec §3). The name carries the count in words, as a tile's
  * does, so the digits are hidden. A fieldset is the group role Biome accepts (R18).
  */
-export function ChipRow({ name, chips, pressed, counts, onToggle, t }: Props) {
+export function ChipRow({ name, chips, pressed, counts, onToggle, kind = "group", t }: Props) {
 	return (
-		<fieldset className="group-chips" aria-label={name}>
+		<fieldset className={kind === "type" ? "type-chips" : "group-chips"} aria-label={name}>
 			{chips.map(({ key, label }) => {
 				const on = pressed.includes(key)
 				const count = counts[key] ?? none
