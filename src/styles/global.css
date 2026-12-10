@@ -2483,24 +2483,6 @@ html:has(.search-row) {
 	overflow-wrap: anywhere;
 }
 
-/* Tier colors come from their own tokens so a theme can swap them without touching the accent. */
-.item-dot {
-	display: inline-block;
-	width: 7px;
-	height: 7px;
-	margin-inline-end: 6px;
-	border-radius: 50%;
-	vertical-align: 1px;
-}
-
-.item-dot[data-status="confirmed"] {
-	background: var(--tier-confirmed);
-}
-
-.item-dot[data-status="expected"] {
-	background: var(--tier-expected);
-}
-
 /* Two lines (spec §5.1); the full text stays in the DOM for screen readers. No 65ch cap: ch
    follows the font, and the swap from the fallback face would rewrap the clamp. */
 .item-desc {

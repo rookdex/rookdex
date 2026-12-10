@@ -1,9 +1,8 @@
 ---
-import { type Locale, seedLang, translator } from "../../i18n"
-import { NAME_SLOT } from "../../islands/Named"
+import { type Locale, seedLabel, seedLang, translator } from "../../i18n"
 import { BookIcon } from "../../islands/tracker/icons"
 import type { SeedItem } from "../../model/schema"
-import { dexStatus } from "../../model/status"
+import { itemType } from "../../model/itemType"
 import Chevron from "../Chevron.astro"
 import ExternalLink from "../ExternalLink.astro"
 import SourceList from "../SourceList.astro"
@@ -24,16 +23,17 @@ const itemLang = seedLang(locale)
 // Gate tips are numbered only when there is more than one, so each summary names its own tip.
 const gateCount = item.tips?.filter((tip) => tip.spoiler === "gate").length ?? 0
 let gateNo = 0
-// The precedent is a game title, English like the seed, so it alone carries lang on nb. Split
-// here rather than through Named, so the card stays plain Astro.
-const [statusBefore, statusAfter] = dexStatus(t, item, NAME_SLOT).split(NAME_SLOT)
+// "Coupe · Cars", or the group alone for an item outside any set, as on the tracker card.
+const meta = [itemType(t, item), seedLabel(t, "group", item.group)]
+	.filter((part) => part !== undefined)
+	.join(" · ")
 ---
 
 <article id={item.id} class="dex-card">
 	{level === 4 ? <h4 lang={itemLang}>{item.name}</h4> : <h3 lang={itemLang}>{item.name}</h3>}
-	<p class:list={["status", item.status]}>
-		<span class="dot" aria-hidden="true" /><span>{statusBefore}{statusAfter !== undefined && <span lang={itemLang}>{item.precedent}</span>}{statusAfter}{item.edition === "ultimate" && <span class="edition"> · <span lang={itemLang}>{t("edition.ultimate")}</span></span>}</span>
-	</p>
+	{/* One line on purpose: Astro keeps the whitespace between lines. The edition is the product
+	    name, English on every page (edition spec §6). */}
+	<p class="meta">{meta}{item.edition === "ultimate" && <span class="edition"> · <span lang={itemLang}>{t("edition.ultimate")}</span></span>}</p>
 	{
 		item.description && (
 			<p class="desc" lang={itemLang}>
@@ -142,35 +142,10 @@ const [statusBefore, statusAfter] = dexStatus(t, item, NAME_SLOT).split(NAME_SLO
 		font-weight: 600;
 	}
 
-	.status {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
+	.meta {
 		margin: 0;
 		color: var(--text-muted);
 		font-size: 0.8125rem;
-	}
-
-	.dot {
-		flex: none;
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-	}
-
-	.confirmed .dot {
-		background: var(--tier-confirmed);
-	}
-
-	.expected .dot {
-		background: var(--tier-expected);
-	}
-
-	/* Forced colors drop backgrounds; the border keeps the dot, and the word carries the status. */
-	@media (forced-colors: active) {
-		.dot {
-			border: 1px solid CanvasText;
-		}
 	}
 
 	.desc {
