@@ -1,5 +1,6 @@
 import { memo, useCallback, useLayoutEffect, useRef } from "react"
 import type { Translate } from "../../i18n"
+import { itemType } from "../../model/itemType"
 import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
 import {
@@ -11,7 +12,6 @@ import {
 	setSections,
 } from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
-import { itemType } from "../../model/itemType"
 import type { SetRow } from "../../model/tracker"
 import { groupItems, type TrackItem } from "../../model/trackItems"
 import { NAME_SLOT, Named } from "../Named"

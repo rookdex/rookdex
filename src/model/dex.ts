@@ -151,8 +151,7 @@ export function dexCopy({ t, plural }: Translator, category: DexCategory): DexCo
 		title: t(key(`seo.titles.dex.${category.id}`)),
 		// "557 vehicles. 13 of them need the Ultimate Edition." The second sentence only when the
 		// category has Ultimate items.
-		lede:
-			category.ultimate > 0 ? `${lede} ${plural("dex.ultimateLede", category.ultimate)}` : lede,
+		lede: category.ultimate > 0 ? `${lede} ${plural("dex.ultimateLede", category.ultimate)}` : lede,
 		description: plural(`dex.description.${category.id}` as PluralKey, category.total),
 	}
 }
