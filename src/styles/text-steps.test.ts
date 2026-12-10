@@ -9,7 +9,7 @@ const css = readFileSync(new URL("./global.css", import.meta.url), "utf8").repla
 /** The bodies of every rule whose selector list is exactly `prelude`, at any indent. */
 function rules(prelude: string): string {
 	const escaped = prelude.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-	const found = [...css.matchAll(new RegExp(`\\n\\t*${escaped} \\{([^}]*)\\}`, "g"))]
+	const found = [...css.matchAll(new RegExp(`(?<!,)\\n\\t*${escaped} \\{([^}]*)\\}`, "g"))]
 	return found.map((m) => m[1]).join("\n")
 }
 

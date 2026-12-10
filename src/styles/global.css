@@ -2433,6 +2433,11 @@ html:has(.search-row) {
 	.set-bar {
 		border: 1px solid CanvasText;
 	}
+	/* The set mark is a background only, which forced colors drop. */
+	.item-set > summary::before {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
 	.set-fill {
 		background: CanvasText;
 	}

@@ -89,11 +89,12 @@ function splitTitle(title: string): [string, string] {
 		white-space: normal;
 	}
 
-	/* The game screen's title line: the same height and ink as a link title above an outlet. */
+	/* The game screen's title line: the same height, ink and weight as a link title above an outlet. */
 	.game-source {
 		display: block;
 		padding-block: calc((var(--tap) - 1lh) / 2);
 		color: var(--text);
+		font-weight: 500;
 	}
 
 	.outlet {
