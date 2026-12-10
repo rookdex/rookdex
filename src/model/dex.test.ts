@@ -47,7 +47,10 @@ describe("dexCategory (category pages spec §4)", () => {
 	it("counts one category's items and its Ultimate Edition items", () => {
 		const dex = dexCategory(fixture, "animals")
 		expect(dex).toMatchObject({ id: "animals", total: 3, ultimate: 0 })
-		const marked = [{ ...fixture[0], edition: "ultimate" as const, uncounted: true }, ...fixture]
+		const marked: SeedItem[] = [
+			item("heron", "birds", "confirmed", { edition: "ultimate", uncounted: true }),
+			...fixture,
+		]
 		expect(dexCategory(marked, "animals")).toMatchObject({ total: 4, ultimate: 1 })
 	})
 
