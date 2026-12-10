@@ -45,6 +45,17 @@ const make = (
 	})
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
+/** Waits on microtasks only, never a timer, until every named chunk has landed in the state. */
+async function landed(
+	tracker: { getState(): { chunks: Record<string, string> } },
+	...ids: string[]
+) {
+	for (let i = 0; i < 50; i++) {
+		if (ids.every((id) => tracker.getState().chunks[id] === "ready")) return
+		await Promise.resolve()
+	}
+	throw new Error(`not landed: ${ids.join(", ")}`)
+}
 const calls = (loadChunk: { mock: { calls: [string][] } }) => loadChunk.mock.calls.map(([c]) => c)
 
 describe("chunk loading (spec §5)", () => {
@@ -68,6 +79,37 @@ describe("chunk loading (spec §5)", () => {
 		})
 		expect(tracker.getState().items[0].description).toBe("Two wheels.")
 		expect(tracker.getState().items[1].precedent).toBe("GTA V")
+	})
+
+	it("tells the listeners once for chunks that land in the same task, with the text in the state at once", async () => {
+		const { loadChunk, release } = staged()
+		const tracker = make(loadChunk)
+		await tracker.init()
+		const told = vi.fn()
+		tracker.subscribe(told)
+		release("vehicles")
+		release("animals")
+		// Both landings run as microtasks, before any timer.
+		await landed(tracker, "vehicles", "animals")
+		expect(tracker.getState().items[0].description).toBe("Two wheels.")
+		expect(told).not.toHaveBeenCalled()
+		await flush()
+		expect(told).toHaveBeenCalledTimes(1)
+	})
+
+	it("a change that is told at once carries a landed chunk along, and the later tell is dropped", async () => {
+		const { loadChunk, release } = staged()
+		const tracker = make(loadChunk)
+		await tracker.init()
+		const told = vi.fn()
+		tracker.subscribe(told)
+		release("vehicles")
+		await landed(tracker, "vehicles")
+		expect(told).not.toHaveBeenCalled()
+		tracker.selectCategories(["vehicles"])
+		expect(told).toHaveBeenCalledTimes(1)
+		await flush()
+		expect(told).toHaveBeenCalledTimes(1)
 	})
 
 	it("ends a category as offline when its loader rejects", async () => {

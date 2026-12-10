@@ -139,22 +139,37 @@ export function searchView({
 	const queryWords = words(query)
 	const all = selected.length === 0
 	const pressed = new Set(groups)
-	// The categories a chip narrows: there, only the pressed groups are inside (spec §14.1).
+	// The categories a chip narrows: there, only the pressed groups are inside (spec §14.1). Each
+	// pass over every item runs only when a chip is pressed: the list works this out on every load.
 	const narrowed = new Set(
-		items
-			.filter((item) => pressed.has(groupKey(item.category, item.group)))
-			.map((item) => item.category)
+		pressed.size === 0
+			? []
+			: items
+					.filter((item) => pressed.has(groupKey(item.category, item.group)))
+					.map((item) => item.category)
 	)
 	const pressedSets = new Set(sets)
 	const typeOf = (item: TrackItem) =>
 		item.set === undefined ? undefined : setKey(item.category, item.group, item.set)
 	// The groups a type chip narrows: there, only items in a pressed type are inside (filters spec §4).
 	const typed = new Set(
-		items.flatMap((item) => {
-			const key = typeOf(item)
-			return key !== undefined && pressedSets.has(key) ? [groupKey(item.category, item.group)] : []
-		})
+		pressedSets.size === 0
+			? []
+			: items.flatMap((item) => {
+					const key = typeOf(item)
+					return key !== undefined && pressedSets.has(key)
+						? [groupKey(item.category, item.group)]
+						: []
+				})
 	)
+	const isInside = (item: TrackItem) => {
+		if (!selected.includes(item.category)) return false
+		const key = groupKey(item.category, item.group)
+		if (narrowed.has(item.category) && !pressed.has(key)) return false
+		if (!typed.has(key)) return true
+		const typeKey = typeOf(item)
+		return typeKey !== undefined && pressedSets.has(typeKey)
+	}
 	const visible: TrackItem[] = []
 	let elsewhere = 0
 	let hiddenCount = 0
@@ -167,13 +182,7 @@ export function searchView({
 		)
 			continue
 		// A category under All is never narrowed by chips.
-		const key = groupKey(item.category, item.group)
-		const typeKey = typeOf(item)
-		const inside =
-			all ||
-			(selected.includes(item.category) &&
-				(!narrowed.has(item.category) || pressed.has(key)) &&
-				(!typed.has(key) || (typeKey !== undefined && pressedSets.has(typeKey))))
+		const inside = all || isInside(item)
 		if (!inside) {
 			if (queryWords.length > 0 && !hidden.has(item.id)) elsewhere++
 		} else if (revealed && !revealed.has(item.category)) continue
