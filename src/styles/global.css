@@ -1686,6 +1686,11 @@ html:has(.search-row) {
 	}
 }
 
+/* A container, so a tile can give its count a line of its own at large text (below). */
+.cat-nav {
+	container-type: inline-size;
+}
+
 /* Filter tiles (tracker refresh spec §4.1). Phones: All across, the categories two by two, and a
    last category left alone in its row spans it. One tile component; the arrangements are CSS only. */
 .tiles {
@@ -1734,7 +1739,7 @@ html:has(.search-row) {
 	text-align: start;
 }
 
-/* Wide (All below 1024 px, every tile from there): the count rides the label's line. */
+/* Wide (All below 1024 px): the count rides the label's line. */
 .tiles .tile-all button {
 	grid-template-columns: 36px minmax(0, 1fr) auto;
 	grid-template-areas:
@@ -1746,6 +1751,23 @@ html:has(.search-row) {
 
 .tiles .tile-all :is(.tile-name, .tile-count) {
 	align-self: baseline;
+}
+
+/* At 200 % text on a 320 px phone the full count took 190 of All's 288 px, and "Alle" broke over
+   three lines. Below 13rem (208 px at the default size) All gives the count a line of its own. The
+   200 px desktop rail matches too; its own tile rules come later in the file and win by order. */
+@container (width < 13rem) {
+	.tiles .tile-all button {
+		grid-template-columns: 36px minmax(0, 1fr);
+		grid-template-areas:
+			"icon label"
+			"count count"
+			"bar bar";
+	}
+
+	.tiles .tile-all :is(.tile-name, .tile-count) {
+		align-self: auto;
+	}
 }
 
 /* --border, not --bg-hover: the hover lift paints the tile --bg-hover and would swallow it. */
@@ -4090,10 +4112,8 @@ html:has(.search-row) {
 		align-items: start;
 	}
 
-	/* A container, so the tiles can drop their count under the label at large text (below). */
 	.cat-nav {
 		grid-area: nav;
-		container-type: inline-size;
 	}
 
 	.tracker-results {
@@ -4109,23 +4129,36 @@ html:has(.search-row) {
 		display: none;
 	}
 
-	/* Every tile is wide here, stacked in one column, whatever row CategoryNav picked below. */
+	/* Every tile is wide here, stacked in one column, whatever row CategoryNav picked below. 1fr
+	   rows give every tile the tallest one's height, so a word hyphenated at 200 % text (R2) grows
+	   the whole rail, not one tile. */
 	.tiles,
 	.tiles[data-columns] {
 		grid-template-columns: minmax(0, 1fr);
+		grid-auto-rows: 1fr;
 	}
 
-	.tiles button {
-		grid-template-columns: 36px minmax(0, 1fr) auto;
+	/* One layout for every tile in the rail, All included: the label on its own line, the count on
+	   the line below at the label's start edge, then the bar on the tile's bottom edge. The count
+	   never shares the label's line, so it can never squeeze a word ("Collectio-ns"). */
+	.tiles button,
+	.tiles .tile-all button {
+		grid-template-columns: 36px minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
 		grid-template-areas:
-			"icon label count"
-			"icon bar bar";
+			"icon label"
+			"icon count"
+			"bar bar";
 		column-gap: 10px;
 		padding: 10px;
 	}
 
-	.tiles :is(.tile-name, .tile-count) {
-		align-self: baseline;
+	.tiles .tile-all :is(.tile-name, .tile-count) {
+		align-self: auto;
+	}
+
+	.tile-bar {
+		align-self: end;
 	}
 
 	/* I match the All label to the other tiles here so the desktop column has one tile height. */
@@ -4143,21 +4176,29 @@ html:has(.search-row) {
 		height: 20px;
 	}
 
-	/* At 200 % text the count and its ✓ slot take most of the 200 px column, and the label was left
-	   11 px. Below 11rem (176 px at the default size) the count gets its own line, as on phones. */
+	/* At 200 % text the count and its ✓ slot are wider than the column beside the icon. Below 11rem
+	   (176 px at the default size) the count takes the full tile width, as on phones. */
 	@container (width < 11rem) {
 		.tiles button,
 		.tiles .tile-all button {
-			grid-template-columns: 36px minmax(0, 1fr);
 			grid-template-areas:
 				"icon label"
 				"count count"
 				"bar bar";
 		}
+	}
 
-		.tiles :is(.tile-name, .tile-count),
-		.tiles .tile-all :is(.tile-name, .tile-count) {
-			align-self: auto;
+	/* Even the full width is too narrow at 200 % text: "1050/1050 ✓" needs 190 of the tile's 178 px.
+	   Above 185 % text (6.75rem in the 200 px rail; at 185 % it still needs only 176 px) the slot
+	   takes a line of its own in every tile. The text size decides it, not the count, so a tick that
+	   adds a digit does not wrap the slot and grow the rail. The line keeps its height when empty, so
+	   a press does not either (R19). The widths are Bebas Neue's; a fallback font is wider. */
+	@container (width < 6.75rem) {
+		.tiles .tile-check {
+			display: block;
+			/* One line: the slot inherits the count's line-height of 0.9. */
+			height: 0.9em;
+			margin-inline-start: 0;
 		}
 	}
 
