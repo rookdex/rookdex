@@ -348,16 +348,16 @@ const itemLang = seedLang(locale)
 		overflow-wrap: anywhere;
 	}
 
-	/* Three tiers: the name in the display face, the item count in full ink and semibold, and the
-	   groups in small muted text under a hairline. The Ultimate count is a side fact, so it stays
-	   muted beside the total. */
+	/* Three tiers: the name is the only full-ink title; the item count is muted and semibold, and
+	   the groups are small muted text under a hairline. The Ultimate count is a side fact, so it
+	   drops to regular weight beside the total. */
 	.counts {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2);
 		margin-block-start: var(--space-1);
-		color: var(--text);
+		color: var(--text-muted);
 		font-size: 0.9375rem;
 		font-weight: 600;
 	}

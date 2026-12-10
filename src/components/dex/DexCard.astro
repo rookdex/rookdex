@@ -151,8 +151,11 @@ const meta = [itemType(t, item), seedLabel(t, "group", item.group)]
 		font-size: 0.8125rem;
 	}
 
+	/* Body under the full-ink name, so muted: one step below the name, set apart from the meta
+	   line by size and line height. */
 	.desc {
 		margin: 0;
+		color: var(--text-muted);
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
@@ -180,8 +183,10 @@ const meta = [itemType(t, item), seedLabel(t, "group", item.group)]
 		font-size: 0.8125rem;
 	}
 
+	/* Tip text is body: muted, so the source titles under it and the card name stay the full-ink steps. */
 	.extra-list p {
 		margin: 0;
+		color: var(--text-muted);
 	}
 
 	.kind {

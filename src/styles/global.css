@@ -1494,9 +1494,10 @@ p {
 	color: inherit;
 }
 
+/* A heading in full ink, so the muted empty line or find times under it read as its body. */
 .stats h3 {
 	font-size: 0.875rem;
-	color: var(--text-muted);
+	color: var(--text);
 	margin-top: var(--space-3);
 }
 
@@ -2763,6 +2764,11 @@ html:has(.search-row) {
 	padding: 0;
 	list-style: none;
 	font-size: 0.875rem;
+}
+
+/* Empty-state text is body, not a title: muted under its full-ink heading. */
+.stats-empty {
+	color: var(--text-muted);
 }
 
 .profile-menu {
@@ -4054,10 +4060,11 @@ html:has(.search-row) {
 		margin-inline-start: auto;
 	}
 
-	/* Full text color for the same reason as .hero-date: at the wide step the line can sit on the sun. */
+	/* Meta, so muted. The line sits left of the profile button, clear of the sun: the muted gray
+	   measured 7.7:1 against the pixels behind it from 1024 to 3440 px (10.12.2026). */
 	.dash-day {
 		font-size: 0.875rem;
-		color: var(--text);
+		color: var(--text-muted);
 	}
 
 	.hub-prelaunch {
@@ -4128,9 +4135,14 @@ html:has(.search-row) {
 		display: none;
 	}
 
+	/* The tile's h2 is the only full-ink title; the empty state under it is muted, its first line
+	   set apart by weight. */
+	.recent-empty {
+		color: var(--text-muted);
+	}
+
 	.recent-empty-title {
 		font-weight: 600;
-		color: var(--text);
 	}
 
 	/* Desktop has no bottom tab bar: the toast sits at the bottom center. @keyframes notice-in
