@@ -135,6 +135,39 @@ export function CollectionsIcon() {
 	)
 }
 
+/** A person: the game's Contacts tile. */
+export function ContactsIcon() {
+	return (
+		<svg {...common} aria-hidden="true">
+			<circle cx="12" cy="8" r="3.5" />
+			<path d="M5 20a7 7 0 0 1 14 0" />
+		</svg>
+	)
+}
+
+/** Two people side by side: the game's Gangs tile. */
+export function GangsIcon() {
+	return (
+		<svg {...common} aria-hidden="true">
+			<circle cx="9" cy="8" r="3" />
+			<circle cx="16.5" cy="9" r="2.5" />
+			<path d="M3 20a6 6 0 0 1 12 0" />
+			<path d="M15 14.2a5 5 0 0 1 6 4.8" />
+		</svg>
+	)
+}
+
+/** A money bag, the map's Robberies symbol. */
+export function RobberiesIcon() {
+	return (
+		<svg {...common} aria-hidden="true">
+			<path d="M9 3h6l-2 4h-2z" />
+			<path d="M11 7c-4 2-7 6-7 9.5A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5C20 13 17 9 13 7" />
+			<path d="M14 11.5h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-3" />
+		</svg>
+	)
+}
+
 export function PlacesIcon() {
 	return (
 		<svg {...common} aria-hidden="true">
@@ -160,8 +193,11 @@ const byCategory: Record<string, () => ReactElement> = {
 	animals: AnimalsIcon,
 	challenges: ChallengesIcon,
 	collections: CollectionsIcon,
+	contacts: ContactsIcon,
 	equipment: EquipmentIcon,
+	gangs: GangsIcon,
 	places: PlacesIcon,
+	robberies: RobberiesIcon,
 	vehicles: VehiclesIcon,
 	weapons: WeaponsIcon,
 }

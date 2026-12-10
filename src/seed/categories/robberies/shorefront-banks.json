@@ -1,0 +1,83 @@
+{
+	"group": "shorefront-banks",
+	"order": 9,
+	"total": 6,
+	"sort": "name",
+	"sets": [
+		{
+			"id": "small-banks"
+		},
+		{
+			"id": "vault-banks"
+		}
+	],
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-robbery-types/",
+			"title": "GTA 6 All Robbery Types"
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+			"title": "GTA 6 All Bank Jobs Locations (Bank Vaults)"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "robberies/shorefront-watson-bay",
+			"set": "small-banks",
+			"name": "Shorefront - Watson Bay",
+			"status": "confirmed",
+			"description": "In Watson Bay, Mariana County. Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/shorefront-downtown",
+			"set": "small-banks",
+			"name": "Shorefront - Downtown",
+			"status": "confirmed",
+			"description": "Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/shorefront-rockridge",
+			"set": "small-banks",
+			"name": "Shorefront - Rockridge",
+			"status": "confirmed",
+			"description": "In Rockridge.",
+			"sources": [
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-kitty-litter-labs/",
+					"title": "GamesRadar: GTA 6 Kitty Litter labs"
+				}
+			]
+		},
+		{
+			"id": "robberies/shorefront-ocean-beach-small",
+			"set": "small-banks",
+			"name": "Shorefront - Ocean Beach (small)",
+			"status": "confirmed",
+			"description": "Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/shorefront-ambrosia",
+			"set": "small-banks",
+			"name": "Shorefront - Ambrosia",
+			"status": "confirmed",
+			"description": "In Ambrosia, Kelly County. Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/shorefront-ocean-beach-vault",
+			"set": "vault-banks",
+			"name": "Shorefront - Ocean Beach (vault)",
+			"status": "confirmed",
+			"description": "Only one guide names this bank so far.",
+			"sources": []
+		}
+	]
+}

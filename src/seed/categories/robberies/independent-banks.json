@@ -1,0 +1,36 @@
+{
+	"group": "independent-banks",
+	"order": 11,
+	"total": 2,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-robbery-types/",
+			"title": "GTA 6 All Robbery Types"
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+			"title": "GTA 6 All Bank Jobs Locations (Bank Vaults)"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "robberies/gibson-brothers-bank",
+			"name": "Gibson Brothers Bank",
+			"status": "confirmed",
+			"description": "In Capri, Mariana County. Only one guide names this bank so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/druthers-state-bank",
+			"name": "Druthers State Bank",
+			"status": "confirmed",
+			"description": "In Waning Sands, Leonard County. Only one guide names this bank so far.",
+			"sources": []
+		}
+	]
+}

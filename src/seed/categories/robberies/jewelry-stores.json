@@ -1,0 +1,203 @@
+{
+	"group": "jewelry-stores",
+	"order": 4,
+	"total": 20,
+	"sort": "name",
+	"sets": [
+		{
+			"id": "mariana-county"
+		},
+		{
+			"id": "vicedale-county"
+		},
+		{
+			"id": "leonard-county"
+		}
+	],
+	"sources": [
+		{
+			"kind": "game",
+			"screen": ["Progress", "Robberies"]
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-smash-n-grabs-locations/",
+			"title": "GTA 6 All Smash 'n' Grabs Locations"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "robberies/the-sirens-chest",
+			"set": "mariana-county",
+			"name": "The Siren's Chest",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/victoria-lee-jeweler",
+			"set": "mariana-county",
+			"name": "Victoria Lee Jeweler",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/donovan-banks-co",
+			"set": "vicedale-county",
+			"name": "Donovan Banks & Co.",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/plush",
+			"set": "vicedale-county",
+			"name": "Plush",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/icegem-diamonds-watches",
+			"set": "vicedale-county",
+			"name": "Icegem Diamonds & Watches",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/richardson-jewelry-diamonds",
+			"set": "vicedale-county",
+			"name": "Richardson Jewelry & Diamonds",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/all-that-glitters",
+			"set": "vicedale-county",
+			"name": "All That Glitters",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/peacock",
+			"set": "vicedale-county",
+			"name": "Peacock",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/the-jewelry-place",
+			"set": "vicedale-county",
+			"name": "The Jewelry Place",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/crown-jewels",
+			"set": "vicedale-county",
+			"name": "Crown Jewels",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/blanc-giroux",
+			"set": "vicedale-county",
+			"name": "Blanc & Giroux",
+			"status": "confirmed",
+			"description": "In the Decor District.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-waink-sculpture-locations",
+					"title": "Push Square: GTA 6 WAiNK sculpture locations"
+				}
+			]
+		},
+		{
+			"id": "robberies/roval-jewelry",
+			"set": "vicedale-county",
+			"name": "Roval Jewelry",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/covgari",
+			"set": "vicedale-county",
+			"name": "Covgari",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/akoya-jewelers",
+			"set": "vicedale-county",
+			"name": "Akoya Jewelers",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": [],
+			"aliases": ["Ayoka Jewelers"]
+		},
+		{
+			"id": "robberies/marshals",
+			"set": "vicedale-county",
+			"name": "Marshal's",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/rococo-rich",
+			"set": "vicedale-county",
+			"name": "Rococo Rich",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Robberies"]
+				}
+			]
+		},
+		{
+			"id": "robberies/legendary-custom-jewelry",
+			"set": "vicedale-county",
+			"name": "Legendary Custom Jewelry",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/brilliant-cuts",
+			"set": "leonard-county",
+			"name": "Brilliant Cuts",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/skala",
+			"set": "leonard-county",
+			"name": "Skala",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/kowalski",
+			"set": "leonard-county",
+			"name": "Kowalski",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		}
+	]
+}
