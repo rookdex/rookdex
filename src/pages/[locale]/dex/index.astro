@@ -94,7 +94,7 @@ const itemLang = seedLang(locale)
 										<span class="visually-hidden">, </span>
 										<span class="sep" aria-hidden="true">·</span>
 										{/* The product name; English on every page (edition spec §6). */}
-										<span lang={itemLang}>{t("dex.ultimateCount", { count: c.ultimate })}</span>
+										<span class="ultimate" lang={itemLang}>{t("dex.ultimateCount", { count: c.ultimate })}</span>
 									</>
 								)}
 							</span>
@@ -348,16 +348,29 @@ const itemLang = seedLang(locale)
 		overflow-wrap: anywhere;
 	}
 
+	/* Three tiers: the name in the display face, the item count in full ink and semibold, and the
+	   groups in small muted text under a hairline. The Ultimate count is a side fact, so it stays
+	   muted beside the total. */
 	.counts {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2);
+		margin-block-start: var(--space-1);
+		color: var(--text);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	.counts > :is(.sep, .ultimate) {
 		color: var(--text-muted);
-		font-size: 0.875rem;
+		font-weight: 400;
 	}
 
 	.groups {
+		margin-block-start: var(--space-1);
+		padding-block-start: var(--space-2);
+		border-top: 1px solid var(--border);
 		color: var(--text-muted);
 		font-size: 0.8125rem;
 	}

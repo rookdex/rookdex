@@ -33,9 +33,17 @@ describe("link style: cyan and underlined only in running text", () => {
 	})
 
 	// WCAG 1.4.1: inside a sentence, color alone does not set a link apart from the words around it.
-	it("keeps the underline in News, the privacy page and the guide body, and nowhere else", () => {
+	it("keeps the underline in News, the privacy page and the guide body; elsewhere only on hover", () => {
 		expect(rule(prose)).toContain("text-decoration: underline;")
-		expect(css.match(/text-decoration: underline;/g)).toHaveLength(1)
+		// The other two: a link on its own line and a dashboard news headline, under the pointer.
+		const hover = css.slice(css.indexOf("@media (hover: hover) {"))
+		expect(hover).toMatch(/\.go-link:hover \{[^}]*text-decoration: underline;/)
+		expect(css).toMatch(/\.news-tile-list a:hover \{[^}]*text-decoration: underline;/)
+		expect(css.match(/text-decoration: underline;/g)).toHaveLength(3)
+	})
+
+	it("sets a link on its own line apart by weight, now that it shares the text ink", () => {
+		expect(rule(".go-link")).toContain("font-weight: 600;")
 	})
 
 	it("gives a link on its own line a 44 px target that lifts on hover and press", () => {

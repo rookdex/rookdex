@@ -58,7 +58,7 @@ svg {
 }
 
 /* Text ink, no underline. A link outside running text stands on its own line or row, where its
-   position and its chevron or ↗ mark it; cyan is kept for links inside running text. */
+   position, its weight and its chevron or ↗ mark it; cyan is kept for links inside running text. */
 a {
 	color: var(--text);
 	text-decoration: none;
@@ -77,7 +77,8 @@ a {
 /* A link on its own line: a 44 px target that lifts on hover and press. The negative margin keeps
    its text on the line's edge. Links that stay on the site end in a chevron; external links keep
    their ↗ instead. The pad is 8 px, not a rem step: at 200 % text a rem pad grows to 16 px and
-   reaches past the 12 px padding of a Dex card. */
+   reaches past the 12 px padding of a Dex card. Semibold, so it stands out from the text around
+   it without the cyan, and underlined on hover (below). */
 .go-link {
 	display: inline-flex;
 	align-items: center;
@@ -86,6 +87,7 @@ a {
 	padding-inline: 8px;
 	margin-inline: -8px;
 	border-radius: var(--radius);
+	font-weight: 600;
 }
 
 .go-link:not([target])::after {
@@ -639,9 +641,13 @@ p {
 		text-decoration-thickness: 2px;
 	}
 
-	/* Keeps its ink: only the background lifts. */
+	/* Keeps its ink: the background lifts and the label gets an underline, so the pointer shows it
+	   is on a link. */
 	.go-link:hover {
 		background: var(--bg-hover);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		text-decoration-thickness: 1px;
 	}
 
 	.tabbar a:hover,
@@ -1203,9 +1209,16 @@ p {
 	overflow-wrap: anywhere;
 }
 
+/* A hairline between rows, so each headline reads as its own item, as in the desktop news tile. */
+.latest-list li + li {
+	padding-top: var(--space-2);
+	border-top: 1px solid var(--border);
+}
+
 .latest-list a {
 	display: inline;
 	min-height: 0;
+	font-weight: 600;
 }
 
 .latest-list a::after {
@@ -2266,10 +2279,11 @@ html:has(.search-row) {
 	align-self: center;
 }
 
-/* A label, so it stands apart from the count by weight, size and ink. */
+/* A label, so it stands apart from the count by weight, size and ink. A step above a set's heading
+   (1rem in capitals against 0.9375rem), so a group reads as the larger sector. */
 .group-head h3 {
 	margin: 0;
-	font-size: 0.875rem;
+	font-size: 1rem;
 	font-weight: 700;
 	color: var(--text);
 	text-transform: uppercase;
@@ -2294,9 +2308,10 @@ html:has(.search-row) {
 }
 
 /* A set folds like a Dex sources row (spec §3). The summary is the flex row, so the heading is its
-   direct child and screen readers reach it. Shared with the Dex sets. */
+   direct child and screen readers reach it. Shared with the Dex sets. 24 px above a set, twice the
+   12 px between card rows, so a set reads as a new sector and not as one more row. */
 .item-set {
-	margin-block-start: var(--space-3);
+	margin-block-start: var(--space-4);
 }
 
 .item-set > summary {
@@ -2314,18 +2329,55 @@ html:has(.search-row) {
 	display: none;
 }
 
+/* A short pink mark leads every set heading: the one accent, used to mark where a sector starts. */
+.item-set > summary::before {
+	content: "";
+	flex: none;
+	inline-size: 3px;
+	block-size: 1.125rem;
+	border-radius: 2px;
+	background: var(--accent);
+}
+
 .item-set > summary > :is(h3, h4) {
 	margin: 0;
 	min-width: 0;
-	font-size: 0.875rem;
-	font-weight: 600;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--text);
 	overflow-wrap: anywhere;
 }
 
+/* The count as a small raised pill, so it reads as a fact about the set and not as more heading. */
 .set-count {
+	padding: 0.0625rem var(--space-2);
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--bg-hover);
 	color: var(--text-muted);
-	font-size: 0.8125rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
+}
+
+/* A folded set closes into a raised bar, so it reads as folded without reading the chevron, on the
+   tracker and the Dex alike. The inline padding keeps the mark off the bar's edge. */
+.item-set:not([open]) > summary {
+	padding-inline: 12px;
+	border: 1px solid var(--border);
+	background: var(--bg-raised);
+}
+
+@media (hover: hover) {
+	.item-set:not([open]) > summary:hover {
+		background: var(--bg-hover);
+	}
+}
+
+/* Folded sets in a run sit closer, like a list of drawers. */
+.item-set:not([open]) + .item-set:not([open]) {
+	margin-block-start: var(--space-2);
 }
 
 .set-bar {
@@ -2458,8 +2510,8 @@ html:has(.search-row) {
 }
 
 .item-main label {
-	font-size: 0.9375rem;
-	font-weight: 600;
+	font-size: 1rem;
+	font-weight: 700;
 	/* A long word breaks instead of running under the check or out of the card. */
 	overflow-wrap: anywhere;
 	cursor: pointer;
@@ -3058,7 +3110,7 @@ html:has(.search-row) {
 .link-tile .tile-title svg {
 	margin-inline-start: var(--space-1);
 	vertical-align: -0.125em;
-	color: var(--text-muted);
+	color: var(--text);
 }
 
 .link-tile .tile-body {
@@ -3141,7 +3193,6 @@ html:has(.search-row) {
 
 .news-tile-list {
 	display: grid;
-	gap: var(--space-1);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -3155,13 +3206,29 @@ html:has(.search-row) {
 	align-items: center;
 	column-gap: var(--space-2);
 	min-height: var(--tap);
+	padding-block: 6px;
 }
 
+/* A hairline between rows, so each headline reads as its own item. */
+.news-tile-list li + li {
+	border-top: 1px solid var(--border);
+}
+
+/* The headline is the row's anchor: full ink, semibold. The date stays muted. */
 .news-tile-list a {
 	display: flex;
 	flex: 1 1 10rem;
 	align-items: center;
 	min-height: var(--tap);
+	font-weight: 600;
+}
+
+@media (hover: hover) {
+	.news-tile-list a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		text-decoration-thickness: 1px;
+	}
 }
 
 .news-tile-list time {
@@ -3297,11 +3364,11 @@ html:has(.search-row) {
 	letter-spacing: 0.12em;
 }
 
-/* The Dex link ends the heading row, after the right-hand rule (order puts it past ::after). */
+/* The Dex link ends the heading row, after the right-hand rule (order puts it past ::after). Text
+   ink, a step brighter than the muted heading beside it. */
 .cat-bars .deco-link {
 	order: 1;
 	flex: none;
-	color: var(--text-muted);
 	font-size: 0.8125rem;
 }
 
@@ -3400,7 +3467,7 @@ html:has(.search-row) {
 
 .ledger-row .row-chevron {
 	grid-area: chev;
-	color: var(--text-muted);
+	color: var(--text);
 }
 
 .tag {

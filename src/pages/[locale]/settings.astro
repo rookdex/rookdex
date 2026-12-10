@@ -624,6 +624,11 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 		transition: background-color 120ms;
 	}
 
+	/* Semibold, so a link value stands apart from the plain values in the rows around it. */
+	.row-linked :global(a) {
+		font-weight: 600;
+	}
+
 	.row-linked :global(a::after) {
 		content: "";
 		position: absolute;
@@ -666,11 +671,13 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 		display: none;
 	}
 
+	/* Semibold, so the value reads as the control beside the muted row label. */
 	.row-value {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-1);
 		color: var(--text);
+		font-weight: 600;
 	}
 
 	.row-picker[open] :global(.row-chevron) {
