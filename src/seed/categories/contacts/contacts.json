@@ -1,0 +1,20 @@
+{
+	"group": "contacts",
+	"order": 1,
+	"total": 10,
+	"sort": "name",
+	"items": [
+		{
+			"id": "contacts/brian-heder",
+			"name": "Brian Heder",
+			"status": "confirmed",
+			"description": "A fence who buys stolen goods.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Contacts"]
+				}
+			]
+		}
+	]
+}

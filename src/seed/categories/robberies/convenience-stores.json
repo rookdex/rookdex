@@ -1,0 +1,646 @@
+{
+	"group": "convenience-stores",
+	"order": 1,
+	"total": 72,
+	"sort": "name",
+	"sets": [
+		{
+			"id": "mariana-county"
+		},
+		{
+			"id": "vicedale-county"
+		},
+		{
+			"id": "leonard-county"
+		},
+		{
+			"id": "kelly-county"
+		},
+		{
+			"id": "lummox-county"
+		}
+	],
+	"sources": [
+		{
+			"kind": "game",
+			"screen": ["Progress", "Robberies"]
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-convenience-stores-locations/",
+			"title": "GTA 6 All Convenience Stores Locations"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "robberies/xero-food-mart-southwind",
+			"set": "mariana-county",
+			"name": "Xero Food Mart - Southwind",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/key-lento-mini-mart",
+			"set": "mariana-county",
+			"name": "Leonida Key Lento Mini Mart",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-key-lento",
+			"set": "mariana-county",
+			"name": "247 - Key Lento",
+			"status": "confirmed",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough",
+					"title": "Push Square: GTA 6 Key Lento collectibles and secrets walkthrough"
+				}
+			]
+		},
+		{
+			"id": "robberies/randys-big-gas-mart",
+			"set": "mariana-county",
+			"name": "Randy's Big Gas Mart",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/poppers-convenience-store",
+			"set": "mariana-county",
+			"name": "Poppers Convenience Store",
+			"status": "confirmed",
+			"description": "In Watson Bay.",
+			"sources": [
+				{
+					"url": "https://rockstarintel.com/gta-vi-players-discover-a-hidden-mystery-across-leonida-how-to-access-hidden-locations/",
+					"title": "GTA VI Players Discover a Hidden Mystery Across Leonida, How To Access New Locations - RockstarINTEL"
+				}
+			],
+			"aliases": ["Poppers Convenience"]
+		},
+		{
+			"id": "robberies/jims-mini-mart",
+			"set": "mariana-county",
+			"name": "Jim's Mini Mart",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-grassrivers-1",
+			"set": "mariana-county",
+			"name": "Xero Food Mart - Grassrivers 1",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-grassrivers-2",
+			"set": "mariana-county",
+			"name": "Xero Food Mart - Grassrivers 2",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-capri",
+			"set": "mariana-county",
+			"name": "Xero Food Mart - Capri",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ltd-food-mart-capri",
+			"set": "mariana-county",
+			"name": "LTD Food Mart - Capri",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/truck-stop",
+			"set": "vicedale-county",
+			"name": "Leonida Truck Stop",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/globe-oil-food-center-hamlet",
+			"set": "vicedale-county",
+			"name": "Globe Oil Food Center - Hamlet",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/righto-cash-carry",
+			"set": "vicedale-county",
+			"name": "Righto Cash & Carry",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ramons-groceries",
+			"set": "vicedale-county",
+			"name": "Ramon's Groceries",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ltd-food-mart-hamlet",
+			"set": "vicedale-county",
+			"name": "LTD Food Mart - Hamlet",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-hamlet",
+			"set": "vicedale-county",
+			"name": "247 - Hamlet",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-southside",
+			"set": "vicedale-county",
+			"name": "Xero Food Mart - Southside",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ron-stopnsnack-southside",
+			"set": "vicedale-county",
+			"name": "RON Stop'N'Snack - Southside",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/wells-rosa",
+			"set": "vicedale-county",
+			"name": "Wells Rosa",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-west-vc-dale-county",
+			"set": "vicedale-county",
+			"name": "247 - West Vice-Dale County",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-tequesta",
+			"set": "vicedale-county",
+			"name": "Xero Food Mart - Tequesta",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/quick-picks-mini-mart",
+			"set": "vicedale-county",
+			"name": "Quick Picks Mini Mart",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-downtown",
+			"set": "vicedale-county",
+			"name": "247 - Downtown",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ron-stopnsnack-little-cuba",
+			"set": "vicedale-county",
+			"name": "RON Stop'N'Snack - Little Cuba",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-salton",
+			"set": "vicedale-county",
+			"name": "Xero Food Mart - Salton",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ron-stopnsnack-salton",
+			"set": "vicedale-county",
+			"name": "RON Stop'N'Snack - Salton",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/delgado-sons",
+			"set": "vicedale-county",
+			"name": "Delgado & Sons",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ron-stopnsnack-balsero-1",
+			"set": "vicedale-county",
+			"name": "RON Stop'N'Snack - Balsero 1",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ron-stopnsnack-balsero-2",
+			"set": "vicedale-county",
+			"name": "RON Stop'N'Snack - Balsero 2",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": [],
+			"aliases": ["RON Stop'N'Snack - Balerso 2"]
+		},
+		{
+			"id": "robberies/globe-oil-food-center-crosstown",
+			"set": "vicedale-county",
+			"name": "Globe Oil Food Center - Crosstown",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/hugos-quick-mart",
+			"set": "vicedale-county",
+			"name": "Hugo's Quick-Mart",
+			"status": "confirmed",
+			"description": "In Crosstown, on NW 2nd Avenue.",
+			"sources": [
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-kitty-litter-labs/",
+					"title": "GamesRadar: GTA 6 Kitty Litter labs"
+				}
+			]
+		},
+		{
+			"id": "robberies/xyz-market",
+			"set": "vicedale-county",
+			"name": "XYZ Market",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-crosstown",
+			"set": "vicedale-county",
+			"name": "Xero Food Mart - Crosstown",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/emilios-auto-center-food-store",
+			"set": "vicedale-county",
+			"name": "Emilio's Auto Center Food Store",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ricos-convenience-store",
+			"set": "vicedale-county",
+			"name": "Rico's Convenience Store",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-rockridge",
+			"set": "vicedale-county",
+			"name": "Xero Food Mart - Rockridge",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/blessed-food-market",
+			"set": "vicedale-county",
+			"name": "Blessed Food Market",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/vetiver-minimarket",
+			"set": "vicedale-county",
+			"name": "Vetiver Minimarket",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-bayside",
+			"set": "vicedale-county",
+			"name": "247 - Bayside",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-la-perle",
+			"set": "vicedale-county",
+			"name": "Xero Food Mart - La Perle",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ron-stopnsnack-bayside",
+			"set": "vicedale-county",
+			"name": "RON Stop'N'Snack - Bayside",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-washington-beach",
+			"set": "vicedale-county",
+			"name": "247 - Washington Beach",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ron-stopnsnack-washington-beach",
+			"set": "vicedale-county",
+			"name": "RON Stop'N'Snack - Washington Beach",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/a-l-surf-mart",
+			"set": "vicedale-county",
+			"name": "A&L Surf Mart",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-ocean-beach",
+			"set": "vicedale-county",
+			"name": "247 - Ocean Beach",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ltd-food-mart-ocean-beach",
+			"set": "vicedale-county",
+			"name": "LTD Food Mart - Ocean Beach",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/superprecios-market",
+			"set": "vicedale-county",
+			"name": "!Superprecios! Market",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": [],
+			"aliases": ["!Superprecious! Market"]
+		},
+		{
+			"id": "robberies/xero-food-mart-belville",
+			"set": "leonard-county",
+			"name": "Xero Food Mart - Belville",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-belville",
+			"set": "leonard-county",
+			"name": "247 - Belville",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/alpha-convenience-store-belville",
+			"set": "leonard-county",
+			"name": "Alpha Convenience Store - Belville",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-waning-sands",
+			"set": "leonard-county",
+			"name": "Xero Food Mart - Waning Sands",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-waning-sands",
+			"set": "leonard-county",
+			"name": "247 - Waning Sands",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-buckskin-swamp-1",
+			"set": "kelly-county",
+			"name": "Xero Food Mart - Buckskin Swamp 1",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-buckskin-swamp-2",
+			"set": "kelly-county",
+			"name": "Xero Food Mart - Buckskin Swamp 2",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-south-kelly-county",
+			"set": "kelly-county",
+			"name": "Xero Food Mart - South Kelly County",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/emerald-springs-country-store",
+			"set": "kelly-county",
+			"name": "Emerald Springs Country Store",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/tuckers-citrus-farms",
+			"set": "kelly-county",
+			"name": "Tucker's Citrus Farms",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-emerald-springs",
+			"set": "kelly-county",
+			"name": "247 - Emerald Springs",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-ambrosia",
+			"set": "kelly-county",
+			"name": "Xero Food Mart - Ambrosia",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/cane-grocery",
+			"set": "kelly-county",
+			"name": "Cane Grocery",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/bunch-farms-country-store",
+			"set": "kelly-county",
+			"name": "Bunch Farms Country Store",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/alpha-convenience-store-gellhorn",
+			"set": "kelly-county",
+			"name": "Alpha Convenience Store - Gellhorn",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/sarenas-bargain-store",
+			"set": "kelly-county",
+			"name": "Sarena's Bargain Store",
+			"status": "confirmed",
+			"description": "In Port Gellhorn.",
+			"sources": [
+				{
+					"url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-atm-winched-vehicle/",
+					"title": "How to steal an ATM and get a winched vehicle in GTA 6 | PC Gamer"
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-port-gellhorn-collectibles-and-secrets-walkthrough",
+					"title": "GTA 6: Port Gellhorn Collectibles & Secrets Walkthrough | Push Square"
+				}
+			]
+		},
+		{
+			"id": "robberies/247-port-gellhorn",
+			"set": "kelly-county",
+			"name": "247 - Port Gellhorn",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/dales-shopwell",
+			"set": "kelly-county",
+			"name": "Dale's Shopwell",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/eager-beaver-express",
+			"set": "kelly-county",
+			"name": "Eager Beaver Express",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/hucks-pump-n-go",
+			"set": "lummox-county",
+			"name": "Huck's Pump N Go",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-west-kalaga",
+			"set": "lummox-county",
+			"name": "247 - West Kalaga",
+			"status": "confirmed",
+			"description": "In Moreau.",
+			"sources": [
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-waink-landmark-locations",
+					"title": "Push Square: GTA 6 WAiNK landmark locations"
+				}
+			]
+		},
+		{
+			"id": "robberies/redshaws-general-store",
+			"set": "lummox-county",
+			"name": "Redshaw's General Store",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/247-millport",
+			"set": "lummox-county",
+			"name": "247 - Millport",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/xero-food-mart-millport",
+			"set": "lummox-county",
+			"name": "Xero Food Mart - Millport",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/trotmans-supermarket",
+			"set": "lummox-county",
+			"name": "Trotman's Supermarket",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		}
+	]
+}
