@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n"
 import Chevron from "../../../components/Chevron.astro"
 import ChipNav from "../../../components/ChipNav.astro"
 import DexCard from "../../../components/dex/DexCard.astro"
-import { isLocale, type Locale, locales, seedLabel, translator } from "../../../i18n"
+import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
 import Base from "../../../layouts/Base.astro"
 import { dexCategory, dexCopy } from "../../../model/dex"
 import { categoryIds, seedItems } from "../../../model/seed"
@@ -25,6 +25,10 @@ const { t } = tr
 const live = seedItems.filter((item) => !item.retired)
 const dex = dexCategory(live, String(category))
 const copy = dexCopy(tr, dex)
+const itemLang = seedLang(locale as Locale)
+// The lede's Ultimate sentence names the product; split on it so the name alone carries lang.
+const product = tr.t("edition.ultimate")
+const ledeParts = copy.lede.split(product)
 const tracker = getRelativeLocaleUrl(locale as Locale, "tracker")
 // Only the other categories: every card already lists its own sources.
 const more = categoryIds(live)
@@ -37,7 +41,10 @@ const more = categoryIds(live)
 
 <Base locale={locale} title={copy.title} description={copy.description} path={`dex/${dex.id}`} cardsWide>
 	<h1>{seedLabel(t, "category", dex.id)}</h1>
-	<p class="lede">{copy.lede}</p>
+	{/* The product name is English on every page (edition spec §6), as on the index tile. */}
+	<p class="lede">
+		{ledeParts.map((part, i) => (i === 0 ? part : [<span lang={itemLang}>{product}</span>, part]))}
+	</p>
 	{
 		// One chip would jump to the only group, so a one-group category gets none (as the tracker).
 		dex.groups.length > 1 && (
@@ -79,6 +86,7 @@ const more = categoryIds(live)
 							<summary>
 								<h3>{seedLabel(t, "set", section.set.id)}</h3>
 								<span class="set-count">{section.items.length}</span>
+								<span class="set-rule" aria-hidden="true" />
 								<Chevron down />
 							</summary>
 							{section.note && <p class="item-listed">{t("tracker.listed", section.note)}</p>}
@@ -119,20 +127,27 @@ const more = categoryIds(live)
 		margin-bottom: var(--space-5);
 	}
 
-	/* The tracker refresh's group heading (S3): small bold capitals, the count in muted ink, a hairline above. */
+	/* A group is the largest sector under the page title: the display face, as the tracker's
+	   category heading, with a hairline above. The count in the body face and muted ink, so it reads
+	   as a fact about the group and not as part of its name. */
 	.dex-group h2 {
-		margin: 0 0 12px;
-		padding-top: var(--space-2);
+		margin: 0 0 var(--space-2);
+		padding-top: var(--space-3);
 		border-top: 1px solid var(--border);
-		font-size: 0.875rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-family: var(--font-display);
+		font-size: 1.75rem;
+		font-weight: 400;
+		line-height: 1.1;
+		letter-spacing: 0.02em;
+		overflow-wrap: anywhere;
 	}
 
 	.dex-group h2 .count {
-		color: var(--text-muted);
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
 		font-weight: 600;
+		letter-spacing: normal;
+		color: var(--text-muted);
 	}
 
 	/* align-items: start, so opening one card's sources never stretches its neighbors. */
@@ -162,9 +177,37 @@ const more = categoryIds(live)
 		}
 	}
 
-	/* Sets reuse the global .item-set summary rules; only the grid under them is the Dex page's. */
+	/* Sets reuse the global .item-set rules (mark, count pill, folded bar); the rest is the Dex
+	   page's. A set sits 32 px under the cards before it, nearly three times the 12 px between card
+	   rows, so the sets read as sectors and not as more rows. */
+	.item-set {
+		margin-block-start: var(--space-5);
+	}
+
 	.item-set > .dex-grid {
-		margin-block-end: var(--space-3);
+		margin-block-end: var(--space-2);
+	}
+
+	/* The tracker's set bar as a plain hairline: it runs from the count to the chevron and marks
+	   where the set starts. No fill, since the Dex tracks nothing. */
+	/* A zero basis, so in a tight row the rule shrinks away before the chevron wraps. */
+	.set-rule {
+		flex: 1 1 0;
+		min-inline-size: 0;
+		block-size: 1px;
+		background: var(--border);
+	}
+
+	/* A folded set is the global raised bar. The hairline would only double the box, and
+	   display: none, not visibility, so its basis cannot wrap the chevron at 200 % text. */
+	.item-set:not([open]) > summary > .set-rule {
+		display: none;
+	}
+
+	/* Folded sets in a run sit closer, like a list of drawers (the global rule loses to the
+	   32 px above). */
+	.item-set:not([open]) + .item-set:not([open]) {
+		margin-block-start: var(--space-2);
 	}
 
 	/* The listed note keeps a gap above the cards under a group heading, as global.css gives it

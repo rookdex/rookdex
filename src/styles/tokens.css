@@ -12,7 +12,7 @@
 	--text: #f2f2f2;
 	--text-muted: #a3a3a3;
 
-	/* One accent. Buttons, checks, focus, the confirmed tier. */
+	/* One accent. Buttons, checks and focus. */
 	--accent: #ff3d81;
 	--accent-text: #2a0010;
 
@@ -20,11 +20,8 @@
 	--accent-2: #ff8a3d;
 	--gradient: linear-gradient(90deg, var(--accent), var(--accent-2));
 
-	/* Cyan has three jobs: links, the expected tier, the horizon in the mark. */
+	/* Cyan has two jobs: links inside running text and the horizon in the mark. */
 	--link: #22e0ff;
-
-	--tier-confirmed: var(--accent);
-	--tier-expected: var(--link);
 
 	/* Decorative glow. Both are cleared under reduced motion (see below). */
 	--glow: 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent);

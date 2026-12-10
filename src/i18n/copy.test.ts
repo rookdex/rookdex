@@ -191,12 +191,13 @@ describe("Dex copy (category pages spec §8, §12)", () => {
 	it.each([
 		["en", en],
 		["nb", nb],
-	] as const)("%s ledes carry all three numbers", (_locale, bundle) => {
+	] as const)("%s ledes carry the count and no other number", (_locale, bundle) => {
 		const strings: Record<string, string> = bundle
-		for (const category of categories) {
+		const keys = [...categories.map((c) => `dex.lede.${c}`), "dex.ultimateLede", "dex.itemCount"]
+		for (const key of keys) {
 			for (const form of ["one", "other"]) {
-				const lede = strings[`dex.lede.${category}.${form}`]
-				for (const name of ["{count}", "{confirmed}", "{expected}"]) expect(lede).toContain(name)
+				const lede = strings[`${key}.${form}`]
+				expect(lede.match(/\{\w+\}/g), `${key}.${form}`).toEqual(["{count}"])
 			}
 		}
 	})

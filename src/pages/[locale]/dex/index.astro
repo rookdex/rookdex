@@ -24,7 +24,7 @@ export function getStaticPaths() {
 // toggles them.
 const { locale } = Astro.params
 if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
-const { t } = translator(locale as Locale)
+const { t, plural } = translator(locale as Locale)
 const live = seedItems.filter((item) => !item.retired)
 const categories = dexIndex(live)
 // Columns from 1600 and 1920 px, picked so no tile sits alone in a row (category model spec §7).
@@ -88,12 +88,15 @@ const itemLang = seedLang(locale)
 						<a class="dex-tile" href={getRelativeLocaleUrl(locale as Locale, `dex/${c.id}`)}>
 							<span class="name">{seedLabel(t, "category", c.id)}</span>
 							<span class="counts">
-								<span class="dot confirmed" aria-hidden="true" />
-								{t("dex.confirmedCount", { count: c.confirmed })}
-								<span class="visually-hidden">, </span>
-								<span class="sep" aria-hidden="true">·</span>
-								<span class="dot expected" aria-hidden="true" />
-								{t("dex.expectedCount", { count: c.expected })}
+								{plural("dex.itemCount", c.total)}
+								{c.ultimate > 0 && (
+									<>
+										<span class="visually-hidden">, </span>
+										<span class="sep" aria-hidden="true">·</span>
+										{/* The product name; English on every page (edition spec §6). */}
+										<span class="ultimate" lang={itemLang}>{t("dex.ultimateCount", { count: c.ultimate })}</span>
+									</>
+								)}
 							</span>
 							{groupLine(c) && <span class="groups">{groupLine(c)}</span>}
 						</a>
@@ -107,13 +110,7 @@ const itemLang = seedLang(locale)
 					<li hidden data-search={row.search}>
 						<a class="dex-row" href={row.href}>
 							<span class="row-name" lang={itemLang}>{row.name}</span>
-							<span class="row-meta">
-								<span class:list={["dot", row.status]} aria-hidden="true" />
-								{row.statusWord}
-								<span class="visually-hidden">, </span>
-								<span class="sep" aria-hidden="true">·</span>
-								{row.place}
-							</span>
+							<span class="row-meta">{row.place}</span>
 						</a>
 					</li>
 				))
@@ -269,10 +266,6 @@ const itemLang = seedLang(locale)
 	}
 
 	.row-meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-1) var(--space-2);
 		color: var(--text-muted);
 		font-size: 0.8125rem;
 	}
@@ -355,37 +348,29 @@ const itemLang = seedLang(locale)
 		overflow-wrap: anywhere;
 	}
 
+	/* Three tiers: the name is the only full-ink title; the item count is muted and semibold, and
+	   the groups are small muted text under a hairline. The Ultimate count is a side fact, so it
+	   drops to regular weight beside the total. */
 	.counts {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2);
+		margin-block-start: var(--space-1);
 		color: var(--text-muted);
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
 	}
 
-	.dot {
-		flex: none;
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-	}
-
-	.confirmed {
-		background: var(--tier-confirmed);
-	}
-
-	.expected {
-		background: var(--tier-expected);
-	}
-
-	@media (forced-colors: active) {
-		.dot {
-			border: 1px solid CanvasText;
-		}
+	.counts > :is(.sep, .ultimate) {
+		color: var(--text-muted);
+		font-weight: 400;
 	}
 
 	.groups {
+		margin-block-start: var(--space-1);
+		padding-block-start: var(--space-2);
+		border-top: 1px solid var(--border);
 		color: var(--text-muted);
 		font-size: 0.8125rem;
 	}

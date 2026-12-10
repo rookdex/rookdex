@@ -37,8 +37,8 @@ const listedIn = (items: SeedItem[]): number => countable(items).length
 export interface DexCategory {
 	id: string
 	total: number
-	confirmed: number
-	expected: number
+	/** Live items that need the Ultimate Edition (edition spec). */
+	ultimate: number
 	groups: DexGroup[]
 }
 
@@ -57,12 +57,10 @@ export function dexCategory(
 	assertLive(items)
 	const own = items.filter((item) => item.category === category)
 	if (own.length === 0) throw new Error(`No live items in category "${category}"`)
-	const confirmed = own.filter((item) => item.status === "confirmed").length
 	return {
 		id: category,
 		total: own.length,
-		confirmed,
-		expected: own.length - confirmed,
+		ultimate: own.filter((item) => item.edition === "ultimate").length,
 		groups: [...groupItems(own)].map(([id, list]) => {
 			const meta = groups.find((g) => g.category === category && g.id === id)
 			return {
@@ -90,9 +88,6 @@ export interface DexSearchRow {
 	name: string
 	/** The category page with the item's card as the fragment. */
 	href: string
-	status: SeedItem["status"]
-	/** The short word only: the precedent text is too long for a row and lives on the card. */
-	statusWord: string
 	/** "<category> · <group>" in the page language. */
 	place: string
 	/** What searchFields gives (name, aliases, group, set, type and own words), normalized into one
@@ -116,8 +111,6 @@ export function dexSearchRows(
 				id: item.id,
 				name: item.name,
 				href: `${urlFor(category.id)}#${item.id}`,
-				status: item.status,
-				statusWord: item.status === "confirmed" ? t("tracker.confirmed") : t("dex.expected"),
 				place: seedPlace(t, category.id, group.id),
 				search: searchText(item, terms, itemTerms),
 			}))
@@ -152,11 +145,13 @@ function key(name: string): Key {
  *  category without copy fails the build instead of showing a raw key. */
 export function dexCopy({ t, plural }: Translator, category: DexCategory): DexCopy {
 	for (const name of dexKeys(category.id)) key(name)
-	const counts = { confirmed: category.confirmed, expected: category.expected }
+	// dexKeys checked `.one` and `.other` above, which is what makes these plural keys.
+	const lede = plural(`dex.lede.${category.id}` as PluralKey, category.total)
 	return {
 		title: t(key(`seo.titles.dex.${category.id}`)),
-		// dexKeys checked `.one` and `.other` above, which is what makes these plural keys.
-		lede: plural(`dex.lede.${category.id}` as PluralKey, category.total, counts),
+		// "557 vehicles. 13 of them need the Ultimate Edition." The second sentence only when the
+		// category has Ultimate items.
+		lede: category.ultimate > 0 ? `${lede} ${plural("dex.ultimateLede", category.ultimate)}` : lede,
 		description: plural(`dex.description.${category.id}` as PluralKey, category.total),
 	}
 }

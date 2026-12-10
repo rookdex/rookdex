@@ -19,17 +19,31 @@ function rule(prelude: string): string | undefined {
 
 const prose = ":where(.news, .privacy p, .guide > :is(p, ul, ol)) a"
 
-describe("link style: cyan, underlined only in running text", () => {
-	it("draws a link cyan with no underline by default", () => {
+describe("link style: cyan and underlined only in running text", () => {
+	it("draws a link in text ink with no underline by default", () => {
 		const body = rule("a")
-		expect(body).toContain("color: var(--link);")
+		expect(body).toContain("color: var(--text);")
 		expect(body).toContain("text-decoration: none;")
 	})
 
+	// Cyan has two jobs (tokens.css): links inside running text and the horizon in the mark.
+	it("keeps cyan for links inside running text only", () => {
+		expect(rule(prose)).toContain("color: var(--link);")
+		expect(css.match(/(?<![\w-])color: var\(--link\);/g)).toHaveLength(1)
+	})
+
 	// WCAG 1.4.1: inside a sentence, color alone does not set a link apart from the words around it.
-	it("keeps the underline in News, the privacy page and the guide body, and nowhere else", () => {
+	it("keeps the underline in News, the privacy page and the guide body; elsewhere only on hover", () => {
 		expect(rule(prose)).toContain("text-decoration: underline;")
-		expect(css.match(/text-decoration: underline;/g)).toHaveLength(1)
+		// The other two: a link on its own line and a dashboard news headline, under the pointer.
+		const hover = css.slice(css.indexOf("@media (hover: hover) {"))
+		expect(hover).toMatch(/\.go-link:hover \{[^}]*text-decoration: underline;/)
+		expect(css).toMatch(/\.news-tile-list a:hover \{[^}]*text-decoration: underline;/)
+		expect(css.match(/text-decoration: underline;/g)).toHaveLength(3)
+	})
+
+	it("sets a link on its own line apart by weight, now that it shares the text ink", () => {
+		expect(rule(".go-link")).toContain("font-weight: 600;")
 	})
 
 	it("gives a link on its own line a 44 px target that lifts on hover and press", () => {

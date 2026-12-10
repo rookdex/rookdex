@@ -22,7 +22,7 @@ const card = (item: SeedItem, locale: "en" | "nb" = "en", level: 3 | 4 = 3) =>
 	renderDoc(DexCard, { props: { item, locale, level, trackerHref: `/${locale}/tracker/` } })
 
 describe("DexCard", () => {
-	it("keeps today's card: name heading, status, sources row and the tick link", async () => {
+	it("keeps today's card: name heading, meta line, sources row and the tick link", async () => {
 		const doc = await card(base)
 		const article = doc.querySelector("article.dex-card")
 		expect(article?.id).toBe("vehicles/grotti-cheetah")
@@ -41,29 +41,27 @@ describe("DexCard", () => {
 		expect(doc.querySelector("h3")).toBeNull()
 	})
 
-	it("marks only the precedent game title English in an expected item's status on nb", async () => {
-		const expected: SeedItem = { ...base, status: "expected", precedent: "GTA V" }
-		const nb = await card(expected, "nb")
-		const status = nb.querySelector(".status")
-		expect(status?.textContent?.trim()).toBe("Forventet, som i GTA V")
-		const marked = status?.querySelectorAll("[lang]")
-		expect(marked).toHaveLength(1)
-		expect(marked?.[0].getAttribute("lang")).toBe("en")
-		expect(marked?.[0].textContent).toBe("GTA V")
-		const en = await card(expected)
-		expect(en.querySelector(".status")?.textContent?.trim()).toBe("Expected, as in GTA V")
-		expect(en.querySelectorAll(".status [lang]")).toHaveLength(0)
+	it("leads the meta line with the type, then the group, with no status", async () => {
+		const coupe: SeedItem = { ...base, set: "coupes", status: "expected", precedent: "GTA V" }
+		const en = await card(coupe)
+		expect(en.querySelector("p.meta")?.textContent).toBe("Coupe · Cars")
+		expect(en.querySelector(".status, .dot")).toBeNull()
+		expect(en.body.textContent).not.toContain("Expected")
+		const nb = await card(coupe, "nb")
+		expect(nb.querySelector("p.meta")?.textContent).toBe("Kupé · Biler")
+		// The group alone for an item outside any set.
+		expect((await card(base)).querySelector("p.meta")?.textContent).toBe("Cars")
 	})
 
-	it("adds the Ultimate Edition label after the status, English on nb (edition spec §6)", async () => {
+	it("adds the Ultimate Edition label after the group, English on nb (edition spec §6)", async () => {
 		const marked = { ...base, edition: "ultimate" as const, uncounted: true as const }
 		const en = await card(marked)
 		// Exact text, one space on each side of the dot, so a screen reader and the layout agree.
-		expect(en.querySelector("p.status")?.textContent).toBe("Confirmed · Ultimate Edition")
+		expect(en.querySelector("p.meta")?.textContent).toBe("Cars · Ultimate Edition")
 		const nb = await card(marked, "nb")
-		expect(nb.querySelector("p.status .edition [lang]")?.getAttribute("lang")).toBe("en")
+		expect(nb.querySelector("p.meta .edition [lang]")?.getAttribute("lang")).toBe("en")
 		const plain = await card(base)
-		expect(plain.querySelector("p.status .edition")).toBeNull()
+		expect(plain.querySelector("p.meta .edition")).toBeNull()
 	})
 
 	it("gives the folding row the card's scoped-style attribute", async () => {

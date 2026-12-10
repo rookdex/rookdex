@@ -76,6 +76,8 @@ function splitTitle(title: string): [string, string] {
 		display: block;
 		padding-block: calc((var(--tap) - 1lh) / 2);
 		white-space: nowrap;
+		/* Medium, not the semibold of a lone link: a list of long titles at 600 reads as a wall. */
+		font-weight: 500;
 	}
 
 	/* The ↗ is a box, and Chrome may break before it unless the text before it is nowrap (above).
@@ -87,11 +89,12 @@ function splitTitle(title: string): [string, string] {
 		white-space: normal;
 	}
 
-	/* The game screen's title line: the same height and ink as a link title above an outlet. */
+	/* The game screen's title line: the same height, ink and weight as a link title above an outlet. */
 	.game-source {
 		display: block;
 		padding-block: calc((var(--tap) - 1lh) / 2);
 		color: var(--text);
+		font-weight: 500;
 	}
 
 	.outlet {

@@ -52,8 +52,6 @@ describe("token set (spec §4.1)", () => {
 			"--accent-2": 1,
 			"--gradient": 1,
 			"--link": 1,
-			"--tier-confirmed": 1,
-			"--tier-expected": 1,
 			"--glow": 2,
 			"--glow-filter": 2,
 			"--font-sans": 1,

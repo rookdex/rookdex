@@ -62,9 +62,7 @@ describe("The Ultimate Edition label (edition spec §6)", () => {
 		await ready()
 		const box = document.getElementById("item-vehicles/cheetah") as HTMLInputElement
 		const card = box.closest("li") as HTMLElement
-		expect(card.querySelector(".item-meta")?.textContent).toBe(
-			"Confirmed · Ultimate Edition · Cars"
-		)
+		expect(card.querySelector(".item-meta")?.textContent).toBe("Cars · Ultimate Edition")
 		expect(box.getAttribute("aria-describedby")).toBe("edition-vehicles/cheetah")
 		expect(document.getElementById("edition-vehicles/cheetah")?.textContent).toBe(
 			"Ultimate Edition"

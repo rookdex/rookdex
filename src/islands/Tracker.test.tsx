@@ -24,7 +24,6 @@ describe("Tracker list", () => {
 		await ready()
 		expect(screen.getByRole("heading", { name: "Animals", level: 2 })).toBeInTheDocument()
 		expect(screen.getByRole("heading", { name: /reptiles/i, level: 3 })).toBeInTheDocument()
-		expect(screen.getByText("Expected, as in GTA V")).toBeInTheDocument()
 		expect(document.querySelectorAll("li.item")).toHaveLength(3)
 		expect(screen.queryByRole("link", { name: "Site" })).toBeNull()
 
@@ -241,8 +240,25 @@ describe("Item card (tracker refresh spec §5.1)", () => {
 		const pelican = card("Pelican")
 		expect(pelican.querySelector(".item-tile")).toHaveAttribute("aria-hidden", "true")
 		expect(pelican.querySelector(".item-tile svg")).not.toBeNull()
-		expect(pelican.querySelector(".item-meta")).toHaveTextContent("Expected, as in GTA V · Birds")
-		expect(pelican.querySelector('.item-dot[data-status="expected"]')).not.toBeNull()
+		// An expected item outside any set: the group alone, no status word and no dot.
+		expect(pelican.querySelector(".item-meta")?.textContent).toBe("Birds")
+		expect(pelican.querySelector(".item-dot, .item-tier")).toBeNull()
+	})
+
+	it("leads the meta line with the type when the item sits in a set", async () => {
+		resetBrowser()
+		const coupe: SeedItem = {
+			id: "vehicles/grotti-cheetah",
+			category: "vehicles",
+			group: "cars",
+			set: "coupes",
+			name: "Grotti Cheetah",
+			status: "confirmed",
+			sources: [{ url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" }],
+		}
+		installSeed([coupe])
+		await renderReady(<Tracker locale="nb" />, "Grotti Cheetah")
+		expect(card("Grotti Cheetah").querySelector(".item-meta")?.textContent).toBe("Kupé · Biler")
 	})
 
 	it("runs Tab as checkbox, book, flag when the text fits, with the book and flag in the footer", async () => {
@@ -304,33 +320,6 @@ describe("Item card (tracker refresh spec §5.1)", () => {
 			expect(close).toHaveAttribute("popovertarget", panel.id)
 			expect(close).toHaveAttribute("popovertargetaction", "hide")
 			expect(close).toHaveTextContent("Close full text: American alligator")
-		})
-
-		it("marks only the precedent game title English in an expected card's tier on nb", async () => {
-			await ready("nb")
-			const tier = card("Pelican").querySelector(".item-tier")
-			expect(tier).toHaveTextContent("Forventet, som i GTA V")
-			const marked = tier?.querySelectorAll("[lang]")
-			expect(marked).toHaveLength(1)
-			expect(marked?.[0].getAttribute("lang")).toBe("en")
-			expect(marked?.[0].textContent).toBe("GTA V")
-		})
-
-		it("says plain Expected, as the Dex does, for an expected item with no precedent", async () => {
-			resetBrowser()
-			const heron: SeedItem = {
-				id: "wildlife/heron",
-				category: "animals",
-				group: "birds",
-				name: "Heron",
-				status: "expected",
-				sources: [{ url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" }],
-			}
-			installSeed([heron])
-			await renderReady(<Tracker locale="nb" />, "Heron")
-			const tier = card("Heron").querySelector(".item-tier")
-			expect(tier?.textContent).toBe("Forventet")
-			expect(tier?.querySelector("[lang]")).toBeNull()
 		})
 
 		it("marks only the name English in the chevron and close labels on nb", async () => {
