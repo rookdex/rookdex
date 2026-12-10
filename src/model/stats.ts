@@ -25,7 +25,11 @@ export function shown(items: TrackItem[]): TrackItem[] {
 /** What counts toward a total: not retired, not in a `counts: false` group, and not an edition
  *  item unless the profile owns that edition (edition spec §5). */
 export function countable(items: TrackItem[]): TrackItem[] {
-	return items.filter((item) => !item.retired && !item.uncounted)
+	return items.filter(isCountable)
+}
+
+function isCountable(item: TrackItem): boolean {
+	return !item.retired && !item.uncounted
 }
 
 export function countItems(items: TrackItem[], records: Records): Count {
@@ -34,13 +38,12 @@ export function countItems(items: TrackItem[], records: Records): Count {
 	return { done, total: live.length }
 }
 
+/** One pass over the items, not one per category: the tracker works this out on every load. */
 export function perCategory(items: TrackItem[], records: Records): CategoryCount[] {
+	const counts = tally(items, records, (item) => item.category)
 	return categoryIds(items).map((category) => ({
 		category,
-		...countItems(
-			items.filter((item) => item.category === category),
-			records
-		),
+		...(counts[category] ?? { done: 0, total: 0 }),
 	}))
 }
 
@@ -57,7 +60,8 @@ export function tally(
 	keyOf: (item: TrackItem) => string | undefined
 ): Record<string, Count> {
 	const counts: Record<string, Count> = {}
-	for (const item of countable(items)) {
+	for (const item of items) {
+		if (!isCountable(item)) continue
 		const key = keyOf(item)
 		if (key === undefined) continue
 		const count = counts[key] ?? { done: 0, total: 0 }
