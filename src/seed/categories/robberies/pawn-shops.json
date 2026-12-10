@@ -1,0 +1,184 @@
+{
+	"group": "pawn-shops",
+	"order": 5,
+	"total": 15,
+	"sort": "name",
+	"sets": [
+		{
+			"id": "mariana-county"
+		},
+		{
+			"id": "vicedale-county"
+		},
+		{
+			"id": "kelly-county"
+		}
+	],
+	"sources": [
+		{
+			"kind": "game",
+			"screen": ["Progress", "Robberies"]
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-smash-n-grabs-locations/",
+			"title": "GTA 6 All Smash 'n' Grabs Locations"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "robberies/timeless-peculiars",
+			"set": "mariana-county",
+			"name": "Timeless Peculiars",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/hamlet-pawn",
+			"set": "vicedale-county",
+			"name": "Hamlet Pawn",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/joyeria-empenos",
+			"set": "vicedale-county",
+			"name": "Joyeria Empenos",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ernestos-pawn",
+			"set": "vicedale-county",
+			"name": "Ernesto's Pawn",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/pawn-city",
+			"set": "vicedale-county",
+			"name": "Pawn City",
+			"status": "confirmed",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Robberies"]
+				}
+			]
+		},
+		{
+			"id": "robberies/fast-cash",
+			"set": "vicedale-county",
+			"name": "Fast Cash",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/dorado-pawn-shop",
+			"set": "vicedale-county",
+			"name": "Dorado Pawn Shop",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/white-sand-jewelry-pawn",
+			"set": "vicedale-county",
+			"name": "White Sand Jewelry Pawn",
+			"status": "confirmed",
+			"description": "Near La Perle.",
+			"sources": [
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-kitty-litter-labs/",
+					"title": "GamesRadar: GTA 6 Kitty Litter labs"
+				}
+			],
+			"aliases": ["White Sands Jewelry Pawn"]
+		},
+		{
+			"id": "robberies/down-town-pawn",
+			"set": "vicedale-county",
+			"name": "Down Town Pawn",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/vc-city-pawn",
+			"set": "vicedale-county",
+			"name": "Vice City Pawn",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/pawn-stash",
+			"set": "vicedale-county",
+			"name": "Pawn Stash",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/casa-de-empeno",
+			"set": "vicedale-county",
+			"name": "Casa De Empeno",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": [],
+			"aliases": ["Casa de Empeño"]
+		},
+		{
+			"id": "robberies/bucks-jewelry-pawn",
+			"set": "kelly-county",
+			"name": "Buck's Jewelry & Pawn",
+			"status": "confirmed",
+			"description": "On Orchard Ave in Port Gellhorn.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Map", "Robberies"]
+				},
+				{
+					"url": "https://www.pushsquare.com/guides/gta-6-port-gellhorn-collectibles-and-secrets-walkthrough",
+					"title": "GTA 6: Port Gellhorn Collectibles & Secrets Walkthrough | Push Square"
+				}
+			],
+			"aliases": ["Buck's Jewelry & Pawn Shop", "Buck's Pawn Shop"]
+		},
+		{
+			"id": "robberies/avery-pawn",
+			"set": "kelly-county",
+			"name": "Avery Pawn",
+			"status": "confirmed",
+			"description": "In central Port Gellhorn.",
+			"sources": [
+				{
+					"url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+					"title": "GTA 6 All Safe Codes: Every Safe Combination and Location | VGC"
+				},
+				{
+					"url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-safe-codes-combinations/",
+					"title": "GTA 6 safe codes and where to find them | PC Gamer"
+				}
+			],
+			"aliases": ["Avery Pawn Shop"]
+		},
+		{
+			"id": "robberies/florence-co",
+			"set": "kelly-county",
+			"name": "Florence & Co.",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		}
+	]
+}

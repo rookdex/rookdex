@@ -1,0 +1,155 @@
+{
+	"group": "liquor-stores",
+	"order": 2,
+	"total": 14,
+	"sort": "name",
+	"sets": [
+		{
+			"id": "mariana-county"
+		},
+		{
+			"id": "vicedale-county"
+		},
+		{
+			"id": "kelly-county"
+		}
+	],
+	"sources": [
+		{
+			"kind": "game",
+			"screen": ["Progress", "Robberies"]
+		},
+		{
+			"url": "https://www.powerpyx.com/gta-6-all-liquor-stores-locations/",
+			"title": "GTA 6 All Liquor Stores Locations"
+		},
+		{
+			"url": "https://www.ign.com/maps/gta-6/leonida",
+			"title": "Grand Theft Auto 6 Interactive Map - IGN"
+		}
+	],
+	"items": [
+		{
+			"id": "robberies/one-stop-liquor-key-lento",
+			"set": "mariana-county",
+			"name": "One Stop Liquor - Key Lento",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/three-sheets-liquor",
+			"set": "mariana-county",
+			"name": "Three Sheets Liquor",
+			"status": "confirmed",
+			"description": "In Key Lento.",
+			"sources": [
+				{
+					"kind": "game",
+					"screen": ["Progress", "Robberies"]
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/exotic-animals-front-illegal-operation-gta-6/",
+					"title": "GamesRadar: GTA 6 Exotic Animals Front illegal operation"
+				}
+			],
+			"aliases": ["Three Sheets Leonida"]
+		},
+		{
+			"id": "robberies/discount-liquors",
+			"set": "vicedale-county",
+			"name": "Discount Liquors",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/uncle-jacks-liquor-tequesta",
+			"set": "vicedale-county",
+			"name": "Uncle Jack's Liquor - Tequesta",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/liquor-store",
+			"set": "vicedale-county",
+			"name": "Liquor Store",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/palmis-liquor",
+			"set": "vicedale-county",
+			"name": "Palmis Liquor",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/dutch-courage",
+			"set": "vicedale-county",
+			"name": "Dutch Courage",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/uncle-jacks-liquor-bayside",
+			"set": "vicedale-county",
+			"name": "Uncle Jack's Liquor - Bayside",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/zaks-liquor",
+			"set": "vicedale-county",
+			"name": "Zak's Liquor",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/one-stop-liquor-ocean-beach",
+			"set": "vicedale-county",
+			"name": "One Stop Liquor - Ocean Beach",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/corked-wine-bank",
+			"set": "vicedale-county",
+			"name": "Corked Wine Bank",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ocean-beach-liquor",
+			"set": "vicedale-county",
+			"name": "Ocean Beach Liquor",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/uncle-jacks-liquor-port-gellhorn",
+			"set": "kelly-county",
+			"name": "Uncle Jack's Liquor - Port Gellhorn",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		},
+		{
+			"id": "robberies/ambrosia-liquors",
+			"set": "kelly-county",
+			"name": "Ambrosia Liquors",
+			"status": "confirmed",
+			"description": "Only one guide names this store so far.",
+			"sources": []
+		}
+	]
+}

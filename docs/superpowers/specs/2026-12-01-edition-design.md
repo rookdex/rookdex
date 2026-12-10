@@ -78,6 +78,14 @@ The Mod Shops group's total is 12, the Standard count. An Ultimate profile sees 
 
 That leaves 29 marked items. Exploration's total is 294, the Standard count. An Ultimate profile sees 299.
 
+### Changed by the crime PR
+
+| Change | Ids | Why |
+|---|---|---|
+| moved to `gangs/ptt-youngins`, still marked | `places/ptt-youngins-illegal-goods-store` | PowerPyx and IGN's map list the raid with the PTT Youngin$ operations; renamed Illegal Goods Store, with the old name as a search word |
+
+The PTT Youngin$ group's total is 2, the Standard count. An Ultimate profile sees 3.
+
 A Standout that is the Ultimate version of a base model (Typhoon Squalo, Preziosa Cheetah) is marked. Its base model is marked only when it passes the two-source test on its own. The Squalo and the '95 Cheetah fail it: the world has copies. Wyman's four base cars pass it: AllThingsHow labels each base model Ultimate, and GTABase's page for each one ties it to Wyman's restorations, the Classic Car Collection that GTABase marks Ultimate Edition only. That is how § 2's version rule reads for a version with its own Progress tile.
 
 ## 3. Totals
