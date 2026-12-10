@@ -79,11 +79,19 @@
 			"id": "places/watson-bay",
 			"name": "Watson Bay",
 			"status": "confirmed",
-			"description": "An area of Leonida named by Rockstar as the location of the Paradise Garage, an Ultimate Edition garage.",
+			"description": "An area on the south-west mainland of Leonida, west of Hamlet and outside Vice City.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
 					"title": "Grand Theft Auto VI - Editions - Rockstar Games"
+				},
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
 				}
 			]
 		},

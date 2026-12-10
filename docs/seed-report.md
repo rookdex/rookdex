@@ -822,8 +822,9 @@ watch. Time Jackers Rewind keeps its name (no colon, as Dork, Push Square and Po
 gains "Time Jackers: Rewind" as a search alias.
 
 **Marked Ultimate Edition (1).** `vehicles/vapid-dominator-67-buggy`, the base '67 Vapid Dominator
-Buggy. Two guides say a Standard copy never gets one and no source names a Standard copy, so the
-mark goes on. Cars drops from 153 to 152 and its Off-Road set from 8 to 7 (Standard counts; an
+Buggy. LeonidaHub (25.11.2026) and HowToVideoGame (23.11.2026) say a Standard copy never gets one,
+and no source names a Standard copy, so the mark goes on (my call). Neither host is on the allowlist,
+so the item keeps its existing sources. Its description no longer names the Paradise Garage. Cars drops from 153 to 152 and its Off-Road set from 8 to 7 (Standard counts; an
 Ultimate profile still sees 157 and 8). 30 items are now marked in all. The Crest Kayak stays
 unmarked: its world spawns point to a Standard copy.
 
@@ -840,7 +841,8 @@ group changes. The fixes are about which group an entry sits in.
   Corsair Key, Abismo Key, Maroon Key, Permit Keys and Riquezas Keys. Goose Key stays and gains
   AllThingsHow as a third source (PowerPyx's map does not name it).
 - **Watson Bay** stays in Neighborhoods. It is not in Vice City (both maps put it in the
-  south-west mainland, next to Hamlet), but the group is not Vice City only.
+  south-west mainland, next to Hamlet), but the group is not Vice City only. Its description now
+  says where it is, with both maps as sources, instead of naming the retired Paradise Garage.
 
 **Retired (4).** Each sat in a group it does not belong to, and no Places group fits it.
 

@@ -204,8 +204,8 @@ describe("Ultimate Edition items (edition spec §2)", () => {
 	// them. The vehicle copies of the two Ultimate mod shops are retired; Places keeps the marked ones.
 	// The Collections PR retired the Find Cars for Wyman umbrella and marks its five cars instead.
 	// The crime PR moved the PTT raid from Places to its gang, keeping its id and its mark.
-	// Round 5 (10.12.2026) marks the base Dominator Buggy: two guides say a Standard copy never gets
-	// one, and the owner made the call.
+	// Round 5 (10.12.2026) marks the base Dominator Buggy (my call): LeonidaHub and HowToVideoGame say
+	// a Standard copy never gets one, and no source names one. Neither host is on the allowlist.
 	const marked = [
 		"collections/wyman-transgressor-67",
 		"collections/wyman-riata-70",

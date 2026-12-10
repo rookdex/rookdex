@@ -90,7 +90,7 @@ The PTT Youngin$ group's total is 2, the Standard count. An Ultimate profile see
 
 | Change | Ids | Why |
 |---|---|---|
-| marked | `vehicles/vapid-dominator-67-buggy` | two guides say a Standard copy never gets the base Buggy, and no source names one (my call) |
+| marked | `vehicles/vapid-dominator-67-buggy` | LeonidaHub and HowToVideoGame say a Standard copy never gets the Buggy, and no source names one. Neither host is on the allowlist, so they stay out of the item's sources and the mark is my call |
 | retired | `places/paradise-garage` | a bonus garage, not one of the 8 in the Garages group; it was never marked |
 
 That leaves 30 marked items, 14 of them vehicles. Cars' total is 152 and its Off-Road set's 7, the Standard counts. An Ultimate profile sees 157 and 8. The Crest Kayak stays unmarked: its world spawns point to a Standard copy.
@@ -188,11 +188,11 @@ The PR runs `/code-review xhigh`, since it changes the backup format.
 ## 10. Open points
 
 - **Vehicle totals.** The Vehicles PR takes the class totals from my Ultimate screens and subtracts the marked vehicles (§ 3): Muscle Cars 26 to 24, Sports Cars and SUVs one less each, Ultra-Luxe and Retro two less each, and Race Bikes, Mudder, Ripped & Shredded, All-Terrain and Patriot one less each. No source publishes a Standard copy's screens, so these are computed. A Standard owner's Off-Road, Watercraft and Muscle Cars tiles and the Ultra-Luxe set would confirm them.
-- **Dominator Buggy and Kayak.** The press names both as Ultimate bonuses by the base model's name. Closed for the Buggy on 10.12.2026: two guides say a Standard copy never gets one, so it is marked (§ 2, round 5). The Kayak stays unmarked: its world spawns point to a Standard copy. A Standard owner's Off-Road or Watercraft screen would still confirm both.
+- **Dominator Buggy and Kayak.** The press names both as Ultimate bonuses by the base model's name. Closed for the Buggy on 10.12.2026: LeonidaHub and HowToVideoGame say a Standard copy never gets one, so it is marked (§ 2, round 5). The Kayak stays unmarked: its world spawns point to a Standard copy. A Standard owner's Off-Road or Watercraft screen would still confirm both.
 - **Deviant and Transgressor sightings.** Two GTABase user comments report a '72 Schyster Deviant and a '67 Sirius Transgressor in the world. Comments are not an allowed source and the edition of those copies is unknown. If a Standard player confirms either, the mark comes off.
 - **Base Hawk & Little Morgan.** Two guides tag the base revolver Ultimate (AllThingsHow, GamesRadar), another implies anyone can buy it. The Weapons PR marks it on the two tags (my call, 03.12.2026). No variant list has a Morgan variant, so the guides' "Morgan revolvers for Jason and Lucia" most likely name this one gun in both lockers. A Standard player's Guns tab would settle it.
 - **Paradise Garage.** Only Push Square names it, as the garage that holds the Dominator Buggy. Rockstar's Editions page and Red Bull do not, and the GamesRadar page could not be read. Retired on 10.12.2026 (§ 2, round 5): it is not one of the 8 garages the Garages group counts, and it was never marked.
-- **Bonus vehicle models on Standard.** Press calls the Cheetah, the Dominator Buggy, the Enduro and the Kayak Ultimate bonuses. The Vehicles PR unmarks all four (§ 2). If a later source shows that a Standard copy cannot get one, the mark goes back on.
+- **Bonus vehicle models on Standard.** Press calls the Cheetah, the Dominator Buggy, the Enduro and the Kayak Ultimate bonuses. The Vehicles PR unmarks all four (§ 2). If a later source shows that a Standard copy cannot get one, the mark goes back on. That happened for the Buggy in round 5 (10.12.2026), so the Cheetah, the Enduro and the Kayak stay unmarked.
 
 ## 11. Testing
 
