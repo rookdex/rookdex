@@ -359,6 +359,16 @@ describe("rule 11: spoiler names stay out of snippets (spoiler switch spec §6)"
 			/retired spoiler id "contacts\/story-contact-10"/
 		)
 	})
+	it("flags a retired id right after a hyphen, as in #item-<id>", () => {
+		const html = body(`<a href="/en/tracker/#item-contacts/old-name">x</a>`)
+		expect(check(html, {}, [], ["contacts/old-name"]).join("\n")).toMatch(
+			/retired spoiler id "contacts\/old-name"/
+		)
+	})
+	it.each(["li", "article", "p"])("does not exempt data-nosnippet on a <%s>", (tag) => {
+		const html = body(`<${tag} data-nosnippet>${NAME}</${tag}>`)
+		expect(check(html).join("\n")).toMatch(/spoiler name/)
+	})
 	it("fails a retired spoiler name planted in #retired-items", () => {
 		const html = body(
 			`<script type="application/json" id="retired-items">[{"id":"x","name":"Old Name"}]</script>`

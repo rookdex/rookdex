@@ -271,6 +271,7 @@ export function retiredSpoilerIds(indexText) {
 
 const SNIPPET_ATTRS = ["alt", "title", "aria-label", "placeholder", "value", "data-search"]
 const BODY_TEXT = "body text outside data-nosnippet"
+const NOSNIPPET = ":is(div, span, section)[data-nosnippet]"
 const LD_SELECTOR = 'script[type="application/ld+json"]'
 const escapeRe = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
@@ -279,19 +280,15 @@ function snippetText(el) {
 	let text = ""
 	for (const child of el.childNodes) {
 		if (child.nodeType === 3) text += child.textContent ?? ""
-		else if (
-			child.nodeType === 1 &&
-			!child.hasAttribute("data-nosnippet") &&
-			!child.matches(LD_SELECTOR)
-		)
+		else if (child.nodeType === 1 && !child.matches(NOSNIPPET) && !child.matches(LD_SELECTOR))
 			text += snippetText(child)
 	}
 	return text
 }
 
-/** `id` as a whole token: `story-contact-1` is not found inside `story-contact-10`. */
+/** `id` as a whole token: `story-contact-1` is not found inside `story-contact-10`, but `#item-<id>` is. */
 function hasId(text, id) {
-	return new RegExp(`(?<![\\w-])${escapeRe(id)}(?![\\w-])`).test(text)
+	return new RegExp(`(?<!\\w)${escapeRe(id)}(?![\\w-])`).test(text)
 }
 
 /**
@@ -333,7 +330,7 @@ export function spoilerErrors(files, names, accepted, retiredIds = []) {
 		for (const ld of doc.querySelectorAll(LD_SELECTOR))
 			report(file, ld.textContent ?? "", "JSON-LD")
 		for (const el of doc.body.querySelectorAll("*")) {
-			if (el.closest("[data-nosnippet]")) continue
+			if (el.closest(NOSNIPPET)) continue
 			report(file, snippetText(el), BODY_TEXT)
 			for (const attr of SNIPPET_ATTRS) {
 				const value = el.getAttribute(attr)
@@ -345,7 +342,7 @@ export function spoilerErrors(files, names, accepted, retiredIds = []) {
 		const walker = doc.createTreeWalker(doc.body, 4 /* NodeFilter.SHOW_TEXT */)
 		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
 			const parent = node.parentElement
-			if (parent?.closest("[data-nosnippet]") || parent?.closest(LD_SELECTOR)) continue
+			if (parent?.closest(NOSNIPPET) || parent?.closest(LD_SELECTOR)) continue
 			report(file, node.textContent ?? "", BODY_TEXT)
 		}
 	}
