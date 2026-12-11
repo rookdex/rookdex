@@ -330,11 +330,11 @@
 		"claim_key": "launch-updates",
 		"name": {
 			"en": "Patches Fix Blocked Missions and Crashes",
-			"nb": "Oppdateringer retter låste oppdrag og krasj"
+			"nb": "Oppdateringer retter låste oppdrag og crashes"
 		},
 		"summary": {
 			"en": "Rockstar patched the game on 23 November, 30 November and 8 December. The big 30 November update fixes story missions that blocked progress in every chapter, crashes, stuck weather, Stunt Jumps that gave no reward and Progress Menu entries that did not update. The latest fixes three more missions.",
-			"nb": "Rockstar har oppdatert spillet 23. november, 30. november og 8. desember. Den store oppdateringen 30. november retter oppdrag som stoppet historien i alle kapitler, krasj, vær som sto stille, Stunt Jumps uten belønning og Progress Menu som ikke oppdaterte seg. Den siste retter tre oppdrag til."
+			"nb": "Rockstar har oppdatert spillet 23. november, 30. november og 8. desember. Den store oppdateringen 30. november retter oppdrag som stoppet historien i alle kapitler, crashes, vær som sto stille, Stunt Jumps uten belønning og Progress Menu som ikke oppdaterte seg. Den siste retter tre oppdrag til."
 		},
 		"announced": "2026-11-23",
 		"sources": [
