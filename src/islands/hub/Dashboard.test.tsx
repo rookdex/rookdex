@@ -7,7 +7,8 @@ import { axe } from "vitest-axe"
 import { createProfile } from "../../model/profiles"
 import { setDone } from "../../model/progress"
 import { DB_NAME, openStore } from "../../model/store"
-import { installSeed, resetBrowser, stubIndex } from "../../test/tracker-fixtures"
+import { SPOILERS_KEY } from "../seenFlag"
+import { fixtures, installSeed, resetBrowser, stubIndex } from "../../test/tracker-fixtures"
 import { Dashboard, type DashboardProps } from "./Dashboard"
 
 /** While `hold` is set, every tick or untick waits for it before it writes, so a race can be staged. */
@@ -462,5 +463,48 @@ describe("the seed index file (plan review ruling 3)", () => {
 			await screen.findByText("Rookdex was updated. Reload to see the new list.")
 		).toBeInTheDocument()
 		expect(screen.getByRole("button", { name: "Reload" })).toBeInTheDocument()
+	})
+})
+
+describe("hidden finds (spoiler switch spec §5 Hub)", () => {
+	const secret = {
+		id: "wildlife/story-animal-1",
+		category: "animals",
+		group: "birds",
+		name: "Secret bird",
+		status: "confirmed" as const,
+		sources: fixtures[0].sources,
+		spoiler: "story" as const,
+	}
+	const next = () => screen.getByRole("region", { name: "What's next" })
+	beforeEach(() => installSeed([...fixtures, secret]))
+
+	it("reads A hidden item with the switch on", async () => {
+		await seed(["Player 1"], { "wildlife/story-animal-1": "2026-11-20T10:00:00Z" })
+		await ready()
+		const first = document.querySelector(".dash-recent .recent li")
+		expect(first?.querySelector(".recent-name")).toHaveTextContent("A hidden item")
+		expect(first?.querySelector(".recent-name")?.getAttribute("lang")).toBeNull()
+		expect(document.body.textContent).not.toMatch(/Secret bird/)
+	})
+
+	it("names it with the switch off", async () => {
+		localStorage.setItem(SPOILERS_KEY, "show")
+		await seed(["Player 1"], { "wildlife/story-animal-1": "2026-11-20T10:00:00Z" })
+		await ready()
+		expect(document.querySelector(".dash-recent .recent-name")).toHaveTextContent("Secret bird")
+	})
+
+	it("names the closest category by counts while What's next moves past hidden items", async () => {
+		await seed(["Player 1"], {
+			"wildlife/american-alligator": "2026-11-20T10:00:00Z",
+			"wildlife/pelican": "2026-11-20T11:00:00Z",
+		})
+		await ready()
+		expect(tile("Closest: Animals")).toHaveTextContent("66%")
+		const titles = within(next()).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)
+		expect(titles.some((title) => title?.startsWith("Animals"))).toBe(false)
+		expect(titles.some((title) => title?.startsWith("Vehicles"))).toBe(true)
+		expect(document.body.textContent).not.toMatch(/Secret bird/)
 	})
 })

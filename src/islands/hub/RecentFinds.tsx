@@ -44,9 +44,13 @@ export function RecentFinds({ recent, days, today, locale, t }: Props) {
 							<time className="recent-when" dateTime={find.updated_at}>
 								{relative.format(-daysAgo(localDayKey(new Date(find.updated_at)), today), "day")}
 							</time>
-							<span className="recent-name" lang={seedLang(locale)}>
-								{find.item.name}
-							</span>
+							{find.item.spoilerHidden ? (
+								<span className="recent-name recent-name-hidden">{t("spoilers.hiddenItem")}</span>
+							) : (
+								<span className="recent-name" lang={seedLang(locale)}>
+									{find.item.name}
+								</span>
+							)}
 							<span className="recent-meta">
 								{seedPlace(t, find.item.category, find.item.group)}
 							</span>

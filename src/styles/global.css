@@ -3564,6 +3564,11 @@ html:has(.search-row) {
 	display: none;
 }
 
+/* A hidden find reads in the meta color (spoiler switch spec §5 Hub). */
+.recent-name-hidden {
+	color: var(--text-muted);
+}
+
 .fbd-list {
 	display: grid;
 	grid-template-columns: repeat(7, minmax(0, 1fr));
