@@ -5,6 +5,8 @@ import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { JSDOM } from "jsdom"
+import { normalize } from "../src/model/normalize.ts"
 import { listFiles } from "./precache.mjs"
 
 /** Built pages kept out of the sitemap on purpose (spec D4), as locale-less paths. */
@@ -247,6 +249,97 @@ export function seoErrors(files, site) {
 	return errors
 }
 
+/** Spoiler names and aliases, from the built seed index (plan P10). Retired items count too. */
+export function spoilerNames(indexText) {
+	const index = JSON.parse(indexText)
+	const names = []
+	for (const group of index.groups ?? [])
+		for (const item of group.items ?? [])
+			if (item.spoiler === "story") names.push(item.name, ...(item.aliases ?? []))
+	return [...new Set(names)]
+}
+
+/** Ids of the index's retired spoiler items. Settings ships their hashes, never these (A19). */
+export function retiredSpoilerIds(indexText) {
+	const index = JSON.parse(indexText)
+	const ids = []
+	for (const group of index.groups ?? [])
+		for (const item of group.items ?? [])
+			if (item.spoiler === "story" && item.retired) ids.push(item.id)
+	return ids
+}
+
+const SNIPPET_ATTRS = ["alt", "title", "aria-label", "placeholder", "value", "data-search"]
+const BODY_TEXT = "body text outside data-nosnippet"
+const LD_SELECTOR = 'script[type="application/ld+json"]'
+const escapeRe = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+
+/** The text of an element without its data-nosnippet subtrees and JSON-LD blocks. */
+function snippetText(el) {
+	let text = ""
+	for (const child of el.childNodes) {
+		if (child.nodeType === 3) text += child.textContent ?? ""
+		else if (
+			child.nodeType === 1 &&
+			!child.hasAttribute("data-nosnippet") &&
+			!child.matches(LD_SELECTOR)
+		)
+			text += snippetText(child)
+	}
+	return text
+}
+
+/**
+ * Rule 11 (spoiler switch spec §6). Fails a spoiler name or alias anywhere a search engine could
+ * quote it: titles, metas, JSON-LD, body text and snippet attributes outside data-nosnippet, and
+ * every non-HTML file. jsdom has no layout, so `hidden` and CSS never count as hidden. `accepted`
+ * entries pass one exact file, name and location (A15). `retiredIds` may not appear in any file.
+ */
+export function spoilerErrors(files, names, accepted, retiredIds = []) {
+	const patterns = names
+		.filter((name) => normalize(name) !== "")
+		.map((name) => ({
+			name,
+			re: new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(normalize(name))}(?![\\p{L}\\p{N}])`, "u"),
+		}))
+	const errors = new Set()
+	for (const [file, text] of Object.entries(files))
+		for (const id of retiredIds)
+			if (text.includes(id)) errors.add(`[seo 11] ${file}: retired spoiler id "${id}"`)
+	if (patterns.length === 0) return [...errors]
+	const report = (file, text, where) => {
+		const plain = normalize(text)
+		for (const { name, re } of patterns) {
+			if (!re.test(plain)) continue
+			if (accepted.some((hit) => hit.file === file && hit.name === name && hit.where === where))
+				continue
+			errors.add(`[seo 11] ${file}: spoiler name "${name}" in ${where}`)
+		}
+	}
+	for (const [file, text] of Object.entries(files)) {
+		if (!file.endsWith(".html")) {
+			report(file, text, "the file")
+			continue
+		}
+		const doc = new JSDOM(text).window.document
+		report(file, doc.title, "<title>")
+		for (const meta of doc.querySelectorAll("meta[content]"))
+			report(file, meta.getAttribute("content") ?? "", "a <meta>")
+		for (const ld of doc.querySelectorAll(LD_SELECTOR))
+			report(file, ld.textContent ?? "", "JSON-LD")
+		for (const el of doc.body.querySelectorAll("*")) {
+			if (el.closest("[data-nosnippet]")) continue
+			report(file, snippetText(el), BODY_TEXT)
+			for (const attr of SNIPPET_ATTRS) {
+				const value = el.getAttribute(attr)
+				if (value) report(file, value, `a ${attr} attribute outside data-nosnippet`)
+			}
+		}
+		report(file, snippetText(doc.body), BODY_TEXT)
+	}
+	return [...errors]
+}
+
 export default function seoCheck() {
 	let site = ""
 	return {
@@ -258,12 +351,25 @@ export default function seoCheck() {
 			"astro:build:done": async ({ dir, logger }) => {
 				if (!site) throw new Error("seo check: astro.config.mjs has no site")
 				const root = fileURLToPath(dir)
-				const wanted = (await listFiles(root)).filter(
-					(file) => PAGE.test(file) || ROOT_FILES.includes(file) || NOT_FOUND.includes(file)
+				const listed = await listFiles(root)
+				const wanted = listed.filter(
+					(file) =>
+						PAGE.test(file) ||
+						ROOT_FILES.includes(file) ||
+						NOT_FOUND.includes(file) ||
+						file === "manifest.webmanifest"
 				)
 				const files = {}
 				for (const file of wanted) files[file] = await readFile(join(root, file), "utf8")
 				const errors = seoErrors(files, site)
+				const indexFile = listed.find((file) => /^data\/seed-index\.[^/]+\.json$/.test(file))
+				if (!indexFile) throw new Error("seo check: no seed index in dist/data")
+				const indexText = await readFile(join(root, indexFile), "utf8")
+				const config = JSON.parse(
+					await readFile(new URL("./spoiler-check.json", import.meta.url), "utf8")
+				)
+				const names = [...spoilerNames(indexText), ...config.secretLabels]
+				errors.push(...spoilerErrors(files, names, config.accepted, retiredSpoilerIds(indexText)))
 				if (errors.length > 0) throw new Error(`SEO check failed:\n${errors.join("\n")}`)
 				logger.info(`seo check passed: ${wanted.length} files`)
 			},

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import { describe, expect, it } from "vitest"
-import { seoErrors } from "./seo-check.mjs"
+import { retiredSpoilerIds, seoErrors, spoilerErrors, spoilerNames } from "./seo-check.mjs"
 
 const SITE = "https://rookdex.app"
 const LD = `<script type="application/ld+json">{"@type":"WebSite","url":"https://rookdex.app/"}</script>`
@@ -262,5 +262,130 @@ describe("seoErrors (SEO spec §4.8)", () => {
 				SITE
 			)
 		).toHaveLength(1)
+	})
+})
+
+describe("rule 11: spoiler names stay out of snippets (spoiler switch spec §6)", () => {
+	const NAME = "Cal Hockley"
+	const FILE = "en/dex/contacts/index.html"
+	type Accepted = { file: string; name: string; where: string; reason: string }
+	const body = (inner: string, head = "") =>
+		`<!DOCTYPE html><html><head><title>Contacts · Rookdex</title>${head}</head><body>${inner}</body></html>`
+	const check = (
+		html: string,
+		extra: Record<string, string> = {},
+		accepted: Accepted[] = [],
+		retired: string[] = []
+	) => spoilerErrors({ [FILE]: html, ...extra }, [NAME, "Cal"], accepted, retired)
+
+	it("passes a name inside data-nosnippet, hidden or not", () => {
+		expect(
+			check(
+				body(
+					`<div data-nosnippet hidden><article><h3>${NAME}</h3><a title="${NAME}">x</a></article></div>`
+				)
+			)
+		).toEqual([])
+		expect(check(body(`<div data-nosnippet><span>Cal</span></div>`))).toEqual([])
+		expect(check(body(`<main><div data-nosnippet><p>${NAME}</p></div></main>`))).toEqual([])
+	})
+	it.each([
+		["the title", body("").replace("Contacts · Rookdex", NAME)],
+		["a meta description", body("", `<meta name="description" content="Meet ${NAME}.">`)],
+		["an og tag", body("", `<meta property="og:title" content="${NAME}">`)],
+		["JSON-LD", body(`<script type="application/ld+json">{"name":"${NAME}"}</script>`)],
+		["a hidden li without data-nosnippet", body(`<ul><li hidden>${NAME}</li></ul>`)],
+		["an alias in data-search", body(`<li hidden data-search="cal hockley"></li>`)],
+		["an alias in aria-label", body(`<button aria-label="Show Cal">x</button>`)],
+		["a name with other case and accents", body(`<p>CÁL HOCKLEY</p>`)],
+		["a name split across inline elements", body(`<p><b>Cal</b> Hockley</p>`)],
+		["a group h2", body(`<h2>${NAME}</h2><div data-nosnippet><p>x</p></div>`)],
+	])("fails a name in %s", (_where, html) => {
+		expect(check(html).join("\n")).toMatch(
+			/\[seo 11\] en\/dex\/contacts\/index\.html: spoiler name/
+		)
+	})
+	it("fails a name in the sitemap and the manifest", () => {
+		const page = body("")
+		expect(
+			check(page, { "sitemap.xml": `<loc>https://rookdex.app/en/cal-hockley/</loc>` })
+		).toHaveLength(1)
+		expect(check(page, { "manifest.webmanifest": `{"name":"Cal's app"}` })).toHaveLength(1)
+	})
+	it("matches whole words only", () => {
+		expect(check(body("<p>Calendar and calm</p>"))).toEqual([])
+	})
+	it("reports one error per file, name and location", () => {
+		expect(check(body("<p>Cal</p><p>Cal</p><div><p>Cal</p></div>"))).toHaveLength(1)
+	})
+	it("passes an accepted hit only at its file, name and location (A15)", () => {
+		const accepted = [
+			{
+				file: FILE,
+				name: "Cal",
+				where: "body text outside data-nosnippet",
+				reason: "the state's short name",
+			},
+		]
+		expect(check(body("<p>Cal</p>"), {}, accepted)).toEqual([])
+		expect(check(body("<p>Cal Hockley</p>"), {}, accepted)).toHaveLength(1)
+		expect(
+			check(body("<p>Cal</p>").replace("Contacts · Rookdex", "Cal"), {}, accepted).join("\n")
+		).toMatch(/in <title>/)
+		expect(
+			check(body("<p>Cal</p>"), {}, [{ ...accepted[0], file: "nb/dex/contacts/index.html" }])
+		).toHaveLength(1)
+	})
+	it("fails a retired spoiler id but passes a hash in #retired-items (A19)", () => {
+		const block = (json: string) =>
+			body(`<script type="application/json" id="retired-items">${json}</script>`)
+		const ids = ["contacts/cal-hockley"]
+		expect(check(block(`[{"hash":"0123456789abcdef","spoiler":true}]`), {}, [], ids)).toEqual([])
+		expect(
+			check(block(`[{"id":"contacts/cal-hockley","spoiler":true}]`), {}, [], ids).join("\n")
+		).toMatch(
+			/\[seo 11\] en\/dex\/contacts\/index\.html: retired spoiler id "contacts\/cal-hockley"/
+		)
+	})
+	it("fails a retired spoiler name planted in #retired-items", () => {
+		const html = body(
+			`<script type="application/json" id="retired-items">[{"id":"x","name":"Old Name"}]</script>`
+		)
+		expect(spoilerErrors({ [FILE]: html }, ["Old Name"], [])).toHaveLength(1)
+	})
+	it("fails a secret label planted in an h2", () => {
+		expect(spoilerErrors({ [FILE]: body("<h2>Secret Set</h2>") }, ["Secret Set"], [])).toHaveLength(
+			1
+		)
+	})
+	it("reads spoiler names, aliases and retired ids from the index, retired ones included", () => {
+		const index = JSON.stringify({
+			categories: [],
+			groups: [
+				{
+					category: "contacts",
+					id: "contacts",
+					items: [
+						{
+							id: "contacts/story-contact-1",
+							name: NAME,
+							aliases: ["Cal"],
+							status: "confirmed",
+							spoiler: "story",
+						},
+						{
+							id: "contacts/story-contact-9",
+							name: "Old Name",
+							status: "confirmed",
+							spoiler: "story",
+							retired: true,
+						},
+						{ id: "contacts/plain", name: "Plain", status: "confirmed", retired: true },
+					],
+				},
+			],
+		})
+		expect(spoilerNames(index)).toEqual([NAME, "Cal", "Old Name"])
+		expect(retiredSpoilerIds(index)).toEqual(["contacts/story-contact-9"])
 	})
 })
