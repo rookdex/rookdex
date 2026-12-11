@@ -1,6 +1,13 @@
 // The keys Rookdex keeps in localStorage. Here, not in the islands, so the Settings page's
 // delete script can name them without pulling React into its bundle.
 import { parseSavedView, type SavedView } from "../model/savedView"
+import {
+	parseLists,
+	parseMode,
+	type SpoilerMode,
+	type SpoilerSetting,
+	type SpoilerStore,
+} from "../model/spoilers"
 import type { ActiveProfileStore } from "../model/tracker"
 
 export const INSTALL_SEEN_KEY = "rookdex.install-prompt-seen"
@@ -216,4 +223,56 @@ export function writeChecklistItem(
 	} catch {
 		return { list, saved: false }
 	}
+}
+
+/** Spoiler switch spec §2: "show" while Hide spoilers is off; absent or anything else hides. */
+export const SPOILERS_KEY = "rookdex.spoilers"
+/** The lists the player opened while Hide spoilers is on: a JSON array of `groupKey`s. */
+export const SPOILER_LISTS_KEY = "rookdex.spoiler-lists"
+
+/** Never throws. A blocked mode read hides everything; broken lists open nothing. */
+export function readSpoilerSetting(): SpoilerSetting {
+	let mode: SpoilerMode
+	try {
+		mode = parseMode(localStorage.getItem(SPOILERS_KEY))
+	} catch {
+		return { mode: "hide", lists: [] }
+	}
+	let lists: string[] = []
+	try {
+		lists = parseLists(localStorage.getItem(SPOILER_LISTS_KEY))
+	} catch {
+		// Blocked between the two reads: no list opens.
+	}
+	return { mode, lists }
+}
+
+/** Reads storage again before writing, as writeChecklistItem does, so a list another tab opened stays. */
+export function openSpoilerLists(keys: readonly string[]): { lists: string[]; saved: boolean } {
+	const lists = [...new Set([...readSpoilerSetting().lists, ...keys])]
+	try {
+		localStorage.setItem(SPOILER_LISTS_KEY, JSON.stringify(lists))
+		return { lists, saved: true }
+	} catch {
+		return { lists, saved: false }
+	}
+}
+
+/** Hide removes both keys, so every opened list hides again (spec §2). False when storage refused. */
+export function writeSpoilerMode(mode: SpoilerMode): boolean {
+	try {
+		if (mode === "show") localStorage.setItem(SPOILERS_KEY, "show")
+		else {
+			localStorage.removeItem(SPOILERS_KEY)
+			localStorage.removeItem(SPOILER_LISTS_KEY)
+		}
+		return true
+	} catch {
+		return false
+	}
+}
+
+export const spoilerStorage: SpoilerStore = {
+	read: readSpoilerSetting,
+	open: (keys) => openSpoilerLists(keys).saved,
 }

@@ -4,6 +4,8 @@ import {
 	BACKUP_KEY,
 	CHECKLIST_KEY,
 	HIDE_FOUND_KEY,
+	SPOILER_LISTS_KEY,
+	SPOILERS_KEY,
 	writeTrackerView,
 } from "../islands/seenFlag"
 import { DB_NAME } from "../model/store"
@@ -54,6 +56,8 @@ export function deleteAllData(
 			forget(CHECKLIST_KEY)
 			forget(HIDE_FOUND_KEY)
 			forget(BACKUP_KEY)
+			forget(SPOILERS_KEY)
+			forget(SPOILER_LISTS_KEY)
 			writeTrackerView(null)
 			resolve("deleted")
 		}

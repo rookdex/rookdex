@@ -20,7 +20,10 @@ export type TrackItem = Pick<
 	| "type"
 	| "description"
 	| "precedent"
->
+> & {
+	/** Set by `forSpoilers` while the item's list is hidden. Search's `hidden` is Hide found, not this. */
+	spoilerHidden?: true
+}
 
 /** The card text a category chunk carries per item: most of an item's bytes once sources are gone. */
 export type ItemText = Pick<SeedItem, "description" | "precedent">

@@ -9,12 +9,18 @@ import {
 	clearFlag,
 	countBackupTick,
 	HIDE_FOUND_KEY,
+	openSpoilerLists,
 	readBackupLog,
 	readFlag,
+	readSpoilerSetting,
 	recordBackup,
+	SPOILER_LISTS_KEY,
+	SPOILERS_KEY,
 	setBackupTicks,
 	snoozeBackupReminder,
+	spoilerStorage,
 	writeFlag,
+	writeSpoilerMode,
 } from "./seenFlag"
 
 afterEach(() => {
@@ -26,9 +32,66 @@ function memoryStorage() {
 	vi.stubGlobal("localStorage", {
 		getItem: (key: string) => map.get(key) ?? null,
 		setItem: (key: string, value: string) => map.set(key, value),
+		removeItem: (key: string) => map.delete(key),
 	})
 	return map
 }
+
+describe("spoiler setting (spoiler switch spec §2)", () => {
+	it("names the two keys", () => {
+		expect(SPOILERS_KEY).toBe("rookdex.spoilers")
+		expect(SPOILER_LISTS_KEY).toBe("rookdex.spoiler-lists")
+	})
+	it("hides with nothing stored, an unknown value or broken lists", () => {
+		const map = memoryStorage()
+		expect(readSpoilerSetting()).toEqual({ mode: "hide", lists: [] })
+		map.set(SPOILERS_KEY, "yes")
+		map.set(SPOILER_LISTS_KEY, "{")
+		expect(readSpoilerSetting()).toEqual({ mode: "hide", lists: [] })
+	})
+	it("reads show and the opened lists", () => {
+		const map = memoryStorage()
+		map.set(SPOILERS_KEY, "show")
+		map.set(SPOILER_LISTS_KEY, '["contacts/contacts"]')
+		expect(readSpoilerSetting()).toEqual({ mode: "show", lists: ["contacts/contacts"] })
+	})
+	it("keeps a list another tab opened when this one opens another", () => {
+		const map = memoryStorage()
+		map.set(SPOILER_LISTS_KEY, '["story/chapter-1"]')
+		expect(openSpoilerLists(["contacts/contacts"])).toEqual({
+			lists: ["story/chapter-1", "contacts/contacts"],
+			saved: true,
+		})
+		expect(JSON.parse(map.get(SPOILER_LISTS_KEY) ?? "")).toEqual([
+			"story/chapter-1",
+			"contacts/contacts",
+		])
+	})
+	it("clears the opened lists when the switch turns on", () => {
+		const map = memoryStorage()
+		map.set(SPOILERS_KEY, "show")
+		map.set(SPOILER_LISTS_KEY, '["contacts/contacts"]')
+		expect(writeSpoilerMode("hide")).toBe(true)
+		expect(map.has(SPOILERS_KEY)).toBe(false)
+		expect(map.has(SPOILER_LISTS_KEY)).toBe(false)
+		expect(writeSpoilerMode("show")).toBe(true)
+		expect(map.get(SPOILERS_KEY)).toBe("show")
+	})
+	it("never throws when storage is blocked, and says the write failed", () => {
+		const blocked = () => {
+			throw new Error("SecurityError")
+		}
+		vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked, removeItem: blocked })
+		expect(readSpoilerSetting()).toEqual({ mode: "hide", lists: [] })
+		expect(openSpoilerLists(["contacts/contacts"])).toEqual({
+			lists: ["contacts/contacts"],
+			saved: false,
+		})
+		expect(writeSpoilerMode("show")).toBe(false)
+		expect(writeSpoilerMode("hide")).toBe(false)
+		expect(spoilerStorage.open(["contacts/contacts"])).toBe(false)
+	})
+})
 
 describe("backup log (last backup date and ticks since)", () => {
 	const at = new Date("2026-11-12T12:20:00.000Z")

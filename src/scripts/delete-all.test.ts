@@ -1,6 +1,12 @@
 import { IDBFactory } from "fake-indexeddb"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { CHECKLIST_KEY, HIDE_FOUND_KEY, TRACKER_VIEW_KEY } from "../islands/seenFlag"
+import {
+	CHECKLIST_KEY,
+	HIDE_FOUND_KEY,
+	SPOILER_LISTS_KEY,
+	SPOILERS_KEY,
+	TRACKER_VIEW_KEY,
+} from "../islands/seenFlag"
 import { DB_NAME, openStore } from "../model/store"
 import { deleteAllData } from "./delete-all"
 
@@ -31,6 +37,8 @@ describe("deleteAllData (spec §7.2, feedback spec §7.3)", () => {
 			[CHECKLIST_KEY],
 			[HIDE_FOUND_KEY],
 			["rookdex.backup"],
+			[SPOILERS_KEY],
+			[SPOILER_LISTS_KEY],
 		])
 		expect(storage.clear).not.toHaveBeenCalled()
 		expect(session.removeItem.mock.calls).toEqual([[TRACKER_VIEW_KEY]])
