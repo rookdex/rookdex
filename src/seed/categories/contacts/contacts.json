@@ -87,6 +87,7 @@
 		{
 			"id": "contacts/story-contact-5",
 			"name": "Moses Watkins",
+			"aliases": ["Mo Watkins"],
 			"status": "confirmed",
 			"description": "Runs a car shop in Port Gellhorn and buys stolen vehicles.",
 			"spoiler": "story",

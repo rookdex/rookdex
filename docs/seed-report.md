@@ -784,8 +784,8 @@ Three categories get their first items: 211 new ids, plus the PTT raid moved in 
 | Gangs | Kingfishers 3, Kolt & Associates 5, M7 2, La Polilla Negra 2, Final Chapter 4, San4San 5, PTT Youngin$ 2 (+1 Ultimate), The Guardia Brothers 3, Other Criminals 13 | 39 (+1) | PowerPyx; IGN; VGC; PC Gamer; GamesRadar; Red Bull |
 | Robberies | Convenience Stores 72, Liquor Stores 14, Fast Food Joints 21, Jewelry Stores 20, Pawn Shops 15, Payday Loans 7, Fleeca Banks 8, Shorefront Banks 6, Lombanks 6, Independent Banks 2 | 171 | PowerPyx; IGN's map; my game screens (storefront tiles, map rows); Push Square; PC Gamer; VGC; GamesRadar; Red Bull; RockstarINTEL |
 
-- **Contacts:** only Brian Heder ships. The other nine names are story spoilers, so the tab shows
-  1 of 10 until the spoiler switch lands.
+- **Contacts:** only Brian Heder shipped here. The other nine are story spoilers and shipped
+  on 11.12.2026, hidden by the spoiler switch (see below).
 - **Gangs:** one group per gang in PowerPyx's order, which the game's first tile (Kingfishers)
   matches. M7's second operation is Nova Auto Junkyard, the name IGN and GamesRadar use; PowerPyx's
   Weed Grow is a search word. Sound4Sound Studio follows GTABase over PowerPyx's Sound4Sond.
@@ -852,3 +852,20 @@ group changes. The fixes are about which group an entry sits in.
 | places/paradise-garage | Paradise Garage | a bonus garage, not one of the 8 the Garages group counts |
 | places/the-lake | Lake Leonida | a body of water, not a landmark |
 | places/gambit-bay | Gambit Bay | a body of water, not a landmark |
+
+### Story contacts as hidden spoilers, 11.12.2026
+
+The nine contacts the 04.12 section held back now ship with `spoiler: story`, so Hide spoilers keeps
+them out of view until a player opens the list. Contacts now lists all 10. Their ids are neutral,
+`contacts/story-contact-1` to `contacts/story-contact-9`, so no URL, hash or id gives a name away.
+This report names none of them for the same reason.
+
+| Ids | Status | Sources |
+|---|---|---|
+| contacts/story-contact-1 to contacts/story-contact-9 | confirmed | PowerPyx's contacts list; GamesRadar (fences or cast page) |
+
+- **Order:** PowerPyx's list, alphabetical by first name. No source gives the order of the game's
+  Contacts screen, so this is inferred. I accepted it on 11.12.2026.
+- **Surnames:** for story-contact-2, story-contact-3 and story-contact-6, the GamesRadar page gives
+  the first name only, so the surname rests on PowerPyx alone.
+- **Nickname:** story-contact-5 gets the search alias the GamesRadar cast page prints.
