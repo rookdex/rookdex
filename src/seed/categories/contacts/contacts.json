@@ -15,6 +15,175 @@
 					"screen": ["Progress", "Contacts"]
 				}
 			]
+		},
+		{
+			"id": "contacts/story-contact-1",
+			"name": "Bret Vogel",
+			"status": "confirmed",
+			"description": "Gives hunting jobs.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-characters-cast/",
+					"title": "GamesRadar: GTA 6 characters and cast"
+				}
+			]
+		},
+		{
+			"id": "contacts/story-contact-2",
+			"name": "Donnie Carter",
+			"status": "confirmed",
+			"description": "A fence who buys stolen goods.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-fences/",
+					"title": "GamesRadar: GTA 6 fence locations"
+				}
+			]
+		},
+		{
+			"id": "contacts/story-contact-3",
+			"name": "Dunk Porter",
+			"status": "confirmed",
+			"description": "A fence who buys stolen goods.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-fences/",
+					"title": "GamesRadar: GTA 6 fence locations"
+				}
+			]
+		},
+		{
+			"id": "contacts/story-contact-4",
+			"name": "Kenton Rees",
+			"status": "confirmed",
+			"description": "Buys meteorites and doubloons.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-characters-cast/",
+					"title": "GamesRadar: GTA 6 characters and cast"
+				}
+			]
+		},
+		{
+			"id": "contacts/story-contact-5",
+			"name": "Moses Watkins",
+			"status": "confirmed",
+			"description": "Runs a car shop in Port Gellhorn and buys stolen vehicles.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-characters-cast/",
+					"title": "GamesRadar: GTA 6 characters and cast"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-fences/",
+					"title": "GamesRadar: GTA 6 fence locations"
+				}
+			]
+		},
+		{
+			"id": "contacts/story-contact-6",
+			"name": "Pete Wozniak",
+			"status": "confirmed",
+			"description": "A pilot who gives drug drop jobs.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-characters-cast/",
+					"title": "GamesRadar: GTA 6 characters and cast"
+				}
+			]
+		},
+		{
+			"id": "contacts/story-contact-7",
+			"name": "Randy Kozlov",
+			"status": "confirmed",
+			"description": "Buys stolen vehicles.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-characters-cast/",
+					"title": "GamesRadar: GTA 6 characters and cast"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-fences/",
+					"title": "GamesRadar: GTA 6 fence locations"
+				}
+			]
+		},
+		{
+			"id": "contacts/story-contact-8",
+			"name": "Tyrone Russo",
+			"status": "confirmed",
+			"description": "A fence who buys stolen goods.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-characters-cast/",
+					"title": "GamesRadar: GTA 6 characters and cast"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-fences/",
+					"title": "GamesRadar: GTA 6 fence locations"
+				}
+			]
+		},
+		{
+			"id": "contacts/story-contact-9",
+			"name": "Yasmani Cabrera",
+			"status": "confirmed",
+			"description": "A fence in Vice City who buys stolen goods.",
+			"spoiler": "story",
+			"sources": [
+				{
+					"url": "https://www.powerpyx.com/gta-6-all-contacts/",
+					"title": "GTA 6 All Contacts"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-characters-cast/",
+					"title": "GamesRadar: GTA 6 characters and cast"
+				},
+				{
+					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-fences/",
+					"title": "GamesRadar: GTA 6 fence locations"
+				}
+			]
 		}
 	]
 }

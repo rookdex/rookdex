@@ -2044,6 +2044,15 @@ collections/wyman-reynolds-kit-car
 collections/wyman-riata-70
 collections/wyman-transgressor-67
 contacts/brian-heder
+contacts/story-contact-1
+contacts/story-contact-2
+contacts/story-contact-3
+contacts/story-contact-4
+contacts/story-contact-5
+contacts/story-contact-6
+contacts/story-contact-7
+contacts/story-contact-8
+contacts/story-contact-9
 equipment/binoculars
 equipment/cut-off-tool
 equipment/duffel-bag
