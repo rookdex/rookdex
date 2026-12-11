@@ -2,6 +2,7 @@
 // Retired items and records without a seed item never count, as in stats.ts.
 import { addDays, localDayKey } from "./days"
 import type { Fact, Rumour } from "./schema"
+import { listed } from "./spoilers"
 import { countable, perCategory, type Records, shown } from "./stats"
 import { categoryIds, groupItems, type TrackItem } from "./trackItems"
 
@@ -62,8 +63,11 @@ export function nextGroups(items: TrackItem[], records: Records, limit: number):
 	for (const category of rankCategories(items, records)) {
 		if (room <= 0 || groups.length === NEXT_GROUPS) break
 		const open = openItems(items, records, category)
-		groups.push({ category, left: open.length, items: open.slice(0, room) })
-		room -= open.length
+		// A hidden spoiler item counts in `left` but is never listed (spoiler switch spec §5 Hub).
+		const rows = listed(open)
+		if (rows.length === 0) continue
+		groups.push({ category, left: open.length, items: rows.slice(0, room) })
+		room -= rows.length
 	}
 	return groups
 }

@@ -1,8 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import pkg from "../../package.json"
+import { retiredKey } from "../model/seedDelivery"
 import Settings from "../pages/[locale]/settings.astro"
 import { settingsPrepaintScript } from "../scripts/settings-prepaint"
+import { spoilerSettingPrepaintScript } from "../scripts/spoiler-setting-prepaint"
 import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
@@ -11,7 +13,7 @@ const settings = (locale: "en" | "nb") => renderDoc(Settings, { params: { locale
 afterEach(() => vi.unstubAllEnvs())
 
 describe("Settings page (spec §7)", () => {
-	it("is the Settings tab, with three groups", async () => {
+	it("is the Settings tab, with four groups", async () => {
 		const doc = await settings("en")
 		expect(doc.querySelector("h1")?.textContent).toBe("Settings")
 		expect(
@@ -19,6 +21,7 @@ describe("Settings page (spec §7)", () => {
 		).toBe("Settings")
 		expect([...doc.querySelectorAll("main section > h2")].map((h) => h.textContent)).toEqual([
 			"General",
+			"Spoilers",
 			"Your data",
 			"About",
 		])
@@ -112,7 +115,9 @@ describe("Settings page (spec §7)", () => {
 			// Treasures and Find Cars for Wyman), the 37 pre-launch vehicles with no Progress entry, read
 			// straight from the vehicle files, the three Places umbrella items that each became a group of
 			// their own, and the four Places entries round 5 (10.12.2026) found in the wrong group.
-			const ids = JSON.parse(block?.textContent ?? "").map((item: { id: string }) => item.id)
+			const ids = (JSON.parse(block?.textContent ?? "") as { id?: string }[])
+				.filter((item) => item.id)
+				.map((item) => item.id)
 			const retiredVehicles = readdirSync("src/seed/categories/vehicles")
 				.filter((file) => file.endsWith(".json"))
 				.flatMap((file) =>
@@ -167,7 +172,7 @@ describe("Settings page (spec §7)", () => {
 
 	// Retires the seed's first live item as well; it fails if the page stops shipping
 	// retiredItems(seedItems).
-	it("ships a retired item's id and name in the data block", async () => {
+	it("ships a retired spoiler item as a hash in the data block (spoiler switch spec §3)", async () => {
 		const { seedItems } = await import("../model/seed")
 		const first = seedItems.find((item) => !item.retired)
 		if (!first) throw new Error("The seed has no live item")
@@ -177,7 +182,7 @@ describe("Settings page (spec §7)", () => {
 			return {
 				...real,
 				seedItems: real.seedItems.map((item) =>
-					item.id === first.id ? { ...item, retired: true } : item
+					item.id === first.id ? { ...item, retired: true, spoiler: "story" as const } : item
 				),
 			}
 		})
@@ -185,10 +190,13 @@ describe("Settings page (spec §7)", () => {
 			const { default: Page } = await import("../pages/[locale]/settings.astro")
 			const doc = await renderDoc(Page, { params: { locale: "en" } })
 			const block = doc.getElementById("retired-items")
+			// A spoiler item ships as a hash only: neither its id nor its name reaches the page (A19).
 			expect(JSON.parse(block?.textContent ?? "")).toContainEqual({
-				id: first.id,
-				name: first.name,
+				hash: retiredKey(first.id),
+				spoiler: true,
 			})
+			expect(block?.textContent).not.toContain(first.id)
+			expect(block?.textContent).not.toContain(first.name)
 		} finally {
 			vi.doUnmock("../model/seed")
 			vi.resetModules()
@@ -513,5 +521,50 @@ describe("Settings rows at large text", () => {
 		const wide = source.slice(source.indexOf("@media (min-width: 18em) {"))
 		expect(wide).toMatch(/^@media \(min-width: 18em\) \{\s*\.row \{\s*flex-direction: row;/)
 		expect(wide).toMatch(/dl \.row \{\s*grid-template-columns: minmax\(min-content, 1fr\) auto;/)
+	})
+})
+
+describe("Delete all and the Spoilers box (spoiler switch spec §2, A23)", () => {
+	it("runs the removed-row refresh and the spoiler sync in one onDeleted callback", () => {
+		const source = readFileSync(
+			new URL("../pages/[locale]/settings.astro", import.meta.url),
+			"utf8"
+		)
+		expect(source).toMatch(
+			/wireDeleteDialog\(danger, .*, \(\) => \{\s*refreshRemoved\?\.\(\)\s*syncSpoilers\(\)\s*\}\)/
+		)
+	})
+})
+
+describe("the Spoilers section (spoiler switch spec §2)", () => {
+	it("ships a checked switch with its hint, its status region and its pre-paint", async () => {
+		const doc = await settings("en")
+		const section = doc.querySelector('section[aria-labelledby="settings-spoilers"]') as HTMLElement
+		const box = section.querySelector<HTMLInputElement>("input[type=checkbox][data-spoiler-switch]")
+		expect(box?.checked).toBe(true)
+		expect(box?.getAttribute("autocomplete")).toBe("off")
+		expect(section.querySelector("label")?.textContent?.trim()).toBe("Hide spoilers")
+		const hint = doc.getElementById(box?.getAttribute("aria-describedby") ?? "")
+		expect(hint?.textContent).toBe(
+			"Story items stay hidden until you show them. Counts always include them."
+		)
+		expect(section.querySelector('[role="status"][data-spoiler-status]')).not.toBeNull()
+		expect(section.querySelector("script")?.textContent).toBe(spoilerSettingPrepaintScript())
+		expect(section.dataset.blocked).toBe(
+			"Couldn't save. Your browser blocks storage, so spoilers stay hidden on the next page."
+		)
+	})
+	it("speaks Norwegian on nb", async () => {
+		const doc = await settings("nb")
+		expect(doc.querySelector("#settings-spoilers")?.textContent).toBe("Spoilere")
+		expect(doc.querySelector("[data-spoiler-switch]")?.closest("label")?.textContent?.trim()).toBe(
+			"Skjul spoilere"
+		)
+	})
+	it("gives the retired row its hidden-item text", async () => {
+		const doc = await settings("en")
+		expect(doc.querySelector<HTMLElement>("[data-removed-row]")?.dataset.hiddenItem).toBe(
+			"A hidden item"
+		)
 	})
 })

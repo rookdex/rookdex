@@ -21,7 +21,17 @@ const renderRail = (
 	overall: { done: number; total: number },
 	recent: { item: SeedItem; updated_at: string }[] = [],
 	hubHref?: string
-) => render(<StatsRail overall={overall} recent={recent} hubHref={hubHref} locale="en" t={t} />)
+) =>
+	render(
+		<StatsRail
+			overall={overall}
+			recent={recent}
+			hubHref={hubHref}
+			locale="en"
+			hiddenLabel="A hidden item"
+			t={t}
+		/>
+	)
 
 afterEach(() => {
 	vi.useRealTimers()

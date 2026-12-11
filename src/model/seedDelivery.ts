@@ -2,6 +2,7 @@
 // data delivery plan). The endpoint, SeedIndex.astro and the tests reach the shipped seed's files
 // through seedDelivered.ts, so seed.ts never imports Node code.
 import { createHash } from "node:crypto"
+import { RETIRED_HASH_HEX } from "./removed"
 import type { SeedItem } from "./schema"
 import type { SeedResult } from "./seedBuild"
 import {
@@ -25,6 +26,13 @@ export interface SeedChunk {
 /** 10 hex characters of SHA-256. The service worker's copy rule matches exactly this length. */
 export function chunkHash(body: string): string {
 	return createHash("sha256").update(body).digest("hex").slice(0, 10)
+}
+
+/** A retired spoiler item ships as this key, never as its id or name (spoiler switch spec §3, P12).
+ *  The first RETIRED_HASH_HEX characters of the SHA-256 of the id; `webRetiredKey` in removed.ts
+ *  computes the same value in the browser. */
+export function retiredKey(id: string): string {
+	return createHash("sha256").update(id).digest("hex").slice(0, RETIRED_HASH_HEX)
 }
 
 /** One chunk per category that has items, with the card text of its shown items. A category whose
@@ -52,6 +60,7 @@ function indexItem(item: SeedItem): IndexItem {
 	if (item.retired) out.retired = true
 	if (item.uncounted) out.uncounted = true
 	if (item.edition !== undefined) out.edition = item.edition
+	if (item.spoiler === "story") out.spoiler = "story"
 	if (item.type !== undefined) out.type = item.type
 	return out
 }

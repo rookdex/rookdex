@@ -1,0 +1,23 @@
+---
+// A list's end on the Dex and Sources pages: how many it hides, never which (spoiler switch spec §5).
+// It ships visible, so a reader without JavaScript gets the count and no dead button; the page
+// module (scripts/spoilers.ts) unhides Show once it works.
+interface Props {
+	/** The list's `groupKey`. */
+	list: string
+	/** The ids of the hidden cards, for aria-controls. */
+	ids: string[]
+	text: string
+	/** Show's full name, read by assistive technology. Never an item name. */
+	name: string
+	show: string
+}
+const { list, ids, text, name, show } = Astro.props
+---
+
+<p class="spoiler-line" data-spoiler-line={list}>
+	<span>{text}</span>
+	<button type="button" class="spoiler-show" hidden data-spoiler-show={list} aria-controls={ids.join(" ")}>
+		<span aria-hidden="true">{show}</span><span class="visually-hidden">{name}</span>
+	</button>
+</p>

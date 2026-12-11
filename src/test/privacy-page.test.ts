@@ -113,7 +113,7 @@ describe("Privacy page (Android spec §3)", () => {
 		const items = [...doc.querySelectorAll('section[aria-labelledby="privacy-stored"] li')]
 		expect(items.map((li) => li.textContent)).toEqual([
 			"Your profiles and what you have ticked off (IndexedDB).",
-			'Which profile is active, the language you picked, which items you ticked on the checklist from before launch, whether Hide found is on in the tracker, when you last saved a backup and how many ticks you made since (the backup reminder counts them, and "Not now" sets the count back to zero), and two notes that a message was already shown: the install prompt and the storage hint (localStorage). Two things are kept only until you close the tab (sessionStorage): that you chose "update later", and what you filtered, folded and searched for in the tracker and how far down you had scrolled.',
+			'Which profile is active, the language you picked, which items you ticked on the checklist from before launch, whether Hide found is on in the tracker, whether spoilers are shown, which hidden lists you opened, when you last saved a backup and how many ticks you made since (the backup reminder counts them, and "Not now" sets the count back to zero), and two notes that a message was already shown: the install prompt and the storage hint (localStorage). Two things are kept only until you close the tab (sessionStorage): that you chose "update later", and what you filtered, folded and searched for in the tracker and how far down you had scrolled.',
 			"An offline copy of the site, so it works without a network (the service worker cache).",
 		])
 	})
@@ -149,8 +149,8 @@ describe("Privacy page (Android spec §3)", () => {
 		const section = doc.querySelector('section[aria-labelledby="privacy-delete"]')
 		expect(section?.textContent).toContain(
 			locale === "en"
-				? "It deletes your profiles and progress, which profile is active, your language choice, the checklist from before launch, whether Hide found is on, and your last backup date with the reminder's tick count."
-				: "Det sletter profilene og fremgangen din, hvilken profil som er aktiv, språkvalget ditt, sjekklisten fra før lansering, om Skjul funnet er på, og datoen for siste sikkerhetskopi med påminnelsens telling."
+				? "It deletes your profiles and progress, which profile is active, your language choice, the checklist from before launch, whether Hide found is on, whether spoilers are shown and which hidden lists you opened, and your last backup date with the reminder's tick count."
+				: "Det sletter profilene og fremgangen din, hvilken profil som er aktiv, språkvalget ditt, sjekklisten fra før lansering, om Skjul funnet er på, om spoilere vises og hvilke skjulte lister du har åpnet, og datoen for siste sikkerhetskopi med påminnelsens telling."
 		)
 	})
 
@@ -187,6 +187,18 @@ describe("Privacy page (Android spec §3)", () => {
 			for (const address of ["feedback@rookdex.app", "legal@rookdex.app"]) {
 				expect(t("privacy.emailBody")).toContain(address)
 			}
+		}
+	)
+
+	it.each([
+		["en", "whether spoilers are shown"],
+		["nb", "om spoilere vises"],
+	] as const)(
+		"names the spoiler choice in the stored and delete sections in %s (spoiler switch spec §8)",
+		async (locale, phrase) => {
+			const doc = await page(locale)
+			expect(text(doc.querySelector('section[aria-labelledby="privacy-stored"]'))).toContain(phrase)
+			expect(text(doc.querySelector('section[aria-labelledby="privacy-delete"]'))).toContain(phrase)
 		}
 	)
 

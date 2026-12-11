@@ -8,7 +8,10 @@ import { clearFlag, HIDE_FOUND_KEY, readFlag, writeFlag } from "../seenFlag"
 export type SearchSource = Pick<
 	TrackerState,
 	"status" | "profileId" | "items" | "records" | "selected" | "groups" | "sets" | "revealed"
->
+> & {
+	/** The ids a search Show revealed, with the query it was made under (spoiler switch spec §5). */
+	opened?: { query: string; ids: ReadonlySet<string> }
+}
 
 export interface SearchChange {
 	query?: string
@@ -89,7 +92,8 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 		sets: string[],
 		q: string,
 		hide: ReadonlySet<string>,
-		revealed?: ReadonlySet<string>
+		revealed?: ReadonlySet<string>,
+		opened?: ReadonlySet<string>
 	): SearchView {
 		return searchView({
 			items,
@@ -101,10 +105,13 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 			terms: SEARCH_TERMS,
 			itemTerms: ITEM_TERMS,
 			revealed,
+			opened,
 		})
 	}
 
 	// Only the categories whose text has loaded are on screen, so only they count.
+	// A Show lasts only while the query it was made under stands.
+	const openedFor = (q: string) => (source.opened?.query === q ? source.opened.ids : NONE)
 	const shown = useMemo(() => new Set(source.revealed), [source.revealed])
 	// Worked out again only when one of its inputs changes, not on every render of the tracker: a
 	// scroll step or a spoken line leaves the view as it was.
@@ -120,8 +127,9 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 				terms: SEARCH_TERMS,
 				itemTerms: ITEM_TERMS,
 				revealed: shown,
+				opened: source.opened?.query === query ? source.opened.ids : NONE,
 			}),
-		[source.items, source.selected, source.groups, source.sets, query, hidden, shown]
+		[source.items, source.selected, source.groups, source.sets, query, hidden, shown, source.opened]
 	)
 	return {
 		query,
@@ -144,7 +152,8 @@ export function useSearch(source: SearchSource, arrival?: string, initialQuery =
 				change.sets ?? source.sets,
 				change.query ?? query,
 				snapshot(change.hideFound ?? hideFound),
-				change.revealed ? new Set(change.revealed) : shown
+				change.revealed ? new Set(change.revealed) : shown,
+				openedFor(change.query ?? query)
 			),
 	}
 }

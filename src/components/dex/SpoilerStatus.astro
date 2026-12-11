@@ -1,0 +1,25 @@
+---
+// Once per page with spoiler items, after the lede (spoiler switch spec §5): the line a link to a
+// hidden card shows, and the status region that says how many items Show revealed. The page module
+// (scripts/spoilers.ts) fills both.
+import { type Locale, translator } from "../../i18n"
+
+interface Props {
+	locale: Locale
+}
+const { t } = translator(Astro.props.locale)
+---
+
+<p class="hint spoiler-hidden" hidden data-spoiler-link>
+	<span>{t("spoilers.link")}</span>
+	<button type="button" data-spoiler-link-show>
+		<span aria-hidden="true">{t("spoilers.show")}</span><span class="visually-hidden">{t("spoilers.showLink")}</span>
+	</button>
+</p>
+<p
+	class="visually-hidden"
+	role="status"
+	data-spoiler-status
+	data-one={t("spoilers.shown.one")}
+	data-other={t("spoilers.shown.other")}
+	data-blocked={t("spoilers.blocked")}></p>

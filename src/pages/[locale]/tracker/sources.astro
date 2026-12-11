@@ -1,26 +1,52 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n"
 import ChipNav from "../../../components/ChipNav.astro"
+import SpoilerLine from "../../../components/dex/SpoilerLine.astro"
+import SpoilerStatus from "../../../components/dex/SpoilerStatus.astro"
+import SpoilerWrap from "../../../components/dex/SpoilerWrap.astro"
 import SourceList from "../../../components/SourceList.astro"
-import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
+import {
+	isLocale,
+	type Locale,
+	locales,
+	seedLabel,
+	seedLang,
+	seedPlace,
+	translator,
+} from "../../../i18n"
 import Base from "../../../layouts/Base.astro"
+import { scriptHash } from "../../../model/root-resolver"
 import { categoryIds, groupItems, seedItems } from "../../../model/seed"
+import { isSpoiler } from "../../../model/spoilers"
+import { groupKey } from "../../../model/stats"
+import { spoilersPrepaintScript } from "../../../scripts/spoilers-prepaint"
 
 export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale }, props: {} }))
 }
 
-// Where every tracker item comes from (feedback spec §5). Built from the seed, zero JavaScript.
-// Categories and entries follow the tracker's order; retired items are left out, as there.
+// Where every tracker item comes from (feedback spec §5). Built from the seed. Categories and
+// entries follow the tracker's order; retired items are left out, as there. The only script is
+// the spoiler one, on a build with spoiler items (spoiler switch spec §5).
 const { locale } = Astro.params
 if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
-const { t } = translator(locale as Locale)
+const { t, plural } = translator(locale as Locale)
 const live = seedItems.filter((item) => !item.retired)
-const sections = categoryIds(live).map((category) => ({
-	category,
-	label: seedLabel(t, "category", category),
-	items: [...groupItems(live.filter((item) => item.category === category)).values()].flat(),
-}))
+const sections = categoryIds(live).map((category) => {
+	const items = [...groupItems(live.filter((item) => item.category === category)).values()].flat()
+	// Each section's hidden lists, in item order. Chip counts still read every item (spec §5).
+	const lists = new Map<string, { group: string; ids: string[] }>()
+	for (const item of items.filter(isSpoiler)) {
+		const key = groupKey(category, item.group)
+		const list = lists.get(key) ?? { group: item.group, ids: [] }
+		list.ids.push(item.id)
+		lists.set(key, list)
+	}
+	return { category, label: seedLabel(t, "category", category), items, lists: [...lists] }
+})
+const hasSpoilers = sections.some((section) => section.lists.length > 0)
+const prepaint = hasSpoilers ? spoilersPrepaintScript() : undefined
+if (prepaint) Astro.csp?.insertScriptHash(scriptHash(prepaint))
 const tracker = getRelativeLocaleUrl(locale as Locale, "tracker")
 // Seed text is English; nb pages say so (category pages spec §10).
 const itemLang = seedLang(locale)
@@ -29,6 +55,7 @@ const itemLang = seedLang(locale)
 <Base locale={locale} title={t("seo.titles.sources")} description={t("sources.description")} path="tracker/sources" cardsWide fillScreen>
 	<h1>{t("sources.title")}</h1>
 	<p class="lede">{t("sources.lede")}</p>
+	{hasSpoilers && <SpoilerStatus locale={locale as Locale} />}
 	<ChipNav
 		label={t("tracker.categories")}
 		chips={sections.map((section) => ({
@@ -46,16 +73,37 @@ const itemLang = seedLang(locale)
 					</a>
 				</h2>
 				{section.items.map((item) => (
-					<article id={item.id} class="source-entry">
-						<h3 lang={itemLang}>{item.name}</h3>
-						<SourceList sources={item.sources} locale={locale as Locale} lang={itemLang} />
-						<a class="back go-link" href={`${tracker}#item-${item.id}`}>
-							{t("sources.back")}<span class="visually-hidden">: <span lang={itemLang}>{item.name}</span></span>
-						</a>
-					</article>
+					<SpoilerWrap list={isSpoiler(item) ? groupKey(section.category, item.group) : undefined}>
+						<article id={item.id} class="source-entry">
+							<h3 lang={itemLang}>{item.name}</h3>
+							<SourceList sources={item.sources} locale={locale as Locale} lang={itemLang} />
+							<a class="back go-link" href={`${tracker}#item-${item.id}`}>
+								{t("sources.back")}<span class="visually-hidden">: <span lang={itemLang}>{item.name}</span></span>
+							</a>
+						</article>
+					</SpoilerWrap>
+				))}
+				{section.lists.map(([key, { group, ids }]) => (
+					<SpoilerLine
+						list={key}
+						ids={ids}
+						text={plural("spoilers.moreIn", ids.length, { list: seedLabel(t, "group", group) })}
+						name={t("spoilers.showNamed", { count: ids.length, list: seedPlace(t, section.category, group) })}
+						show={t("spoilers.show")}
+					/>
 				))}
 			</section>
 		))
+	}
+	{/* Shows the opened lists, or all of them, before first paint. */}
+	{prepaint && <script is:inline set:html={prepaint}></script>}
+	{
+		prepaint && (
+			<script>
+				import { wireSpoilers } from "../../../scripts/spoilers"
+				wireSpoilers(document, window)
+			</script>
+		)
 	}
 </Base>
 
@@ -94,8 +142,12 @@ const itemLang = seedLang(locale)
 			column-gap: 12px;
 		}
 
-		.source-section h2 {
+		.source-section h2,
+		.source-section :global(.spoiler-line) {
 			column-span: all;
+		}
+
+		.source-section h2 {
 			margin-bottom: 12px;
 		}
 

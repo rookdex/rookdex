@@ -18,8 +18,8 @@ Mockups live beside the brainstorm, not in the repo: `.superpowers/mockups/categ
 ### Non-goals
 
 - No map. The map waits for its own spec and for the art question (no Rockstar art until Take-Two answers in writing).
-- No spoiler switch. "Hide spoilers" is its own feature. This spec only adds the field it will read (§8.4).
-- No Story category content. Story items are not seeded until the spoiler switch ships (§2).
+- Spoilers: the Hide spoilers switch is its own spec (`2026-12-10-spoiler-switch-design.md`). This spec defines the field it reads (§8.4).
+- No Story category content. Story items get their own content PR (§2).
 - No Online, PC or platform UI. The fields exist, the UI comes with the first item that needs it (§8.6).
 - No per-location ticks. One item is one tick. Items with many spawn points are not ticked per spawn.
 
@@ -81,7 +81,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
   - `target`: the game tracks money or an open-ended count that is not a list. The four Fenced lines and Optional Tasks show the need only, on a dotted track with no bar.
 - **`from: [{ category, group?, set? }]`** lets one line span groups (Stick Ups, Smash 'n' Grabs, Bank Jobs, Magazines). The 8 vaults are their own items in a Vaults group, each with a `bank` link to its bank.
 - **Build checks:** every ref exists, retired and `counts: false` items never count, no item sits in two lines, and a short list shows "Listed n of N".
-- **Story line:** until the spoiler switch ships, Story is a `target` line with no items behind it.
+- **Story line:** until the Story content PR ships, Story is a `target` line with no items behind it.
 - **View:** `/[locale]/tracker/completion/` under the Tracker tab (no sixth tab). Headings fold like sets, with "n of N lines". Each line shows ticked / need, a bar and a gray meta line. No overall percentage, because the game's weighting is unconfirmed. Spoiler lines keep their name and count. Kenton has a caution note, because one guide says it closes after an early chapter.
 - **Air between headings:** the heading sections sit 40 px apart (the gap between tracker groups), not the 8 px in the mockup.
 - **Entry points:** a bar at the top of the Tracker and a link on the dashboard. A line links to `?line=<id>`, which filters the tracker to that line's `from` refs.
@@ -159,7 +159,7 @@ These replace the unused `location` field. There is no x/y: coordinates and a `p
 
 ### 8.4 Spoilers
 
-`spoiler: story | gate`. `story` is plot content, `gate` is when or how something unlocks. Until the spoiler switch ships, `story` items are not seeded and every `gate` text sits behind a disclosure. The same field exists on checklist lines and on groups.
+`spoiler: story | gate`. `story` is plot content, `gate` is when or how something unlocks. `story` items, groups and categories are hidden by the Hide spoilers switch (`2026-12-10-spoiler-switch-design.md`), and every `gate` text sits behind a disclosure while it is on. The same field exists on checklist lines and on groups.
 
 ### 8.5 Edition
 

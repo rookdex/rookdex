@@ -217,3 +217,14 @@ export function writeChecklistItem(
 		return { list, saved: false }
 	}
 }
+
+// The spoiler setting's keys and storage helpers live in the leaf model/spoilerSetting, so the Dex
+// pages' script reads them without loading the app chunk (integrations/chunk-groups.mjs).
+export {
+	openSpoilerLists,
+	readSpoilerSetting,
+	SPOILER_LISTS_KEY,
+	SPOILERS_KEY,
+	spoilerStorage,
+	writeSpoilerMode,
+} from "../model/spoilerSetting"

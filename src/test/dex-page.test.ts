@@ -5,6 +5,7 @@ import { itemType } from "../model/itemType"
 import { categoryIds, seedGroups, seedItems } from "../model/seed"
 import { isGameSource } from "../model/tiers"
 import Page from "../pages/[locale]/dex/[category].astro"
+import { spoilersPrepaintScript } from "../scripts/spoilers-prepaint"
 import { axeViolations } from "./axe"
 import { renderDoc } from "./render"
 
@@ -238,5 +239,109 @@ describe("Dex type rows (filters spec §5)", () => {
 	it("names the row in Norwegian on nb", async () => {
 		const doc = await page("nb", "vehicles")
 		expect(doc.querySelector('ul[aria-label^="Typer: "]')).not.toBeNull()
+	})
+})
+
+describe("Dex spoiler cards (spoiler switch spec §5)", () => {
+	// The shipped seed has no story spoilers yet, so these tests mark some birds as spoilers.
+	const birds = live.filter((item) => item.category === "animals" && item.group === "birds")
+	const aquatic = live.filter((item) => item.category === "animals" && item.group === "aquatic")
+	const moduleScript = (doc: Document) =>
+		doc.querySelector('script[type="module"][src*="dex/[category].astro"]')
+
+	async function withSpoilers(ids: string[], category = "animals"): Promise<Document> {
+		const marked = new Set(ids)
+		vi.resetModules()
+		vi.doMock("../model/seed", async (actual) => {
+			const real = await actual<typeof import("../model/seed")>()
+			return {
+				...real,
+				seedItems: seedItems.map((item) =>
+					marked.has(item.id) ? { ...item, spoiler: "story" as const } : item
+				),
+			}
+		})
+		try {
+			const { default: Mocked } = await import("../pages/[locale]/dex/[category].astro")
+			return await renderDoc(Mocked, { params: { locale: "en", category } })
+		} finally {
+			vi.doUnmock("../model/seed")
+			vi.resetModules()
+		}
+	}
+
+	it("ships a spoiler card hidden and out of snippets, with a line that counts it", async () => {
+		const secretId = birds[0].id
+		const birdsInSeed = birds.length
+		const doc = await withSpoilers([secretId])
+		const wrap = doc.querySelector<HTMLElement>(
+			'div.spoiler-wrap[data-spoiler-list="animals/birds"]'
+		)
+		expect(wrap?.hasAttribute("hidden")).toBe(true)
+		expect(wrap?.hasAttribute("data-nosnippet")).toBe(true)
+		expect(wrap?.querySelector("article.dex-card")?.id).toBe(secretId)
+		expect(doc.querySelectorAll(".spoiler-wrap")).toHaveLength(1)
+		const line = doc.querySelector<HTMLElement>('[data-spoiler-line="animals/birds"]')
+		expect(line?.hasAttribute("hidden")).toBe(false)
+		expect(line?.textContent).toMatch(/1 more hidden as a spoiler/)
+		expect(line?.closest("section")?.getAttribute("aria-labelledby")).toBe("group-birds")
+		const button = line?.querySelector<HTMLButtonElement>("button[data-spoiler-show]")
+		expect(button?.hasAttribute("hidden")).toBe(true)
+		expect(button?.getAttribute("aria-controls")).toBe(secretId)
+		expect(button?.querySelector(".visually-hidden")?.textContent).toBe("Show 1 hidden in Birds")
+		expect(doc.querySelector('[role="status"][data-spoiler-status]')).not.toBeNull()
+		expect(doc.querySelector("[data-spoiler-link]")?.hasAttribute("hidden")).toBe(true)
+		// Counts keep the game's numbers (spec §5 Dex): the h2 count still includes the hidden bird.
+		expect(doc.querySelector("#group-birds .count")?.textContent).toBe(String(birdsInSeed))
+		expect(doc.body.innerHTML).toContain(spoilersPrepaintScript())
+		expect(moduleScript(doc)).not.toBeNull()
+	})
+
+	it("keeps a group whose items are all spoilers, with its heading, count and line", async () => {
+		const doc = await withSpoilers(birds.map((item) => item.id))
+		const section = doc.getElementById("group-birds")?.closest("section")
+		expect(text(doc.querySelector("#group-birds .count"))).toBe(String(birds.length))
+		expect(section?.querySelectorAll("div.spoiler-wrap[hidden] > article.dex-card")).toHaveLength(
+			birds.length
+		)
+		const line = section?.querySelector('[data-spoiler-line="animals/birds"]')
+		expect(text(line?.querySelector(":scope > span"))).toBe(
+			`${birds.length} more hidden as spoilers`
+		)
+		// No item name in a line about hidden items (spec §5).
+		for (const bird of birds) expect(line?.textContent).not.toContain(bird.name)
+	})
+
+	it("ships no spoiler script or wrapper on a page with no spoiler items and no unlock tips", async () => {
+		const doc = await page("en", "places")
+		expect(
+			doc.querySelector(".spoiler-wrap, [data-spoiler-line], [data-spoiler-status]")
+		).toBeNull()
+		expect(doc.body.innerHTML).not.toContain(spoilersPrepaintScript())
+		expect(moduleScript(doc)).toBeNull()
+	})
+
+	it("ships the pre-paint and the module on a page with unlock tips only (plan A13)", async () => {
+		const doc = await page("en", "animals")
+		expect(doc.querySelector("details.tip-gate")).not.toBeNull()
+		expect(doc.body.innerHTML).toContain(spoilersPrepaintScript())
+		expect(moduleScript(doc)).not.toBeNull()
+		expect(
+			doc.querySelector(".spoiler-wrap, [data-spoiler-line], [data-spoiler-status]")
+		).toBeNull()
+	})
+
+	it("gives every Show a unique name and passes axe (plan A18)", async () => {
+		const doc = await withSpoilers([birds[0].id, aquatic[0].id, aquatic[1].id])
+		// Only the wrapped cards stay, as the targets of aria-controls; axe over every card is slow.
+		for (const card of doc.querySelectorAll(".dex-grid > article.dex-card")) card.remove()
+		// The page module unhides each Show once it works.
+		const buttons = [...doc.querySelectorAll<HTMLElement>("[data-spoiler-show]")]
+		for (const button of buttons) button.removeAttribute("hidden")
+		// The accessible name: the visible "Show" is aria-hidden.
+		const names = buttons.map((button) => text(button.querySelector(".visually-hidden")))
+		expect(names).toEqual(["Show 1 hidden in Birds", "Show 2 hidden in Aquatic"])
+		expect(new Set(names).size).toBe(names.length)
+		expect(await axeViolations(doc.documentElement.outerHTML)).toEqual([])
 	})
 })

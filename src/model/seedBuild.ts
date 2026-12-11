@@ -221,16 +221,14 @@ function buildItem(
 function extrasErrors(category: string, group: string, input: ItemInput): string[] {
 	const { id } = input
 	const errors: string[] = []
-	if (input.spoiler === "story")
-		errors.push(`${id}: story spoilers wait for the Hide spoilers switch (spec §8.4)`)
 	if (input.spoiler === "gate")
-		errors.push(`${id}: gate spoilers wait for their disclosure (spec §8.4)`)
+		errors.push(`${id}: only tips can be gate spoilers (spoiler switch spec §3)`)
 	if (input.edition === "plus")
 		errors.push(`${id}: plus items wait for their tier's spec (edition spec §8)`)
 	input.tips?.forEach((tip, index) => {
 		if (tip.spoiler === "story")
 			errors.push(
-				`${id} tip ${index + 1}: story spoilers wait for the Hide spoilers switch (spec §8.4)`
+				`${id} tip ${index + 1}: a tip can't be a story spoiler; mark the item (spoiler switch spec §3)`
 			)
 	})
 	const limited = input.platforms !== undefined && new Set(input.platforms).size < PLATFORMS.length
@@ -266,16 +264,17 @@ function totalErrors(where: string, file: GroupFile, items: SeedItem[]): string[
 function buildGroup(
 	category: string,
 	file: GroupFile,
-	list: Allowlist
+	list: Allowlist,
+	story: boolean
 ): { group: SeedGroup; items: SeedItem[]; errors: string[] } {
 	const where = `${category}/${file.group}`
 	const errors: string[] = []
 	const header = tierItemSources(where, file.sources ?? [], list)
 	errors.push(...header.errors)
-	if (file.spoiler === "story")
-		errors.push(`${where}: story spoilers wait for the Hide spoilers switch (spec §8.4)`)
 	if (file.spoiler === "gate")
-		errors.push(`${where}: gate spoilers wait for their disclosure (spec §8.4)`)
+		errors.push(`${where}: only tips can be gate spoilers (spoiler switch spec §3)`)
+	// A story category or group makes every item in it a story spoiler (spoiler switch spec §3).
+	const spoiled = story || file.spoiler === "story"
 	const sets = file.sets ?? []
 	errors.push(
 		...duplicates(sets.map((s) => s.id)).map((id) => `${where}: set ${id} is listed twice`)
@@ -288,11 +287,13 @@ function buildGroup(
 		errors.push(...result.errors)
 		if (result.item) built.push(result.item)
 	}
-	const items = file.sort === "name" ? [...built].sort(byName) : built
+	const sorted = file.sort === "name" ? [...built].sort(byName) : built
+	const items = spoiled ? sorted.map((item) => ({ ...item, spoiler: "story" as const })) : sorted
 	errors.push(...totalErrors(where, file, items))
 	const group: SeedGroup = { category, id: file.group, order: file.order, sets, counts }
 	if (file.total !== undefined) group.total = file.total
-	if (file.spoiler !== undefined) group.spoiler = file.spoiler
+	if (spoiled) group.spoiler = "story"
+	else if (file.spoiler !== undefined) group.spoiler = file.spoiler
 	return { group, items, errors }
 }
 
@@ -307,6 +308,66 @@ function shippedErrors(shipped: string[], seedIds: string[]): string[] {
 			.filter((id) => !inFile.has(id))
 			.map((id) => `${id}: not in shipped-ids.txt; add its line`),
 	]
+}
+
+/** Ignored in a spoiler id: they say what kind of thing it is, never which one (spoiler switch spec §3). */
+const ID_STOPWORDS = ["story", "contact", "the", "of"]
+
+/** The words of a name or an id after the search normalize: "Jason's car" gives jason, s, car.
+ *  All-digit words are dropped: the numbers in story-contact-3 are ordinals, not names. */
+function idWords(text: string): string[] {
+	return normalize(text)
+		.split(/[^\p{L}\p{N}]+/u)
+		.filter((word) => word !== "" && !/^\p{N}+$/u.test(word))
+}
+
+function nameWords(items: readonly SeedItem[]): Set<string> {
+	return new Set(items.flatMap((item) => [item.name, ...(item.aliases ?? [])].flatMap(idWords)))
+}
+
+/** The words of `id` that name one of `items`, leaving out the stopwords and the slugs in `skip`. */
+function namedIn(id: string, items: readonly SeedItem[], skip: readonly string[]): string[] {
+	const ignored = new Set([...ID_STOPWORDS, ...skip.flatMap(idWords)])
+	const named = nameWords(items)
+	return idWords(id).filter((word) => !ignored.has(word) && named.has(word))
+}
+
+/** Spec §3: ids show in links, shared URLs and backups, so a spoiler item's, group's or set's id
+ *  never names a spoiler item. Retired items keep the id they shipped with. */
+function spoilerIdErrors(
+	category: string,
+	groups: readonly SeedGroup[],
+	items: readonly SeedItem[]
+): string[] {
+	const errors: string[] = []
+	const rule = "(spoiler switch spec §3)"
+	const spoilers = items.filter((item) => item.spoiler === "story" && !item.retired)
+	for (const item of spoilers) {
+		// The prefix may be a legacy one (wildlife/ in animals), so cut at the first slash.
+		// Against every live spoiler in the category, as the group check does (the id travels alone).
+		const hits = namedIn(item.id.slice(item.id.indexOf("/") + 1), spoilers, [category, item.group])
+		if (hits.length > 0)
+			errors.push(`${item.id}: a spoiler item's id must not name it (${hits.join(", ")}) ${rule}`)
+	}
+	for (const group of groups) {
+		const own = spoilers.filter((item) => item.group === group.id)
+		if (own.length === 0) continue
+		const hits = namedIn(group.id, own, [category])
+		if (hits.length > 0)
+			errors.push(
+				`${category}/${group.id}: a group holding spoilers must not name one (${hits.join(", ")}) ${rule}`
+			)
+		for (const set of group.sets) {
+			const inSet = own.filter((item) => item.set === set.id)
+			if (inSet.length === 0) continue
+			const setHits = namedIn(set.id, inSet, [category, group.id])
+			if (setHits.length > 0)
+				errors.push(
+					`${category}/${group.id}/${set.id}: a set holding spoilers must not name one (${setHits.join(", ")}) ${rule}`
+				)
+		}
+	}
+	return errors
 }
 
 /** Spec §6 and §8.1, within one category: a live item may not take a retired item's name unless
@@ -407,10 +468,6 @@ export function buildSeed(input: SeedInput): SeedResult {
 			errors.push(`${path}: ${category} is not in categories.json`)
 			continue
 		}
-		if (story.has(category)) {
-			errors.push(`${path}: story content waits for the Hide spoilers switch (spec §8.4)`)
-			continue
-		}
 		const file = groupFileSchema.safeParse(data)
 		if (!file.success) {
 			errors.push(...issues(path, file.error))
@@ -439,12 +496,19 @@ export function buildSeed(input: SeedInput): SeedResult {
 		categories.push(category)
 		const own: SeedItem[] = []
 		for (const file of list) {
-			const built = buildGroup(category.id, file, input.allowlist)
+			const built = buildGroup(category.id, file, input.allowlist, story.has(category.id))
 			errors.push(...built.errors)
 			groups.push(built.group)
 			own.push(...built.items)
 		}
 		errors.push(...nameErrors(category.id, own))
+		errors.push(
+			...spoilerIdErrors(
+				category.id,
+				groups.filter((g) => g.category === category.id),
+				own
+			)
+		)
 		const based = resolveBases(category.id, own)
 		errors.push(...based.errors)
 		items.push(...based.items)

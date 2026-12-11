@@ -12,10 +12,18 @@
  * Paths are under src/, without the extension.
  */
 export const sourceGroups = [
-	// The scripts every page loads through Base, Footer and HistoryButtons.
+	// The scripts every page loads through Base, Footer and HistoryButtons. The spoiler setting and
+	// the hash helpers are here too, since the Dex and the tracker share them.
 	{
 		name: "site",
-		modules: ["scripts/standalone", "i18n/locales", "lib/i18n/index", "model/launch"],
+		modules: [
+			"scripts/standalone",
+			"i18n/locales",
+			"lib/i18n/index",
+			"model/launch",
+			"model/spoilerSetting",
+			"islands/tracker/hash",
+		],
 	},
 	// Date, percent and saved-view helpers, and the IndexedDB store with profiles, progress and
 	// export on top: the tracker and Settings load them up front, and the hub too since launch, when

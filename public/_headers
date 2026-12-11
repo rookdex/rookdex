@@ -11,6 +11,7 @@
 
 /data/*
   Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex
 
 /sw.js
   Cache-Control: no-cache

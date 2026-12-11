@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 import type { BackupLog } from "../islands/seenFlag"
 import { createProfile, softDeleteProfile } from "../model/profiles"
 import { setDone } from "../model/progress"
+import { webRetiredKey } from "../model/removed"
 import { DB_NAME, openExistingStore, openStore, type Store } from "../model/store"
 import type { DeleteResult } from "./delete-all"
 import {
@@ -678,6 +679,7 @@ describe("wireRemovedRow (spec §6)", () => {
 					data-label="Removed items in {profile}"
 					data-one="{count} item you ticked was removed from the list. Your tick is kept."
 					data-other="{count} items you ticked were removed from the list. Your ticks are kept."
+					data-hidden-item="A hidden item"
 					hidden
 				>
 					<dt data-removed-label></dt>
@@ -846,6 +848,81 @@ describe("wireRemovedRow (spec §6)", () => {
 		expect(row.hidden).toBe(false)
 		await wireRemovedRow(row, { ...open, databases: async () => [] })
 		expect(row.hidden).toBe(true)
+	})
+
+	// A retired spoiler item ships as a hash only, so its row never names it (spoiler switch spec §3, P3, A12, A19).
+	describe("a retired spoiler entry (spoiler switch spec §3)", () => {
+		const hashed = async () => ({ hash: await webRetiredKey("places/ptt-raid"), spoiler: true })
+		const lang = (row: HTMLElement) => [...row.querySelectorAll("li")].map((li) => li.lang)
+
+		it("lists as A hidden item, in the page's language, next to a named one", async () => {
+			const factory = await seeded((store) =>
+				setDone(store, "main", "places/ptt-raid", true, now).then(() => undefined)
+			)
+			const row = removedRow()
+			await wireRemovedRow(
+				row,
+				deps({
+					retiredText: JSON.stringify([retired[0], await hashed()]),
+					openExisting: () => openExistingStore(factory),
+					activeId: () => "main",
+					hashId: webRetiredKey,
+					locale: "nb",
+				})
+			)
+			expect(names(row)).toEqual(["Rideout Customs", "A hidden item"])
+			expect(lang(row)).toEqual(["", "nb"])
+			expect(text(row)).toBe("2 items you ticked were removed from the list. Your ticks are kept.")
+		})
+
+		it("shows only the named row with no hashId, or one that rejects", async () => {
+			const factory = await seeded((store) =>
+				setDone(store, "main", "places/ptt-raid", true, now).then(() => undefined)
+			)
+			const retiredText = JSON.stringify([retired[0], await hashed()])
+			for (const hashId of [undefined, () => Promise.reject(new Error("no digest"))]) {
+				const row = removedRow()
+				await wireRemovedRow(
+					row,
+					deps({
+						retiredText,
+						openExisting: () => openExistingStore(factory),
+						activeId: () => "main",
+						hashId,
+					})
+				)
+				expect(names(row)).toEqual(["Rideout Customs"])
+			}
+		})
+
+		it("closes the store before it hashes", async () => {
+			const factory = await seeded()
+			let closed = false
+			const closedAtHash: boolean[] = []
+			const row = removedRow()
+			await wireRemovedRow(
+				row,
+				deps({
+					retiredText: JSON.stringify([await hashed()]),
+					openExisting: async () => {
+						const store = await openExistingStore(factory)
+						const close = store.close.bind(store)
+						store.close = () => {
+							closed = true
+							close()
+						}
+						return store
+					},
+					activeId: () => "main",
+					hashId: async (id) => {
+						closedAtHash.push(closed)
+						return webRetiredKey(id)
+					},
+				})
+			)
+			expect(closedAtHash).toEqual([true])
+			expect(row.hidden).toBe(true)
+		})
 	})
 
 	it("shows the new state when it runs again after a restore", async () => {

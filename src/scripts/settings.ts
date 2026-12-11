@@ -8,7 +8,7 @@ import { dottedDate } from "../model/days"
 import { activeProfiles, listProfiles } from "../model/profiles"
 import { listRecords } from "../model/progress"
 import { parseRetired, type RemovedItem, removedTicks } from "../model/removed"
-import type { Profile } from "../model/schema"
+import type { Profile, ProgressRecord } from "../model/schema"
 import { DB_NAME, type Store } from "../model/store"
 import type { ImportError, ImportResult } from "../model/transfer"
 import type { DeleteResult } from "./delete-all"
@@ -249,6 +249,8 @@ export interface RemovedDeps {
 	openExisting: () => Promise<Store>
 	/** The profile the tracker last used (`activeProfileStorage.read`). */
 	activeId: () => string | null
+	/** `webRetiredKey` where `crypto.subtle` exists. Without it a hashed (spoiler) entry never matches. */
+	hashId?: (id: string) => Promise<string>
 	locale: string
 }
 
@@ -267,15 +269,31 @@ export async function wireRemovedRow(row: HTMLElement, deps: RemovedDeps): Promi
 		const store = await deps.openExisting()
 		let profile: Profile | undefined
 		let removed: RemovedItem[] = []
+		let records: ProgressRecord[] = []
 		try {
 			// tracker.ts pickProfile without its create step: the remembered profile while it is still
 			// active, else the first active one, which is what the tracker opens.
 			const profiles = activeProfiles(await listProfiles(store))
 			const saved = deps.activeId()
 			profile = profiles.find((p) => p.id === saved) ?? profiles[0]
-			if (profile) removed = removedTicks(await listRecords(store, profile.id), retired)
+			if (profile) {
+				records = await listRecords(store, profile.id)
+				removed = removedTicks(records, retired)
+			}
 		} finally {
 			store.close()
+		}
+		// Hashing waits for the close, so a digest never holds the database open against Delete all.
+		// Its own try: a rejection leaves the named rows listed (spoiler switch spec §3, A19).
+		const { hashId } = deps
+		if (profile && hashId && retired.some((item) => "hash" in item)) {
+			try {
+				const done = records.filter((r) => r.done)
+				const keys = new Set(await Promise.all(done.map((r) => hashId(r.item_id))))
+				removed = removedTicks(records, retired, keys)
+			} catch {
+				// Named rows stay; the hidden ones are left out.
+			}
 		}
 		const label = row.querySelector<HTMLElement>("[data-removed-label]")
 		const text = row.querySelector<HTMLElement>("[data-removed-text]")
@@ -288,7 +306,13 @@ export async function wireRemovedRow(row: HTMLElement, deps: RemovedDeps): Promi
 		list.replaceChildren(
 			...removed.map((item) => {
 				const li = document.createElement("li")
-				li.textContent = item.name
+				if ("name" in item) {
+					li.textContent = item.name
+				} else {
+					// The list carries lang="en" for seed names; this copy is the page's own language.
+					li.textContent = row.dataset.hiddenItem ?? ""
+					li.lang = deps.locale
+				}
 				return li
 			})
 		)

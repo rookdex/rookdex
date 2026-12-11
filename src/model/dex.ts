@@ -14,7 +14,8 @@ import { ITEM_TERMS, SEARCH_TERMS } from "./searchTerms"
 import { categoryIds, groupItems, seedGroups } from "./seed"
 import type { SeedGroup } from "./seedBuild"
 import { type Listed, listedNote, type SetSection, setSections } from "./sets"
-import { countable } from "./stats"
+import { isSpoiler } from "./spoilers"
+import { countable, groupKey } from "./stats"
 
 /** A set (or the run outside any set) with its "Listed n of m" note. */
 export interface DexSection extends SetSection<SeedItem> {
@@ -93,6 +94,10 @@ export interface DexSearchRow {
 	/** What searchFields gives (name, aliases, group, set, type and own words), normalized into one
 	 *  string by searchText, which the tracker matches against too. */
 	search: string
+	/** The `groupKey`, for a spoiler item only (spoiler switch spec §5). */
+	list?: string
+	/** The group label the hidden-match line names, for a spoiler item only. */
+	listLabel?: string
 }
 
 /** Every live item as a search row, category by category and group by group in seed order. A
@@ -113,6 +118,13 @@ export function dexSearchRows(
 				href: `${urlFor(category.id)}#${item.id}`,
 				place: seedPlace(t, category.id, group.id),
 				search: searchText(item, terms, itemTerms),
+				// Spoiler switch spec §5: the page wraps these rows in data-nosnippet and the search counts them.
+				...(isSpoiler(item)
+					? {
+							list: groupKey(category.id, group.id),
+							listLabel: seedPlace(t, category.id, group.id),
+						}
+					: {}),
 			}))
 		)
 	)

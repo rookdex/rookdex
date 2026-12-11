@@ -58,6 +58,16 @@ export function searchText(item: TrackItem, terms: SearchTerms, itemTerms: Searc
 	return text
 }
 
+/** A list (group) with hidden spoiler matches: counted, never listed (spoiler switch spec §5). */
+export interface SpoilerMatch {
+	/** `groupKey(category, group)` */
+	key: string
+	category: string
+	group: string
+	/** The matching hidden ids, in seed order. */
+	ids: string[]
+}
+
 export interface SearchInput {
 	items: TrackItem[]
 	/** Category tile ids; empty means All. */
@@ -75,6 +85,8 @@ export interface SearchInput {
 	/** When given, only these categories count as inside the filters: the ones whose text has
 	 *  loaded and so are on screen. `elsewhere` ignores it. */
 	revealed?: ReadonlySet<string>
+	/** Ids a search Show revealed, while the query stands. */
+	opened?: ReadonlySet<string>
 }
 
 export interface SearchView {
@@ -84,9 +96,11 @@ export interface SearchView {
 	elsewhere: number
 	/** Matching and hidden inside the filters. */
 	hiddenCount: number
+	/** Hidden spoiler matches per list. With no query, only those inside the filters. */
+	spoilers: SpoilerMatch[]
 }
 
-export type EmptyState = "none" | "elsewhere" | "all-found" | "no-match"
+export type EmptyState = "none" | "elsewhere" | "all-found" | "spoilers" | "no-match"
 
 /** How long typing must pause before its result is announced (tracker search spec §5). Shared by
  *  the tracker and the Dex search, so it lives here and not in a React module. */
@@ -135,6 +149,7 @@ export function searchView({
 	terms,
 	itemTerms,
 	revealed,
+	opened,
 }: SearchInput): SearchView {
 	const queryWords = words(query)
 	const all = selected.length === 0
@@ -173,6 +188,7 @@ export function searchView({
 	const visible: TrackItem[] = []
 	let elsewhere = 0
 	let hiddenCount = 0
+	const spoilers = new Map<string, SpoilerMatch>()
 	for (const item of items) {
 		// The list never shows a retired item, so no count may include one.
 		if (item.retired) continue
@@ -183,13 +199,28 @@ export function searchView({
 			continue
 		// A category under All is never narrowed by chips.
 		const inside = all || isInside(item)
+		if (item.spoilerHidden && !opened?.has(item.id)) {
+			// Counted per list and never named; never in `elsewhere` either (spoiler switch spec §5).
+			if (inside && revealed && !revealed.has(item.category)) continue
+			if (!inside && queryWords.length === 0) continue
+			const key = groupKey(item.category, item.group)
+			const match = spoilers.get(key) ?? {
+				key,
+				category: item.category,
+				group: item.group,
+				ids: [],
+			}
+			match.ids.push(item.id)
+			spoilers.set(key, match)
+			continue
+		}
 		if (!inside) {
 			if (queryWords.length > 0 && !hidden.has(item.id)) elsewhere++
 		} else if (revealed && !revealed.has(item.category)) continue
 		else if (hidden.has(item.id)) hiddenCount++
 		else visible.push(item)
 	}
-	return { visible, elsewhere, hiddenCount }
+	return { visible, elsewhere, hiddenCount, spoilers: [...spoilers.values()] }
 }
 
 /** The message that replaces the list (spec §4), or "none" when the list renders. */
@@ -197,5 +228,7 @@ export function emptyState(view: SearchView, query: string): EmptyState {
 	if (view.visible.length > 0) return "none"
 	if (view.elsewhere > 0) return "elsewhere"
 	if (view.hiddenCount > 0) return "all-found"
-	return normalize(query) === "" ? "none" : "no-match"
+	if (normalize(query) === "") return "none"
+	// Only hidden items match: the search lines say how many, never which (spoiler switch spec §5).
+	return view.spoilers.length > 0 ? "spoilers" : "no-match"
 }

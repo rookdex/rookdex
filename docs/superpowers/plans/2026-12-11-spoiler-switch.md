@@ -41,6 +41,7 @@ The code differs from what the spec assumed in a few places. Each item below nam
 - **P9, Last found and the stats rail are masked too (Task 5).** Tracker `LastFound.tsx` and `StatsRail.tsx` print `recentFinds` names as the hub does. They use the same "A hidden item" rule as the hub (§ 5 Hub).
 - **P10, where the leak check gets the names (Task 10).** The integration is plain `.mjs` and can't import the TypeScript seed. It reads the spoiler names and aliases from the built `dist/data/seed-index.<hash>.json`, which carries `spoiler` from Task 1 on. Secret labels and accepted hits live in `integrations/spoiler-check.json`.
 - **P11, invalid opened lists don't hide Show mode (Task 8).** The pre-paint script reads the mode and the opened lists in separate `try` blocks. Broken list JSON then leaves every list closed but still honors `show`. A throw while reading the mode leaves everything hidden.
+- **P12, retired spoiler entries ship a hash, not the id (decided 11.12.2026, Tasks 1, 7 and 10).** § 3 ships `{ id, spoiler: true }`, and that id can name the item. A19 ships `{ hash, spoiler: true }` instead.
 
 ## Review Focus
 
@@ -90,9 +91,41 @@ The stress test of 11.12.2026 changed the tasks below. Each amendment names its 
 
 **A17, Task 11 (index files stay out of search):** add `X-Robots-Tag: noindex` under `/data/*` in `public/_headers`, with a public-files test. The names in the index and chunks are then kept out of search by a header, not by assumption (spec § 6). Check with `curl -I` after deploy.
 
-**A18, Task 11 (spec gaps):** add a non-goal to the spoiler switch spec: "Checklist lines' `spoiler` field follows the switch when the 100 % view ships." Add the § 11 cases that had no task: focus past the fill limit (Task 5, on the `Tracker.fill.test.tsx` pattern with a hash Show), the blocked line in nb (Task 5), and unique Show names on the Dex through `axeViolations` (Task 8). Add a manual NVDA pass over Settings and the Show buttons, done by me before the PR and recorded in its body.
+**A18, Tasks 5, 8 and 11 (spec gaps):** add a non-goal to the spoiler switch spec: "Checklist lines' `spoiler` field follows the switch when the 100 % view ships." Add the § 11 cases that had no task: focus past the fill limit (Task 5, on the `Tracker.fill.test.tsx` pattern with a hash Show), the blocked line in nb (Task 5), and unique Show names on the Dex through `axeViolations` (Task 8). Add a manual NVDA pass over Settings and the Show buttons, done by me before the PR and recorded in its body.
 
-**Open, my call before the contacts PR:** a retired spoiler item ships its old id in the Settings `#retired-items` block, and that id may name it. Rule 11 then fails the build. Recommended: ship retired spoiler entries keyed by a SHA-256 prefix of the id, matched in `wireRemovedRow` by hashing each record id. Alternative: an `accepted` entry per case. No retired spoiler item exists today, so this PR ships without it.
+## Pre-flight amendments
+
+Decided or found on 11.12.2026, after the stress test and before Task 1. They win over task text and over A1-A18 where they differ.
+
+**A19, Tasks 1, 7 and 10 (retired spoiler ids, my call of 11.12.2026):** a retired spoiler item ships in `#retired-items` as `{ hash, spoiler: true }`, never with its id or name. `hash` is the first 16 hex characters of the SHA-256 of the id (64 bits: with 10,000 ticked ids and 100 retired spoiler entries, a false match is below 1 in 10^13 per profile). This departs from spec § 3's `{ id, spoiler: true }`, because that id can name the item (P12).
+- **Task 1:** `removed.ts` holds `RETIRED_HASH_HEX = 16` and the union `{ id; name } | { hash; spoiler: true }`. `retiredItems(items, hashId)` takes the hasher, so `removed.ts` never imports Node code. `retiredKey(id)` sits beside `chunkHash` in `seedDelivery.ts` (`createHash("sha256")`), and `settings.astro` passes it. `parseRetired` keeps a hashed entry only when `hash` matches `/^[0-9a-f]{16}$/`, and drops `{ id, spoiler: true }`. `removedTicks(records, retired, keys = new Set())` matches a hashed entry by `keys`. `webRetiredKey(id)` in `removed.ts` hashes with `crypto.subtle.digest`. Tests: the removed tests in Step 5 use the new shape, and the JSON holds neither id nor name. `webRetiredKey` equals `retiredKey` for `contacts/story-contact-1` and `places/kafé`. `seed.test.ts` checks that no two seed ids share a key. The `retiredItems(items)` calls in `removed.test.ts` pass `retiredKey`.
+- **Task 7:** `RemovedDeps` gains `hashId?: (id: string) => Promise<string>`. `wireRemovedRow` is async already and every caller fires it with `void`, so no caller changes. It closes the store first, so a digest never holds the database open against Delete all. Then it hashes the done record ids, only when a hashed entry exists, in its own `try`: a rejection leaves the named rows listed. The page passes `webRetiredKey` when `crypto.subtle` exists, else nothing. Tests in `settings.test.ts`: a ticked hashed entry lists "A hidden item" with `lang`; with no `hashId`, or one that rejects, only the named row shows. In `settings-page.test.ts`, the doMock case also sets `spoiler: "story"` and expects `{ hash: retiredKey(first.id), spoiler: true }` with no id or name in the block. The id-list test maps only entries with an `id`.
+- **Task 10:** `retiredSpoilerIds(indexText)` returns the index's retired spoiler ids, and `spoilerErrors` takes them as a fourth argument. Rule 11 fails a file whose raw text holds one: `[seo 11] <file>: retired spoiler id "<id>"`. Test: a `#retired-items` block with `{"hash":"0123456789abcdef","spoiler":true}` passes, and one with `{"id":"contacts/cal-hockley","spoiler":true}` fails.
+- The hash keeps the id out of snippets and casual reading, not from someone who hashes a guessed id. The index file still holds the retired item, and A17 keeps it out of search. I accept both (spec § 10).
+
+**A20, Tasks 4 and 5 (A8's interface):** `useSearch(state, ...)` returns `search`, so its input can't read `search.query`. `SearchSource.opened` becomes `{ query: string; ids: ReadonlySet<string> }`. `useSearch` passes `opened.ids` to `searchView` only when `opened.query` equals its own current query, else an empty set. A8's test stands.
+
+**A21, Tasks 1 and 2 (text fixes):** in Task 1 Step 1, change the three existing error rows in place and add only the new rows; the "add these rows" block does not add them a second time. Add the spec § 11 row that a `spoiler: gate` on a category fails. `src/model/spoilers.ts` may also import `groupKey` (the Global Constraint naming only `shown` is too narrow).
+
+**A22, Task 7 (red step):** after Task 1, the new `wireRemovedRow` test already passes apart from A12's `lang` assertion. Step 3 expects only that failure. The ul's `lang` is at `settings.astro:140`. Rename the headings test to match the group count it asserts.
+
+**A23, Task 7 (Delete all):** `wireDeleteDialog` takes one `onDeleted`. Pass `() => { refreshRemoved?.(); syncSpoilers() }`, since `refreshRemoved` is undefined without IndexedDB. Test: after Delete all, the Spoilers box is checked.
+
+**A24, Tasks 3 and 5 (small fixes):** in A4, `room -=` subtracts the number of rows listed, not `left`. In Task 5, spoiler Show buttons carry the class `spoiler-show` only, never `search-elsewhere-btn`, so A9's fallback can't land on a spoiler Show.
+
+**A25, Task 6 (test 3 and the meta color):** test 3 marks the alligator and the pelican found, defines `next` in its own `describe`, imports `fixtures`, and asserts the hero it names. The hidden find's "A hidden item" text gets a class that sets the meta color token (spec § 5 Hub).
+
+**A26, Task 8 (A13 follow-through):** Step 9 follows A13: a gate-tip page ships the module. `wireSpoilers` handles a page with no status region (`say` does nothing). `sources.astro` gets the imports it needs, as A13 lists for `[category].astro`. Drop the test `expect(spoilersPrepaintScript()).toBe(spoilersPrepaintScript())` and keep the ES5 regex test. On a persisted `pageshow`, `apply()` changes `gate.open` only when the mode changed since the last apply, so a tip the reader opened stays open.
+
+**A27, Task 9 (A10 and a dead variable):** the Dex index root carries `data-spoiler-also-one` and `data-spoiler-also-other`, the `copy` object reads them, and `apply()` appends that sentence to the results text when matches are hidden. Test it. Call `apply()` plainly; drop `const line = apply()` and `void line`.
+
+**A28, Task 10 (A15 follow-through):** the per-element text test skips `[data-nosnippet]` subtrees, or the body's text holds the hidden card and the inside-nosnippet test fails. Errors are deduped by file, name and `where`. The accepted-hit fixture gains `where: "body text outside data-nosnippet"`.
+
+**A29, Task 10 (no copied normalize):** P10's premise is wrong: `integrations/markdown-price.mjs:6` already imports a `.ts` file. Import `normalize` from `../src/model/normalize.ts` instead of copying it, and drop the parity test. If the import fails at config load, go back to the copy and keep the parity test.
+
+**A30, Task 11 (PR body and footer):** the PR body says rule 11 fails with the name in the group `h2` (A16), not in a title attribute. The footer already records A19.
+
+**A31, all tasks:** each task's brief appends the P and A lines that name it. Read them before the task text.
 
 **Considered and rejected:** search as a name oracle (a guessed name shows "1 match hidden"), per spec § 1 and § 5; raw-HTML and AI-fetcher discovery, my call of 11.12.2026 in spec § 10; CLS from the end-of-main pre-paint, which spec § 9 measures on real spoiler pages in the contacts PR.
 
@@ -3235,4 +3268,4 @@ Adds the Hide spoilers switch (spec `docs/superpowers/specs/2026-12-10-spoiler-s
 <the /code-review xhigh result>
 ```
 
-> Stress-tested 2026-12-11 (skill 963c211): 17 applied, 1 adapted, 0 decided by me (1 open for the contacts PR: retired spoiler ids).
+> Stress-tested 2026-12-11 (skill 963c211): 17 applied, 1 adapted, 1 decided by me (retired spoiler ids, A19). Pre-flight scan 2026-12-11: A20-A31.

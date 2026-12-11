@@ -98,9 +98,15 @@ describe("Dex index page (category pages spec §6)", () => {
 		expect(list?.getAttribute("aria-label")).toBe("Search results")
 		const rows = [...doc.querySelectorAll("[data-dex-results] > li")]
 		expect(rows).toHaveLength(live.length)
-		expect(rows.every((row) => row.hasAttribute("hidden") && row.getAttribute("data-search"))).toBe(
-			true
-		)
+		// A spoiler row keeps its search text inside data-nosnippet (spoiler switch spec §5).
+		expect(
+			rows.every(
+				(row) =>
+					row.hasAttribute("hidden") &&
+					(row.getAttribute("data-search") ||
+						row.querySelector("[data-nosnippet][data-search]")?.getAttribute("data-search"))
+			)
+		).toBe(true)
 		const first = rows[0].querySelector("a")
 		expect(first?.getAttribute("href")).toMatch(/^\/en\/dex\/[a-z-]+\/#[a-z-]+\/[a-z0-9-]+$/)
 		// The place only: the status word and its dot are gone from the rows.

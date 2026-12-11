@@ -603,6 +603,20 @@ p {
 	white-space: nowrap;
 }
 
+/* A spoiler line's Show looks like Clear filters: a quiet button beside muted text. The Dex and
+   Sources pages' lines live outside .tracker, so font, cursor and border are repeated from
+   `.tracker button`. Before the hover and focus rules below, so they win at equal specificity. */
+:is(.tracker .search-elsewhere-btn, .spoiler-show) {
+	font: inherit;
+	cursor: pointer;
+	border: 1px solid var(--border);
+	min-height: var(--tap);
+	padding: var(--space-2) var(--space-3);
+	border-radius: var(--radius);
+	background: var(--bg-raised);
+	color: var(--text);
+}
+
 /* Hover and focus (feedback spec §3.2). Hover lifts to --bg-hover; things that can be selected
    also preview their selected marker. Hover lives behind (hover: hover), so touch gets :active. */
 
@@ -612,6 +626,7 @@ p {
 .search-toggle,
 .search-clear,
 .tracker .search-elsewhere-btn,
+.spoiler-show,
 .tracker button.last-found,
 .history button,
 .lang summary,
@@ -667,6 +682,7 @@ p {
 	.tracker .search-toggle:not([aria-pressed="true"]):hover,
 	:is(.tracker, .dex-search) .search-clear:hover,
 	.tracker .search-elsewhere-btn:hover,
+	.spoiler-show:hover,
 	.tracker button.last-found:hover {
 		background: var(--bg-hover);
 		color: var(--text);
@@ -731,6 +747,7 @@ p {
 	.tracker .search-toggle:not([aria-pressed="true"]):active,
 	:is(.tracker, .dex-search) .search-clear:active,
 	.tracker .search-elsewhere-btn:active,
+	.spoiler-show:active,
 	.tracker button.last-found:active,
 	.go-link:active {
 		background: var(--bg-hover);
@@ -755,6 +772,7 @@ p {
 .tracker .search-toggle:not([aria-pressed="true"]):focus-visible,
 :is(.tracker, .dex-search) .search-clear:focus-visible,
 .tracker .search-elsewhere-btn:focus-visible,
+.spoiler-show:focus-visible,
 .tracker button.last-found:focus-visible {
 	background: var(--bg-hover);
 	color: var(--text);
@@ -1419,6 +1437,7 @@ p {
 }
 
 .tracker-results > .chunk-notice,
+.tracker-results > .spoiler-hidden,
 .tracker-results > .edition-hidden,
 .tracker-results > .edition-nudge {
 	margin-block-end: var(--space-4);
@@ -1678,12 +1697,20 @@ html:has(.search-row) {
 	color: var(--text-muted);
 }
 
-.tracker .search-elsewhere-btn {
-	min-height: var(--tap);
-	padding: var(--space-2) var(--space-3);
-	border-radius: var(--radius);
-	background: var(--bg-raised);
-	color: var(--text);
+/* The more-hidden line at a list's end (spoiler switch spec §5): text plus Show, never color alone. */
+.spoiler-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-3);
+	margin: var(--space-2) 0 0;
+	color: var(--text-muted);
+	font-size: 0.875rem;
+}
+
+/* A shown spoiler wrapper is not a box of its own: the card inside lays out as before. */
+.spoiler-wrap:not([hidden]) {
+	display: contents;
 }
 
 /* Sticky only with room to spare: a landscape phone (about 360 px) or 200 % zoom would lose a
@@ -3545,6 +3572,11 @@ html:has(.search-row) {
 .finds-by-day,
 .dash-day {
 	display: none;
+}
+
+/* A hidden find reads in the meta color (spoiler switch spec §5 Hub). */
+.recent-name-hidden {
+	color: var(--text-muted);
 }
 
 .fbd-list {

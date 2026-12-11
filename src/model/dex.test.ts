@@ -167,6 +167,20 @@ describe("dexSearchRows (Dex search spec §5.1)", () => {
 		expect(rows).toHaveLength(live.length)
 	})
 
+	it("gives a spoiler item its list and group label, a plain item neither (spoiler switch spec §5)", () => {
+		const secret = item("lamar", "contacts", "confirmed", {
+			id: "contacts/lamar",
+			category: "contacts",
+			spoiler: "story",
+		})
+		const [plain] = dexSearchRows(translator("en").t, urlFor, fixture)
+		const [row] = dexSearchRows(translator("en").t, urlFor, [secret])
+		expect(row.list).toBe("contacts/contacts")
+		expect(row.listLabel).toBe("Contacts")
+		expect("list" in plain).toBe(false)
+		expect("listLabel" in plain).toBe(false)
+	})
+
 	it("keeps seed order", () => {
 		const rows = dexSearchRows(t, urlFor, unsorted)
 		expect(rows.map((row) => row.name)).toEqual(["gator", "ibis", "crane", "crab"])

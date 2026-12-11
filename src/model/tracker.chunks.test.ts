@@ -1,6 +1,7 @@
 import { IDBFactory } from "fake-indexeddb"
 import { describe, expect, it, vi } from "vitest"
 import type { ChunkOutcome } from "./chunks"
+import { memorySpoilers } from "./spoilers"
 import { openStore } from "./store"
 import { createTracker, listChunks, type TrackerDeps } from "./tracker"
 import type { TrackItem } from "./trackItems"
@@ -465,5 +466,37 @@ describe("list order on arrival (ruling 9)", () => {
 		await tracker.init()
 		await flush()
 		expect(tracker.getState().revealed).toEqual(["animals"])
+	})
+})
+
+describe("chunks and spoilers (spoiler switch spec §4)", () => {
+	it("a chunk landing after a reveal keeps the revealed items shown", async () => {
+		const withSpoiler: TrackItem[] = [
+			...items,
+			{
+				id: "wildlife/story-animal-1",
+				category: "animals",
+				group: "birds",
+				name: "Secret bird",
+				status: "confirmed",
+				spoiler: "story",
+			},
+		]
+		const { loadChunk, release } = staged()
+		const tracker = make(loadChunk, [], { items: withSpoiler, spoilers: memorySpoilers() })
+		const booting = tracker.init()
+		release("vehicles")
+		await landed(tracker, "vehicles")
+		await booting
+		const secret = () => tracker.getState().items.find((i) => i.id === "wildlife/story-animal-1")
+		expect(secret()?.spoilerHidden).toBe(true)
+		tracker.showSpoilers(["animals/birds"])
+		expect(secret()?.spoilerHidden).toBeUndefined()
+		release("animals")
+		await landed(tracker, "animals")
+		expect(secret()?.spoilerHidden).toBeUndefined()
+		expect(tracker.getState().items.find((i) => i.id === "wildlife/pelican")?.precedent).toBe(
+			"GTA V"
+		)
 	})
 })

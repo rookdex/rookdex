@@ -9,9 +9,11 @@ import Base from "../../layouts/Base.astro"
 import { retiredItems } from "../../model/removed"
 import { scriptHash } from "../../model/root-resolver"
 import { seedItems } from "../../model/seed"
+import { retiredKey } from "../../model/seedDelivery"
 import { jsonLd, SITE } from "../../model/seo"
 import { appVersion, commitUrl } from "../../model/version"
 import { settingsPrepaintScript } from "../../scripts/settings-prepaint"
+import { spoilerSettingPrepaintScript } from "../../scripts/spoiler-setting-prepaint"
 
 export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale }, props: {} }))
@@ -25,9 +27,11 @@ const { t, displayName } = translator(locale as Locale)
 // Read at render, so tests can stub it. A local build has no sha and shows "dev".
 const sha = process.env.GITHUB_SHA
 // Spec §6: the script tells the active profile about ticks on these. Lists every retired item, ticked or not.
-const retired = retiredItems(seedItems)
+const retired = retiredItems(seedItems, retiredKey)
 const prepaint = settingsPrepaintScript()
 Astro.csp?.insertScriptHash(scriptHash(prepaint))
+const spoilerPrepaint = spoilerSettingPrepaintScript()
+Astro.csp?.insertScriptHash(scriptHash(spoilerPrepaint))
 ---
 
 <Base locale={locale} title={t("seo.titles.settings")} description={t("settings.description")} path="settings">
@@ -46,6 +50,31 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 				<LanguageList locale={locale as Locale} path="settings" />
 			</details>
 		</div>
+	</section>
+
+	{/* The switch ships checked (hide), the safe default. The script after it unchecks it before first
+	    paint for a stored "show", so a returning visitor sees no flash (spoiler switch spec §2). */}
+	<section
+		class="settings-group"
+		aria-labelledby="settings-spoilers"
+		data-spoilers
+		data-hidden={t("settings.spoilers.hidden")}
+		data-shown={t("settings.spoilers.shown")}
+		data-blocked={t("spoilers.blocked")}
+	>
+		<h2 id="settings-spoilers">{t("settings.spoilers.heading")}</h2>
+		<div class="rows">
+			<div class="row spoiler-row">
+				<label class="check-label">
+					<input type="checkbox" checked autocomplete="off" data-spoiler-switch aria-describedby="spoiler-hint" />
+					<span class="check-text">{t("settings.spoilers.label")}</span>
+				</label>
+				<p class="row-note" id="spoiler-hint">{t("settings.spoilers.hint")}</p>
+				<p class="row-status" role="status" data-spoiler-status></p>
+			</div>
+		</div>
+		{/* Unchecks the switch before first paint for a stored "show" (scripts/spoiler-setting-prepaint.ts). */}
+		<script is:inline set:html={spoilerPrepaint}></script>
 	</section>
 
 	{/* Every message the backup script can show ships here, so the script needs no copy bundle.
@@ -132,6 +161,7 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 				data-label={t("settings.removedLabel")}
 				data-one={t("settings.removed.one")}
 				data-other={t("settings.removed.other")}
+				data-hidden-item={t("spoilers.hiddenItem")}
 				hidden
 			>
 				<dt data-removed-label></dt>
@@ -285,6 +315,7 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 
 <script>
 	import { activeProfileStorage, readBackupLog, recordBackup } from "../../islands/seenFlag"
+	import { webRetiredKey } from "../../model/removed"
 	import { openExistingStore, openStore } from "../../model/store"
 	import { deleteAllData } from "../../scripts/delete-all"
 	import { downloadJson } from "../../scripts/download"
@@ -298,6 +329,7 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 		wireStorageRow,
 		wireUsageRow,
 	} from "../../scripts/settings"
+	import { wireSpoilerSetting } from "../../scripts/spoiler-setting"
 
 	// Either store can be missing or throw on access (private modes, blocked site data).
 	function database(): IDBFactory | undefined {
@@ -318,6 +350,10 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 
 	const idb = database()
 
+	// Delete all clears the spoiler keys with the rest, so it syncs the box from storage again.
+	const spoilerSection = document.querySelector<HTMLElement>("[data-spoilers]")
+	const syncSpoilers = spoilerSection ? wireSpoilerSetting(spoilerSection, window) : () => {}
+
 	// Never creates the database: databases() skips a device without it where the browser has the
 	// call, and openExistingStore aborts the open otherwise. wireRemovedRow catches every failure.
 	// Restore and Delete all run it again, so the row never shows ticks that are gone.
@@ -331,6 +367,7 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 						databases: typeof idb.databases === "function" ? () => idb.databases() : undefined,
 						openExisting: () => openExistingStore(idb),
 						activeId: () => activeProfileStorage.read(),
+						hashId: typeof crypto?.subtle?.digest === "function" ? webRetiredKey : undefined,
 						locale,
 					})
 			: undefined
@@ -361,7 +398,10 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 
 	const danger = document.querySelector<HTMLElement>("[data-delete]")
 	if (danger) {
-		wireDeleteDialog(danger, (onBlocked) => deleteAllData(database(), onBlocked), refreshRemoved)
+		wireDeleteDialog(danger, (onBlocked) => deleteAllData(database(), onBlocked), () => {
+			refreshRemoved?.()
+			syncSpoilers()
+		})
 	}
 </script>
 
@@ -615,6 +655,30 @@ Astro.csp?.insertScriptHash(scriptHash(prepaint))
 
 	.row-status:empty {
 		display: none;
+	}
+
+	/* The switch row stacks the label, the hint and the status at every width: the hint is a
+	   sentence, and it reads under the label it explains. The label row keeps the 44 px tap height. */
+	.row.spoiler-row {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding-block: var(--space-1) var(--space-3);
+	}
+
+	.spoiler-row .check-label {
+		flex: none;
+	}
+
+	.row.spoiler-row .row-note,
+	.spoiler-row .row-status {
+		margin: 0;
+		padding-inline-start: calc(1.25rem + var(--space-3));
+		font-size: 0.8125rem;
+	}
+
+	.spoiler-row .row-status {
+		margin-top: var(--space-1);
 	}
 
 	/* A row with one link: the link's box grows over the whole row, so the whole row is the

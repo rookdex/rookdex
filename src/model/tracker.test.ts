@@ -7,7 +7,8 @@ import { createProfile, setProfileEdition } from "./profiles"
 import { listRecords } from "./progress"
 import { openingView } from "./savedView"
 import type { Profile, SeedItem } from "./schema"
-import { countItems } from "./stats"
+import { memorySpoilers, type SpoilerSetting, type SpoilerStore } from "./spoilers"
+import { countItems, perCategory, shown } from "./stats"
 import { openStore, type Store, type StoreName } from "./store"
 import {
 	chipGroups,
@@ -21,6 +22,7 @@ import {
 	parseShow,
 	setParam,
 	showParam,
+	type Tracker,
 	type TrackerDeps,
 	tapKey,
 	tapSpoken,
@@ -1119,6 +1121,166 @@ describe("edition seam (edition spec §5)", () => {
 			await vi.waitFor(() => expect(t.getState().chunks.vehicles).toBe("ready"))
 			expect(t.getState().items[0].description, `delay ${delay}`).toBe("Alpha text.")
 		}
+	})
+})
+
+describe("spoiler seam (spoiler switch spec §4)", () => {
+	const base = { status: "confirmed" as const, sources: [src] }
+	const spoilerItems: SeedItem[] = [
+		{
+			...base,
+			id: "contacts/story-contact-0",
+			category: "contacts",
+			group: "contacts",
+			name: "Known",
+		},
+		{
+			...base,
+			id: "contacts/story-contact-1",
+			category: "contacts",
+			group: "contacts",
+			name: "Secret one",
+			spoiler: "story",
+		},
+		{
+			...base,
+			id: "contacts/story-contact-2",
+			category: "contacts",
+			group: "contacts",
+			name: "Secret two",
+			spoiler: "story",
+		},
+		{
+			...base,
+			id: "story/story-beat-1",
+			category: "story",
+			group: "chapter-1",
+			name: "Beat",
+			spoiler: "story",
+		},
+		{
+			...base,
+			id: "story/story-beat-2",
+			category: "story",
+			group: "chapter-2",
+			name: "Beat two",
+			spoiler: "story",
+		},
+		{ ...base, id: "vehicles/alpha", category: "vehicles", group: "cars", name: "Alpha" },
+	]
+	const story = ["story/story-beat-1", "story/story-beat-2"]
+	const hidden = (t: Tracker) =>
+		t
+			.getState()
+			.items.filter((i) => i.spoilerHidden)
+			.map((i) => i.id)
+	const start = async (
+		store: SpoilerStore = memorySpoilers(),
+		overrides: Partial<TrackerDeps> = {}
+	) => {
+		const { tracker } = make({ items: spoilerItems, spoilers: store, ...overrides })
+		await tracker.init()
+		return tracker
+	}
+
+	it("hides every spoiler item at boot and keeps the counts", async () => {
+		const t = await start()
+		expect(hidden(t)).toEqual(["contacts/story-contact-1", "contacts/story-contact-2", ...story])
+		expect(countItems(t.getState().items, {}).total).toBe(6)
+		expect(perCategory(shown(t.getState().items), {}).map((c) => c.total)).toEqual([3, 2, 1])
+	})
+
+	it("marks spoiler items in the very first state, before boot", () => {
+		const { tracker } = make({ items: spoilerItems, spoilers: memorySpoilers() })
+		expect(
+			tracker
+				.getState()
+				.items.filter((i) => i.spoilerHidden)
+				.map((i) => i.id)
+		).toEqual(["contacts/story-contact-1", "contacts/story-contact-2", ...story])
+	})
+
+	it("hides nothing when the stored setting is show", async () => {
+		const t = await start(memorySpoilers({ mode: "show", lists: [] }))
+		expect(hidden(t)).toEqual([])
+	})
+
+	it("Show opens one list, saves it and leaves the others hidden", async () => {
+		const store = memorySpoilers()
+		const open = vi.spyOn(store, "open")
+		const t = await start(store)
+		expect(t.showSpoilers(["contacts/contacts"])).toEqual({ saved: true })
+		expect(open).toHaveBeenCalledWith(["contacts/contacts"])
+		expect(hidden(t)).toEqual(story)
+		expect(t.getState().spoilers).toEqual({ mode: "hide", lists: ["contacts/contacts"] })
+	})
+
+	it("drops an unknown list on read and on Show", async () => {
+		const store = memorySpoilers({ mode: "hide", lists: ["vehicles/cars", "contacts/contacts"] })
+		const open = vi.spyOn(store, "open")
+		const t = await start(store)
+		expect(t.getState().spoilers.lists).toEqual(["contacts/contacts"])
+		t.showSpoilers(["nope/nothing"])
+		expect(open).toHaveBeenCalledWith([])
+	})
+
+	it("still reveals for this page when the write fails", async () => {
+		const store: SpoilerStore = { read: () => ({ mode: "hide", lists: [] }), open: () => false }
+		const t = await start(store)
+		expect(t.showSpoilers(["contacts/contacts"])).toEqual({ saved: false })
+		expect(hidden(t)).toEqual(story)
+	})
+
+	it("an unsaved Show survives a refresh (A5)", async () => {
+		const store: SpoilerStore = { read: () => ({ mode: "hide", lists: [] }), open: () => false }
+		const t = await start(store)
+		t.showSpoilers(["contacts/contacts"])
+		await t.refresh()
+		expect(hidden(t)).toEqual(story)
+		expect(t.getState().spoilers.lists).toEqual(["contacts/contacts"])
+	})
+
+	it("refresh picks up a switch flipped in another tab", async () => {
+		let setting: SpoilerSetting = { mode: "hide", lists: [] }
+		const t = await start({ read: () => setting, open: () => true })
+		setting = { mode: "show", lists: [] }
+		await t.refresh()
+		expect(hidden(t)).toEqual([])
+		setting = { mode: "hide", lists: [] }
+		await t.refresh()
+		expect(hidden(t)).toHaveLength(4)
+	})
+
+	it("a pressed chip survives when its group's items all hide", async () => {
+		// Story has two groups, so chipGroups gives it a chip row.
+		let setting: SpoilerSetting = { mode: "show", lists: [] }
+		const t = await start(
+			{ read: () => setting, open: () => true },
+			{ selected: ["story"], groups: ["story/chapter-1"] }
+		)
+		expect(t.getState().groups).toEqual(["story/chapter-1"])
+		setting = { mode: "hide", lists: [] }
+		await t.refresh()
+		expect(hidden(t)).toEqual(expect.arrayContaining(story))
+		expect(t.getState().groups).toEqual(["story/chapter-1"])
+	})
+
+	it("a Standard profile never sees an Ultimate spoiler item, hidden or not", async () => {
+		const ultimate: SeedItem = {
+			...base,
+			id: "contacts/story-contact-7",
+			category: "contacts",
+			group: "contacts",
+			name: "Ultimate secret",
+			spoiler: "story",
+			edition: "ultimate",
+			uncounted: true,
+		}
+		const t = await start(memorySpoilers(), { items: [...spoilerItems, ultimate] })
+		await t.setEdition("standard")
+		expect(t.getState().items.some((i) => i.id === ultimate.id)).toBe(false)
+		t.showSpoilers(["contacts/contacts"])
+		expect(t.getState().items.some((i) => i.id === ultimate.id)).toBe(false)
 	})
 })
 
