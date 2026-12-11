@@ -64,8 +64,11 @@ if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
 </div>
 
 <style>
+	/* One column that may shrink below its widest content: a source title with a long unbreakable
+	   tail otherwise widens the track past the card at 320 px and 200 % text (Review Focus 6). */
 	.cheat {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-1);
 		height: 100%;
 		padding: var(--space-3);
@@ -101,7 +104,12 @@ if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
 		padding: 0 var(--space-2);
 		border: 1px solid var(--border);
 		border-radius: 999px;
+		/* The global .tag is a filled accent pill: reset what this quiet outlined tag does not want. */
+		background: none;
 		color: var(--text-muted);
 		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: normal;
+		text-transform: none;
 	}
 </style>

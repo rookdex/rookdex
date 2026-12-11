@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { cheatSchema } from "../../model/cheats"
 import { renderDoc } from "../../test/render"
@@ -73,5 +74,17 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 	it("lists the field's own sources on the card", async () => {
 		const doc = await card({ cheat: cheat(input(two)) })
 		expect(doc.querySelectorAll(".source-list a")).toHaveLength(2)
+	})
+
+	it("lets the card's one grid column shrink, so a long source title cannot widen it", () => {
+		const css = readFileSync(new URL("./CheatCard.astro", import.meta.url), "utf8")
+		expect(css).toMatch(/\.cheat \{[^}]*grid-template-columns: minmax\(0, 1fr\)/)
+	})
+
+	it("resets the global .tag fill so the muted text keeps its contrast", () => {
+		const css = readFileSync(new URL("./CheatCard.astro", import.meta.url), "utf8")
+		const tag = css.match(/\s\.tag \{[^}]*\}/)?.[0] ?? ""
+		expect(tag).toMatch(/background:\s*none/)
+		expect(tag).toMatch(/text-transform:\s*none/)
 	})
 })
