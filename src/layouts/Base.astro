@@ -176,6 +176,7 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			import "../lib/picker.js"
 			import { markCurrentChoice } from "../scripts/current-choice"
 			import { fillSystemRows, wireLanguageChoice } from "../scripts/language-choice"
+			import { wireMenuPanel } from "../scripts/menu-panel"
 			import { wireOfflineNotice } from "../scripts/offline-notice"
 			import { wireTooltips } from "../scripts/tooltip"
 			import "../scripts/register-sw"
@@ -194,6 +195,9 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			fillSystemRows(document, navigator)
 			markCurrentChoice(document, storage)
 			wireLanguageChoice(document, storage)
+			const menuPanel = document.querySelector<HTMLElement>("[data-menu-panel]")
+			const menuButton = document.querySelector<HTMLElement>("[data-menu-button]")
+			if (menuPanel && menuButton) wireMenuPanel(menuPanel, menuButton, window)
 		</script>
 		<Footer locale={locale} />
 	</body>
