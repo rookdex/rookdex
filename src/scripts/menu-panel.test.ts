@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest"
 import { SCROLL_SLACK } from "../model/panel"
 import { wireMenuPanel } from "./menu-panel"
 
@@ -10,7 +10,7 @@ const toggle = (panel: HTMLElement, type: "beforetoggle" | "toggle", newState: s
 let panel: HTMLElement
 let button: HTMLElement
 let outside: HTMLElement
-let hide: ReturnType<typeof vi.fn>
+let hide: Mock<() => void>
 
 function mount(width: number) {
 	document.body.innerHTML = `
@@ -21,7 +21,7 @@ function mount(width: number) {
 	panel = document.querySelector("[data-menu-panel]") as HTMLElement
 	button = document.querySelector("[data-menu-button]") as HTMLElement
 	outside = document.getElementById("outside") as HTMLElement
-	hide = vi.fn()
+	hide = vi.fn<() => void>()
 	panel.hidePopover = hide
 	Object.defineProperty(window, "innerWidth", { configurable: true, value: width })
 	Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 })
