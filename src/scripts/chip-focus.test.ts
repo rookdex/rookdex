@@ -1,16 +1,20 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import { wireChipFocus } from "./chip-focus"
 
 const scrollIntoView = vi.fn()
 
+// Wired once: the listener sits on the document, so wiring per test would stack one more each time.
+beforeAll(() => {
+	Element.prototype.scrollIntoView = scrollIntoView
+	wireChipFocus(document)
+})
+
 beforeEach(() => {
 	scrollIntoView.mockClear()
-	Element.prototype.scrollIntoView = scrollIntoView
 	document.body.innerHTML = `
 		<ul class="chip-list"><li><a href="#a" id="a">A</a></li><li><a href="#b" id="b">B</a></li></ul>
 		<a href="#o" id="o">Outside</a>`
-	wireChipFocus(document)
 })
 
 describe("wireChipFocus", () => {

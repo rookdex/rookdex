@@ -102,6 +102,15 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 		expect(css).toMatch(/\.cheat \{[^}]*grid-template-columns: minmax\(0, 1fr\)/)
 	})
 
+	// A parent's scoped style never reaches a child component's spans, so the bold arrow rule has to
+	// live in CheatInput, which renders them.
+	it("styles the arrows in CheatInput, where the scoped rule can reach them", () => {
+		const own = readFileSync(new URL("./CheatInput.astro", import.meta.url), "utf8")
+		const card = readFileSync(new URL("./CheatCard.astro", import.meta.url), "utf8")
+		expect(own.slice(own.indexOf("<style>"))).toMatch(/\.arrow \{[^}]*font-weight: 700/)
+		expect(card).not.toMatch(/\.arrow\b/)
+	})
+
 	it("resets the global .tag fill so the muted text keeps its contrast", () => {
 		const css = readFileSync(new URL("./CheatCard.astro", import.meta.url), "utf8")
 		const tag = css.match(/\s\.tag \{[^}]*\}/)?.[0] ?? ""
