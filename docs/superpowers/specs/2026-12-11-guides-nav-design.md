@@ -99,7 +99,7 @@ It is the first of two specs. The second covers guide lists you can tick, starti
 - **Intro, only what sources confirm:**
   - cheats unlock after the main story, each through its own condition;
   - you enter them on the phone;
-  - saving and achievements are off while a cheat is active.
+  - once a cheat is on, saving and achievements stay off for the rest of the session.
 - **Groups:** Player 10, Combat 11, Spawn vehicle 21, Environment 3, Screen filters 16 (61 in all), each an `h2` section, items sorted by name within the group. Each group's shared sources render once under its `h2`.
 - **Filters:** a `ChipNav` row of jump links, one per group with its count, the same zero-JS pattern as the Dex (filters spec §5). It meets the rule that every section gets filters.
 - **Search, the Dex model** (`src/scripts/dex-search.ts`):
@@ -117,7 +117,7 @@ Each cheat is one card:
 - **Input:** one line for both platforms, for example "Hold L1 + R1 / LB + RB, then dial ↑ → ↓ ←". A component renders it from structured data (§ 4.3). Each arrow is `<span aria-hidden="true">↑</span>` plus a visually hidden direction name from copy keys (`cheats.dir.up`: Up / «Opp», and Right, Down, Left / «Høyre», «Ned», «Venstre»). No `set:html`, and no `aria-label` on a `span`.
 - **Unlocks:** the condition, for example "Unlocks: finish 50 meditations".
 - **Not confirmed yet** / «Ikke bekreftet ennå»: a text tag from copy keys, never color alone, on an input or unlock condition that only one outlet gives (§ 4.4).
-- **Sources:** only a field's own sources, listed on the card. Group sources sit under the `h2`, so a screen reader doesn't meet the same five links 61 times.
+- **Sources:** a field's own sources, minus any its group already lists. Group sources sit under the `h2`, so a screen reader doesn't meet the same links 61 times. A card in the search results lists all of its sources, because the search hides the groups and their lists.
 
 Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat card and nowhere else.
 
@@ -132,7 +132,7 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
   - optional `unlock`: `{ en, nb, sources }`.
 - Every `sources` list is https only and one page per outlet (`duplicateOutlet`, as guides do).
 - **Confirmed is derived, never typed in.** The model calls a field confirmed when its own sources span two or more distinct outlets. No `confirmed` flag exists in the file, so a wrong hand-set `true` can't slip through.
-- Group sources from #222 carry over: IGN, AllThingsHow, etalongame. Research adds GTABase and Push Square (§ 7).
+- Group sources from #222 carry over: IGN, AllThingsHow, etalongame. Research adds Push Square to every group (§ 7). GTABase answered 403, so it isn't cited.
 - #222 gets closed when this merges. Its 61 names and sources move here. Its ids never shipped, so nothing is retired and `shipped-ids.txt` does not change.
 
 ### 4.4 Sourcing, own words and spoilers
@@ -201,7 +201,7 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 
 ## 7. Research before the cheats content
 
-- Match every input and unlock condition across IGN, AllThingsHow, etalongame, GTABase and Push Square. Record per cheat which sources agree.
+- Match every input and unlock condition across IGN, AllThingsHow, etalongame, GTABase and Push Square. Record per cheat which sources agree. (GTABase answered 403, so the match ran on the other four.)
 - Confirm the intro's three claims (unlock after the story, entered on the phone, saving and achievements off) with two sources each. Leave out any that don't reach two.
 - Write `effect` and `unlock` in Norwegian alongside the English.
 - Read IGN's terms of use before the content PR, and check every `effect` against the cited pages for copied sentences (§ 4.4).
@@ -209,3 +209,5 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 > Stress-tested 2026-12-11 (skill 963c211): 12 applied, 3 adapted, 0 decided by me.
 >
 > Amended 11.12.2026 after the round 2 mockup: all seven pages in one row from 768 px (no Menu there), and chip rows that scroll sideways on phones.
+>
+> Amended again 11.12.2026 after the build: a card leaves off the sources its group lists (except in the search results), Push Square is the only outlet research added, and the saving claim says "for the rest of the session" as the sources do.
