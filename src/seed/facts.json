@@ -107,8 +107,8 @@
 			"nb": "Albumet er ute, Justice-musikken kommer 11. desember"
 		},
 		"summary": {
-			"en": "Grand Theft Auto VI: The Album, with 34 original songs, is out on streaming services, CD and vinyl. A Deluxe Edition with 23 more tracks from the game followed on 23 November. Justice's 30-track Original Score, which adapts to how you play, comes out on 11 December.",
-			"nb": "Grand Theft Auto VI: The Album, med 34 nye låter, er ute på strømmetjenester, CD og vinyl. 23. november kom en Deluxe Edition med 23 låter til fra spillet. Original Score fra Justice, med 30 spor og musikk som tilpasser seg det du gjør, kommer 11. desember."
+			"en": "Grand Theft Auto VI: The Album, with 34 original songs, is out on streaming services, CD and vinyl. A Deluxe Edition followed on 23 November and now lists 27 more tracks from the game. Justice's 30-track Original Score, which adapts to how you play, comes out on 11 December.",
+			"nb": "Grand Theft Auto VI: The Album, med 34 nye låter, er ute på strømmetjenester, CD og vinyl. 23. november kom en Deluxe Edition, som nå har 27 låter til fra spillet. Original Score fra Justice, med 30 spor og musikk som tilpasser seg det du gjør, kommer 11. desember."
 		},
 		"announced": "2026-10-29",
 		"sources": [
@@ -127,6 +127,10 @@
 			{
 				"url": "https://www.rockstargames.com/newswire/article/178ok8411a55o5/grand-theft-auto-vi-the-album-deluxe-edition",
 				"title": "Grand Theft Auto VI: The Album (Deluxe Edition)"
+			},
+			{
+				"url": "https://www.rockstargames.com/VI/music",
+				"title": "The Music of Grand Theft Auto VI: In-Game Radio Stations, Official Soundtrack, and More"
 			}
 		]
 	},
@@ -325,18 +329,41 @@
 		"id": "facts/first-patch",
 		"claim_key": "launch-updates",
 		"name": {
-			"en": "First Patch Fixes Crashes and Stuck Weather",
-			"nb": "Første oppdatering retter krasj og vær som står stille"
+			"en": "Patches Fix Blocked Missions and Crashes",
+			"nb": "Oppdateringer retter låste oppdrag og krasj"
 		},
 		"summary": {
-			"en": "The first update after launch came on 23 November. It fixes several crashes, autosaves that failed, weather that stopped changing, story phone calls that never came, a Wanted Level you could not lose, the gym's deadlift bar, and partners who kept the bags you meant to sell to fences.",
-			"nb": "Den første oppdateringen etter lansering kom 23. november. Den retter flere krasj, autolagring som sviktet, vær som ikke skiftet, samtaler i historien som aldri kom, et Wanted Level du ikke ble kvitt, markløftstanga på treningssenteret og partnere som ikke ga deg posene du skulle selge."
+			"en": "Rockstar patched the game on 23 November, 30 November and 8 December. The big 30 November update fixes story missions that blocked progress in every chapter, crashes, stuck weather, Stunt Jumps that gave no reward and Progress Menu entries that did not update. The latest fixes three more missions.",
+			"nb": "Rockstar har oppdatert spillet 23. november, 30. november og 8. desember. Den store oppdateringen 30. november retter oppdrag som stoppet historien i alle kapitler, krasj, vær som sto stille, Stunt Jumps uten belønning og Progress Menu som ikke oppdaterte seg. Den siste retter tre oppdrag til."
 		},
 		"announced": "2026-11-23",
 		"sources": [
 			{
 				"url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
 				"title": "Grand Theft Auto VI Launch Updates (PS5 / XBOX Series X|S)"
+			},
+			{
+				"url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+				"title": "GTAVI Title Update 930.087.001 Notes (PS5 / XBOX Series X|S)"
+			}
+		]
+	},
+	{
+		"id": "facts/circoloco-radio-album",
+		"claim_key": "circoloco-radio-album",
+		"name": {
+			"en": "CircoLoco Radio Album Coming in March",
+			"nb": "Album fra CircoLoco-radioen kommer i mars"
+		},
+		"summary": {
+			"en": "Every track from CircoLoco Records Radio, the in-game station for underground house and techno, comes out as the album Vice City Dreamin' in March 2027. The first single, Addicted by Larry Latenight, is already on streaming services.",
+			"nb": "Alle låtene fra CircoLoco Records Radio, kanalen for undergrunns-house og techno i spillet, kommer som albumet Vice City Dreamin' i mars 2027. Den første singelen, Addicted med Larry Latenight, er allerede ute på strømmetjenester."
+		},
+		"announced": "2026-12-04",
+		"sources": [
+			{
+				"url": "https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin",
+				"title": "CircoLoco Records Presents Vice City Dreamin'"
 			}
 		]
 	}
