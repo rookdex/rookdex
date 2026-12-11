@@ -493,6 +493,8 @@
 	"spoilers.link": "This item is hidden as a spoiler.",
 	"spoilers.hiddenItem": "A hidden item",
 	"spoilers.blocked": "Couldn't save. Your browser blocks storage, so spoilers stay hidden on the next page.",
+	"spoilers.moreIn.one": "1 more hidden in {list}",
+	"spoilers.moreIn.other": "{count} more hidden in {list}",
 	"profile.defaultName": "Player 1",
 	"profile.menu": "Profile: {name}",
 	"profile.new": "New profile",

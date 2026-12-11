@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { categoryIds, seedItems } from "../model/seed"
 import { isGameSource } from "../model/tiers"
 import Sources from "../pages/[locale]/tracker/sources.astro"
+import { spoilersPrepaintScript } from "../scripts/spoilers-prepaint"
 import { renderDoc } from "./render"
 
 const live = seedItems.filter((item) => !item.retired)
@@ -96,6 +97,71 @@ describe("Sources page (feedback spec §5)", () => {
 			const back = doc.getElementById(item.id)?.querySelector("a.back")
 			expect(back?.getAttribute("href")).toBe(`/en/tracker/#item-${item.id}`)
 			expect(text(back)).toBe(`Back to the item in the tracker: ${item.name}`)
+		}
+	})
+
+	it("ships no spoiler script or wrapper while the seed has no spoiler items", async () => {
+		const doc = await page("en")
+		expect(
+			doc.querySelector(".spoiler-wrap, [data-spoiler-line], [data-spoiler-status]")
+		).toBeNull()
+		expect(doc.body.innerHTML).not.toContain(spoilersPrepaintScript())
+		expect(doc.querySelector('script[type="module"][src*="tracker/sources.astro"]')).toBeNull()
+	})
+})
+
+describe("Sources page spoiler entries (spoiler switch spec §5)", () => {
+	// The shipped seed has no story spoilers yet, so this test marks one bird as a spoiler.
+	const birds = live.filter((item) => item.category === "animals" && item.group === "birds")
+
+	it("wraps a spoiler entry, counts it in a line at the section's end and keeps the chip count", async () => {
+		const secretId = birds[0].id
+		vi.resetModules()
+		vi.doMock("../model/seed", async (actual) => {
+			const real = await actual<typeof import("../model/seed")>()
+			return {
+				...real,
+				seedItems: seedItems.map((item) =>
+					item.id === secretId ? { ...item, spoiler: "story" as const } : item
+				),
+			}
+		})
+		try {
+			const { default: Mocked } = await import("../pages/[locale]/tracker/sources.astro")
+			const doc = await renderDoc(Mocked, { params: { locale: "en" } })
+			const entry = doc.getElementById(secretId)
+			expect(
+				entry?.matches("div.spoiler-wrap[data-nosnippet][hidden] > article.source-entry")
+			).toBe(true)
+			expect(entry?.parentElement?.getAttribute("data-spoiler-list")).toBe("animals/birds")
+			expect(doc.querySelectorAll(".spoiler-wrap")).toHaveLength(1)
+			const section = doc.getElementById("cat-animals")?.closest("section")
+			const lines = [...(section?.querySelectorAll("[data-spoiler-line]") ?? [])]
+			expect(lines.map((line) => text(line.querySelector(":scope > span")))).toEqual([
+				"1 more hidden in Birds",
+			])
+			expect(lines[0]?.getAttribute("data-spoiler-line")).toBe("animals/birds")
+			expect(section?.lastElementChild).toBe(lines[0])
+			// No item name in a line about a hidden item (spec §5).
+			expect(lines[0]?.textContent).not.toContain(birds[0].name)
+			const button = lines[0]?.querySelector("button[data-spoiler-show]")
+			expect(button?.hasAttribute("hidden")).toBe(true)
+			expect(button?.getAttribute("aria-controls")).toBe(secretId)
+			expect(text(button?.querySelector(".visually-hidden"))).toBe("Show 1 hidden in Birds")
+			// Counts never hide (spec §4): the Animals chip still counts the hidden entry.
+			const chip = doc.querySelector('.chip-list a[href="#cat-animals"] .count')
+			expect(chip?.textContent).toBe(
+				String(live.filter((item) => item.category === "animals").length)
+			)
+			expect(doc.querySelector('[role="status"][data-spoiler-status]')).not.toBeNull()
+			expect(doc.querySelector("[data-spoiler-link]")?.hasAttribute("hidden")).toBe(true)
+			expect(doc.body.innerHTML).toContain(spoilersPrepaintScript())
+			expect(
+				doc.querySelector('script[type="module"][src*="tracker/sources.astro"]')
+			).not.toBeNull()
+		} finally {
+			vi.doUnmock("../model/seed")
+			vi.resetModules()
 		}
 	})
 })

@@ -3,11 +3,19 @@ import { getRelativeLocaleUrl } from "astro:i18n"
 import Chevron from "../../../components/Chevron.astro"
 import ChipNav from "../../../components/ChipNav.astro"
 import DexCard from "../../../components/dex/DexCard.astro"
+import SpoilerLine from "../../../components/dex/SpoilerLine.astro"
+import SpoilerStatus from "../../../components/dex/SpoilerStatus.astro"
+import SpoilerWrap from "../../../components/dex/SpoilerWrap.astro"
 import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
 import Base from "../../../layouts/Base.astro"
 import { dexCategory, dexCopy } from "../../../model/dex"
+import { scriptHash } from "../../../model/root-resolver"
+import type { SeedItem } from "../../../model/schema"
 import { categoryIds, seedItems } from "../../../model/seed"
 import { setKey } from "../../../model/sets"
+import { isSpoiler } from "../../../model/spoilers"
+import { groupKey } from "../../../model/stats"
+import { spoilersPrepaintScript } from "../../../scripts/spoilers-prepaint"
 
 export function getStaticPaths() {
 	const ids = categoryIds(seedItems.filter((item) => !item.retired))
@@ -16,12 +24,13 @@ export function getStaticPaths() {
 	)
 }
 
-// One Dex page per tracker category (category pages spec §5). Zero JavaScript: the sources
-// dropdown is a native <details>, and the BookIcon renders once, on the server.
+// One Dex page per tracker category (category pages spec §5). The sources dropdown is a native
+// <details>, and the BookIcon renders once, on the server. The only script is the spoiler one, on
+// a page with spoiler items or unlock tips (spoiler switch spec §5).
 const { locale, category } = Astro.params
 if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
 const tr = translator(locale as Locale)
-const { t } = tr
+const { t, plural } = tr
 const live = seedItems.filter((item) => !item.retired)
 const dex = dexCategory(live, String(category))
 const copy = dexCopy(tr, dex)
@@ -37,6 +46,15 @@ const more = categoryIds(live)
 		href: getRelativeLocaleUrl(locale as Locale, `dex/${id}`),
 		label: seedLabel(t, "category", id),
 	}))
+// Spoiler cards ship hidden in a wrapper; every count still reads them (spoiler switch spec §5).
+const listKey = (group: string) => groupKey(dex.id, group)
+const hidden = (items: SeedItem[]) => items.filter(isSpoiler)
+const hasSpoilers = dex.groups.some((group) => hidden(group.items).length > 0)
+const hasGates = dex.groups.some((group) =>
+	group.items.some((item) => item.tips?.some((tip) => tip.spoiler === "gate"))
+)
+const prepaint = hasSpoilers || hasGates ? spoilersPrepaintScript() : undefined
+if (prepaint) Astro.csp?.insertScriptHash(scriptHash(prepaint))
 ---
 
 <Base locale={locale} title={copy.title} description={copy.description} path={`dex/${dex.id}`} cardsWide>
@@ -45,6 +63,7 @@ const more = categoryIds(live)
 	<p class="lede">
 		{ledeParts.map((part, i) => (i === 0 ? part : [<span lang={itemLang}>{product}</span>, part]))}
 	</p>
+	{hasSpoilers && <SpoilerStatus locale={locale as Locale} />}
 	{
 		// One chip would jump to the only group, so a one-group category gets none (as the tracker).
 		dex.groups.length > 1 && (
@@ -92,20 +111,46 @@ const more = categoryIds(live)
 							{section.note && <p class="item-listed">{t("tracker.listed", section.note)}</p>}
 							<div class="dex-grid">
 								{section.items.map((item) => (
-									<DexCard item={item} locale={locale as Locale} level={4} trackerHref={tracker} />
+									<SpoilerWrap list={isSpoiler(item) ? listKey(group.id) : undefined}>
+										<DexCard item={item} locale={locale as Locale} level={4} trackerHref={tracker} />
+									</SpoilerWrap>
 								))}
 							</div>
 						</details>
 					) : (
 						<div class="dex-grid">
 							{section.items.map((item) => (
-								<DexCard item={item} locale={locale as Locale} level={3} trackerHref={tracker} />
+								<SpoilerWrap list={isSpoiler(item) ? listKey(group.id) : undefined}>
+									<DexCard item={item} locale={locale as Locale} level={3} trackerHref={tracker} />
+								</SpoilerWrap>
 							))}
 						</div>
 					)
 				)}
+				{hidden(group.items).length > 0 && (
+					<SpoilerLine
+						list={listKey(group.id)}
+						ids={hidden(group.items).map((item) => item.id)}
+						text={plural("spoilers.more", hidden(group.items).length)}
+						name={t("spoilers.showNamed", {
+							count: hidden(group.items).length,
+							list: seedLabel(t, "group", group.id),
+						})}
+						show={t("spoilers.show")}
+					/>
+				)}
 			</section>
 		))
+	}
+	{/* Shows the opened lists, or all of them and every unlock tip, before first paint. */}
+	{prepaint && <script is:inline set:html={prepaint}></script>}
+	{
+		prepaint && (
+			<script>
+				import { wireSpoilers } from "../../../scripts/spoilers"
+				wireSpoilers(document, window)
+			</script>
+		)
 	}
 	<ChipNav label={t("dex.more")} headingId="dex-more" chips={more} />
 </Base>

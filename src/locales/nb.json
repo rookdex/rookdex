@@ -493,6 +493,8 @@
 	"spoilers.link": "Denne er skjult som spoiler.",
 	"spoilers.hiddenItem": "En skjult ting",
 	"spoilers.blocked": "Kunne ikke lagre. Nettleseren blokkerer lagring, så spoilere er skjult igjen på neste side.",
+	"spoilers.moreIn.one": "1 til er skjult i {list}",
+	"spoilers.moreIn.other": "{count} til er skjult i {list}",
 	"profile.defaultName": "Spiller 1",
 	"profile.menu": "Profil: {name}",
 	"profile.new": "Ny profil",

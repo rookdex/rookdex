@@ -1,0 +1,14 @@
+---
+// A spoiler card or entry ships hidden and out of search snippets (spoiler switch spec §5).
+// data-nosnippet works only on div, span and section, and the card's root is an article.
+interface Props {
+	list?: string
+}
+const { list } = Astro.props
+---
+
+{list ? (
+	<div class="spoiler-wrap" data-nosnippet hidden data-spoiler-list={list}><slot /></div>
+) : (
+	<slot />
+)}
