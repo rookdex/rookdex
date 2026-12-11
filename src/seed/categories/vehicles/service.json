@@ -50,7 +50,7 @@
 			"name": "'97 Interstate Benson",
 			"status": "confirmed",
 			"aliases": ["Vapid Benson"],
-			"description": "A box truck styled after the International 4700. Seen in An Extended Look.",
+			"description": "A box truck styled after the International 4700.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -68,7 +68,7 @@
 			"name": "Cartright Biff",
 			"status": "confirmed",
 			"aliases": ["HVY Biff"],
-			"description": "A dump truck styled after the Kenworth T800. Seen in An Extended Look.",
+			"description": "A dump truck styled after the Kenworth T800.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -125,7 +125,7 @@
 			"set": "trucks",
 			"name": "Maibatsu Mule",
 			"status": "confirmed",
-			"description": "A box truck styled after the Mitsubishi Fuso Canter. Seen in Trailer 1.",
+			"description": "A box truck styled after the Mitsubishi Fuso Canter.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -142,7 +142,7 @@
 			"set": "trucks",
 			"name": "MTL Packer",
 			"status": "confirmed",
-			"description": "A semi truck styled after the International 9000. Seen in Trailer 2.",
+			"description": "A semi truck styled after the International 9000.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -160,7 +160,7 @@
 			"name": "'81 JoBuilt Phantom Custom",
 			"status": "confirmed",
 			"aliases": ["JoBuilt Phantom"],
-			"description": "A semi truck styled after the Peterbilt 359. Seen in Trailer 1.",
+			"description": "A semi truck styled after the Peterbilt 359.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -181,7 +181,7 @@
 			"set": "trucks",
 			"name": "JoBuilt Rubble",
 			"status": "confirmed",
-			"description": "A dump truck styled after the Peterbilt 359. Seen in Trailer 1.",
+			"description": "A dump truck styled after the Peterbilt 359.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -198,7 +198,7 @@
 			"set": "utility",
 			"name": "HVY Airtug",
 			"status": "confirmed",
-			"description": "An airport tug styled after the Clark CT30. Seen in An Extended Look.",
+			"description": "An airport tug styled after the Clark CT30.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -217,7 +217,7 @@
 			"type": "golf-cart",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Caddy"],
-			"description": "A golf cart. Seen in An Extended Look.",
+			"description": "A golf cart.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -298,7 +298,7 @@
 			"name": "Interstate Ambulance",
 			"status": "confirmed",
 			"aliases": ["Brute Ambulance"],
-			"description": "An ambulance styled after the Chevrolet Express cutaway ambulance. Seen in An Extended Look.",
+			"description": "An ambulance styled after the Chevrolet Express cutaway ambulance.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -336,7 +336,7 @@
 			"set": "emergency",
 			"name": "Brute Police Riot",
 			"status": "confirmed",
-			"description": "An armored police truck styled after the Lenco BearCat. Seen in Trailer 2.",
+			"description": "An armored police truck styled after the Lenco BearCat.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -359,7 +359,7 @@
 			"type": "truck",
 			"status": "confirmed",
 			"aliases": ["Brute Stockade"],
-			"description": "A Gruppe Sechs armored cash truck styled after the International 4700. A biker gang robs one in An Extended Look.",
+			"description": "A Gruppe Sechs armored cash truck styled after the International 4700.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -389,7 +389,7 @@
 			"type": "aircraft",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Buzzard Attack Chopper"],
-			"description": "A light attack helicopter styled after the MD Helicopters AH-6 Little Bird. Seen in Trailer 2.",
+			"description": "A light attack helicopter styled after the MD Helicopters AH-6 Little Bird.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -423,7 +423,7 @@
 			"name": "'92 Mammoth Patriot",
 			"status": "confirmed",
 			"aliases": ["Mammoth Patriot Mil-Spec"],
-			"description": "A military-style SUV styled after the Hummer H1. Seen in An Extended Look.",
+			"description": "A military-style SUV styled after the Hummer H1.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -455,7 +455,7 @@
 			"name": "Buckingham Valkyrie",
 			"type": "aircraft",
 			"status": "confirmed",
-			"description": "A military helicopter styled after the Bell UH-1 Huey. Seen in An Extended Look.",
+			"description": "A military helicopter styled after the Bell UH-1 Huey.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -539,7 +539,7 @@
 			"name": "Whiffler Dashound",
 			"status": "confirmed",
 			"aliases": ["Dashound"],
-			"description": "An intercity coach styled after the Greyhound bus. Seen in Trailer 1.",
+			"description": "An intercity coach styled after the Greyhound bus.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -561,7 +561,7 @@
 			"name": "Brute Rental Bus",
 			"status": "confirmed",
 			"aliases": ["Brute Rental Shuttle Bus"],
-			"description": "A shuttle bus styled after the Chevrolet Express. Seen in Trailer 2.",
+			"description": "A shuttle bus styled after the Chevrolet Express.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -587,7 +587,7 @@
 			"name": "Taxi",
 			"status": "confirmed",
 			"aliases": ["Vapid Stanier Taxi", "Vapid Stanier G2 Taxi"],
-			"description": "A taxi styled after the Ford Crown Victoria. Seen in Trailer 1.",
+			"description": "A taxi styled after the Ford Crown Victoria.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -654,7 +654,7 @@
 			"name": "Declasse Granger Police",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police SUV styled after the Chevrolet Suburban. Seen in the Launch Trailer.",
+			"description": "A police SUV styled after the Chevrolet Suburban.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/517572321a549a/watch-the-grand-theft-auto-vi-launch-trailer",
@@ -671,7 +671,7 @@
 			"name": "Dundreary Landstalker XL Police",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police SUV styled after the Lincoln Navigator. Seen in An Extended Look.",
+			"description": "A police SUV styled after the Lincoln Navigator.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -688,7 +688,7 @@
 			"name": "JoBuilt Flatbed",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A flatbed truck styled after the Freightliner Century Class. Seen in An Extended Look.",
+			"description": "A flatbed truck styled after the Freightliner Century Class.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -705,7 +705,7 @@
 			"name": "Declasse Granger Taxi",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A taxi styled after the Chevrolet Suburban. Seen in An Extended Look.",
+			"description": "A taxi styled after the Chevrolet Suburban.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -722,7 +722,7 @@
 			"name": "Brute Tipper",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A six-wheel dump truck styled after the Chevrolet Kodiak. Seen in An Extended Look.",
+			"description": "A six-wheel dump truck styled after the Chevrolet Kodiak.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -739,7 +739,7 @@
 			"name": "Brute Utility Truck",
 			"status": "confirmed",
 			"retired": true,
-			"description": "An utility truck styled after the International 4700. Seen in An Extended Look.",
+			"description": "A utility truck styled after the International 4700.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -756,7 +756,7 @@
 			"name": "Vapid Stanier LE Police Cruiser",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police cruiser styled after the Ford Crown Victoria. Seen in police chases in Trailers 1 and 2.",
+			"description": "A police cruiser styled after the Ford Crown Victoria.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -777,7 +777,7 @@
 			"name": "Bravado Buffalo Police Cruiser",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police car styled after the Dodge Charger. Seen in Trailer 1.",
+			"description": "A police car styled after the Dodge Charger.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -798,7 +798,7 @@
 			"name": "Bravado Buffalo STX Pursuit",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police pursuit car styled after the 2015 Dodge Charger. Seen in Trailer 1.",
+			"description": "A police pursuit car styled after the 2015 Dodge Charger.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -815,7 +815,7 @@
 			"name": "Bravado Gauntlet Interceptor",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police interceptor styled after the Dodge Challenger SRT Demon. Seen in Trailer 1.",
+			"description": "A police interceptor styled after the Dodge Challenger SRT Demon.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -836,7 +836,7 @@
 			"name": "Vapid Lowline Police Interceptor",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police sedan styled after the Ford Police Interceptor. Seen in Trailer 1.",
+			"description": "A police sedan styled after the Ford Police Interceptor.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -853,7 +853,7 @@
 			"name": "Vapid Montagne Police",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police SUV styled after the Ford Explorer. Seen in Trailer 1.",
+			"description": "A police SUV styled after the Ford Explorer.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -870,7 +870,7 @@
 			"name": "Vapid Tow Truck",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A tow truck styled after the 1980s International S-Series. Seen in Trailer 1 and An Extended Look.",
+			"description": "A tow truck styled after the 1980s International S-Series.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -895,7 +895,7 @@
 			"name": "Vapid Stanier LE Police Ghost",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police car styled after the Ford Crown Victoria. Seen in Trailer 2.",
+			"description": "A police car styled after the Ford Crown Victoria.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
