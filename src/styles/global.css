@@ -224,6 +224,75 @@ p {
 	cursor: pointer;
 }
 
+/* Page search: the Dex front page and Cheats (Dex search spec §4, guides-nav spec §4.1). */
+.dex-search {
+	display: grid;
+	gap: var(--space-2);
+	margin-block: var(--space-3);
+}
+
+.dex-search-count {
+	margin: 0;
+	color: var(--text-muted);
+	font-size: 0.875rem;
+}
+
+.dex-results {
+	display: grid;
+	gap: 12px;
+	margin: 0 0 var(--space-4);
+	padding: 0;
+	list-style: none;
+}
+
+/* Enter lands here. A ring round the whole list reads as a fault; the next Tab reaches the first
+   row, which carries its own ring. */
+.dex-results:focus {
+	outline: none;
+}
+
+.dex-no-match {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-4);
+	color: var(--text-muted);
+	font-size: 0.875rem;
+}
+
+/* A 100-character query with no spaces still wraps inside 320 px. */
+.dex-no-match p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.dex-no-match button {
+	min-height: var(--tap);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--bg-raised);
+	color: var(--text);
+	font: inherit;
+}
+
+@media (hover: hover) {
+	.dex-no-match button:hover {
+		background: var(--bg-hover);
+		border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+	}
+}
+
+@media (hover: none) {
+	.dex-no-match button:active {
+		background: var(--bg-hover);
+	}
+}
+
+.dex-no-match button:focus-visible {
+	background: var(--bg-hover);
+}
+
 /* Dimmed but kept in place, so the mark never shifts when history runs out. */
 .history button:disabled {
 	opacity: 0.45;
@@ -856,75 +925,6 @@ p {
 	.go-link:active {
 		background: var(--bg-hover);
 	}
-}
-
-/* Page search: the Dex front page and Cheats (Dex search spec §4, guides-nav spec §4.1). */
-.dex-search {
-	display: grid;
-	gap: var(--space-2);
-	margin-block: var(--space-3);
-}
-
-.dex-search-count {
-	margin: 0;
-	color: var(--text-muted);
-	font-size: 0.875rem;
-}
-
-.dex-results {
-	display: grid;
-	gap: 12px;
-	margin: 0 0 var(--space-4);
-	padding: 0;
-	list-style: none;
-}
-
-/* Enter lands here. A ring round the whole list reads as a fault; the next Tab reaches the first
-   row, which carries its own ring. */
-.dex-results:focus {
-	outline: none;
-}
-
-.dex-no-match {
-	display: grid;
-	justify-items: start;
-	gap: var(--space-2);
-	margin: 0 0 var(--space-4);
-	color: var(--text-muted);
-	font-size: 0.875rem;
-}
-
-/* A 100-character query with no spaces still wraps inside 320 px. */
-.dex-no-match p {
-	margin: 0;
-	overflow-wrap: anywhere;
-}
-
-.dex-no-match button {
-	min-height: var(--tap);
-	padding: var(--space-2) var(--space-3);
-	border: 1px solid var(--border);
-	border-radius: var(--radius);
-	background: var(--bg-raised);
-	color: var(--text);
-	font: inherit;
-}
-
-@media (hover: hover) {
-	.dex-no-match button:hover {
-		background: var(--bg-hover);
-		border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-	}
-}
-
-@media (hover: none) {
-	.dex-no-match button:active {
-		background: var(--bg-hover);
-	}
-}
-
-.dex-no-match button:focus-visible {
-	background: var(--bg-hover);
 }
 
 /* Focus is the hover lift plus the pink outline. */
