@@ -1,7 +1,8 @@
 // The Dex and Sources pages' spoiler lines (spoiler switch spec §5): Show, the hash-link line and the
 // bfcache re-apply. The pre-paint script (spoilers-prepaint.ts) did the first pass before paint.
-import { openSpoilerLists, readSpoilerSetting } from "../islands/seenFlag"
+
 import { openAncestors } from "../islands/tracker/hash"
+import { openSpoilerLists, readSpoilerSetting } from "../model/spoilerSetting"
 
 export interface SpoilerWindow {
 	location: { hash: string }

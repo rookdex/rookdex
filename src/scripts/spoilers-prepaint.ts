@@ -3,7 +3,7 @@
 // built from stored text, and any throw while reading the mode leaves everything hidden. The lists
 // are read in their own try, so broken list JSON still honors "show" (plan P11). Its hash goes into
 // the CSP by hand; seo-check rule 10 guards it.
-import { SPOILER_LISTS_KEY, SPOILERS_KEY } from "../islands/seenFlag"
+import { SPOILER_LISTS_KEY, SPOILERS_KEY } from "../model/spoilerSetting"
 
 export function spoilersPrepaintScript(): string {
 	return [

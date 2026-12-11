@@ -1,5 +1,7 @@
-// The stored spoiler setting: its types, the fail-closed default and the two parsers. A leaf with no
-// runtime imports, so islands/seenFlag can use it without pulling in stats (integrations/chunk-groups.mjs).
+// The stored spoiler setting: its two localStorage keys, its types, the fail-closed default, the two
+// parsers and the storage helpers. A leaf with no runtime imports, in the site chunk group, so the
+// Dex pages' script and islands/seenFlag (which re-exports the keys and helpers) share it without
+// pulling in stats or the app chunk (integrations/chunk-groups.mjs).
 
 /** `show` means the switch is off. Anything else reads as hide, so a first visit always hides. */
 export type SpoilerMode = "hide" | "show"
@@ -40,4 +42,56 @@ export function parseLists(text: string | null): string[] {
 	return [
 		...new Set(value.filter((key): key is string => typeof key === "string" && LIST_KEY.test(key))),
 	]
+}
+
+/** Spoiler switch spec §2: "show" while Hide spoilers is off; absent or anything else hides. */
+export const SPOILERS_KEY = "rookdex.spoilers"
+/** The lists the player opened while Hide spoilers is on: a JSON array of `groupKey`s. */
+export const SPOILER_LISTS_KEY = "rookdex.spoiler-lists"
+
+/** Never throws. A blocked mode read hides everything; broken lists open nothing. */
+export function readSpoilerSetting(): SpoilerSetting {
+	let mode: SpoilerMode
+	try {
+		mode = parseMode(localStorage.getItem(SPOILERS_KEY))
+	} catch {
+		return { mode: "hide", lists: [] }
+	}
+	let lists: string[] = []
+	try {
+		lists = parseLists(localStorage.getItem(SPOILER_LISTS_KEY))
+	} catch {
+		// Blocked between the two reads: no list opens.
+	}
+	return { mode, lists }
+}
+
+/** Reads storage again before writing, as writeChecklistItem does, so a list another tab opened stays. */
+export function openSpoilerLists(keys: readonly string[]): { lists: string[]; saved: boolean } {
+	const lists = [...new Set([...readSpoilerSetting().lists, ...keys])]
+	try {
+		localStorage.setItem(SPOILER_LISTS_KEY, JSON.stringify(lists))
+		return { lists, saved: true }
+	} catch {
+		return { lists, saved: false }
+	}
+}
+
+/** Hide removes both keys, so every opened list hides again (spec §2). False when storage refused. */
+export function writeSpoilerMode(mode: SpoilerMode): boolean {
+	try {
+		if (mode === "show") localStorage.setItem(SPOILERS_KEY, "show")
+		else {
+			localStorage.removeItem(SPOILERS_KEY)
+			localStorage.removeItem(SPOILER_LISTS_KEY)
+		}
+		return true
+	} catch {
+		return false
+	}
+}
+
+export const spoilerStorage: SpoilerStore = {
+	read: readSpoilerSetting,
+	open: (keys) => openSpoilerLists(keys).saved,
 }
