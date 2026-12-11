@@ -1,11 +1,15 @@
 [
 	{
 		"id": "rumours/online-2027-launch",
-		"name": "Online Mode Reported for 2027",
+		"name": "Online Mode Reported for Summer 2027 or Later",
 		"claim_key": "online-2027-launch",
-		"summary": "Twitch CEO Dan Clancy told Bloomberg in September that GTA 6's online mode launches in 2027, a year after the story game. Bloomberg's own feature on 14 October also says the online component is expected in 2027. Rockstar has not confirmed a date.",
+		"summary": "Kotaku's sources said in December that the online mode is still in development and most likely arrives around summer 2027, about six months after launch, perhaps as a beta. Some think it could slip further. Twitch's CEO and Bloomberg had earlier pointed to 2027. Rockstar has not announced it.",
 		"added": "2026-09-18",
 		"sources": [
+			{
+				"url": "https://kotaku.com/sources-grand-theft-auto-6s-multiplayer-mode-might-not-arrive-until-summer-2027-or-later-2001006683",
+				"title": "Sources: GTA 6 Online Mode Might Not Arrive Until Summer 2027"
+			},
 			{
 				"url": "https://www.pcgamer.com/games/grand-theft-auto/twitch-ceo-says-gta-6-multiplayer-will-launch-in-2027/",
 				"title": "Twitch CEO says GTA 6 multiplayer will launch in 2027"
@@ -60,11 +64,15 @@
 	},
 	{
 		"id": "rumours/launch-weekend-sales",
-		"name": "45 Million Sold by Launch Weekend, Says Estimate",
+		"name": "60 Million Sold in Three Weeks, Says Estimate",
 		"claim_key": "launch-weekend-sales-estimate",
-		"summary": "Analytics firm Alinea estimates that 44.9 million copies had sold by the end of launch weekend, about three in four on PS5. In early December it put revenue above $5 billion, 76% of it from PS5. Rockstar and Take-Two have only shared sales up to launch day.",
+		"summary": "Analytics firm Alinea estimates that about 60 million copies sold in the first three weeks, up from 44.9 million by the end of launch weekend. It also puts revenue above $5 billion, 76% of it from PS5. Rockstar and Take-Two have only shared sales up to launch day.",
 		"added": "2026-11-27",
 		"sources": [
+			{
+				"url": "https://rockstarintel.com/gta-vi-has-sold-60-million-copies-and-is-driving-ps5-sales/",
+				"title": "GTA VI Has Sold 60 Million Copies And Is Driving PS5 Sales"
+			},
 			{
 				"url": "https://rockstarintel.com/updated-gta-vi-sales-count-is-staggering-45-million-sold-during-launch-weekend/",
 				"title": "Updated GTA VI Sales Count Is Staggering, 45 Million Sold During Launch Weekend"
