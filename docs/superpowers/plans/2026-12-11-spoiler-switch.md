@@ -52,6 +52,50 @@ These five conditions follow from the spec, and none of the spec's own tests (§
 4. **A search Show, then the query is cleared or changed.** The revealed items hide again, nothing was written to storage, and a tick made while they showed still counts. Pinned in Task 5 ("clearing the query hides search-revealed items again and keeps their ticks").
 5. **A pressed group chip whose items are all hidden, then the switch turns on in another tab.** The chip stays pressed, and the group shows its header and the more-hidden line. Pinned in Task 3 ("a pressed chip survives when its group's items all hide") and Task 5 ("a category whose items are all hidden renders its header and lines").
 
+## Stress-test amendments
+
+The stress test of 11.12.2026 changed the tasks below. Each amendment names its task and wins over that task's text where they differ. Read it before you start the task.
+
+**A1, Task 1 (shipped ids):** `shippedErrors` reports every seed id missing from `shipped`, and `validInput()` lists only its own ids. `storyItem` appends its id to `i.shipped` in the fixture's format, and the seedDelivery test does the same for `story/story-contact-1`. Without it, every `toEqual([])` in the story block fails on "not in shipped-ids.txt".
+
+**A2, Task 1 (id words):** `idWords` drops all-digit words (`.filter((word) => word !== "" && !/^\p{N}+$/u.test(word))`), since the numbers in `story-contact-3` and `chapter-1` are ordinals. The item check strips the prefix with `item.id.slice(item.id.indexOf("/") + 1)`, so a legacy prefix (`wildlife/` in `animals`) is handled. Test: `story/story-contact-3` named "3 Kings" passes.
+
+**A3, Tasks 2 and 3 (`listed` is used):** `openItems` in Task 3 filters through `listed(countable(items))` instead of its own `!item.spoilerHidden` test, so `listed()` is the one definition of what a list shows.
+
+**A4, Task 3 (What's next keeps the game's count):** `nextGroups` sets `left` from every unfound countable item in the category, hidden ones included. Only `items` (the rows) skips hidden items, so "Contacts · 10 left" agrees with the category bars. Test: one visible open item and two hidden open ones give `left: 3` and `items.length === 1`.
+
+**A5, Task 3 (an unsaved Show survives a refresh):** `createTracker` keeps `const unsaved = new Set<string>()`. `showSpoilers` adds `wanted` to it when `saved` is false, and merges `state.spoilers.lists` only when `!saved`. `readSpoilers()` merges `unsaved` into the read lists while the read mode is `hide`, and clears it when the mode reads `show`. A list Settings just cleared never comes back from a stale tab. Test: a store whose `open` returns false, then Show, then `refresh()`: the list is still open.
+
+**A6, Task 5 (name clash):** `Tracker.tsx:905` already has `const showList`. The handler is `showSpoilerList` everywhere Task 5 calls `showList(...)` as a function: the `onShowSpoilers` prop, the hash-link line and its definition.
+
+**A7, Task 5 (Hide found never hides the lines):** with no query, the list renders whenever `lineIds.size > 0`: `showList` gains `|| (!searching && lineIds.size > 0)`. `emptyMessage` is `undefined` while a line is on screen, so "All found" never replaces a more-hidden line (spec § 5: `tracker.empty` never shows while a line is on screen). Test: Hide found on, Known ticked, expect "2 more hidden as spoilers" and its Show, and no all-found text.
+
+**A8, Task 5 (opened ids derived in render):** drop the `useEffect` reset. Pass `openedIds = opened.query === search.query ? opened.ids : NO_OPENED` as the search source's `opened`, so a new query never paints an old reveal for one frame. Test: after `fireEvent.change` to a new query, the revealed item is gone in the same synchronous read.
+
+**A9, Task 5 (one fallback chain, honest counts):** `showSpoilerList` and `showMatches` share one fallback: the first revealed card, then (only when a `focusId` was given) `.edition-hidden button`, then the group's `summary`, then `.search-elsewhere-btn`, then the Hide found control, then the search field. Each announces only the items that became visible: `plural("spoilers.shown", visibleCount)`. When none did because Hide found hides them, it says `t("tracker.search.allFound")` instead. A hash Show whose item the edition still hides speaks `hiddenLine(name)` in place of the count. Test: query "secret", both secrets found, Hide found on, Show: focus on the Hide found control and no "2 items shown".
+
+**A10, Task 5 (spoken results include hidden matches):** when results are visible and `view.spoilers` is not empty, `resultsText` appends a second sentence from a new key pair `spoilers.searchAlso.{one,other}` ("1 more is hidden as a spoiler." / "{count} more are hidden as spoilers."; nb "1 til er skjult som spoiler." / "{count} til er skjult som spoilere."). The Dex `apply()` in Task 9 does the same.
+
+**A11, Task 5 (helper fix):** `renderReady(ui, undefined)` falls back to the alligator default. The all-hidden category test uses the local `renderSettled()`, which is no longer optional.
+
+**A12, Task 7 (lang):** `wireRemovedRow` sets `li.lang = deps.locale` on a hidden-item row, because the list carries `lang="en"` for seed names (`settings.astro:139`). Test in the `wireRemovedRow` file.
+
+**A13, Task 8 (gate tips after Back, and imports):** the module ships whenever the pre-paint ships (`{prepaint && <script>…wireSpoilers…</script>}`). `wireSpoilers` returns early only when the page has neither a status region nor a `.tip-gate`. `apply()` also sets `gate.open = setting.mode === "show"` on every `details.tip-gate`. Tests: show mode, then a persisted `pageshow` after the key is removed, closes the gate; a gate-only Dex page ships the module script. Write the imports Task 8 needs in `[category].astro` (`groupKey`, `isSpoiler`, `scriptHash`, `spoilersPrepaintScript`, `type SeedItem`, the three components) and destructure `const { t, plural } = tr`. In `sources.astro` the column rule is `.source-section :global(.spoiler-line) { column-span: all }`, because the line renders in another component's scope.
+
+**A14, Task 8 (Dex focus fallback):** when the hash points at an inner id and no card heading is found, `reveal()` focuses the group's `h2` with `tabindex="-1"` before it hides the line. Test: a hash to an inner id focuses the `h2`.
+
+**A15, Task 10 (allowlist and node granularity):** each `accepted` entry also names `where` (the reported location), and only an exact file, name and location match passes. Rule 11 also tests each element's `textContent` outside `data-nosnippet`, so a name split across inline elements (`<b>Cal</b> Hockley`) is caught. Tests: a second "Cal" in `<title>` still fails beside an accepted body hit, and a split name fails. Add the two § 11 cases the plan missed: a retired spoiler name planted in a `#retired-items` JSON block fails, and a `secretLabels` entry planted in an `h2` fails.
+
+**A16, Task 10 (prove it bites, for real):** plant the name outside the wrapper, in the group `h2` of `[category].astro` or in `seo.titles.dex.contacts`, and confirm `[seo 11]`. A title inside `DexCard` is exempt, because the card sits in the wrapper. On the same scratch build, open the preview, press Show once, and confirm the console shows no CSP error. Record both in the PR body.
+
+**A17, Task 11 (index files stay out of search):** add `X-Robots-Tag: noindex` under `/data/*` in `public/_headers`, with a public-files test. The names in the index and chunks are then kept out of search by a header, not by assumption (spec § 6). Check with `curl -I` after deploy.
+
+**A18, Task 11 (spec gaps):** add a non-goal to the spoiler switch spec: "Checklist lines' `spoiler` field follows the switch when the 100 % view ships." Add the § 11 cases that had no task: focus past the fill limit (Task 5, on the `Tracker.fill.test.tsx` pattern with a hash Show), the blocked line in nb (Task 5), and unique Show names on the Dex through `axeViolations` (Task 8). Add a manual NVDA pass over Settings and the Show buttons, done by her before the PR and recorded in its body.
+
+**Open, her call before the contacts PR:** a retired spoiler item ships its old id in the Settings `#retired-items` block, and that id may name it. Rule 11 then fails the build. Recommended: ship retired spoiler entries keyed by a SHA-256 prefix of the id, matched in `wireRemovedRow` by hashing each record id. Alternative: an `accepted` entry per case. No retired spoiler item exists today, so this PR ships without it.
+
+**Considered and rejected:** search as a name oracle (a guessed name shows "1 match hidden"), per spec § 1 and § 5; raw-HTML and AI-fetcher discovery, her call of 11.12.2026 in spec § 10; CLS from the end-of-main pre-paint, which spec § 9 measures on real spoiler pages in the contacts PR.
+
 ## File map
 
 | File | Change | Task |
@@ -3190,3 +3234,5 @@ Adds the Hide spoilers switch (spec `docs/superpowers/specs/2026-12-10-spoiler-s
 ## Review
 <the /code-review xhigh result>
 ```
+
+> Stress-tested 2026-12-11 (skill 963c211): 17 applied, 1 adapted, 0 decided by me (1 open for the contacts PR: retired spoiler ids).
