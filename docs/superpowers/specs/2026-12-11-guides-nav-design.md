@@ -1,14 +1,16 @@
 # Rookdex: Guides tab, Menu and Cheats page spec
 
-Written 11.12.2026 from the Guides + navigation brainstorm. Cheats, Safe codes and later guides need a home outside the Tracker and the Dex, and the tab bar has no room for Story and Multiplayer later. This spec swaps News and Settings in the tab bar for Guides and a Menu, adds a Guides hub page, and adds a Cheats page that the Menu opens.
+Written 11.12.2026 from the Guides + navigation brainstorm. Cheats, Safe codes and later guides need a home outside the Tracker and the Dex, and the tab bar has no room for Story and Multiplayer later. This spec swaps News and Settings in the phone tab bar for Guides and a Menu, puts all seven pages in one row from 768 px, adds a Guides hub page, adds a Cheats page that the Menu opens, and turns chip rows on phones into one row that scrolls sideways.
 
 It is the first of two specs. The second covers guide lists you can tick, starting with Safe codes, and decides how those ticks are stored. This one stores nothing.
 
 ## 1. What I agreed to
 
 - **Two specs, nav first.** Tickable guide lists (Safe codes) get their own spec and stress test, because they touch the same progress storage as the spoiler switch.
-- **Tab bar: Dashboard, Dex, Tracker, Guides, Menu.** Today's order, with News and Settings moved into the Menu.
-- **Menu is the fifth tab**, not a header button. On phones the bar sits at the bottom, in thumb reach, and the header stays as short as it is today.
+- **Phone tab bar: Dashboard, Dex, Tracker, Guides, Menu.** Today's order, with News and Settings moved into the Menu.
+- **Menu is the fifth tab on phones**, not a header button. The bar sits at the bottom, in thumb reach, and the header stays as short as it is today.
+- **From 768 px, no Menu.** All seven pages sit in one text row under the header: Dashboard, Dex, Tracker, Guides, News, Cheats, Settings. The row has room (the round 2 mockup at 768 px left 229 px free in English and 164 px in Norwegian), and a dropdown would only hide three pages behind a click.
+- **Chip rows scroll sideways on phones**, on every page that has them (Dex, Tracker, Sources, Cheats). One 44 px row each, where English Dex Vehicles takes 3 rows of group chips (148 px) and 5 of set chips (252 px) at 320 px today. From 768 px they wrap as they do now (§ 5).
 - **Tapping Menu opens a panel over the page**, built on the browser's `popover`. It lists News, Cheats and Settings. Story and Multiplayer join the list later.
 - **News stays its own page**, reached from the Menu. The Dashboard keeps its Latest news card and link.
 - **Cheats is its own page in the Menu**, not a guide. Not tickable: it informs and shows the cheat, with its input and how it unlocks.
@@ -31,7 +33,7 @@ It is the first of two specs. The second covers guide lists you can tick, starti
 - `TABS` in `src/model/tabs.ts` becomes `dashboard`, `dex`, `tracker`, `guides`, `menu`. `guides` links to `/guides`. `menu` is a `button` with `popovertarget`, not a link.
 - `TAB_PATHS` covers the four linked tabs only (`Record<Exclude<Tab, "menu">, string>`). `menu` has no path.
 - A new list, `MENU_PAGES`, holds `news`, `cheats` and `settings` in that order, each with its path.
-- `Base.astro` computes `sub` as `path !== TAB_PATHS[current]` today. For `menu` it never sets `sub`: the button gets the lit class, and the current row in the panel carries `aria-current`.
+- `Base.astro` computes `sub` as `path !== TAB_PATHS[current]` today. For `menu` it never sets `sub`: the button gets the lit class, and the current row in the panel and its tab in the wide row carry `aria-current`.
 - `TabIcon` takes a wider name type (tabs plus Menu pages), so the panel rows type-check.
 - The comment in `tabs.ts` that says guides belong to no tab goes. `tabs.test.ts` changes with it: `guides/...` maps to `guides`, and the override test stops using `"news"`.
 - `currentTab` maps the first path segment:
@@ -40,6 +42,10 @@ It is the first of two specs. The second covers guide lists you can tick, starti
   - anything else (`privacy`, the 404 page) lights none.
 - Guide pages (`/guides/<slug>`) light Guides with `sub`, the same rule as Sources under Tracker (feedback spec §5). The hub itself is `aria-current="page"`.
 - On a Menu page, the Menu button gets the lit style through a class. `aria-current` stays off the button. The current page's row inside the panel carries `aria-current="page"`, so a screen reader hears it where the link is.
+- **From 768 px, one row of seven.** `TabBar` renders News, Cheats and Settings a second time, as text-only tab links (class `tab-wide`) after Guides and before the Menu item. CSS shows them from 768 px and hides the Menu item there; below 768 px they are `display: none`. No script decides it.
+  - No icon on them: the row hides tab icons from 768 px already.
+  - Each carries `aria-current` the way its panel row does: `"page"` on its page, `"true"` on a page under it (Privacy under Settings). The panel row and the wide tab are never both rendered at one width, so a screen reader meets one of them.
+  - Without `popover` the wide row still lists all seven (§ 2.2).
 - New icons in `TabIcon`: a book for Guides, three lines for Menu, plus icons for the panel rows (News, Cheats, Settings), drawn in the existing icon style.
 - Labels: Guides / «Guider» (the existing `guides.heading` term), Menu / «Meny», Cheats / «Juksekoder» (the term #222 settled). The `nav.news` and `nav.settings` keys stay: the manifest shortcut and `Hub.tsx` use them, and the panel rows reuse them.
 
@@ -48,17 +54,17 @@ It is the first of two specs. The second covers guide lists you can tick, starti
 - One `div popover="auto"` per page, rendered by `TabBar.astro` after the `ul`, holding a `ul` of links with icon and label. Each row is at least 44 px high.
 - **It is a list of links, not a menu widget:** no `role="menu"`, and a class other than `.menu`, which `ProfileMenu.tsx` already uses. The accessible name goes on the inner `ul` (`aria-label` from `nav.menu`), the way `ChipNav` with `landmark={false}` does it. A `div popover` has a generic role, where `aria-label` is not allowed.
 - **Phones (below 768 px):** full width, fixed directly above the tab bar, its bottom edge on the bar's top edge. When the bar wraps to 3 + 2 rows (§ 2.4), that's the top edge of the two-row bar.
-- **From 768 px:** a dropdown under the Menu item, its right edge on the Menu item's right edge, as wide as its longest label needs. The bar is `position: static` from 768 px and scrolls with the page, while a popover sits in the top layer against the viewport. So the script below places the panel when it opens.
+- **From 768 px:** no panel. The Menu item is hidden, so nothing opens it, and News, Cheats and Settings are tabs in the row (§ 2.1).
 - **Height cap:** `max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 8px)`, `overflow-y: auto`, `overscroll-behavior: contain`, as `.item-panel` has. This keeps every row reachable on a landscape phone at 200 % text, and once Story and Multiplayer join.
 - **Closing, native:** Esc, a tap outside or the Menu button again (`popover="auto"`). Picking a row navigates away, and the script's `pagehide` close covers it. Android Back closes it too, because Chrome treats an open `auto` popover as a close watcher. Opening Menu also closes an open tracker card panel, and `usePanel` already handles that.
 - **Closing, scripted:** a small module, `src/scripts/menu-panel.ts`, wired once from `TabBar.astro`. It closes the panel on four events:
   - `focusout` to a target outside the panel and its button, so a keyboard user who Tabs past the last row never leaves the panel covering the focused control (WCAG 2.4.11);
   - a scroll past the tracker's `SCROLL_SLACK`;
-  - a width change across 768 px;
+  - any width change: across 768 px the Menu item disappears, and a phone turned sideways moves the bar the panel was placed on;
   - `pagehide`, so Back from News never returns to an open panel from the back/forward cache.
 
-  On `beforetoggle` it places the panel from 768 px, the way `usePanel` places the tracker's. Without the script the panel still opens and every link works; it just doesn't close on focus loss.
-- **Browsers without `popover`:** the panel stays hidden, as the tracker's does (`@supports not selector(:popover-open)`). News and Settings still have their Dashboard and footer links. Cheats gets a link on the Guides hub (§ 3).
+  On `beforetoggle` it sets the panel's bottom edge from the bar's real top edge, the way `usePanel` places the tracker's. Without the script the panel still opens and every link works; it just doesn't close on focus loss.
+- **Browsers without `popover`:** the panel and the Menu item stay hidden, as the tracker's panel does (`@supports not selector(:popover-open)`). On phones, News and Settings still have their Dashboard and footer links, and Cheats gets a link on the Guides hub (§ 3). From 768 px the row lists all seven anyway.
 - The button's expanded state comes from the browser's mapping of `popovertarget`. No DOM attribute exists to test, so it is checked by ear (§ 6.2).
 
 ### 2.3 Shortcuts
@@ -69,6 +75,8 @@ It is the first of two specs. The second covers guide lists you can tick, starti
 
 - **The phone bar keeps its 3 + 2 wrap.** Below `--tabbar-wrap` (18rem, `global.css`) it wraps to three items over two, and `--tabbar-h` is built around that. At 200 % text, a 320 px phone already gets the 3 + 2 layout. Labels never shrink below the user's text size (WCAG 1.4.4).
 - The 18rem value was measured with the old labels. Re-measure `--tabbar-wrap` and `--tabbar-h` with the five new labels in both languages («Guider», «Meny»), and adjust only if they no longer fit.
+- **The 768 px row:** all seven items on one line in both languages at 768 px, nothing past the right edge.
+- **Story and Multiplayer make nine.** Re-measure the row at 768 px when they join. If nine no longer fit, their spec decides between a tighter row and the Menu coming back from 768 px.
 - All items in a row share one height and one label baseline at every width.
 
 ## 3. Guides hub
@@ -137,6 +145,13 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 ## 5. What stays, and what changes elsewhere
 
 - **Addresses:** every current page keeps its address. `/guides` and `/cheats` are new.
+- **Chip rows (`ChipNav`) on phones.** Every chip row changes, not only Cheats: Dex group and set rows, the Dex "More" row, the Tracker's browse row and Sources. The markup stays a list of links; only `ChipNav`'s styles change.
+  - Below 768 px the row never wraps. It scrolls sideways (`overflow-x: auto`), and labels don't break (`white-space: nowrap`), so a long label at 200 % text makes the row longer, never the page wider.
+  - The row bleeds to the screen edges: a negative margin equal to `.wrap`'s phone padding (`min(var(--space-3), 5vw)`), with the same padding inside. The first chip lines up with the heading at rest, and chips scroll out at the screen edge.
+  - The far edge fades (`mask-image`, `var(--space-5)` wide), so the cut-off chip shows there is more. The near edge fades only inside the padding, so the first chip at rest is never faded. The end padding is as wide as the fade, so the last chip clears it at the end of the row.
+  - `scroll-snap-type: x proximity`, each chip `scroll-snap-align: start`. `scroll-padding-inline` matches the padding and the fade, so a chip that gets keyboard focus scrolls clear of the fade with its focus ring whole (WCAG 2.4.11).
+  - The scrollbar is hidden on touch screens (`scrollbar-width: none`) and thin under `(hover: hover) and (pointer: fine)`, so a mouse user in a narrow window sees the row scrolls.
+  - From 768 px: today's wrap, with the 200 % text rules (`max-width: 100%`, `overflow-wrap: anywhere`).
 - **Offline:** `integrations/precache.mjs` precaches every built page, so both new pages work offline with no change there. The tab bar is on every page, so this deploy makes every installed copy re-download its pages once. It ships as one deploy, batched with any content waiting.
 - **No new Play bundle.** The app loads the live site, and the shortcut addresses don't change.
 - **Play listing:** after it ships, rerun `node docs/android/screenshots.mjs` and swap the store screenshots, which will still show the old five tabs.
@@ -150,10 +165,11 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
   - `MENU_PAGES` order;
   - `SHORTCUT_PATHS` still matches the manifest (`public-files.test.ts`).
 - **TabBar render:**
-  - five items, and Menu is a `button` with `popovertarget`;
+  - five phone items, and Menu is a `button` with `popovertarget`;
+  - seven wide-row links in order (the four tabs, then News, Cheats and Settings with class `tab-wide` and no icon);
   - the panel holds three links in a named `ul`, with no `role="menu"`;
-  - `aria-current` sits on the right row for each Menu page and never on the button.
-- **Menu panel script** (`menu-panel.ts`, in the style of `usePanel.test.tsx`): it closes on focus leaving, on a scroll past the slack, on a width change across 768 px and on `pagehide`. It stays open on focus moving inside.
+  - `aria-current` sits on the right panel row and the matching wide tab for each Menu page, and never on the button.
+- **Menu panel script** (`menu-panel.ts`, in the style of `usePanel.test.tsx`): it closes on focus leaving, on a scroll past the slack, on any width change and on `pagehide`. It stays open on focus moving inside.
 - **Cheats schema:**
   - 61 cheats; group totals 10, 11, 21, 3, 16; unique ids;
   - https sources, one per outlet, so two URLs from one outlet fail;
@@ -163,6 +179,7 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 - **Cheats search:** "filter" returns 16, «penger» and "250000" find $250,000, and the groups hide while a query is active.
 - **Guides hub:** newest-first order with the slug tie-break, the same in en and nb; dates match `dd.mm.yyyy`; the English-only fallback carries `lang="en"` and the tag on `nb`; the Cheats link is there in both languages.
 - **Copy and sitemap:** `guides.description` and `cheats.description` are in `descriptionKeys` (120 to 160 characters). The sitemap lists `/en/cheats` and `/nb/guides`.
+- **Chip rows:** `ChipNav`'s styles scroll below 768 px (no wrap, `nowrap` labels, the fade and the scroll padding) and wrap from 768 px with the 200 % text rules.
 - **Accessibility:** axe on `/guides`, `/cheats` and a page with the Menu panel open, in both languages.
 
 ### 6.2 By hand
@@ -170,10 +187,12 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 - **Layout:** measured screenshots of the `preview` build at 320, 768, 1024, 1280, 1600 and 1920 px, and 320 px with 200 % text (CDP `Page.setFontSizes`), in en and nb. Check:
   - items in a row share one height and one baseline;
   - nothing clips;
-  - the panel's bottom edge sits on the bar's top edge (0 px apart), in the 3 + 2 layout too.
-- **Desktop placement:** at 1280 px, scroll 400 px, open Menu. The panel's right edge equals the Menu item's.
+  - the panel's bottom edge sits on the bar's top edge (0 px apart), in the 3 + 2 layout too;
+  - at 768 px in nb, the seven tabs on one line, the last one inside the row.
+- **Resize across 768 px:** open Menu at 700 px and widen to 800 px. The panel closes and the row shows all seven.
+- **Chip rows at 320 px**, on Dex Vehicles, the Tracker, Sources and Cheats, in en and nb and at 200 % text: one row, 44 px; the first chip's left edge on the heading's; the page never scrolls sideways; at the end of a row the last chip clears the fade; Tab into a row and the focused chip scrolls clear of the fade.
 - **Landscape phone:** 740 by 360 px at 200 % text. Every row in the panel is reachable by scrolling inside it.
-- **Keyboard and NVDA:** open the Menu, move through it, close with Esc, and focus lands back on Menu. Tab past the last row and the panel closes. NVDA says collapsed or expanded on the Menu button, and reads one cheat input aloud in each language.
+- **Keyboard and NVDA:** open the Menu, move through it, close with Esc, and focus lands back on Menu. Tab past the last row and the panel closes. NVDA says collapsed or expanded on the Menu button, and reads one cheat input aloud in each language. At 1280 px, Tab through the row: News, Cheats and Settings are links, and the current one is announced as the current page.
 - **Installed app:** on the phone, Android Back closes the open panel without leaving the page. Pick News, press Back, and the panel is closed. The long-press shortcuts still open Tracker, Dex and News.
 
 ### 6.3 Review
@@ -188,3 +207,5 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 - Read IGN's terms of use before the content PR, and check every `effect` against the cited pages for copied sentences (§ 4.4).
 
 > Stress-tested 2026-12-11 (skill 963c211): 12 applied, 3 adapted, 0 decided by me.
+>
+> Amended 11.12.2026 after the round 2 mockup: all seven pages in one row from 768 px (no Menu there), and chip rows that scroll sideways on phones.

@@ -4,7 +4,7 @@
 
 **Goal:** Swap News and Settings in the tab bar for Guides and a Menu, add a Guides hub at `/guides` and a Cheats page at `/cheats`, and keep every current address working.
 
-**Architecture:** The tab model in `src/model/tabs.ts` gains `guides`, `menu` and a separate `MENU_PAGES` list. `TabBar.astro` renders Menu as a `popovertarget` button plus a `popover="auto"` panel of links, and one small script (`src/scripts/menu-panel.ts`) adds the closes and the placement the browser lacks. The Guides hub is a static Astro page over the existing guides collection. Cheats live in `src/data/cheats.json`, read through two `file()` collections, and render as static cards with the Dex's search script reused as is.
+**Architecture:** The tab model in `src/model/tabs.ts` gains `guides`, `menu` and a separate `MENU_PAGES` list. `TabBar.astro` renders Menu as a `popovertarget` button plus a `popover="auto"` panel of links, and one small script (`src/scripts/menu-panel.ts`) adds the closes and the phone placement the browser lacks. From 768 px the Menu pages render as plain tabs in the row instead, chosen by CSS, and there is no panel. `ChipNav` becomes one row that scrolls sideways on phones. The Guides hub is a static Astro page over the existing guides collection. Cheats live in `src/data/cheats.json`, read through two `file()` collections, and render as static cards with the Dex's search script reused as is.
 
 **Tech Stack:** Astro 7.4 (static, `astro:i18n`, content layer `file()` loader), Zod 4 via `astro/zod`, plain DOM scripts, Vitest (node env + Astro Container for pages, jsdom for scripts), axe-core, Biome.
 
@@ -18,14 +18,18 @@
 - **P4 The script places the panel on phones too.** `--tabbar-h` is the body's reserve, not a guaranteed bar height, so CSS alone can miss the "0 px apart" check. The script sets `bottom` from the bar's real top edge; the CSS value stays as the no-JavaScript fallback.
 - **P5 Cheat sources are `{ url, title }`,** as in #222 and the seed, so the cards reuse `SourceList` (title first, outlet under it). https only and one page per outlet still hold.
 - **P6 Cheat ids drop #222's `cheats/` prefix** (`drunk`): the collection is its own namespace. Two ids would then start with a digit, which `SLUG` (`src/model/limits.ts:23`) rejects, so they become `money-250000` and `vapid-dominator-65`. The ids never shipped, so nothing is retired.
+- **P7 The Menu pages render twice, CSS picks one** (round 2). News, Cheats and Settings are panel rows for phones and `tab-wide` links in the row from 768 px. Both carry `aria-current`; one of the two is always `display: none`, so the accessibility tree holds one. No script, no layout shift, and the row works without `popover`.
+- **P8 The panel closes on any width change**, not only across 768 px. With the desktop dropdown gone, the remaining case is a phone turned sideways, which moves the bar the panel's bottom edge was set on. A height-only resize (a phone's toolbar) keeps it open.
+- **P9 Chip rows: a thin scrollbar with a mouse, and the Dex "More" row scrolls too** (round 2). Touch screens hide the scrollbar; `(hover: hover) and (pointer: fine)` shows a thin one, so a narrow desktop window still reads as scrollable. The "More" row is the same component, so it changes with the rest.
 
 ## Global Constraints
 
 - Build only after #226 (spoiler switch) merges, in one worktree from `origin/main`. Both touch Settings, `global.css` and `dex-search.ts`.
-- Tab order: `dashboard`, `dex`, `tracker`, `guides`, `menu`. `MENU_PAGES` order: `news`, `cheats`, `settings`.
+- Tab order on phones: `dashboard`, `dex`, `tracker`, `guides`, `menu`. `MENU_PAGES` order: `news`, `cheats`, `settings`. From 768 px the row is `dashboard`, `dex`, `tracker`, `guides`, `news`, `cheats`, `settings`, and the Menu item is hidden (P7).
 - `menu` is a `button` with `popovertarget`, never a link, and never carries `aria-current`.
 - The panel is a list of links: no `role="menu"`, and no class `.menu` (`ProfileMenu.tsx` owns it). The accessible name sits on the inner `ul` (`aria-label` from `nav.menu`).
 - Every panel row is at least 44 px high (`--tap`).
+- Chip rows: one row that scrolls sideways below 768 px, today's wrap from 768 px (spec §5, Task 9).
 - Panel height cap: `max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 8px)`, `overflow-y: auto`, `overscroll-behavior: contain`.
 - Browsers without `popover`: panel and Menu button hidden (`@supports not selector(:popover-open)`).
 - Labels: Guides / «Guider», Menu / «Meny», Cheats / «Juksekoder», Not confirmed yet / «Ikke bekreftet ennå», `guides.englishTag` «På engelsk», directions Up, Right, Down, Left / «Opp», «Høyre», «Ned», «Venstre».
@@ -43,11 +47,12 @@
 
 ## Review Focus
 
-1. **200 % text on a 320 px phone in Norwegian:** the bar wraps 3 + 2 and the open panel's bottom edge sits on the two-row bar's top edge, 0 px apart. Pinned by the measurement steps in Task 10 (jsdom has no layout).
+1. **200 % text on a 320 px phone in Norwegian:** the bar wraps 3 + 2 and the open panel's bottom edge sits on the two-row bar's top edge, 0 px apart. Pinned by the measurement steps in Task 11 (jsdom has no layout).
 2. **A keyboard user Tabs past the last panel row:** the panel closes, so it never covers the newly focused control (WCAG 2.4.11). Pinned in Task 4.
 3. **Back from News to a page restored from the back/forward cache:** the panel is closed. Pinned in Task 4 (`pagehide`).
 4. **A Cheats query with markup or replacement characters (`$&`, `<b>`):** shown as text in the no-match line, never parsed. Pinned in Task 8.
 5. **A cheat with no sourced input and no sourced unlock:** the card shows the name and effect only, with no dangling "Input:" label or tag. Pinned in Task 8.
+6. **A long chip row at 320 px and 200 % text:** one row, the page never scrolls sideways, and a focused chip scrolls clear of the fade with its focus ring whole. Pinned in Task 9 (rules) and Task 11 (measured).
 
 ---
 
@@ -278,7 +283,7 @@ git commit -m "Add Guides and Menu to the tab model, with the Menu pages and sho
 
 **Interfaces:**
 - Consumes: everything Task 1 produces.
-- Produces: TabBar props `{ locale, current: Tab | null, sub?: boolean, menuPage?: MenuPage | null, menuSub?: boolean }`. Markup hooks `[data-menu-button]` (the button) and `[data-menu-panel]` (the `div popover`, `id="menu-panel"`). Class `tab` on every tab link and on the button; class `lit` on the button on Menu pages; class `nav-panel` on the panel. Base prop `menuPage?: MenuPage`.
+- Produces: TabBar props `{ locale, current: Tab | null, sub?: boolean, menuPage?: MenuPage | null, menuSub?: boolean }`. Markup hooks `[data-menu-button]` (the button) and `[data-menu-panel]` (the `div popover`, `id="menu-panel"`). Class `tab` on every tab link and on the button; class `tab-wide` on the `li` of each Menu page in the row (P7); class `tab-menu-item` on the button's `li`; class `lit` on the button on Menu pages; class `nav-panel` on the panel. Base prop `menuPage?: MenuPage`.
 
 - [ ] **Step 1: Add the copy keys**
 
@@ -315,10 +320,22 @@ describe("TabBar (guides-nav spec §2)", () => {
 	it.each([
 		["en", ["Dashboard", "Dex", "Tracker", "Guides", "Menu"]],
 		["nb", ["Dashbord", "Dex", "Oversikt", "Guider", "Meny"]],
-	])("shows the five tabs in order in %s", async (locale, labels) => {
+	])("shows the five phone tabs in order in %s", async (locale, labels) => {
 		const doc = await bar({ locale })
-		const items = [...doc.querySelectorAll(".tabbar > ul > li")]
+		const items = [...doc.querySelectorAll(".tabbar > ul > li:not(.tab-wide)")]
 		expect(items.map((li) => label(li))).toEqual(labels)
+	})
+
+	it.each([
+		["en", ["Dashboard", "Dex", "Tracker", "Guides", "News", "Cheats", "Settings"]],
+		// nav.settings carries a soft hyphen in Norwegian.
+		["nb", ["Dashbord", "Dex", "Oversikt", "Guider", "Nyheter", "Juksekoder", "Inn\u00adstillinger"]],
+	])("lists all seven pages as row links in %s, shown from 768 px (plan P7)", async (locale, labels) => {
+		const doc = await bar({ locale })
+		const links = [...doc.querySelectorAll(".tabbar > ul > li:not(.tab-menu-item) > a")]
+		expect(links.map((a) => label(a))).toEqual(labels)
+		expect(doc.querySelectorAll(".tabbar > ul > li.tab-wide")).toHaveLength(3)
+		expect(doc.querySelectorAll(".tab-wide svg")).toHaveLength(0)
 	})
 
 	it("makes Menu a button that opens the panel, never a link", async () => {
@@ -358,24 +375,25 @@ describe("TabBar (guides-nav spec §2)", () => {
 	})
 
 	it.each(["news", "cheats", "settings"] as const)(
-		"on %s lights Menu by class and marks the row, never the button",
+		"on %s lights Menu by class and marks the row and the wide tab, never the button",
 		async (page) => {
 			const doc = await bar({ current: "menu", menuPage: page })
 			const button = doc.querySelector("[data-menu-button]")
 			expect(button?.classList.contains("lit")).toBe(true)
 			expect(button?.hasAttribute("aria-current")).toBe(false)
-			const current = doc.querySelectorAll("[aria-current]")
-			expect(current).toHaveLength(1)
-			expect(current[0].getAttribute("href")).toBe(`/en/${page}/`)
-			expect(current[0].getAttribute("aria-current")).toBe("page")
+			// One per width: the wide tab from 768 px, the panel row below it (plan P7).
+			const current = [...doc.querySelectorAll("[aria-current]")]
+			expect(current.map((a) => a.getAttribute("href"))).toEqual([`/en/${page}/`, `/en/${page}/`])
+			expect(current.map((a) => a.getAttribute("aria-current"))).toEqual(["page", "page"])
+			expect(current[0].closest(".tab-wide")).not.toBeNull()
+			expect(current[1].closest("[data-menu-panel]")).not.toBeNull()
 		}
 	)
 
 	it("says true on the Settings row for a page under it (Privacy, plan P2)", async () => {
 		const doc = await bar({ current: "menu", menuPage: "settings", menuSub: true })
-		expect(doc.querySelector("[data-menu-panel] [aria-current]")?.getAttribute("aria-current")).toBe(
-			"true"
-		)
+		const current = [...doc.querySelectorAll("[aria-current]")]
+		expect(current.map((a) => a.getAttribute("aria-current"))).toEqual(["true", "true"])
 	})
 
 	it("lights Guides with true under a guide, like Sources under Tracker", async () => {
@@ -417,10 +435,12 @@ interface Props {
 	menuSub?: boolean
 }
 
-// Bottom bar on phones, a text row under the header from 768 px (spec §5). Menu is a button that
-// opens a popover list of links (guides-nav spec §2.2): the browser opens and closes it, and
-// scripts/menu-panel.ts adds the closes and the placement it lacks. The current Menu page's row
-// carries aria-current, so a screen reader hears it where the link is; the button only looks lit.
+// Bottom bar on phones, a text row under the header from 768 px (spec §5). On phones, Menu is a
+// button that opens a popover list of links (guides-nav spec §2.2): the browser opens and closes
+// it, and scripts/menu-panel.ts adds the closes and the placement it lacks. From 768 px the Menu
+// pages are text tabs in the row (`tab-wide`) and the Menu item is hidden; CSS picks, so the row
+// works without popover. The current Menu page's row and wide tab carry aria-current, so a screen
+// reader hears it where the link is; the button only looks lit.
 const { locale, current, sub = false, menuPage = null, menuSub = false } = Astro.props
 const { t } = translator(locale)
 const panelId = "menu-panel"
@@ -437,6 +457,19 @@ const panelId = "menu-panel"
 						aria-current={id === current ? (sub ? "true" : "page") : undefined}
 					>
 						<TabIcon name={id} />
+						<span>{t(`nav.${id}`)}</span>
+					</a>
+				</li>
+			))
+		}
+		{
+			MENU_PAGES.map((id) => (
+				<li class="tab-wide">
+					<a
+						class="tab"
+						href={getRelativeLocaleUrl(locale, MENU_PATHS[id])}
+						aria-current={id === menuPage ? (menuSub ? "true" : "page") : undefined}
+					>
 						<span>{t(`nav.${id}`)}</span>
 					</a>
 				</li>
@@ -563,10 +596,10 @@ Line 135:
 
 - [ ] **Step 8: Run the tests and the type check**
 
-In `src/layouts/Base.test.ts`, change the old-bar assertions: on `guides/before-you-start` Guides is lit with `"true"`; the four tab hrefs are read from `.tabbar > ul a`; the bar has 8 icons, all `aria-hidden`.
+In `src/layouts/Base.test.ts`, change the old-bar assertions: on `guides/before-you-start` Guides is lit with `"true"`; the seven row hrefs are read from `.tabbar > ul > li > a` (the four tabs, then News, Cheats and Settings); the bar has 8 icons, all `aria-hidden`.
 
 Run: `npx vitest run src/layouts/Base.test.ts src/components src/test/privacy-page.test.ts src/test/news-page.test.ts src/test/settings-page.test.ts src/test/dex-page.test.ts src/test/dex-index-page.test.ts src/test/sources-page.test.ts && npx astro check 2>&1 | tail -3`
-Expected: PASS and `0 errors`. The page tests query `nav[aria-label="Main"] [aria-current…]`, which now finds the panel row on News, Settings and Privacy: same text, same value. If a test fails, read it before changing it: it is only allowed to change where it named the old tab list.
+Expected: PASS and `0 errors`. The page tests query `nav[aria-label="Main"] [aria-current…]`, which now finds the wide tab first on News, Settings and Privacy: same text, same value. A test that counts `[aria-current]` in the nav now finds two there (the wide tab and the panel row, P7). If a test fails, read it before changing it: it is only allowed to change where it named the old tab list.
 
 - [ ] **Step 9: Commit**
 
@@ -583,8 +616,8 @@ git commit -m "Turn the tab bar into Dashboard, Dex, Tracker, Guides and a Menu 
 - Modify: `src/styles/global.css` (tab bar rules near lines 495-790 and the 768 px block near 3715-3760; new panel rules)
 
 **Interfaces:**
-- Consumes: classes `tab`, `tab-menu`, `lit`, `nav-panel` from Task 2.
-- Produces: `.nav-panel` CSS that `menu-panel.ts` (Task 4) overrides with `style.top`, `style.right`, `style.bottom`, `style.maxHeight`.
+- Consumes: classes `tab`, `tab-menu`, `tab-wide`, `tab-menu-item`, `lit`, `nav-panel` from Task 2.
+- Produces: `.nav-panel` CSS that `menu-panel.ts` (Task 4) overrides with `style.bottom` and `style.maxHeight`.
 
 - [ ] **Step 1: Scope the tab rules to the tab items**
 
@@ -627,9 +660,9 @@ After the tab bar block (before the hover rules), add:
 ```css
 /* The Menu panel (guides-nav spec §2.2): a list of links in the top layer. On phones it spans
    the screen, its bottom edge on the bar's top edge; menu-panel.ts sets that edge from the bar
-   itself, and this value is the fallback without JavaScript. From 768 px the script lays it
-   under the Menu item. The height cap keeps every row reachable at 200 % text on a landscape
-   phone and once Story and Multiplayer join. */
+   itself, and this value is the fallback without JavaScript. From 768 px there is no panel:
+   the Menu pages are tabs in the row. The height cap keeps every row reachable at 200 % text on
+   a landscape phone and once Story and Multiplayer join. */
 .nav-panel {
 	position: fixed;
 	inset: auto 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom)) 0;
@@ -688,13 +721,13 @@ After the tab bar block (before the hover rules), add:
 /* No popover, no panel and no Menu button: News and Settings keep their Dashboard and footer
    links, and the Guides hub links Cheats (spec §2.2, §3). */
 /* Two rules, no :has(): a browser without popover may lack :has() too, and one bad selector in
-   a list drops the whole rule. */
+   a list drops the whole rule. The Menu item's selector has to outrank `.tabbar > ul > li`. */
 @supports not selector(:popover-open) {
 	.nav-panel {
 		display: none;
 	}
 
-	.tab-menu-item {
+	.tabbar > ul > .tab-menu-item {
 		display: none;
 	}
 }
@@ -716,23 +749,28 @@ After the tab bar block (before the hover rules), add:
 
 Add `.nav-panel a:focus-visible` to the selector list of the existing `.tabbar .tab:focus-visible` rule(s) (formerly `.tabbar a:focus-visible`, two places), so the panel rows share the bar's focus ring.
 
-- [ ] **Step 4: The desktop dropdown**
+- [ ] **Step 4: All seven in the row from 768 px (P7)**
+
+After the `.tabbar > ul > li` rule (the old `.tabbar li`), add:
+
+```css
+/* News, Cheats and Settings as tabs in the row, only from 768 px, where the Menu item goes
+   (guides-nav spec §2.1). The selector has to outrank `.tabbar > ul > li`. */
+.tabbar > ul > .tab-wide {
+	display: none;
+}
+```
 
 Inside the existing `@media (min-width: 768px)` block that holds `.tabbar { position: static; … }`, add:
 
 ```css
-	/* A dropdown under the Menu item (spec §2.2). menu-panel.ts sets top and right from the
-	   button when it opens; these are the fallback without JavaScript. */
-	.nav-panel {
-		inset: auto;
-		top: var(--space-6);
-		right: var(--space-4);
-		width: max-content;
-		min-width: 12rem;
-		max-width: calc(100vw - 16px);
-		max-height: calc(100dvh - var(--space-6) - 8px);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
+	/* All seven pages in one row and no Menu (spec §2.1, §2.2). */
+	.tabbar > ul > .tab-wide {
+		display: flex;
+	}
+
+	.tabbar > ul > .tab-menu-item {
+		display: none;
 	}
 ```
 
@@ -752,13 +790,27 @@ const widest = Math.max(...[...ul.children].map((li) => li.firstElementChild.scr
 ;({ needRem: (widest * 5) / rem, widest })
 ```
 
-Do the same on `/en/`. Expected: `needRem` at most 18 in both (the five new labels are shorter than «Inn-stillinger», which leaves the bar). If either is above 18, set `--tabbar-wrap` in `global.css` to that value rounded up to the next 0.5rem and say so in the commit message. Leave `--tabbar-h` alone unless Task 10's measurement shows a gap.
+Do the same on `/en/`. Expected: `needRem` at most 18 in both (the five new labels are shorter than «Inn-stillinger», which leaves the bar; the hidden `tab-wide` items measure 0). If either is above 18, set `--tabbar-wrap` in `global.css` to that value rounded up to the next 0.5rem and say so in the commit message. Leave `--tabbar-h` alone unless Task 11's measurement shows a gap.
+
+Then the 768 px row (spec §2.4). In a 768 px window on `/nb/`, run:
+
+```js
+const ul = document.querySelector(".tabbar > ul")
+const shown = [...ul.children].filter((li) => getComputedStyle(li).display !== "none")
+;({
+	items: shown.length,
+	lines: new Set(shown.map((li) => li.getBoundingClientRect().top)).size,
+	spare: ul.getBoundingClientRect().right - shown.at(-1).getBoundingClientRect().right,
+})
+```
+
+Expected: `items: 7`, `lines: 1`, `spare` above 0 (the round 2 mockup measured 164). Same on `/en/`. If either fails, stop and show me the numbers: that is a design question, not a CSS fix.
 
 - [ ] **Step 7: Commit**
 
 ```bash
 git add src/styles/global.css
-git commit -m "Style the Menu button like the tabs and add the Menu panel, a bar-wide sheet on phones and a dropdown from 768 px"
+git commit -m "Style the Menu button like the tabs, add the Menu panel for phones, and show all seven pages in the row from 768 px"
 ```
 
 ---
@@ -775,7 +827,7 @@ git commit -m "Style the Menu button like the tabs and add the Menu panel, a bar
 
 **Interfaces:**
 - Consumes: `[data-menu-panel]`, `[data-menu-button]` from Task 2.
-- Produces: `wireMenuPanel(panel: HTMLElement, button: HTMLElement, win: MenuPanelWindow): void`, `DESKTOP_MIN = 768`, `PANEL_EDGE`, `SCROLL_SLACK` (from `src/model/panel.ts`).
+- Produces: `wireMenuPanel(panel: HTMLElement, button: HTMLElement, win: MenuPanelWindow): void`, `PANEL_EDGE`, `SCROLL_SLACK` (from `src/model/panel.ts`).
 
 - [ ] **Step 1: Move the two shared constants to a leaf module**
 
@@ -811,7 +863,7 @@ In `integrations/chunk-groups.mjs`, add `"model/panel"` and `"scripts/menu-panel
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { SCROLL_SLACK } from "../model/panel"
-import { DESKTOP_MIN, wireMenuPanel } from "./menu-panel"
+import { wireMenuPanel } from "./menu-panel"
 
 /** jsdom has no popover, so the toggle events are sent by hand, as the browser would. */
 const toggle = (panel: HTMLElement, type: "beforetoggle" | "toggle", newState: string) =>
@@ -891,23 +943,20 @@ describe("Menu panel closes (guides-nav spec §2.2)", () => {
 		expect(hide).toHaveBeenCalledTimes(1)
 	})
 
-	it("on a width change across 768 px, not within one side", () => {
+	it("on any width change: a turned phone moves the bar, and from 768 px the Menu goes (P8)", () => {
 		mount(400)
 		open()
-		Object.defineProperty(window, "innerWidth", { configurable: true, value: 500 })
-		window.dispatchEvent(new Event("resize"))
-		expect(hide).not.toHaveBeenCalled()
-		Object.defineProperty(window, "innerWidth", { configurable: true, value: DESKTOP_MIN })
+		Object.defineProperty(window, "innerWidth", { configurable: true, value: 740 })
 		window.dispatchEvent(new Event("resize"))
 		expect(hide).toHaveBeenCalledTimes(1)
 	})
 
-	it("on any width change from 768 px up, where the dropdown was placed once", () => {
-		mount(1280)
+	it("not on a resize that keeps the width (a phone's toolbar showing or hiding)", () => {
+		mount(400)
 		open()
-		Object.defineProperty(window, "innerWidth", { configurable: true, value: 1000 })
+		Object.defineProperty(window, "innerHeight", { configurable: true, value: 700 })
 		window.dispatchEvent(new Event("resize"))
-		expect(hide).toHaveBeenCalledTimes(1)
+		expect(hide).not.toHaveBeenCalled()
 	})
 
 	it("on pagehide, so Back never returns to an open panel", () => {
@@ -937,26 +986,15 @@ describe("Menu panel placement (spec §2.2, plan P4)", () => {
 		expect(panel.style.top).toBe("")
 	})
 
-	it("hangs under the bar from 768 px, its right edge on the Menu item's", () => {
-		mount(1280)
-		document.documentElement.getBoundingClientRect = () => ({ width: 1280 }) as DOMRect
-		Object.defineProperty(document.documentElement, "clientWidth", { configurable: true, value: 1280 })
-		open()
-		expect(panel.style.top).toBe("760px")
-		expect(panel.style.right).toBe("800px")
-		expect(panel.style.bottom).toBe("")
-		expect(panel.style.maxHeight).toBe("32px")
-	})
-
 	it("does nothing on a close", () => {
-		mount(1280)
+		mount(400)
 		toggle(panel, "beforetoggle", "closed")
 		expect(panel.style.top).toBe("")
 	})
 })
 ```
 
-(The `maxHeight` case: viewport 800, top 760, edge 8 gives 32 px. The numbers are deliberately extreme so a wrong formula shows.)
+(The phone numbers: the bar's top at 700 in an 800 px viewport gives `bottom` 100 px, and `maxHeight` 700 minus the 8 px edge, 692 px.)
 
 - [ ] **Step 3: Run to verify it fails**
 
@@ -969,13 +1007,10 @@ Expected: FAIL, module not found.
 // The Menu panel's placement and the closes `popover="auto"` lacks (guides-nav spec §2.2). The
 // browser already opens and closes it on the Menu button, Esc, a tap outside and Android Back. A
 // picked row navigates away, and pagehide closes it. This adds: focus leaving the panel and its
-// button (WCAG 2.4.11), a scroll past the slack, a width change (across 768 px on phones, any on
-// desktop), and pagehide (the back/forward cache). Without it the panel still opens and every
-// link works.
+// button (WCAG 2.4.11), a scroll past the slack, any width change, and pagehide (the
+// back/forward cache). The panel only exists below 768 px; from there the Menu pages are tabs in
+// the row. Without this script the panel still opens and every link works.
 import { PANEL_EDGE, SCROLL_SLACK } from "../model/panel"
-
-/** Where the bar turns into a row under the header (global.css). */
-export const DESKTOP_MIN = 768
 
 /** The slice of `window` the panel reads. `window` satisfies it. */
 export type MenuPanelWindow = Pick<
@@ -987,44 +1022,31 @@ type Toggle = Event & { newState?: string }
 
 export function wireMenuPanel(panel: HTMLElement, button: HTMLElement, win: MenuPanelWindow): void {
 	const nav = button.closest("nav")
-	const desktop = () => win.innerWidth >= DESKTOP_MIN
 	let unwatch = () => {}
 
-	// Set before the panel shows, so it never paints in the CSS fallback spot first.
+	// Set before the panel shows, so it never paints in the CSS fallback spot first. The real bar,
+	// not --tabbar-h, so the bottom edge sits on it and the top row stays reachable however tall
+	// the bar is (plan P4).
 	const place = (event: Toggle) => {
 		if (event.newState !== "open" || !nav) return
 		const bar = nav.getBoundingClientRect()
-		if (!desktop()) {
-			panel.style.top = ""
-			panel.style.right = ""
-			// The real bar, not --tabbar-h, so the top row stays reachable however tall the bar is.
-			panel.style.maxHeight = `${bar.top - PANEL_EDGE}px`
-			panel.style.bottom = `${win.innerHeight - bar.top}px`
-			return
-		}
-		const item = button.getBoundingClientRect()
-		const top = bar.bottom
-		panel.style.bottom = ""
-		panel.style.top = `${top}px`
-		// clientWidth leaves out the scrollbar, the same box a fixed element's `right` counts from.
-		panel.style.right = `${document.documentElement.clientWidth - item.right}px`
-		panel.style.maxHeight = `${win.innerHeight - top - PANEL_EDGE}px`
+		panel.style.maxHeight = `${bar.top - PANEL_EDGE}px`
+		panel.style.bottom = `${win.innerHeight - bar.top}px`
 	}
 
 	const watch = (event: Toggle) => {
 		unwatch()
 		if (event.newState !== "open") return
 		const startY = win.scrollY
-		const startDesktop = desktop()
+		const startWidth = win.innerWidth
 		const close = () => panel.hidePopover?.()
 		const onScroll = () => {
 			if (Math.abs(win.scrollY - startY) > SCROLL_SLACK) close()
 		}
-		const startWidth = win.innerWidth
-		// Phones: only across 768 px. Desktop: any width change, since `right` was measured once and
-		// the left-aligned tabs move the Menu item away from it.
+		// Width only (P8): a turned phone moves the bar, and from 768 px the Menu item is gone. A
+		// phone's toolbar showing or hiding changes the height alone and keeps the panel open.
 		const onResize = () => {
-			if (desktop() !== startDesktop || (startDesktop && win.innerWidth !== startWidth)) close()
+			if (win.innerWidth !== startWidth) close()
 		}
 		// Only when focus lands on a control outside the panel and its button. Deferred, so focus
 		// has landed and hiding never pulls it back to the button.
@@ -1051,8 +1073,6 @@ export function wireMenuPanel(panel: HTMLElement, button: HTMLElement, win: Menu
 	panel.addEventListener("toggle", watch)
 }
 ```
-
-Check the desktop test's numbers against this: `right = 1280 - 480 = 800`, `top = bar.bottom = 760`. If `document.documentElement.clientWidth` reads 0 in jsdom despite the stub, keep the `Object.defineProperty` line in the test, not a code change.
 
 - [ ] **Step 5: Run the tests**
 
@@ -1086,7 +1106,7 @@ Expected: PASS, the build passes the seo check, and the tracker's `<script src>`
 
 ```bash
 git add src/model/panel.ts src/islands/tracker/usePanel.ts src/scripts/menu-panel.ts src/scripts/menu-panel.test.ts src/layouts/Base.astro integrations/chunk-groups.mjs
-git commit -m "Close the Menu panel when focus leaves, on scroll, across 768 px and on pagehide, and place it on the bar"
+git commit -m "Close the Menu panel when focus leaves, on scroll, on a width change and on pagehide, and set it on the bar"
 ```
 
 ---
@@ -1762,7 +1782,7 @@ git commit -m "Add the cheats schema: groups, effect, input and unlock, with con
 
 **Interfaces:**
 - Consumes: `cheatFileSchema`, `cheatSections` (Task 6).
-- Produces: the data file the page reads. Effect text in both languages; no `input` or `unlock` yet (Task 9 adds them).
+- Produces: the data file the page reads. Effect text in both languages; no `input` or `unlock` yet (Task 10 adds them).
 
 - [ ] **Step 1: Write the failing data test**
 
@@ -1969,7 +1989,7 @@ git commit -m "Move the 61 cheats from #222 into their own data file, with Norwe
 	"seo.titles.cheats": "GTA 6-juksekoder: alle kodene, inntasting og opplåsing · Rookdex",
 ```
 
-Count both descriptions (120 to 160) with the node one-liner from Task 5 Step 5, and add `"cheats.description",` to `descriptionKeys`. Add `"cheats",` after `"guides",` in `indexablePaths` and in `seo.test.ts`'s expected list. The intro lines are provisional: Task 9 removes any claim that doesn't reach two sources.
+Count both descriptions (120 to 160) with the node one-liner from Task 5 Step 5, and add `"cheats.description",` to `descriptionKeys`. Add `"cheats",` after `"guides",` in `indexablePaths` and in `seo.test.ts`'s expected list. The intro lines are provisional: Task 10 removes any claim that doesn't reach two sources.
 
 - [ ] **Step 2: Write the failing card tests**
 
@@ -2556,7 +2576,220 @@ git commit -m "Add the Cheats page: five groups with jump chips, one card per ch
 
 ---
 
-### Task 9: Inputs, unlocks and the intro, researched (spec §4.4, §7)
+### Task 9: Chip rows scroll sideways on phones (spec §5, P9)
+
+**Files:**
+- Modify: `src/components/ChipNav.astro` (`<style>` only)
+- Modify: `src/components/ChipNav.test.ts` (whole file)
+
+**Interfaces:**
+- Consumes: nothing new. Props and markup stay, so every page with a chip row changes with it: Dex category (group, set and "More" rows), the Tracker's browse row, Sources and Cheats.
+
+- [ ] **Step 1: Write the failing tests**
+
+Replace `src/components/ChipNav.test.ts`:
+
+```ts
+import { readFileSync } from "node:fs"
+import { describe, expect, it } from "vitest"
+
+const source = readFileSync(new URL("./ChipNav.astro", import.meta.url), "utf8")
+const style = source.slice(source.indexOf("<style>"))
+// Mobile-first: the phone rules come first, the 768 px block last.
+const wideAt = style.indexOf("@media (min-width: 768px)")
+const phone = style.slice(0, wideAt)
+const wide = style.slice(wideAt)
+
+/** The body of the first rule in `text` whose selector is exactly `selector`. */
+function rule(text: string, selector: string): string {
+	const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+	return text.match(new RegExp(`(?:^|[\\s}])${escaped}\\s*\\{([^}]*)\\}`))?.[1] ?? ""
+}
+
+describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)", () => {
+	it("has a 768 px block to wrap in", () => {
+		expect(wideAt).toBeGreaterThan(0)
+	})
+
+	it("never wraps below 768 px and scrolls instead, snapping chips to the start", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/flex-wrap:\s*nowrap/)
+		expect(row).toMatch(/overflow-x:\s*auto/)
+		expect(row).toMatch(/scroll-snap-type:\s*x proximity/)
+		expect(rule(phone, ".chip-list li")).toMatch(/flex:\s*none/)
+		expect(rule(phone, ".chip-list li")).toMatch(/scroll-snap-align:\s*start/)
+	})
+
+	it("keeps a label on one line, so 200 % text lengthens the row, never the page", () => {
+		// "Tjenestekjøretøy" and "Neighborhoods" each pushed a Dex page past 320 px when chips wrapped.
+		expect(rule(phone, ".chip-list a")).toMatch(/white-space:\s*nowrap/)
+		expect(rule(phone, ".chip-list a")).not.toMatch(/overflow-wrap/)
+	})
+
+	it("bleeds to the screen edges by exactly .wrap's phone padding", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/--chip-gutter:\s*min\(var\(--space-3\),\s*5vw\)/)
+		expect(row).toMatch(/margin-inline:\s*calc\(-1 \* var\(--chip-gutter\)\)/)
+		expect(row).toMatch(/padding-inline:\s*var\(--chip-gutter\) var\(--space-5\)/)
+	})
+
+	it("leaves room above and below for the focus ring, which the scroll box would clip", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/padding-block:\s*var\(--space-1\)/)
+		expect(row).toMatch(/margin-block:\s*calc\(-1 \* var\(--space-1\)\) calc\(var\(--space-4\) - var\(--space-1\)\)/)
+	})
+
+	it("fades the far edge and scrolls a focused chip clear of the fade", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/mask-image:\s*linear-gradient\(/)
+		expect(row).toMatch(
+			/scroll-padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--space-1\)\)/
+		)
+	})
+
+	it("hides the scrollbar on touch and shows a thin one with a mouse (plan P9)", () => {
+		expect(rule(phone, ".chip-list")).toMatch(/scrollbar-width:\s*none/)
+		expect(phone).toMatch(
+			/@media \(hover: hover\) and \(pointer: fine\)\s*\{\s*\.chip-list\s*\{\s*scrollbar-width:\s*thin;?\s*\}/
+		)
+	})
+})
+
+describe("ChipNav from 768 px: today's wrap", () => {
+	it("wraps and drops the scroll row", () => {
+		const row = rule(wide, ".chip-list")
+		expect(row).toMatch(/flex-wrap:\s*wrap/)
+		expect(row).toMatch(/overflow-x:\s*visible/)
+		expect(row).toMatch(/mask-image:\s*none/)
+		expect(row).toMatch(/margin:\s*0 0 var\(--space-4\)/)
+		expect(row).toMatch(/padding:\s*0;/)
+	})
+
+	it("lets a long chip label break instead of widening the page at 200 % text", () => {
+		expect(rule(wide, ".chip-list li")).toMatch(/max-width:\s*100%/)
+		expect(rule(wide, ".chip-list a")).toMatch(/max-width:\s*100%/)
+		expect(rule(wide, ".chip-list a")).toMatch(/overflow-wrap:\s*anywhere/)
+		expect(rule(wide, ".chip-list a")).toMatch(/white-space:\s*normal/)
+	})
+})
+```
+
+- [ ] **Step 2: Run to verify it fails**
+
+Run: `npx vitest run src/components/ChipNav.test.ts`
+Expected: FAIL (no 768 px block, the row wraps).
+
+- [ ] **Step 3: Rewrite the row rules in `ChipNav.astro`**
+
+Replace the `.chip-list`, `.chip-list li` and `.chip-list a` rules (and the "A long label breaks inside the chip" comment) with the block below. Keep the hover, active, `:focus-visible` and `.count` rules as they are, and put the 768 px block last in the `<style>`.
+
+```css
+	/* Phones: one row that scrolls sideways (guides-nav spec §5). It bleeds to the screen edges
+	   by .wrap's phone padding, so chips scroll out at the edge and the first one lines up with
+	   the heading. The far edge fades to show there is more. The end padding and the scroll
+	   padding clear the fade, so the last chip and a focused chip are never under it. The block
+	   padding gives the focus ring (2 px + 2 px offset) room the scroll box would clip; the
+	   negative block margin keeps the chips where they sat before. */
+	.chip-list {
+		--chip-gutter: min(var(--space-3), 5vw);
+		display: flex;
+		flex-wrap: nowrap;
+		gap: var(--space-2);
+		margin-block: calc(-1 * var(--space-1)) calc(var(--space-4) - var(--space-1));
+		margin-inline: calc(-1 * var(--chip-gutter));
+		padding-block: var(--space-1);
+		padding-inline: var(--chip-gutter) var(--space-5);
+		list-style: none;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--space-1));
+		scrollbar-width: none;
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			#000 calc(var(--chip-gutter) - var(--space-1)),
+			#000 calc(100% - var(--space-5)),
+			transparent
+		);
+	}
+
+	/* With a mouse, a thin scrollbar tells a narrow window the row scrolls (plan P9). */
+	@media (hover: hover) and (pointer: fine) {
+		.chip-list {
+			scrollbar-width: thin;
+		}
+	}
+
+	.chip-list li {
+		flex: none;
+		scroll-snap-align: start;
+	}
+
+	.chip-list a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--tap);
+		padding: 0 var(--space-3);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--bg-raised);
+		color: var(--text);
+		font-size: 0.9375rem;
+		white-space: nowrap;
+		text-decoration: none;
+		transition: background-color 120ms, border-color 120ms;
+	}
+```
+
+And at the end of the `<style>`:
+
+```css
+	/* From 768 px chips wrap, as before. A long label breaks inside the chip instead of widening
+	   the page at 200 % text ("Tjenestekjøretøy", "Neighborhoods"). */
+	@media (min-width: 768px) {
+		.chip-list {
+			flex-wrap: wrap;
+			margin: 0 0 var(--space-4);
+			padding: 0;
+			overflow-x: visible;
+			mask-image: none;
+		}
+
+		.chip-list li {
+			max-width: 100%;
+		}
+
+		.chip-list a {
+			max-width: 100%;
+			overflow-wrap: anywhere;
+			white-space: normal;
+		}
+	}
+```
+
+Update the comment above the props in the frontmatter: "A row of 44 px chip links (category pages spec §5.1, the Sources page's chips): one row that scrolls sideways on phones, wrapping from 768 px (guides-nav spec §5). Used for in-page jumps and for links between pages."
+
+- [ ] **Step 4: Run the tests**
+
+Run: `npx vitest run src/components/ChipNav.test.ts src/test/sources-page.test.ts src/test/dex-page.test.ts src/test/cheats-page.test.ts && npm run lint 2>&1 | tail -3`
+Expected: PASS; lint no higher than the Task 0 baseline. If Biome reformats the `mask-image` gradient onto one line, the tests still match.
+
+- [ ] **Step 5: Look at it before committing**
+
+Build and serve (`npm run build && npx astro preview --port 4330`). At 320 px, open `/nb/dex/vehicles/` and `/en/cheats/`: each chip row is one row with a faded right edge, the first chip lines up with the `h1`, and the page does not scroll sideways. Swipe a row to its end: the last chip is not faded. Tab into a row: the focused chip's ring is whole. Task 11 measures this properly; this step only catches a broken row early.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add src/components/ChipNav.astro src/components/ChipNav.test.ts
+git commit -m "Make chip rows one row that scrolls sideways on phones, wrapping from 768 px as before"
+```
+
+---
+
+### Task 10: Inputs, unlocks and the intro, researched (spec §4.4, §7)
 
 **Files:**
 - Modify: `src/data/cheats.json`
@@ -2606,7 +2839,7 @@ git commit -m "Add each cheat's input and unlock condition, cross-checked across
 
 ---
 
-### Task 10: Checks, by-hand pass and PR
+### Task 11: Checks, by-hand pass and PR
 
 **Files:** none new, unless a check finds a defect.
 
@@ -2617,12 +2850,15 @@ Expected: all pass; lint no higher than Task 0; `0 errors`; build and seo check 
 
 - [ ] **Step 2: Measured layout (Review Focus 1, spec §6.2)**
 
-Build, then serve `dist` (`npx astro preview --port 4330`). With the preview tools or Brave + CDP, take screenshots of `/en/` and `/nb/` with the Menu open at 320, 768, 1024, 1280, 1600 and 1920 px, and at 320 px with 200 % text (CDP `Page.setFontSizes`). Write screenshots to `.superpowers/`, not `%TEMP%`. Unregister the service worker before each rebuild check. Per screenshot, read off:
-- the five tab items' heights and label baselines (must be equal);
+Build, then serve `dist` (`npx astro preview --port 4330`). With the preview tools or Brave + CDP, take screenshots of `/en/` and `/nb/` at 320, 768, 1024, 1280, 1600 and 1920 px (Menu open below 768 px), and at 320 px with 200 % text (CDP `Page.setFontSizes`). Write screenshots to `.superpowers/`, not `%TEMP%`. Unregister the service worker before each rebuild check. Per screenshot, read off:
+- the shown tab items' heights and label baselines (five on phones, seven from 768 px; must be equal);
+- at 768 px: the seven on one line, the last one's right edge inside the `ul`'s;
 - `panel.getBoundingClientRect().bottom` against `nav.getBoundingClientRect().top` on phones: 0 px apart, including the 3 + 2 layout;
 - `document.documentElement.scrollWidth <= clientWidth` (nothing pushes sideways).
 
-At 1280 px, scroll 400 px, open Menu: the panel's `right` equals the Menu button's `right`. At 740 × 360 with 200 % text, scroll inside the panel: every row reachable. Also screenshot `/en/guides/` and `/nb/cheats/` at 320 and 1920 px.
+Open Menu at 700 px and widen to 800 px: the panel closes and the row shows seven. At 740 × 360 with 200 % text, scroll inside the panel: every row reachable.
+
+Chip rows (Review Focus 6): at 320 px, and at 320 px with 200 % text, on `/en/dex/vehicles/`, `/nb/dex/vehicles/`, `/en/tracker/`, `/en/tracker/sources/` and `/nb/cheats/`, read off each `.chip-list`: one row (one distinct `li` top); the first chip's left edge equal to the `h1`'s (or the row's heading's); `document.documentElement.scrollWidth <= clientWidth`. Scroll one row to its end: the last chip's right edge is at least `--space-5` (32 px) inside the row's right edge. Tab into a row until a chip that started off-screen has focus: its focus ring is whole, top, bottom and right. At 1024 px, the same rows wrap. Also screenshot `/en/guides/` and `/nb/cheats/` at 320 and 1920 px.
 
 Two rounds at most (one batch, fix, one confirm). Anything left after that goes to me with the screenshots.
 
@@ -2633,7 +2869,8 @@ Run Lighthouse CI on `/en/cheats/` and `/en/tracker/` (3 runs each). Expected: p
 - [ ] **Step 4: For me, by hand**
 
 Hand me the served build URL and this list:
-- NVDA: open Menu, move through it, Esc returns focus to Menu; Tab past the last row closes it; the button says collapsed and expanded; one cheat input read aloud in each language.
+- NVDA: open Menu, move through it, Esc returns focus to Menu; Tab past the last row closes it; the button says collapsed and expanded; one cheat input read aloud in each language. At 1280 px, Tab through the row: News, Cheats and Settings are links, and the current one is the current page.
+- Phone: swipe a Dex chip row; it snaps and the faded edge reads as "more".
 - Phone (installed app): Android Back closes the open panel without leaving the page; pick News, press Back, the panel is closed; the long-press shortcuts still open Tracker, Dex and News.
 - The Norwegian copy: nav labels, Guides hub, Cheats intro, card labels, every `effect.nb` and `unlock.nb`.
 
@@ -2644,8 +2881,8 @@ Run `/code-review high` on the branch diff against `origin/main`. Fix every bug 
 - [ ] **Step 6: PR**
 
 Push `feat/guides-nav` and open the PR. Body (first person), with:
-- what changed (tab bar, Menu panel, Guides hub, Cheats page) and the rulings P1 to P6;
-- the Task 9 counts (inputs and unlocks shipped, how many confirmed);
+- what changed (tab bar, Menu panel, the seven-tab row from 768 px, Guides hub, Cheats page, chip rows that scroll on phones) and the rulings P1 to P9;
+- the Task 10 counts (inputs and unlocks shipped, how many confirmed);
 - the measurement results from Step 2 and the Lighthouse numbers;
 - "Closes #222" (its names and sources moved here; its ids never shipped);
 - follow-ups: rerun `node docs/android/screenshots.mjs` and swap the Play screenshots after deploy (spec §5); offer the glossary rows (Menu, Guides hub, Cheats) as a separate docs PR (spec §1 non-goals).
@@ -2653,3 +2890,5 @@ Push `feat/guides-nav` and open the PR. Body (first person), with:
 The deploy makes every installed copy re-download its pages once (the tab bar is on every page), so batch any waiting content into the same deploy (spec §5).
 
 > Stress-tested 2026-12-11 (skill 963c211): 11 applied, 1 adapted, 0 decided by me.
+>
+> Amended 11.12.2026 after the round 2 mockup: seven tabs from 768 px (P7), the panel closes on any width change (P8), and a new Task 9 for chip rows that scroll on phones (P9). Research is now Task 10, checks Task 11.
