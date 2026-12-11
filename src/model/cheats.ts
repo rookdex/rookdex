@@ -3,7 +3,7 @@
 // confirmed when its own sources span two outlets; no flag in the file says so.
 import { z } from "astro/zod"
 import { normalize } from "./normalize"
-import { duplicateOutlet, outletOf } from "./outlet"
+import { onePagePerOutlet, outletOf } from "./outlet"
 import { slugSchema, sourceInputSchema, TEXT, text } from "./schema"
 
 export const CHEAT_GROUPS = [
@@ -21,14 +21,12 @@ export type Direction = (typeof DIRECTIONS)[number]
 const sourcesSchema = z
 	.array(sourceInputSchema)
 	.min(1)
-	.superRefine((sources, ctx) => {
-		const outlet = duplicateOutlet(sources.map((source) => source.url))
-		if (outlet)
-			ctx.addIssue({
-				code: "custom",
-				message: `two sources from ${outlet}; cite one page per outlet`,
-			})
-	})
+	.superRefine((sources, ctx) =>
+		onePagePerOutlet(
+			sources.map((source) => source.url),
+			ctx
+		)
+	)
 
 const localized = (max: number) => z.strictObject({ en: text(max), nb: text(max) })
 const button = text(4)

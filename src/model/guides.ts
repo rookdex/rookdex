@@ -1,6 +1,6 @@
 // Guide lookup rules and frontmatter schema. Testable without astro:content (the content layer).
 import { z } from "astro/zod"
-import { duplicateOutlet } from "./outlet"
+import { onePagePerOutlet } from "./outlet"
 
 /**
  * Guide frontmatter. One page per outlet: two links showing the same domain to different pages fail
@@ -19,15 +19,7 @@ export const guideSchema = z.object({
 	sources: z
 		.array(z.url({ protocol: /^https$/ }))
 		.default([])
-		.superRefine((urls, ctx) => {
-			const outlet = duplicateOutlet(urls)
-			if (outlet) {
-				ctx.addIssue({
-					code: "custom",
-					message: `two sources from ${outlet}; cite one page per outlet`,
-				})
-			}
-		}),
+		.superRefine(onePagePerOutlet),
 })
 
 export function splitGuideId(id: string): { locale: string; slug: string } {
