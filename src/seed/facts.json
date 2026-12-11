@@ -188,14 +188,18 @@
 			"nb": "30 fps på konsoll, strålesporede skygger på PS5 Pro"
 		},
 		"summary": {
-			"en": "Rockstar says the game targets 30 frames per second on PS5 and Xbox Series X|S. PS5 Pro adds sharper visuals through PSSR and ray-traced shadows. You can also stream it with Xbox Cloud Gaming, Xbox One included, and Remote Play works on both consoles.",
-			"nb": "Rockstar sier at spillet sikter mot 30 bilder i sekundet på PS5 og Xbox Series X|S. PS5 Pro gir skarpere bilde med PSSR og strålesporede skygger. Du kan også strømme spillet med Xbox Cloud Gaming, også på Xbox One, og Remote Play virker på begge konsollene."
+			"en": "Rockstar says the game targets 30 frames per second on PS5 and Xbox Series X|S. PS5 Pro adds sharper visuals through PSSR and ray-traced shadows. Remote Play works on both consoles. Xbox Cloud Gaming streams it to Xbox One and, since 8 December, to Samsung Smart TVs from 2021 onward.",
+			"nb": "Rockstar sier at spillet sikter mot 30 bilder i sekundet på PS5 og Xbox Series X|S. PS5 Pro gir skarpere bilde med PSSR og strålesporede skygger. Remote Play virker på begge konsollene. Xbox Cloud Gaming strømmer spillet til Xbox One og, fra 8. desember, til Samsung smart-TV-er fra 2021 og nyere."
 		},
 		"announced": "2026-11-10",
 		"sources": [
 			{
 				"url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
 				"title": "Pre-Load Grand Theft Auto VI Now"
+			},
+			{
+				"url": "https://news.xbox.com/en-us/2026/12/08/grand-theft-auto-6-xbox-cloud-samsung-tvs-gta/",
+				"title": "Play Grand Theft Auto VI on Your Samsung Smart TV"
 			}
 		]
 	},
@@ -391,6 +395,56 @@
 			{
 				"url": "https://rockstarintel.com/gta-vi-wins-game-of-the-year-at-the-game-awards/",
 				"title": "GTA VI Wins Game of the Year At The Game Awards"
+			}
+		]
+	},
+	{
+		"id": "facts/launch-gallery",
+		"claim_key": "launch-gallery",
+		"name": {
+			"en": "Launch Gallery: Almost 40 New Screenshots",
+			"nb": "Launch Gallery: nesten 40 nye skjermbilder"
+		},
+		"summary": {
+			"en": "Two weeks before launch, Rockstar added the Launch Gallery to the official site. Its almost 40 new screenshots show Jason, Lucia, Vice City and other parts of Leonida, among them Port Gellhorn and the Leonida Keys.",
+			"nb": "To uker før lanseringen la Rockstar ut Launch Gallery på det offisielle nettstedet. De nesten 40 nye skjermbildene viser Jason, Lucia, Vice City og andre deler av Leonida, blant dem Port Gellhorn og Leonida Keys."
+		},
+		"announced": "2026-11-05",
+		"sources": [
+			{
+				"url": "https://www.rockstargames.com/newswire/article/39ak81277255o9/explore-the-grand-theft-auto-vi-launch-gallery",
+				"title": "Explore the Grand Theft Auto VI Launch Gallery"
+			},
+			{
+				"url": "https://rockstarintel.com/39-new-gta-6-screenshots-released-for-launch/",
+				"title": "39 New GTA 6 Screenshots Released For Launch"
+			},
+			{
+				"url": "https://www.videogameschronicle.com/news/rockstar-releases-nearly-40-new-gta-6-screenshots-ahead-of-launch/",
+				"title": "Rockstar releases nearly 40 new GTA 6 screenshots ahead of launch"
+			}
+		]
+	},
+	{
+		"id": "facts/goodtime-state-collection",
+		"claim_key": "goodtime-state-collection",
+		"name": {
+			"en": "The Goodtime State Collector's Box, $399.99",
+			"nb": "Samleboksen The Goodtime State, 399,99 dollar"
+		},
+		"summary": {
+			"en": "The Goodtime State: Vice City Collection is a limited Collector's Box for $399.99, set to arrive with the game on 19 November. It holds merchandise inspired by the in-game TV show Macca the Gator, such as a figure, Oakley sunglasses and a Leonida poster. The game is not included.",
+			"nb": "The Goodtime State: Vice City Collection er en begrenset samleboks til 399,99 dollar som skulle komme samme dag som spillet, 19. november. Boksen har varer inspirert av TV-serien Macca the Gator fra spillet, blant annet en figur, Oakley-solbriller og en Leonida-plakat. Spillet følger ikke med."
+		},
+		"announced": "2026-09-24",
+		"sources": [
+			{
+				"url": "https://www.rockstargames.com/newswire/article/9k2a49ook82o57/pre-order-the-goodtime-state-vice-city-collection-now-while-supplies-l",
+				"title": "Pre-Order The Goodtime State: Vice City Collection Now While Supplies Last"
+			},
+			{
+				"url": "https://rockstarintel.com/gta-6-collectors-edition-and-merchandise-revealed/",
+				"title": "$400 GTA 6 Collector's Edition: The Goodtime State, Vice City Collection Revealed By Rockstar"
 			}
 		]
 	}
