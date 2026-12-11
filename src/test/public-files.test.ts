@@ -100,6 +100,15 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 		expect(lines[data + 1].trim()).toBe(lines[astro + 1].trim())
 	})
 
+	it("keeps the seed index and chunks out of search with a noindex header (spoiler switch spec §6)", () => {
+		const lines = read("public/_headers").split(/\r?\n/)
+		const data = lines.indexOf("/data/*")
+		expect(data).toBeGreaterThanOrEqual(0)
+		const block: string[] = []
+		for (let i = data + 1; i < lines.length && lines[i].startsWith(" "); i++) block.push(lines[i].trim())
+		expect(block).toContain("X-Robots-Tag: noindex")
+	})
+
 	it("sends noindex on every workers.dev host", () => {
 		const lines = read("public/_headers").split(/\r?\n/)
 		const host = lines.indexOf("https://:version.:subdomain.workers.dev/*")
