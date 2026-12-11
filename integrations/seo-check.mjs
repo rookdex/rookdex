@@ -289,6 +289,11 @@ function snippetText(el) {
 	return text
 }
 
+/** `id` as a whole token: `story-contact-1` is not found inside `story-contact-10`. */
+function hasId(text, id) {
+	return new RegExp(`(?<![\\w-])${escapeRe(id)}(?![\\w-])`).test(text)
+}
+
 /**
  * Rule 11 (spoiler switch spec §6). Fails a spoiler name or alias anywhere a search engine could
  * quote it: titles, metas, JSON-LD, body text and snippet attributes outside data-nosnippet, and
@@ -305,7 +310,7 @@ export function spoilerErrors(files, names, accepted, retiredIds = []) {
 	const errors = new Set()
 	for (const [file, text] of Object.entries(files))
 		for (const id of retiredIds)
-			if (text.includes(id)) errors.add(`[seo 11] ${file}: retired spoiler id "${id}"`)
+			if (hasId(text, id)) errors.add(`[seo 11] ${file}: retired spoiler id "${id}"`)
 	if (patterns.length === 0) return [...errors]
 	const report = (file, text, where) => {
 		const plain = normalize(text)

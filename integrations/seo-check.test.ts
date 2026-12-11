@@ -352,6 +352,13 @@ describe("rule 11: spoiler names stay out of snippets (spoiler switch spec §6)"
 			/\[seo 11\] en\/dex\/contacts\/index\.html: retired spoiler id "contacts\/cal-hockley"/
 		)
 	})
+	it("matches a retired id as a whole token, not inside a longer id", () => {
+		const html = body("<p>see contacts/story-contact-10</p>")
+		expect(check(html, {}, [], ["contacts/story-contact-1"])).toEqual([])
+		expect(check(html, {}, [], ["contacts/story-contact-10"]).join("\n")).toMatch(
+			/retired spoiler id "contacts\/story-contact-10"/
+		)
+	})
 	it("fails a retired spoiler name planted in #retired-items", () => {
 		const html = body(
 			`<script type="application/json" id="retired-items">[{"id":"x","name":"Old Name"}]</script>`
