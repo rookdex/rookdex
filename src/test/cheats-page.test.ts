@@ -88,13 +88,28 @@ describe("Cheats page (guides-nav spec §4.1)", () => {
 		expect(doc.querySelector("[data-cheat-search]")?.hasAttribute("hidden")).toBe(true)
 	})
 
+	// With every input, unlock and source list filled in, axe over all 122 cards (the groups plus
+	// the hidden result list) went from under 0.5 s to about 10 s, past the 15 s cap in a full
+	// parallel run. Each list keeps its first two cards, plus Videotape, whose input carries the
+	// Not confirmed yet tag, so every kind of card line is still checked along with the page's
+	// landmarks, headings and chip row.
+	const trimCards = (doc: Document) => {
+		for (const list of doc.querySelectorAll(".cheat-cards")) {
+			for (const [index, card] of [...list.children].entries()) {
+				if (index >= 2 && !card.querySelector("#cheat-videotape")) card.remove()
+			}
+		}
+		return doc
+	}
+
 	it.each(["en", "nb"] as const)("has no axe violations in %s", async (locale) => {
-		const doc = await page(locale)
+		const doc = trimCards(await page(locale))
+		expect(doc.querySelector("#cheat-videotape .tag")).not.toBeNull()
 		expect(await axeViolations(`<!doctype html>${doc.documentElement.outerHTML}`)).toEqual([])
 	})
 
 	it("has no axe violations with the Menu panel open", async () => {
-		const doc = await page("en")
+		const doc = trimCards(await page("en"))
 		doc.querySelector("[data-menu-panel]")?.removeAttribute("popover")
 		expect(await axeViolations(`<!doctype html>${doc.documentElement.outerHTML}`)).toEqual([])
 	})

@@ -118,6 +118,49 @@
 			"effect": {
 				"en": "Adds $250,000 to your money right away.",
 				"nb": "Gir deg 250 000 dollar med en gang."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["up", "right", "down", "left", "up", "left", "down", "right"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Make $250,000 by selling to fences.",
+				"nb": "Tjen 250 000 dollar på å selge til helere.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
 			}
 		},
 		{
@@ -127,6 +170,49 @@
 			"effect": {
 				"en": "Makes you and your partner drunk right away.",
 				"nb": "Du og partneren din blir fulle med en gang."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["up", "left", "right", "up", "up", "left", "right", "up", "left", "right"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Buy alcohol for $2,500 in total.",
+				"nb": "Kjøp alkohol for til sammen 2 500 dollar.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -136,6 +222,53 @@
 			"effect": {
 				"en": "Raises your heat level everywhere on the map.",
 				"nb": "Øker Heat-nivået ditt over hele kartet."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "down", "right", "down", "up", "down", "up"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Shake off a 3-star wanted level 25 times.",
+				"nb": "Slipp unna politiet med 3 stjerner 25 ganger.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -145,6 +278,45 @@
 			"effect": {
 				"en": "Raises your wanted level everywhere on the map.",
 				"nb": "Øker etterlysningsnivået ditt over hele kartet."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "down", "right", "down", "up", "right", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Shake off a 3-star wanted level 50 times.",
+				"nb": "Slipp unna politiet med 3 stjerner 50 ganger.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -154,6 +326,49 @@
 			"effect": {
 				"en": "Your Focus never runs out.",
 				"nb": "Du går aldri tom for Focus."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "up", "down", "up", "down", "up", "down", "up", "right"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Kill 100 enemies with headshots.",
+				"nb": "Drep 100 fiender med hodeskudd.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
 			}
 		},
 		{
@@ -163,6 +378,45 @@
 			"effect": {
 				"en": "Falls no longer hurt you.",
 				"nb": "Du tar ikke lenger skade når du faller."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "up", "up", "up", "up", "up", "up", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Live through 20 free falls of 40 feet (12 m).",
+				"nb": "Overlev 20 fritt fall fra 12 meter (40 fot).",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -172,6 +426,45 @@
 			"effect": {
 				"en": "Puts a parachute in your loadout.",
 				"nb": "Legger en fallskjerm i utstyret ditt."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["right", "up", "left", "up", "right", "up", "left", "up", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Skydive or BASE jump 50 times from 300 feet (91.5 m) or higher.",
+				"nb": "Ta 50 fallskjermhopp eller basehopp fra minst 91,5 meter (300 fot).",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -181,6 +474,53 @@
 			"effect": {
 				"en": "Equips you with body armor.",
 				"nb": "Gir deg en skuddsikker vest."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "left", "up", "up", "up", "up", "up", "down", "down"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Do 100 workouts.",
+				"nb": "Gjennomfør 100 treningsøkter.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -190,6 +530,45 @@
 			"effect": {
 				"en": "Fully repairs the vehicle you are in.",
 				"nb": "Gjør kjøretøyet du sitter i som nytt."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["right", "down", "down", "right", "down", "right", "right", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Win 10 races across Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway.",
+				"nb": "Vinn 10 løp på Gellhorn Raceway, Thrillbilly Mud Club og Boone Speedway.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -199,6 +578,45 @@
 			"effect": {
 				"en": "Your vehicle never runs out of nitrous or fuel.",
 				"nb": "Kjøretøyet ditt går aldri tomt for nitro eller drivstoff."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["right", "down", "down", "right", "down", "right", "right", "left"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Land 50 stunt jumps.",
+				"nb": "Fullfør 50 stunthopp.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -208,6 +626,49 @@
 			"effect": {
 				"en": "Fills the ammo for every weapon to the maximum.",
 				"nb": "Fyller opp ammunisjonen til alle våpnene dine."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "right", "down", "left", "left", "up", "up", "down", "left"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Take bronze or better at shooting ranges 25 times.",
+				"nb": "Ta bronse eller bedre på skytebaner 25 ganger.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -217,6 +678,53 @@
 			"effect": {
 				"en": "Your ammo never runs out, but you still reload.",
 				"nb": "Du går aldri tom for ammunisjon, men må fortsatt lade om."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "right", "down", "left", "left", "up", "down", "down", "down"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Take silver or better at shooting ranges 25 times.",
+				"nb": "Ta sølv eller bedre på skytebaner 25 ganger.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -226,6 +734,45 @@
 			"effect": {
 				"en": "You never reload, and your ammo never runs out.",
 				"nb": "Du går aldri tom for ammunisjon og trenger aldri å lade om."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "right", "down", "left", "left", "up", "down", "down", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Take gold at shooting ranges 25 times.",
+				"nb": "Ta gull på skytebaner 25 ganger.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -235,6 +782,49 @@
 			"effect": {
 				"en": "Puts every explosive weapon in your loadout, fully stocked.",
 				"nb": "Legger alle eksplosive våpen i utstyret ditt, med full ammunisjon."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["right", "up", "left", "up", "right", "up", "left", "up", "left"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Toss 100 grenades.",
+				"nb": "Kast 100 granater.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -244,6 +834,45 @@
 			"effect": {
 				"en": "Every round you fire is incendiary.",
 				"nb": "Du skyter med brannammunisjon."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "right", "down", "left", "down", "up", "right", "down", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Set 100 enemies on fire.",
+				"nb": "Sett fyr på 100 fiender.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -253,6 +882,49 @@
 			"effect": {
 				"en": "Bottles explode when they take damage.",
 				"nb": "Flasker eksploderer når de blir skadet."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "left", "left", "right", "down", "down", "up", "left"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Toss 100 Molotov cocktails.",
+				"nb": "Kast 100 molotovcocktailer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -262,6 +934,49 @@
 			"effect": {
 				"en": "Gives you a Mason & Keen Shortstraw that shoots explosive rounds.",
 				"nb": "Gir deg en Mason & Keen Shortstraw som skyter eksplosive patroner."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "right", "down", "left", "down", "up", "right", "down", "left"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Hurt 100 enemies with explosions.",
+				"nb": "Skad 100 fiender med eksplosjoner.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -271,6 +986,49 @@
 			"effect": {
 				"en": "Puts a Hauners H-AT in your loadout.",
 				"nb": "Legger en Hauners H-AT i utstyret ditt."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["right", "up", "left", "up", "right", "up", "left", "up", "up"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Destroy 100 vehicles.",
+				"nb": "Spreng 100 kjøretøy.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -280,6 +1038,49 @@
 			"effect": {
 				"en": "Targets you shoot or hit in melee go flying.",
 				"nb": "Skudd og slag i nærkamp sender målene flygende."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "left", "left", "right", "down", "down", "up", "down"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Knock out or kill 100 enemies in hand-to-hand combat.",
+				"nb": "Slå ut eller drep 100 fiender i nærkamp.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
 			}
 		},
 		{
@@ -293,6 +1094,53 @@
 			"effect": {
 				"en": "Sports balls explode when they hit something.",
 				"nb": "Baller eksploderer når de treffer noe."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "left", "left", "right", "down", "down", "up", "right"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Hurt 20 enemies with explosions.",
+				"nb": "Skad 20 fiender med eksplosjoner.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -302,6 +1150,49 @@
 			"effect": {
 				"en": "Anyone your vehicle hits goes flying.",
 				"nb": "Alle som kjøretøyet ditt treffer, blir sendt flygende."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "up", "left", "left", "right", "down", "left", "up", "down"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Use a vehicle to kill 25 enemies.",
+				"nb": "Drep 25 fiender med et kjøretøy.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -311,6 +1202,45 @@
 			"effect": {
 				"en": "Gives you an Interstate Ambulance.",
 				"nb": "Gir deg en Interstate Ambulance."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "right", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Find an Interstate Ambulance so it shows in the Progress menu.",
+				"nb": "Finn en Interstate Ambulance, så den dukker opp i Progress-menyen.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -320,6 +1250,45 @@
 			"effect": {
 				"en": "Gives you an Airboat 09.",
 				"nb": "Gir deg en Airboat 09."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "down", "up", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat 5 survival challenges.",
+				"nb": "Fullfør 5 overlevelsesutfordringer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -329,6 +1298,45 @@
 			"effect": {
 				"en": "Gives you a Bravado Banshee.",
 				"nb": "Gir deg en Bravado Banshee."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "up", "left"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat all combat challenges.",
+				"nb": "Fullfør alle kamputfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -338,6 +1346,45 @@
 			"effect": {
 				"en": "Gives you a Tuff BMX.",
 				"nb": "Gir deg en Tuff BMX."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "left", "up", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat 5 fitness challenges.",
+				"nb": "Fullfør 5 treningsutfordringer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -347,6 +1394,49 @@
 			"effect": {
 				"en": "Gives you a Maibatsu Boomazoom.",
 				"nb": "Gir deg en Maibatsu Boomazoom."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "left", "up", "left"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat 5 shopping challenges.",
+				"nb": "Fullfør 5 shoppingutfordringer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -356,6 +1446,45 @@
 			"effect": {
 				"en": "Gives you a Nagasaki Carbon RS.",
 				"nb": "Gir deg en Nagasaki Carbon RS."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "left", "up", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat all exploration challenges.",
+				"nb": "Fullfør alle utforskingsutfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -365,6 +1494,45 @@
 			"effect": {
 				"en": "Gives you a '65 Vapid Dominator.",
 				"nb": "Gir deg en '65 Vapid Dominator."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "left", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat all fitness challenges.",
+				"nb": "Fullfør alle treningsutfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -374,6 +1542,45 @@
 			"effect": {
 				"en": "Gives you a Progen Emerus.",
 				"nb": "Gir deg en Progen Emerus."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "up", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat all vehicle challenges.",
+				"nb": "Fullfør alle kjøretøyutfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -383,6 +1590,45 @@
 			"effect": {
 				"en": "Gives you an Inflatable Flamingo.",
 				"nb": "Gir deg en Inflatable Flamingo."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "down", "up", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Smash 50 cocaine flamingos.",
+				"nb": "Knus 50 kokainflamingoer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -392,6 +1638,45 @@
 			"effect": {
 				"en": "Gives you an MTL Pumper.",
 				"nb": "Gir deg en MTL Pumper."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "right", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Find an MTL Pumper so it shows in the Progress menu.",
+				"nb": "Finn en MTL Pumper, så den dukker opp i Progress-menyen.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -401,6 +1686,45 @@
 			"effect": {
 				"en": "Gives you a Vapid Stanier G2 Taxi.",
 				"nb": "Gir deg en Vapid Stanier G2 Taxi."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "right", "left"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat 5 sports challenges.",
+				"nb": "Fullfør 5 sportsutfordringer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -410,6 +1734,45 @@
 			"effect": {
 				"en": "Gives you a Hauners P-996 Lazer.",
 				"nb": "Gir deg et Hauners P-996 Lazer."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "up", "up", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat every challenge.",
+				"nb": "Fullfør alle utfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -419,6 +1782,45 @@
 			"effect": {
 				"en": "Gives you an HVY Bulldozer.",
 				"nb": "Gir deg en HVY Bulldozer."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "right", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Find an HVY Bulldozer so it shows in the Progress menu.",
+				"nb": "Finn en HVY Bulldozer, så den dukker opp i Progress-menyen.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -428,6 +1830,45 @@
 			"effect": {
 				"en": "Gives you a Lapwing Mallard.",
 				"nb": "Gir deg et Lapwing Mallard."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "up", "up", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat 5 vehicle challenges.",
+				"nb": "Fullfør 5 kjøretøyutfordringer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -437,6 +1878,45 @@
 			"effect": {
 				"en": "Gives you a Brimstone Golfer.",
 				"nb": "Gir deg en Brimstone Golfer."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "up", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat all sports challenges.",
+				"nb": "Fullfør alle sportsutfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -446,6 +1926,45 @@
 			"effect": {
 				"en": "Gives you a Hauners Rhino Tank.",
 				"nb": "Gir deg en Hauners Rhino Tank."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "left", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat all survival challenges.",
+				"nb": "Fullfør alle overlevelsesutfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -455,6 +1974,45 @@
 			"effect": {
 				"en": "Gives you a Maibatsu Sanchez.",
 				"nb": "Gir deg en Maibatsu Sanchez."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "left", "right", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat 5 criminal challenges.",
+				"nb": "Fullfør 5 kriminalitetsutfordringer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -464,6 +2022,45 @@
 			"effect": {
 				"en": "Gives you a Nagasaki Sea Sparrow.",
 				"nb": "Gir deg et Nagasaki Sea Sparrow."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "up", "up", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat 5 exploration challenges.",
+				"nb": "Fullfør 5 utforskingsutfordringer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -473,6 +2070,45 @@
 			"effect": {
 				"en": "Gives you a Speeder 700 GT.",
 				"nb": "Gir deg en Speeder 700 GT."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "down", "up", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat 5 combat challenges.",
+				"nb": "Fullfør 5 kamputfordringer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -482,6 +2118,45 @@
 			"effect": {
 				"en": "Gives you a Truffade Thrax.",
 				"nb": "Gir deg en Truffade Thrax."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "right", "up", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat all shopping challenges.",
+				"nb": "Fullfør alle shoppingutfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -491,6 +2166,45 @@
 			"effect": {
 				"en": "Gives you a Western Zombie Bobber.",
 				"nb": "Gir deg en Western Zombie Bobber."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["left", "up", "right", "down", "left", "left", "up", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Beat all criminal challenges.",
+				"nb": "Fullfør alle kriminalitetsutfordringene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -500,6 +2214,45 @@
 			"effect": {
 				"en": "Moves the clock ahead.",
 				"nb": "Stiller klokken fremover."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "right", "up", "down", "right", "up", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Pick up 10 collectible watches.",
+				"nb": "Finn 10 samleklokker.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -509,6 +2262,45 @@
 			"effect": {
 				"en": "Freezes the clock where it is now.",
 				"nb": "Stopper klokken der den står nå."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "right", "up", "down", "right", "up", "left"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Pick up 20 collectible watches.",
+				"nb": "Finn 20 samleklokker.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -518,6 +2310,53 @@
 			"effect": {
 				"en": "Changes the weather.",
 				"nb": "Bytter til en annen værtype."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "right", "up", "down", "right", "up", "right"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Reveal every part of the map.",
+				"nb": "Avdekk hele kartet.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -527,6 +2366,45 @@
 			"effect": {
 				"en": "A warm gold tint in a widescreen frame.",
 				"nb": "Gir bildet et varmt, gyllent skjær i bredformat."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "up", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Hold hands for 4 hours in total.",
+				"nb": "Hold hender i til sammen 4 timer.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -536,6 +2414,45 @@
 			"effect": {
 				"en": "Washes the world white, with glittering highlights.",
 				"nb": "Gjør verden hvit, med glitrende lyspunkter."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "up", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Scan all the space debris using WAiNK.",
+				"nb": "Skann alt romskrotet med WAiNK.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -545,6 +2462,49 @@
 			"effect": {
 				"en": "Makes the picture look shot through a pinhole camera.",
 				"nb": "Får bildet til å se ut som det er tatt med et hullkamera."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "up", "down"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Break up 25 gang operations together with your partner.",
+				"nb": "Slå ned 25 gjengoperasjoner sammen med partneren din.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -554,6 +2514,45 @@
 			"effect": {
 				"en": "Lights up the world with neon highlights.",
 				"nb": "Lyser opp verden med neonfargede lyspunkter."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "up", "left"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Find all 16 Girlypop vehicles.",
+				"nb": "Finn alle de 16 Girlypop-kjøretøyene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -563,6 +2562,45 @@
 			"effect": {
 				"en": "Makes the screen look like an old black and white TV.",
 				"nb": "Får skjermen til å se ut som en gammel svart-hvitt-TV."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "right", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Find the Hauners Ridgway.",
+				"nb": "Finn Hauners Ridgway.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -572,6 +2610,45 @@
 			"effect": {
 				"en": "Fills the world with thick, murky smoke.",
 				"nb": "Fyller verden med tykk, grumsete røyk."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "right", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Find Martha's Vamos so it shows in the Progress menu.",
+				"nb": "Finn Martha's Vamos, så den dukker opp i Progress-menyen.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -581,6 +2658,41 @@
 			"effect": {
 				"en": "Makes the picture look like an old videotape.",
 				"nb": "Får bildet til å se ut som et gammelt videobånd."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "right", "down"],
+				"sources": [
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Finish 50 activities together with your partner.",
+				"nb": "Fullfør 50 aktiviteter sammen med partneren din.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -590,6 +2702,45 @@
 			"effect": {
 				"en": "Turns the world upside down and black.",
 				"nb": "Snur verden opp ned og gjør den svart."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "right", "left"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Sell vehicles for $500,000 in total.",
+				"nb": "Selg kjøretøy for til sammen 500 000 dollar.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -599,6 +2750,45 @@
 			"effect": {
 				"en": "Blurs and warps the picture.",
 				"nb": "Gjør bildet uskarpt og forvrengt."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "down", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Survive 6 minutes at a 6-star wanted level.",
+				"nb": "Overlev 6 minutter med 6 stjerner.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -608,6 +2798,53 @@
 			"effect": {
 				"en": "Bright, vivid colors in a narrow frame.",
 				"nb": "Klare, sterke farger i en smal ramme."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "down", "right"],
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Spend 8 hours in total with your partner.",
+				"nb": "Tilbring til sammen 8 timer med partneren din.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -617,6 +2854,45 @@
 			"effect": {
 				"en": "Paints everything purple and yellow, with glittering highlights.",
 				"nb": "Farger verden lilla og gul, med glitrende lyspunkter."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "down", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Get all 24 Vice City Flamingos cards.",
+				"nb": "Samle alle de 24 Vice City Flamingos-kortene.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -630,6 +2906,45 @@
 			"effect": {
 				"en": "Blurs motion and makes the clouds race by.",
 				"nb": "Legger på bevegelsesuskarphet og får skyene til å drive fortere."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "down", "left"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Finish 50 meditations.",
+				"nb": "Fullfør 50 meditasjoner.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -639,6 +2954,45 @@
 			"effect": {
 				"en": "Bends the picture like a fisheye lens.",
 				"nb": "Bøyer bildet som et fiskeøyeobjektiv."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "left", "up"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Reel in 100 fish.",
+				"nb": "Fang 100 fisk.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -648,6 +3002,45 @@
 			"effect": {
 				"en": "Makes the screen look like an old color TV.",
 				"nb": "Får skjermen til å se ut som en gammel farge-TV."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "left", "right"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Do 50 store robberies with your partner.",
+				"nb": "Ran 50 butikker sammen med partneren din.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -657,6 +3050,45 @@
 			"effect": {
 				"en": "Pixelates the picture.",
 				"nb": "Gjør bildet pikselert."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "left", "down"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Sell collectibles for $250,000 in total.",
+				"nb": "Selg samleobjekter for til sammen 250 000 dollar.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		},
 		{
@@ -666,6 +3098,45 @@
 			"effect": {
 				"en": "Tints everything red and orange behind a heat haze.",
 				"nb": "Farger verden rød og oransje bak et varmeflimmer."
+			},
+			"input": {
+				"hold": {
+					"ps": ["L1", "R1"],
+					"xbox": ["LB", "RB"]
+				},
+				"dial": ["down", "down", "up", "right", "right", "up", "left", "left", "left", "left"],
+				"sources": [
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					}
+				]
+			},
+			"unlock": {
+				"en": "Steal a total of 100 police vehicles.",
+				"nb": "Stjel til sammen 100 politikjøretøy.",
+				"sources": [
+					{
+						"url": "https://www.ign.com/wikis/gta-6/Cheats",
+						"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+					},
+					{
+						"url": "https://allthings.how/gta-6-cheats/",
+						"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+					},
+					{
+						"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+						"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+					},
+					{
+						"url": "https://www.pushsquare.com/guides/gta-6-cheats-and-unlock-conditions",
+						"title": "GTA 6: Cheats & Unlock Conditions (WIP)"
+					}
+				]
 			}
 		}
 	]
