@@ -81,7 +81,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
   - `target`: the game tracks money or an open-ended count that is not a list. The four Fenced lines and Optional Tasks show the need only, on a dotted track with no bar.
 - **`from: [{ category, group?, set? }]`** lets one line span groups (Stick Ups, Smash 'n' Grabs, Bank Jobs, Magazines). The 8 vaults are their own items in a Vaults group, each with a `bank` link to its bank.
 - **Build checks:** every ref exists, retired and `counts: false` items never count, no item sits in two lines, and a short list shows "Listed n of N".
-- **Story line:** until the spoiler switch ships, Story is a `target` line with no items behind it.
+- **Story line:** until the Story content PR ships, Story is a `target` line with no items behind it.
 - **View:** `/[locale]/tracker/completion/` under the Tracker tab (no sixth tab). Headings fold like sets, with "n of N lines". Each line shows ticked / need, a bar and a gray meta line. No overall percentage, because the game's weighting is unconfirmed. Spoiler lines keep their name and count. Kenton has a caution note, because one guide says it closes after an early chapter.
 - **Air between headings:** the heading sections sit 40 px apart (the gap between tracker groups), not the 8 px in the mockup.
 - **Entry points:** a bar at the top of the Tracker and a link on the dashboard. A line links to `?line=<id>`, which filters the tracker to that line's `from` refs.

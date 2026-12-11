@@ -340,6 +340,15 @@ describe("buildSeed rejects", () => {
 			/story\/story-cal-1: a spoiler item's id must not name it \(cal\)/,
 		],
 		[
+			"a spoiler item whose id names another spoiler item",
+			(i: FixtureInput) =>
+				storyFile(i, "chapters", [
+					storyItem(i, "story/story-contact-lucia-2", "Boris"),
+					storyItem(i, "story/story-contact-3", "Lucia"),
+				]),
+			/story\/story-contact-lucia-2: a spoiler item's id must not name it \(lucia\)/,
+		],
+		[
 			"a gate spoiler on a category",
 			(i: FixtureInput) => (i.categories.categories[0].spoiler = "gate"),
 			/categories\.json/,

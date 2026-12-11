@@ -344,7 +344,8 @@ function spoilerIdErrors(
 	const spoilers = items.filter((item) => item.spoiler === "story" && !item.retired)
 	for (const item of spoilers) {
 		// The prefix may be a legacy one (wildlife/ in animals), so cut at the first slash.
-		const hits = namedIn(item.id.slice(item.id.indexOf("/") + 1), [item], [category, item.group])
+		// Against every live spoiler in the category, as the group check does (the id travels alone).
+		const hits = namedIn(item.id.slice(item.id.indexOf("/") + 1), spoilers, [category, item.group])
 		if (hits.length > 0)
 			errors.push(`${item.id}: a spoiler item's id must not name it (${hits.join(", ")}) ${rule}`)
 	}

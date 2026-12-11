@@ -4,6 +4,7 @@ import type { ProgressRecord, SeedItem } from "./schema"
 
 /** Hex characters of a retired spoiler item's key: 64 bits of SHA-256 (spoiler switch spec §3, A19). */
 export const RETIRED_HASH_HEX = 16
+const RETIRED_HASH = new RegExp(`^[0-9a-f]{${RETIRED_HASH_HEX}}$`)
 
 /** A retired item as Settings lists it. A spoiler item ships as a hash of its id, never its id or
  *  name, since an id can name the item (spoiler switch spec §3). */
@@ -30,9 +31,7 @@ export function parseRetired(text: string): RemovedItem[] {
 	return value.filter(
 		(entry): entry is RemovedItem =>
 			(typeof entry?.id === "string" && typeof entry?.name === "string") ||
-			(entry?.spoiler === true &&
-				typeof entry?.hash === "string" &&
-				/^[0-9a-f]{16}$/.test(entry.hash))
+			(entry?.spoiler === true && typeof entry?.hash === "string" && RETIRED_HASH.test(entry.hash))
 	)
 }
 
