@@ -105,7 +105,8 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 		const data = lines.indexOf("/data/*")
 		expect(data).toBeGreaterThanOrEqual(0)
 		const block: string[] = []
-		for (let i = data + 1; i < lines.length && lines[i].startsWith(" "); i++) block.push(lines[i].trim())
+		for (let i = data + 1; i < lines.length && lines[i].startsWith(" "); i++)
+			block.push(lines[i].trim())
 		expect(block).toContain("X-Robots-Tag: noindex")
 	})
 
