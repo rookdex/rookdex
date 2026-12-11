@@ -103,7 +103,7 @@ const intro = [
 				sections.flatMap(({ group, cheats: inGroup }) =>
 					inGroup.map((cheat) => (
 						<li hidden data-search={cheatSearchText(cheat, group)}>
-							<CheatCard cheat={cheat} locale={loc} heading={false} groupUrls={group.sources.map((s) => s.url)} />
+							<CheatCard cheat={cheat} locale={loc} heading={false} groupUrls={[]} />
 						</li>
 					))
 				)

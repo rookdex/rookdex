@@ -11,7 +11,10 @@ interface Props {
 	locale: Locale
 	/** An h3 under its group's h2 on the page; a plain line in the flat search results. */
 	heading: boolean
-	/** The URLs its group already lists under the h2: the card does not repeat them. */
+	/**
+	 * The URLs its group already lists under the h2: the card does not repeat them. Pass these only
+	 * where that group list is on screen. The search results hide it, so their cards pass [].
+	 */
 	groupUrls: string[]
 }
 

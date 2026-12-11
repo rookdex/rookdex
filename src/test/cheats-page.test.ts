@@ -83,6 +83,23 @@ describe("Cheats page (guides-nav spec §4.1)", () => {
 		}
 	})
 
+	// The search hides the groups and their source lists, so a result card has to carry every
+	// outlet itself or a searched cheat shows none.
+	it("lists every source of its cheat on a search-result card", async () => {
+		const doc = await page("en")
+		const cards = [...doc.querySelectorAll("[data-dex-results] > li .cheat")]
+		expect(cards).toHaveLength(data.cheats.length)
+		for (const card of cards) {
+			const cheat = data.cheats.find((c) => c.name === text(card.querySelector(".cheat-name")))
+			if (!cheat) throw new Error(`no cheat named ${text(card.querySelector(".cheat-name"))}`)
+			const own = new Set(
+				[...(cheat.input?.sources ?? []), ...(cheat.unlock?.sources ?? [])].map((s) => s.url)
+			)
+			const listed = new Set([...card.querySelectorAll("a")].map((a) => a.getAttribute("href")))
+			expect(listed, cheat.id).toEqual(own)
+		}
+	})
+
 	it("names the cheats in English on nb", async () => {
 		const doc = await page("nb")
 		for (const h3 of doc.querySelectorAll("section.cheat-group h3")) {
