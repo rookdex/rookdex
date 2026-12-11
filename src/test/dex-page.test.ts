@@ -243,7 +243,7 @@ describe("Dex type rows (filters spec §5)", () => {
 })
 
 describe("Dex spoiler cards (spoiler switch spec §5)", () => {
-	// The shipped seed has no story spoilers yet, so these tests mark some birds as spoilers.
+	// The animals seed has no story spoilers, so these tests mark some birds as spoilers.
 	const birds = live.filter((item) => item.category === "animals" && item.group === "birds")
 	const aquatic = live.filter((item) => item.category === "animals" && item.group === "aquatic")
 	const moduleScript = (doc: Document) =>
@@ -310,6 +310,34 @@ describe("Dex spoiler cards (spoiler switch spec §5)", () => {
 		)
 		// No item name in a line about hidden items (spec §5).
 		for (const bird of birds) expect(line?.textContent).not.toContain(bird.name)
+	})
+
+	it("ships the nine story contacts hidden while Contacts keeps the game's 10", async () => {
+		const doc = await page("en", "contacts")
+		const spoilers = live.filter((item) => item.category === "contacts" && item.spoiler)
+		expect(spoilers).toHaveLength(9)
+		for (const item of spoilers) {
+			const wrap = doc.getElementById(item.id)?.parentElement
+			expect(
+				wrap?.matches(
+					'div.spoiler-wrap[data-nosnippet][hidden][data-spoiler-list="contacts/contacts"]'
+				)
+			).toBe(true)
+		}
+		// Brian Heder is no spoiler: his card shows.
+		expect(doc.getElementById("contacts/brian-heder")?.closest(".spoiler-wrap")).toBeNull()
+		expect(text(doc.querySelector(".lede"))).toBe("10 contacts.")
+		const line = doc.querySelector('[data-spoiler-line="contacts/contacts"]')
+		expect(text(line?.querySelector(":scope > span"))).toBe("9 more hidden as spoilers")
+		for (const item of spoilers) expect(line?.textContent).not.toContain(item.name)
+		expect(text(line?.querySelector("button .visually-hidden"))).toBe("Show 9 hidden in Contacts")
+		expect(doc.body.innerHTML).toContain(spoilersPrepaintScript())
+		expect(moduleScript(doc)).not.toBeNull()
+		const nbLine = (await page("nb", "contacts")).querySelector(
+			'[data-spoiler-line="contacts/contacts"]'
+		)
+		expect(text(nbLine?.querySelector(":scope > span"))).toBe("9 til er skjult som spoilere")
+		expect(text(nbLine?.querySelector("button .visually-hidden"))).toBe("Vis 9 skjulte i Kontakter")
 	})
 
 	it("ships no spoiler script or wrapper on a page with no spoiler items and no unlock tips", async () => {
