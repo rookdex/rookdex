@@ -32,7 +32,8 @@ interface Props {
 	path: string
 	/** Overrides the tab `path` implies; `null` marks none (the 404 passes "" but is not Dashboard). */
 	tab?: Tab | null
-	/** The Menu page this page sits under when its path doesn't say so (Privacy under Settings). */
+	/** The Menu page this page sits under when its path doesn't say so (Privacy under Settings).
+	 *  It lights the Menu tab too, since that page lives behind the Menu button. */
 	menuPage?: MenuPage
 	/** false drops the canonical, hreflang links, og:url and JSON-LD: the 404 has no address of
 	 *  its own and is served with a real 404 status, so it needs no noindex (SEO spec §4.4). */
@@ -61,7 +62,7 @@ const {
 	fillScreen = false,
 } = Astro.props
 const { t } = translator(locale)
-const current = currentTab(path, tab)
+const current = menuPageProp ? "menu" : currentTab(path, tab)
 // Menu is a button with no page of its own, so it is never "sub"; its rows say page or true.
 const sub = current !== null && current !== "menu" && path !== TAB_PATHS[current]
 const menuPage = menuPageProp ?? menuPageOf(path)
