@@ -14,7 +14,7 @@
 export const sourceGroups = [
 	// The scripts every page loads through Base, Footer and HistoryButtons. The spoiler setting and
 	// the hash helpers are here too, since the Dex and the tracker share them, and the Menu panel's
-	// script, which every page loads through Base.
+	// script, which every page loads through Base, and the chip row's focus script.
 	{
 		name: "site",
 		modules: [
@@ -26,6 +26,7 @@ export const sourceGroups = [
 			"islands/tracker/hash",
 			"model/panel",
 			"scripts/menu-panel",
+			"scripts/chip-focus",
 		],
 	},
 	// Date, percent and saved-view helpers, and the IndexedDB store with profiles, progress and
