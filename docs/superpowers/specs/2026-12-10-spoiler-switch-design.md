@@ -148,7 +148,7 @@ Both PRs land before the Google Play publish.
 ## 10. Open points
 
 - **Story chapter names:** if the game's chapter titles are spoilers, the Story groups need a neutral label ("Chapter 1"). Group and set labels live in `en.json`/`nb.json` and in `SEARCH_TERMS`, and they render in chips, headings and the search lines on every page, so any spoiler group or set label must be neutral. The leak check also reads any label I mark as secret. The Story PR decides.
-- **AI assistants that fetch a page:** `public/robots.txt` welcomes them, and they read the raw HTML, hidden text included, without a documented `data-nosnippet` promise beyond Bing's. Asking one about Rookdex's contacts could return the names. Accepted with page-source discovery (her call, 11.12.2026): robots.txt stays as it is.
+- **AI assistants that fetch a page:** `public/robots.txt` welcomes them, and they read the raw HTML, hidden text included, without a documented `data-nosnippet` promise beyond Bing's. Asking one about Rookdex's contacts could return the names. Accepted with page-source discovery (my call, 11.12.2026): robots.txt stays as it is.
 - **Other tabs** pick up a setting change on their next page load, as they do for the edition.
 
 ## 11. Testing

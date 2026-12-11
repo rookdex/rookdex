@@ -20,7 +20,7 @@
 - **Counts never hide.** No count reader (`countItems`, `perCategory`, `perGroup`, `perSet`, `tally`, `countable`, set completeness, "Listed n of m", `foundToday`, `findsByDay`, `categoryRows`, `rankCategories`, `dexCategory`, chip counts) may skip a `spoilerHidden` item. Spec § 4.
 - **No item name in any line about a hidden item.** The more-hidden line, the search line, the hash-link line, the Show button's hidden text and the "A hidden item" rows never contain a spoiler name. Labels in those lines are group or category labels only.
 - **Controls:** every new button and the Settings checkbox row are at least 44 px tall (`var(--tap)`), and controls side by side share one height and one bottom edge. Spec § 7.
-- **Copy:** US spelling, no em dashes, short sentences. Every new key exists in `src/locales/en.json` and `src/locales/nb.json` (`bundles.test.ts` fails otherwise). Norwegian follows her rules: «bruker» for the person, and a game crash is "crashes", not "krasj".
+- **Copy:** US spelling, no em dashes, short sentences. Every new key exists in `src/locales/en.json` and `src/locales/nb.json` (`bundles.test.ts` fails otherwise). Norwegian follows my rules: «bruker» for the person, and a game crash is "crashes", not "krasj".
 - **Inline scripts:** every new `is:inline` script is ES5, built by a `.ts` function that returns `[...lines].join("\n")`, hashed with `scriptHash()` from `src/model/root-resolver.ts` and passed to `Astro.csp?.insertScriptHash(...)` in the page frontmatter. Seo-check rule 10 fails the build when a hash is missing.
 - **Commits:** stage named paths only (never `git commit -a`), author `malinfossum.dev@proton.me` (set in git config), no `Co-Authored-By` or AI attribution lines. Run `git status -sb` after every review or subagent run, before committing: a forked review once left a worktree on a detached HEAD.
 - **Tests on Windows:** write test files with Edit or Write, never with a Bash heredoc (heredocs halve backslashes). Python writes need `newline=""`.
@@ -28,15 +28,15 @@
 
 ## Where this plan departs from the spec
 
-The code differs from what the spec assumed in a few places. Each item below names the reason, and the task text follows it. Items marked **her call** need her yes before the task that owns them starts; the rest are mechanical.
+The code differs from what the spec assumed in a few places. Each item below names the reason, and the task text follows it. Items marked **decided** were my product calls, settled on 11.12.2026; the rest are mechanical.
 
-- **P1, chips stay on `shown()` (her call, Task 3).** § 4 moves `chipGroups` and `chipSets` to `listed()`. But § 5 keeps a group whose items are all hidden on screen with its header and line, and § 10 makes every spoiler group and set label neutral. With `listed()`, that group would lose its chip, and `keepChips` would drop a pressed chip for it whenever the switch turns on. The plan keeps both chip readers on `shown()`, so the chip rows never change with the switch.
+- **P1, chips stay on `shown()` (decided 11.12.2026, Task 3).** § 4 moves `chipGroups` and `chipSets` to `listed()`. But § 5 keeps a group whose items are all hidden on screen with its header and line, and § 10 makes every spoiler group and set label neutral. With `listed()`, that group would lose its chip, and `keepChips` would drop a pressed chip for it whenever the switch turns on. The plan keeps both chip readers on `shown()`, so the chip rows never change with the switch.
 - **P2, the tick announcement keeps its count (Task 3).** § 4 lists "the tick announcement" among the list readers. It speaks "Contacts: n of N", which is a count, so it keeps every item. A hidden item has no checkbox and can't be ticked, so the item lookup needs no change either.
-- **P3, retired spoiler entries always read "A hidden item" (her call, Task 7).** § 3 ships a retired spoiler item as `{ id, spoiler: true }` with no name, so Settings has no name to show when the switch is off. The row reads "A hidden item" in both modes.
+- **P3, retired spoiler entries always read "A hidden item" (decided 11.12.2026, Task 7).** § 3 ships a retired spoiler item as `{ id, spoiler: true }` with no name, so Settings has no name to show when the switch is off. The row reads "A hidden item" in both modes.
 - **P4, the tracker renders no tips (Task 5).** § 5 "Unlock tips" says the tracker shows the tips open with the switch off. The tracker renders no tips today, so only the Dex part applies.
 - **P5, unhide before focus (Tasks 5 and 8).** § 5 and § 7 move focus "before the line leaves" and, on the Dex, "then removes `hidden`". A `hidden` element can't take focus. Each Show unhides the items, moves focus and removes the line in one synchronous handler, so no event reaches assistive technology between the steps.
 - **P6, the fallback focus target (Task 5).** When Hide found leaves nothing to show, § 5 focuses the group heading. The `h3` sits inside the group's `summary`, and a focusable heading inside a `summary` is a nested interactive control. Focus goes to the `summary` instead, which is focusable and named by that heading. A group whose revealed items are all found and hidden has no cards left, so it leaves the screen; focus then goes to the Hide found switch, which is what hides them. When the revealed item is an Ultimate item on a Standard profile, the edition line's Change edition button takes focus first.
-- **P7, search matches outside the filters (her call, Task 5).** § 11 counts a hidden match in an unpressed category in the search line, with `elsewhere: 0`. After Show, those items are no longer hidden but still sit outside the filters, so they join "n more outside your filters". Focus then goes to that line's Clear filters button.
+- **P7, search matches outside the filters (decided 11.12.2026, Task 5).** § 11 counts a hidden match in an unpressed category in the search line, with `elsewhere: 0`. After Show, those items are no longer hidden but still sit outside the filters, so they join "n more outside your filters". Focus then goes to that line's Clear filters button.
 - **P8, the Dex and Sources pages get their first script (Task 8).** § 5 refers to "the page script (the bundled module)". Both pages ship zero JavaScript today and have no status region of their own. The plan adds `src/scripts/spoilers.ts` as a bundled module and a `role="status"` paragraph to both pages.
 - **P9, Last found and the stats rail are masked too (Task 5).** Tracker `LastFound.tsx` and `StatsRail.tsx` print `recentFinds` names as the hub does. They use the same "A hidden item" rule as the hub (§ 5 Hub).
 - **P10, where the leak check gets the names (Task 10).** The integration is plain `.mjs` and can't import the TypeScript seed. It reads the spoiler names and aliases from the built `dist/data/seed-index.<hash>.json`, which carries `spoiler` from Task 1 on. Secret labels and accepted hits live in `integrations/spoiler-check.json`.
@@ -90,11 +90,11 @@ The stress test of 11.12.2026 changed the tasks below. Each amendment names its 
 
 **A17, Task 11 (index files stay out of search):** add `X-Robots-Tag: noindex` under `/data/*` in `public/_headers`, with a public-files test. The names in the index and chunks are then kept out of search by a header, not by assumption (spec § 6). Check with `curl -I` after deploy.
 
-**A18, Task 11 (spec gaps):** add a non-goal to the spoiler switch spec: "Checklist lines' `spoiler` field follows the switch when the 100 % view ships." Add the § 11 cases that had no task: focus past the fill limit (Task 5, on the `Tracker.fill.test.tsx` pattern with a hash Show), the blocked line in nb (Task 5), and unique Show names on the Dex through `axeViolations` (Task 8). Add a manual NVDA pass over Settings and the Show buttons, done by her before the PR and recorded in its body.
+**A18, Task 11 (spec gaps):** add a non-goal to the spoiler switch spec: "Checklist lines' `spoiler` field follows the switch when the 100 % view ships." Add the § 11 cases that had no task: focus past the fill limit (Task 5, on the `Tracker.fill.test.tsx` pattern with a hash Show), the blocked line in nb (Task 5), and unique Show names on the Dex through `axeViolations` (Task 8). Add a manual NVDA pass over Settings and the Show buttons, done by me before the PR and recorded in its body.
 
-**Open, her call before the contacts PR:** a retired spoiler item ships its old id in the Settings `#retired-items` block, and that id may name it. Rule 11 then fails the build. Recommended: ship retired spoiler entries keyed by a SHA-256 prefix of the id, matched in `wireRemovedRow` by hashing each record id. Alternative: an `accepted` entry per case. No retired spoiler item exists today, so this PR ships without it.
+**Open, my call before the contacts PR:** a retired spoiler item ships its old id in the Settings `#retired-items` block, and that id may name it. Rule 11 then fails the build. Recommended: ship retired spoiler entries keyed by a SHA-256 prefix of the id, matched in `wireRemovedRow` by hashing each record id. Alternative: an `accepted` entry per case. No retired spoiler item exists today, so this PR ships without it.
 
-**Considered and rejected:** search as a name oracle (a guessed name shows "1 match hidden"), per spec § 1 and § 5; raw-HTML and AI-fetcher discovery, her call of 11.12.2026 in spec § 10; CLS from the end-of-main pre-paint, which spec § 9 measures on real spoiler pages in the contacts PR.
+**Considered and rejected:** search as a name oracle (a guessed name shows "1 match hidden"), per spec § 1 and § 5; raw-HTML and AI-fetcher discovery, my call of 11.12.2026 in spec § 10; CLS from the end-of-main pre-paint, which spec § 9 measures on real spoiler pages in the contacts PR.
 
 ## File map
 
@@ -1464,7 +1464,7 @@ In `src/locales/en.json` and `src/locales/nb.json`, after the `edition.*` keys, 
 | `spoilers.hiddenItem` | `A hidden item` | `En skjult ting` |
 | `spoilers.blocked` | `Couldn't save. Your browser blocks storage, so spoilers stay hidden on the next page.` | `Kunne ikke lagre. Nettleseren blokkerer lagring, så spoilere er skjult igjen på neste side.` |
 
-The Norwegian lines are drafts for her read (spec § 8).
+The Norwegian lines are drafts for my read (spec § 8).
 
 - [ ] **Step 2: Write the failing UI tests**
 
@@ -3165,7 +3165,7 @@ Create `integrations/spoiler-check.json`:
 }
 ```
 
-Each `accepted` entry is `{ "file": "<dist path>", "name": "<name or alias>", "reason": "<why this hit is not the spoiler>" }`, and she reviews every one (spec § 6). A secret label is a group or set label she marks as a spoiler (spec § 10); the Story PR fills it.
+Each `accepted` entry is `{ "file": "<dist path>", "name": "<name or alias>", "reason": "<why this hit is not the spoiler>" }`, and I review every one (spec § 6). A secret label is a group or set label I mark as a spoiler (spec § 10); the Story PR fills it.
 
 - [ ] **Step 3: Run the tests and the build**
 
