@@ -124,11 +124,14 @@ describe("Cheats page (guides-nav spec §4.1)", () => {
 		expect(await axeViolations(`<!doctype html>${doc.documentElement.outerHTML}`)).toEqual([])
 	})
 
-	it("has no axe violations with the Menu panel open", async () => {
-		const doc = trimCards(await page("en"))
-		doc.querySelector("[data-menu-panel]")?.removeAttribute("popover")
-		expect(await axeViolations(`<!doctype html>${doc.documentElement.outerHTML}`)).toEqual([])
-	})
+	it.each(["en", "nb"] as const)(
+		"has no axe violations with the Menu panel open in %s",
+		async (locale) => {
+			const doc = trimCards(await page(locale))
+			doc.querySelector("[data-menu-panel]")?.removeAttribute("popover")
+			expect(await axeViolations(`<!doctype html>${doc.documentElement.outerHTML}`)).toEqual([])
+		}
+	)
 })
 
 describe("Cheats search (spec §4.1)", () => {
