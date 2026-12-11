@@ -336,6 +336,13 @@ export function spoilerErrors(files, names, accepted, retiredIds = []) {
 			}
 		}
 		report(file, snippetText(doc.body), BODY_TEXT)
+		// Each text node alone too: joined text merges a name with a neighbor ("Cal<span>New</span>").
+		const walker = doc.createTreeWalker(doc.body, 4 /* NodeFilter.SHOW_TEXT */)
+		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			const parent = node.parentElement
+			if (parent?.closest("[data-nosnippet]") || parent?.closest(LD_SELECTOR)) continue
+			report(file, node.textContent ?? "", BODY_TEXT)
+		}
 	}
 	return [...errors]
 }

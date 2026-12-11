@@ -299,6 +299,11 @@ describe("rule 11: spoiler names stay out of snippets (spoiler switch spec §6)"
 		["an alias in aria-label", body(`<button aria-label="Show Cal">x</button>`)],
 		["a name with other case and accents", body(`<p>CÁL HOCKLEY</p>`)],
 		["a name split across inline elements", body(`<p><b>Cal</b> Hockley</p>`)],
+		[
+			"a text node beside an inline element",
+			body(`<ul><li>Cal<span class="badge">New</span></li></ul>`),
+		],
+		["a text node before a line break", body(`<p>Cal<br>Hockley</p>`)],
 		["a group h2", body(`<h2>${NAME}</h2><div data-nosnippet><p>x</p></div>`)],
 	])("fails a name in %s", (_where, html) => {
 		expect(check(html).join("\n")).toMatch(
