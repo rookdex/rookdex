@@ -16,6 +16,7 @@ import {
 	validateRumours,
 } from "./seed"
 import { type SeedGroup, sortKey } from "./seedBuild"
+import { retiredKey } from "./seedDelivery"
 
 const list: Allowlist = {
 	official: ["rockstargames.com", "youtube.com/@RockstarGames/"],
@@ -341,5 +342,9 @@ describe("shipped seed", () => {
 				expect(banned, id).not.toContain(segment)
 			}
 		}
+	})
+	it("gives no two seed ids the same retired key (spoiler switch spec §3)", () => {
+		const keys = seedItems.map((item) => retiredKey(item.id))
+		expect(new Set(keys).size).toBe(keys.length)
 	})
 })

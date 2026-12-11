@@ -9,6 +9,7 @@ import Base from "../../layouts/Base.astro"
 import { retiredItems } from "../../model/removed"
 import { scriptHash } from "../../model/root-resolver"
 import { seedItems } from "../../model/seed"
+import { retiredKey } from "../../model/seedDelivery"
 import { jsonLd, SITE } from "../../model/seo"
 import { appVersion, commitUrl } from "../../model/version"
 import { settingsPrepaintScript } from "../../scripts/settings-prepaint"
@@ -25,7 +26,7 @@ const { t, displayName } = translator(locale as Locale)
 // Read at render, so tests can stub it. A local build has no sha and shows "dev".
 const sha = process.env.GITHUB_SHA
 // Spec §6: the script tells the active profile about ticks on these. Lists every retired item, ticked or not.
-const retired = retiredItems(seedItems)
+const retired = retiredItems(seedItems, retiredKey)
 const prepaint = settingsPrepaintScript()
 Astro.csp?.insertScriptHash(scriptHash(prepaint))
 ---

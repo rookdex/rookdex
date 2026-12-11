@@ -104,6 +104,27 @@ describe("buildIndex edition (edition spec §5)", () => {
 	})
 })
 
+describe("buildIndex story spoilers (spoiler switch spec §3)", () => {
+	it("carries a story spoiler into the index", () => {
+		const input = validInput()
+		const { aliases: _a, ...pelicanItem } = input.groups["animals/birds.json"].items[0]
+		input.groups["story/chapters.json"] = {
+			group: "chapters",
+			order: 1,
+			sort: "file",
+			items: [{ ...pelicanItem, id: "story/story-contact-1", name: "Contact Lucia" }],
+		}
+		input.shipped += "story/story-contact-1\n"
+		const built = buildSeed(input)
+		expect(built.errors).toEqual([])
+		const index = buildIndex(built, buildChunks(built.items))
+		const group = index.groups.find((g) => g.category === "story")
+		expect(group?.spoiler).toBe("story")
+		expect(group?.items[0]).toMatchObject({ id: "story/story-contact-1", spoiler: "story" })
+		expect(index.categories.find((c) => c.id === "story")?.spoiler).toBe("story")
+	})
+})
+
 describe("buildIndex vehicle types (category model spec §3)", () => {
 	it("carries a resolved type into the index, since tracker search reads only the index", () => {
 		const byId = new Map(indexItems(seedIndex).map((item) => [item.id, item]))

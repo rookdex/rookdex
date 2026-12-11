@@ -11,6 +11,26 @@ const cars = (input: FixtureInput) => input.groups["vehicles/cars.json"]
 const bikes = (input: FixtureInput) => input.groups["vehicles/bikes.json"]
 const birds = (input: FixtureInput) => input.groups["animals/birds.json"]
 const pelican = (input: FixtureInput) => birds(input).items[0]
+/** A story item with a neutral id, built from the pelican so its sources pass. */
+const storyItem = (
+	i: FixtureInput,
+	id: string,
+	name: string,
+	extra: Record<string, unknown> = {}
+) => {
+	const { aliases: _aliases, ...pelicanItem } = pelican(i)
+	i.shipped += `${id}
+`
+	return { ...pelicanItem, id, name, ...extra }
+}
+const storyFile = (
+	i: FixtureInput,
+	group: string,
+	items: unknown[],
+	extra: Record<string, unknown> = {}
+) => {
+	i.groups[`story/${group}.json`] = { group, order: 1, sort: "file", items, ...extra } as never
+}
 function addStandout(input: FixtureInput, specs: Record<string, unknown>) {
 	input.groups["vehicles/standout.json"] = {
 		group: "standout",
@@ -258,20 +278,10 @@ describe("buildSeed rejects", () => {
 			/animals\/pelican: online and platform-limited items wait for the Settings preference/,
 		],
 		[
-			"a story spoiler item",
-			(i: FixtureInput) => (pelican(i).spoiler = "story"),
-			/animals\/pelican: story spoilers wait for the Hide spoilers switch/,
-		],
-		[
-			"a story spoiler group",
-			(i: FixtureInput) => (birds(i).spoiler = "story"),
-			/animals\/birds: story spoilers wait for the Hide spoilers switch/,
-		],
-		[
 			"a story spoiler tip",
 			(i: FixtureInput) =>
 				(pelican(i).tips = [{ text: "Look up.", spoiler: "story", sources: [ign, radar] }]),
-			/animals\/pelican tip 1: story spoilers wait for the Hide spoilers switch/,
+			/animals\/pelican tip 1: a tip can't be a story spoiler; mark the item \(spoiler switch spec §3\)/,
 		],
 		[
 			"replaces naming an id that is not a retired item in the category",
@@ -281,12 +291,12 @@ describe("buildSeed rejects", () => {
 		[
 			"a gate spoiler item",
 			(i: FixtureInput) => (pelican(i).spoiler = "gate"),
-			/animals\/pelican: gate spoilers wait for their disclosure/,
+			/animals\/pelican: only tips can be gate spoilers \(spoiler switch spec §3\)/,
 		],
 		[
 			"a gate spoiler group",
 			(i: FixtureInput) => (birds(i).spoiler = "gate"),
-			/animals\/birds: gate spoilers wait for their disclosure/,
+			/animals\/birds: only tips can be gate spoilers \(spoiler switch spec §3\)/,
 		],
 		[
 			"a plus item, which has no tier yet",
@@ -299,15 +309,40 @@ describe("buildSeed rejects", () => {
 			/animals\/cougar: an edition item cannot sit in a counts: false group \(edition spec §8\)/,
 		],
 		[
-			"a group file in a story category",
+			"a spoiler item whose id names it",
+			(i: FixtureInput) => (pelican(i).spoiler = "story"),
+			/animals\/pelican: a spoiler item's id must not name it \(pelican\) \(spoiler switch spec §3\)/,
+		],
+		[
+			"a spoiler group whose id names one of its items",
+			(i: FixtureInput) => storyFile(i, "lucia", [storyItem(i, "story/story-contact-1", "Lucia")]),
+			/story\/lucia: a group holding spoilers must not name one \(lucia\) \(spoiler switch spec §3\)/,
+		],
+		[
+			"a spoiler set whose id names one of its items",
 			(i: FixtureInput) =>
-				(i.groups["story/chapters.json"] = {
-					group: "chapters",
-					order: 1,
-					sort: "file",
-					items: [],
-				}),
-			/story\/chapters\.json: story content waits for the Hide spoilers switch/,
+				storyFile(
+					i,
+					"chapters",
+					[storyItem(i, "story/story-contact-1", "Lucia", { set: "lucia" })],
+					{
+						sets: [{ id: "lucia" }],
+					}
+				),
+			/story\/chapters\/lucia: a set holding spoilers must not name one \(lucia\) \(spoiler switch spec §3\)/,
+		],
+		[
+			"an alias named in a spoiler id",
+			(i: FixtureInput) =>
+				storyFile(i, "chapters", [
+					storyItem(i, "story/story-cal-1", "Contact One", { aliases: ["Cal"] }),
+				]),
+			/story\/story-cal-1: a spoiler item's id must not name it \(cal\)/,
+		],
+		[
+			"a gate spoiler on a category",
+			(i: FixtureInput) => (i.categories.categories[0].spoiler = "gate"),
+			/categories\.json/,
 		],
 		[
 			"a set listed twice",
@@ -420,6 +455,54 @@ describe("buildSeed accepts", () => {
 				})
 			)
 		).toBe("")
+	})
+})
+
+describe("story spoilers (spoiler switch spec §3)", () => {
+	it("builds a story category and marks every item in it", () => {
+		const input = validInput()
+		storyFile(input, "chapters", [storyItem(input, "story/story-contact-1", "Contact Lucia")], {
+			total: 1,
+		})
+		const built = buildSeed(input)
+		expect(built.errors).toEqual([])
+		expect(built.categories.map((c) => c.id)).toContain("story")
+		expect(built.items.find((i) => i.id === "story/story-contact-1")?.spoiler).toBe("story")
+		expect(built.groups.find((g) => g.category === "story")).toMatchObject({
+			total: 1,
+			spoiler: "story",
+		})
+	})
+	it("lets story-contact-1 pass beside a name holding Contact", () => {
+		const input = validInput()
+		storyFile(input, "chapters", [storyItem(input, "story/story-contact-1", "The Contact")])
+		expect(buildSeed(input).errors).toEqual([])
+	})
+	it("lets story-contact-3 pass beside a name holding a number (ordinals are not names)", () => {
+		const input = validInput()
+		storyFile(input, "chapters", [storyItem(input, "story/story-contact-3", "3 Kings")])
+		expect(buildSeed(input).errors).toEqual([])
+	})
+	it("marks the items of a story group in a normal category", () => {
+		const input = validInput()
+		input.groups["animals/secrets.json"] = {
+			group: "secrets",
+			order: 99,
+			sort: "file",
+			spoiler: "story",
+			items: [storyItem(input, "animals/story-animal-1", "Hidden Beast")],
+		}
+		const built = buildSeed(input)
+		expect(built.errors).toEqual([])
+		expect(built.items.find((i) => i.id === "animals/story-animal-1")?.spoiler).toBe("story")
+		expect(built.items.find((i) => i.id.startsWith("animals/pelican"))?.spoiler).toBeUndefined()
+	})
+	it("accepts a story item with a neutral id in a normal group", () => {
+		const input = validInput()
+		birds(input).items.push(
+			storyItem(input, "animals/story-animal-2", "Night Heron King", { spoiler: "story" })
+		)
+		expect(buildSeed(input).errors).toEqual([])
 	})
 })
 

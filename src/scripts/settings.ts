@@ -288,7 +288,7 @@ export async function wireRemovedRow(row: HTMLElement, deps: RemovedDeps): Promi
 		list.replaceChildren(
 			...removed.map((item) => {
 				const li = document.createElement("li")
-				li.textContent = item.name
+				li.textContent = "name" in item ? item.name : (row.dataset.hiddenItem ?? "")
 				return li
 			})
 		)
