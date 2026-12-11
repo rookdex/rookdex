@@ -2,18 +2,83 @@ import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 const source = readFileSync(new URL("./ChipNav.astro", import.meta.url), "utf8")
+const style = source.slice(source.indexOf("<style>"))
+// Mobile-first: the phone rules come first, the 768 px block last.
+const wideAt = style.indexOf("@media (min-width: 768px)")
+const phone = style.slice(0, wideAt)
+const wide = style.slice(wideAt)
 
-/** The body of the scoped rule whose selector is exactly `selector`. */
-function rule(selector: string): string {
+/** The body of the first rule in `text` whose selector is exactly `selector`. */
+function rule(text: string, selector: string): string {
 	const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-	return source.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))?.[1] ?? ""
+	return text.match(new RegExp(`(?:^|[\\s}])${escaped}\\s*\\{([^}]*)\\}`))?.[1] ?? ""
 }
 
-describe("ChipNav at 200 % text on a 320 px phone", () => {
-	it("lets a long chip label break instead of widening the page", () => {
-		// "Tjenestekjøretøy" and "Neighborhoods" each pushed a Dex page past 320 px.
-		expect(rule(".chip-list li")).toMatch(/max-width:\s*100%/)
-		expect(rule(".chip-list a")).toMatch(/max-width:\s*100%/)
-		expect(rule(".chip-list a")).toMatch(/overflow-wrap:\s*anywhere/)
+describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)", () => {
+	it("has a 768 px block to wrap in", () => {
+		expect(wideAt).toBeGreaterThan(0)
+	})
+
+	it("never wraps below 768 px and scrolls instead, snapping chips to the start", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/flex-wrap:\s*nowrap/)
+		expect(row).toMatch(/overflow-x:\s*auto/)
+		expect(row).toMatch(/scroll-snap-type:\s*x proximity/)
+		expect(rule(phone, ".chip-list li")).toMatch(/flex:\s*none/)
+		expect(rule(phone, ".chip-list li")).toMatch(/scroll-snap-align:\s*start/)
+	})
+
+	it("keeps a label on one line, so 200 % text lengthens the row, never the page", () => {
+		// "Tjenestekjøretøy" and "Neighborhoods" each pushed a Dex page past 320 px when chips wrapped.
+		expect(rule(phone, ".chip-list a")).toMatch(/white-space:\s*nowrap/)
+		expect(rule(phone, ".chip-list a")).not.toMatch(/overflow-wrap/)
+	})
+
+	it("bleeds to the screen edges by exactly .wrap's phone padding", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/--chip-gutter:\s*min\(var\(--space-3\),\s*5vw\)/)
+		expect(row).toMatch(/margin-inline:\s*calc\(-1 \* var\(--chip-gutter\)\)/)
+		expect(row).toMatch(/padding-inline:\s*var\(--chip-gutter\) var\(--space-5\)/)
+	})
+
+	it("leaves room above and below for the focus ring, which the scroll box would clip", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/padding-block:\s*var\(--space-1\)/)
+		expect(row).toMatch(
+			/margin-block:\s*calc\(-1 \* var\(--space-1\)\) calc\(var\(--space-4\) - var\(--space-1\)\)/
+		)
+	})
+
+	it("fades the far edge and scrolls a focused chip clear of the fade", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/mask-image:\s*linear-gradient\(/)
+		expect(row).toMatch(
+			/scroll-padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--space-1\)\)/
+		)
+	})
+
+	it("hides the scrollbar on touch and shows a thin one with a mouse (plan P9)", () => {
+		expect(rule(phone, ".chip-list")).toMatch(/scrollbar-width:\s*none/)
+		expect(phone).toMatch(
+			/@media \(hover: hover\) and \(pointer: fine\)\s*\{\s*\.chip-list\s*\{\s*scrollbar-width:\s*thin;?\s*\}/
+		)
+	})
+})
+
+describe("ChipNav from 768 px: today's wrap", () => {
+	it("wraps and drops the scroll row", () => {
+		const row = rule(wide, ".chip-list")
+		expect(row).toMatch(/flex-wrap:\s*wrap/)
+		expect(row).toMatch(/overflow-x:\s*visible/)
+		expect(row).toMatch(/mask-image:\s*none/)
+		expect(row).toMatch(/margin:\s*0 0 var\(--space-4\)/)
+		expect(row).toMatch(/padding:\s*0;/)
+	})
+
+	it("lets a long chip label break instead of widening the page at 200 % text", () => {
+		expect(rule(wide, ".chip-list li")).toMatch(/max-width:\s*100%/)
+		expect(rule(wide, ".chip-list a")).toMatch(/max-width:\s*100%/)
+		expect(rule(wide, ".chip-list a")).toMatch(/overflow-wrap:\s*anywhere/)
+		expect(rule(wide, ".chip-list a")).toMatch(/white-space:\s*normal/)
 	})
 })

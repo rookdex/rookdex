@@ -15,8 +15,9 @@ interface Props {
 	landmark?: boolean
 }
 
-// A row of 44 px chip links (category pages spec §5.1, the Sources page's chips). Used for in-page
-// jumps and for links between pages.
+// A row of 44 px chip links (category pages spec §5.1, the Sources page's chips): one row that
+// scrolls sideways on phones, wrapping from 768 px (guides-nav spec §5). Used for in-page jumps and
+// for links between pages.
 const { label, chips, headingId, landmark = true } = Astro.props
 ---
 
@@ -55,24 +56,50 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		font-size: 1.125rem;
 	}
 
+	/* Phones: one row that scrolls sideways (guides-nav spec §5). It bleeds to the screen edges
+	   by .wrap's phone padding, so chips scroll out at the edge and the first one lines up with
+	   the heading. The far edge fades to show there is more. The end padding and the scroll
+	   padding clear the fade, so the last chip and a focused chip are never under it. The block
+	   padding gives the focus ring (2 px + 2 px offset) room the scroll box would clip; the
+	   negative block margin keeps the chips where they sat before. */
 	.chip-list {
+		--chip-gutter: min(var(--space-3), 5vw);
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		gap: var(--space-2);
-		margin: 0 0 var(--space-4);
-		padding: 0;
+		margin-block: calc(-1 * var(--space-1)) calc(var(--space-4) - var(--space-1));
+		margin-inline: calc(-1 * var(--chip-gutter));
+		padding-block: var(--space-1);
+		padding-inline: var(--chip-gutter) var(--space-5);
 		list-style: none;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--space-1));
+		scrollbar-width: none;
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			black calc(var(--chip-gutter) - var(--space-1)),
+			black calc(100% - var(--space-5)),
+			transparent
+		);
 	}
 
-	/* A long label breaks inside the chip instead of widening a phone at 200 % text. */
+	/* With a mouse, a thin scrollbar tells a narrow window the row scrolls (plan P9). */
+	@media (hover: hover) and (pointer: fine) {
+		.chip-list {
+			scrollbar-width: thin;
+		}
+	}
+
 	.chip-list li {
-		max-width: 100%;
+		flex: none;
+		scroll-snap-align: start;
 	}
 
 	.chip-list a {
 		display: inline-flex;
-		max-width: 100%;
-		overflow-wrap: anywhere;
 		align-items: center;
 		gap: var(--space-2);
 		min-height: var(--tap);
@@ -82,6 +109,7 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		background: var(--bg-raised);
 		color: var(--text);
 		font-size: 0.9375rem;
+		white-space: nowrap;
 		text-decoration: none;
 		transition: background-color 120ms, border-color 120ms;
 	}
@@ -109,5 +137,27 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		overflow-wrap: normal;
 		color: var(--text-muted);
 		font-size: 0.75rem;
+	}
+
+	/* From 768 px chips wrap, as before. A long label breaks inside the chip instead of widening
+	   the page at 200 % text ("Tjenestekjøretøy", "Neighborhoods"). */
+	@media (min-width: 768px) {
+		.chip-list {
+			flex-wrap: wrap;
+			margin: 0 0 var(--space-4);
+			padding: 0;
+			overflow-x: visible;
+			mask-image: none;
+		}
+
+		.chip-list li {
+			max-width: 100%;
+		}
+
+		.chip-list a {
+			max-width: 100%;
+			overflow-wrap: anywhere;
+			white-space: normal;
+		}
 	}
 </style>
