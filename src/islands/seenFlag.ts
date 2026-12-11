@@ -7,7 +7,7 @@ import {
 	type SpoilerMode,
 	type SpoilerSetting,
 	type SpoilerStore,
-} from "../model/spoilers"
+} from "../model/spoilerSetting"
 import type { ActiveProfileStore } from "../model/tracker"
 
 export const INSTALL_SEEN_KEY = "rookdex.install-prompt-seen"

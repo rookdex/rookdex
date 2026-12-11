@@ -1,46 +1,18 @@
 // The Hide spoilers seam (spoiler switch spec §4). Pure, Zod-free and seed-free, so islands and the
 // Dex page module can import it (src/test/island-imports.test.ts). The setting lives in localStorage
 // (src/islands/seenFlag.ts); this file only reads values handed to it.
+
+import {
+	HIDE_ALL,
+	type SpoilerMode,
+	type SpoilerSetting,
+	type SpoilerStore,
+} from "./spoilerSetting"
 import { groupKey, shown } from "./stats"
 import type { TrackItem } from "./trackItems"
 
-/** `show` means the switch is off. Anything else reads as hide, so a first visit always hides. */
-export type SpoilerMode = "hide" | "show"
-
-export interface SpoilerSetting {
-	mode: SpoilerMode
-	/** Opened lists as `groupKey(category, group)`. Read only while `mode` is hide. */
-	lists: string[]
-}
-
-/** Where the tracker reads and saves the setting. `open` returns false when the write failed. */
-export interface SpoilerStore {
-	read(): SpoilerSetting
-	open(keys: readonly string[]): boolean
-}
-
-export const HIDE_ALL: SpoilerSetting = Object.freeze({ mode: "hide", lists: [] }) as SpoilerSetting
-
-/** A group key: two slugs and one slash. Anything else in the stored list is dropped. */
-const LIST_KEY = /^[a-z0-9-]+\/[a-z0-9-]+$/
-
-export function parseMode(value: string | null): SpoilerMode {
-	return value === "show" ? "show" : "hide"
-}
-
-export function parseLists(text: string | null): string[] {
-	if (text === null) return []
-	let value: unknown
-	try {
-		value = JSON.parse(text)
-	} catch {
-		return []
-	}
-	if (!Array.isArray(value)) return []
-	return [
-		...new Set(value.filter((key): key is string => typeof key === "string" && LIST_KEY.test(key))),
-	]
-}
+export type { SpoilerMode, SpoilerSetting, SpoilerStore } from "./spoilerSetting"
+export { HIDE_ALL, parseLists, parseMode } from "./spoilerSetting"
 
 export function isSpoiler(item: Pick<TrackItem, "spoiler">): boolean {
 	return item.spoiler === "story"
