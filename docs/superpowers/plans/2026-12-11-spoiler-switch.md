@@ -91,7 +91,7 @@ The stress test of 11.12.2026 changed the tasks below. Each amendment names its 
 
 **A17, Task 11 (index files stay out of search):** add `X-Robots-Tag: noindex` under `/data/*` in `public/_headers`, with a public-files test. The names in the index and chunks are then kept out of search by a header, not by assumption (spec § 6). Check with `curl -I` after deploy.
 
-**A18, Task 11 (spec gaps):** add a non-goal to the spoiler switch spec: "Checklist lines' `spoiler` field follows the switch when the 100 % view ships." Add the § 11 cases that had no task: focus past the fill limit (Task 5, on the `Tracker.fill.test.tsx` pattern with a hash Show), the blocked line in nb (Task 5), and unique Show names on the Dex through `axeViolations` (Task 8). Add a manual NVDA pass over Settings and the Show buttons, done by me before the PR and recorded in its body.
+**A18, Tasks 5, 8 and 11 (spec gaps):** add a non-goal to the spoiler switch spec: "Checklist lines' `spoiler` field follows the switch when the 100 % view ships." Add the § 11 cases that had no task: focus past the fill limit (Task 5, on the `Tracker.fill.test.tsx` pattern with a hash Show), the blocked line in nb (Task 5), and unique Show names on the Dex through `axeViolations` (Task 8). Add a manual NVDA pass over Settings and the Show buttons, done by me before the PR and recorded in its body.
 
 ## Pre-flight amendments
 
