@@ -1328,7 +1328,7 @@
 			"set": "sports-cars",
 			"name": "Bravado Banshee",
 			"status": "confirmed",
-			"description": "A sports car styled after the Dodge Viper, in blue chrome and white.",
+			"description": "A sports car styled after the Dodge Viper.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1777,7 +1777,7 @@
 			"set": "suvs",
 			"name": "Pfister Astron",
 			"status": "confirmed",
-			"description": "A SUV styled after the Porsche Macan.",
+			"description": "An SUV styled after the Porsche Macan.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1968,7 +1968,7 @@
 			"set": "suvs",
 			"name": "Vapid Montagne",
 			"status": "confirmed",
-			"description": "A SUV styled after the Ford Explorer.",
+			"description": "An SUV styled after the Ford Explorer.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1992,7 +1992,7 @@
 			"set": "suvs",
 			"name": "Ubermacht Rebla GTS",
 			"status": "confirmed",
-			"description": "A SUV styled after the BMW X5.",
+			"description": "An SUV styled after the BMW X5.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -2016,7 +2016,7 @@
 			"set": "suvs",
 			"name": "Benefactor XLS",
 			"status": "confirmed",
-			"description": "A SUV styled after the Mercedes-Benz GL-Class.",
+			"description": "An SUV styled after the Mercedes-Benz GL-Class.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -2429,7 +2429,7 @@
 			"name": "Canis Seminole Frontier",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A SUV styled after the Jeep Cherokee (XJ).",
+			"description": "An SUV styled after the Jeep Cherokee (XJ).",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
