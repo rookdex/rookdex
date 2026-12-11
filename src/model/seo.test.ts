@@ -36,6 +36,7 @@ describe("indexablePaths (SEO spec §4.1, category pages spec §9)", () => {
 			"news",
 			"privacy",
 			"guides",
+			"cheats",
 			"guides/before-you-start",
 		])
 	})

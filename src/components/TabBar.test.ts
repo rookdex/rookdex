@@ -96,4 +96,15 @@ describe("TabBar (guides-nav spec §2)", () => {
 		expect(lit?.getAttribute("aria-current")).toBe("true")
 		expect(doc.querySelector("[data-menu-button]")?.classList.contains("lit")).toBe(false)
 	})
+
+	it("has a page behind every Menu row", async () => {
+		const { existsSync } = await import("node:fs")
+		for (const id of ["news", "cheats", "settings"]) {
+			const page = `../pages/[locale]/${id}`
+			const found = [`${page}.astro`, `${page}/index.astro`].some((file) =>
+				existsSync(new URL(file, import.meta.url))
+			)
+			expect(found, id).toBe(true)
+		}
+	})
 })

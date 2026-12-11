@@ -1,0 +1,31 @@
+---
+import { type Locale, translator } from "../../i18n"
+import type { CheatInput, Direction } from "../../model/cheats"
+
+interface Props {
+	input: CheatInput
+	locale: Locale
+}
+
+// One line for both platforms (guides-nav spec §4.2): "Hold L1 + R1 / LB + RB, then dial ↑ → ↓ ←".
+// Each arrow is hidden from screen readers and followed by its direction's name, visually hidden.
+const ARROWS: Record<Direction, string> = { up: "↑", right: "→", down: "↓", left: "←" }
+const { input, locale } = Astro.props
+const { t } = translator(locale)
+const buttons = input.hold
+	? `${input.hold.ps.join(" + ")} / ${input.hold.xbox.join(" + ")}`
+	: undefined
+---
+
+<span class="cheat-input">
+	{buttons ? t("cheats.holdThenDial", { buttons }) : t("cheats.dial")}
+	{
+		input.dial.map((direction, index) => (
+			<>
+				{" "}
+				<span class="arrow" aria-hidden="true">{ARROWS[direction]}</span>
+				<span class="visually-hidden">{`${index === 0 ? "" : ","} ${t(`cheats.dir.${direction}`)}`}</span>
+			</>
+		))
+	}
+</span>

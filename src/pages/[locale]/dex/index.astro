@@ -192,46 +192,10 @@ const itemLang = seedLang(locale)
 		}
 	}
 
-	.dex-search {
-		display: grid;
-		gap: var(--space-2);
-		margin-block: var(--space-3);
-	}
-
-	.dex-search-count {
-		margin: 0;
-		color: var(--text-muted);
-		font-size: 0.875rem;
-	}
-
-	.dex-results {
-		display: grid;
-		gap: 12px;
-		margin: 0 0 var(--space-4);
-		padding: 0;
-		list-style: none;
-	}
-
-	/* Enter lands here. A ring round the whole list reads as a fault; the next Tab reaches the first
-	   row, which carries its own ring. */
-	.dex-results:focus {
-		outline: none;
-	}
-
-	@media (min-width: 768px) {
-		.dex-results {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
 	/* From 1600 px main widens with the card pages (Base cardsWide): every 20rem adds a result
 	   column, and the tiles take up to four columns, then up to six from 1920 px. The page picks
 	   each count (tileColumns) so no tile sits alone in a row. */
 	@media (min-width: 1600px) {
-		.dex-results {
-			grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
-		}
-
 		.dex-index[data-cols-lg="3"] {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
@@ -308,31 +272,6 @@ const itemLang = seedLang(locale)
 		margin: 0;
 	}
 
-	.dex-no-match {
-		display: grid;
-		justify-items: start;
-		gap: var(--space-2);
-		margin: 0 0 var(--space-4);
-		color: var(--text-muted);
-		font-size: 0.875rem;
-	}
-
-	/* A 100-character query with no spaces still wraps inside 320 px. */
-	.dex-no-match p {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
-
-	.dex-no-match button {
-		min-height: var(--tap);
-		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		background: var(--bg-raised);
-		color: var(--text);
-		font: inherit;
-	}
-
 	/* Rows stack from the top, so the name and counts line up across a row of tiles whether or not
 	   a tile has a groups line. */
 	.dex-tile {
@@ -353,8 +292,7 @@ const itemLang = seedLang(locale)
 
 	@media (hover: hover) {
 		.dex-tile:hover,
-		.dex-row:hover,
-		.dex-no-match button:hover {
+		.dex-row:hover {
 			background: var(--bg-hover);
 			border-color: color-mix(in srgb, var(--accent) 50%, transparent);
 		}
@@ -362,16 +300,14 @@ const itemLang = seedLang(locale)
 
 	@media (hover: none) {
 		.dex-tile:active,
-		.dex-row:active,
-		.dex-no-match button:active {
+		.dex-row:active {
 			background: var(--bg-hover);
 		}
 	}
 
 	/* Same lift as the chips: the global ring alone is thin on a large card. */
 	.dex-tile:focus-visible,
-	.dex-row:focus-visible,
-	.dex-no-match button:focus-visible {
+	.dex-row:focus-visible {
 		background: var(--bg-hover);
 	}
 

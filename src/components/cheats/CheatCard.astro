@@ -1,0 +1,107 @@
+---
+import { type Locale, seedLang, translator } from "../../i18n"
+import { type Cheat, isConfirmed } from "../../model/cheats"
+import { allowlist } from "../../model/seed"
+import { attachTiers } from "../../model/tiers"
+import SourceList from "../SourceList.astro"
+import CheatInput from "./CheatInput.astro"
+
+interface Props {
+	cheat: Cheat
+	locale: Locale
+	/** An h3 under its group's h2 on the page; a plain line in the flat search results. */
+	heading: boolean
+}
+
+// One cheat (guides-nav spec §4.2): name, effect, input and unlock, each field with its own sources.
+// No source, no line. A field from one outlet carries the text tag, never color alone.
+const { cheat, locale, heading } = Astro.props
+const { t } = translator(locale)
+const lang = seedLang(locale)
+const own = [...(cheat.input?.sources ?? []), ...(cheat.unlock?.sources ?? [])]
+const unique = own.filter((source, index) => own.findIndex((s) => s.url === source.url) === index)
+const tiered = attachTiers(cheat.id, unique, allowlist)
+if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
+---
+
+<div class="cheat" id={heading ? `cheat-${cheat.id}` : undefined}>
+	{
+		heading ? (
+			<h3 class="cheat-name" lang={lang}>{cheat.name}</h3>
+		) : (
+			<p class="cheat-name" lang={lang}>{cheat.name}</p>
+		)
+	}
+	<p class="cheat-effect">{cheat.effect[locale]}</p>
+	{
+		cheat.input && (
+			<p class="cheat-line">
+				<span class="cheat-label">{t("cheats.inputLabel")}</span>{" "}
+				<CheatInput input={cheat.input} locale={locale} />
+				{!isConfirmed(cheat.input.sources) && (
+					<>
+						<span class="visually-hidden">, </span>
+						<span class="tag">{t("cheats.unconfirmed")}</span>
+					</>
+				)}
+			</p>
+		)
+	}
+	{
+		cheat.unlock && (
+			<p class="cheat-line">
+				<span class="cheat-label">{t("cheats.unlockLabel")}</span> {cheat.unlock[locale]}
+				{!isConfirmed(cheat.unlock.sources) && (
+					<>
+						<span class="visually-hidden">, </span>
+						<span class="tag">{t("cheats.unconfirmed")}</span>
+					</>
+				)}
+			</p>
+		)
+	}
+	{tiered.sources.length > 0 && <SourceList sources={tiered.sources} locale={locale} lang={lang} />}
+</div>
+
+<style>
+	.cheat {
+		display: grid;
+		gap: var(--space-1);
+		height: 100%;
+		padding: var(--space-3);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--bg-raised);
+	}
+
+	.cheat-name {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 700;
+	}
+
+	.cheat-effect,
+	.cheat-line {
+		margin: 0;
+	}
+
+	/* The labels rule: the field name stands apart from its value by color and weight. */
+	.cheat-label {
+		color: var(--text-muted);
+		font-weight: 500;
+	}
+
+	.cheat-input .arrow {
+		font-weight: 700;
+	}
+
+	.tag {
+		display: inline-block;
+		margin-inline-start: var(--space-2);
+		padding: 0 var(--space-2);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		color: var(--text-muted);
+		font-size: 0.75rem;
+	}
+</style>

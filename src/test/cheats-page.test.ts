@@ -1,0 +1,132 @@
+// @vitest-environment node
+import { JSDOM } from "jsdom"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import raw from "../data/cheats.json"
+import { cheatFileSchema } from "../model/cheats"
+import Cheats from "../pages/[locale]/cheats.astro"
+import { wireDexSearch } from "../scripts/dex-search"
+import { axeViolations } from "./axe"
+import { renderDoc } from "./render"
+
+vi.mock("astro:content", async () => {
+	const { cheatFileSchema: schema } = await import("../model/cheats")
+	const data = schema.parse((await import("../data/cheats.json")).default)
+	return {
+		getCollection: async (name: string) =>
+			(name === "cheatGroups" ? data.groups : data.cheats).map((entry) => ({
+				id: entry.id,
+				data: entry,
+			})),
+	}
+})
+
+afterEach(() => {
+	vi.unstubAllGlobals()
+})
+
+const data = cheatFileSchema.parse(raw)
+const page = (locale: "en" | "nb") => renderDoc(Cheats, { params: { locale } })
+const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
+
+/** The page in a live DOM with the search wired, as the browser runs it. */
+async function live(locale: "en" | "nb") {
+	const html = `<!doctype html>${(await page(locale)).documentElement.outerHTML}`
+	const { window } = new JSDOM(html)
+	const root = window.document.querySelector<HTMLElement>("[data-dex-search]")
+	if (!root) throw new Error("no search root")
+	vi.stubGlobal("document", window.document)
+	wireDexSearch(root, { innerHeight: 800, addEventListener: () => {} })
+	const input = root.querySelector<HTMLInputElement>("[data-dex-input]") as HTMLInputElement
+	const query = (value: string) => {
+		input.value = value
+		input.dispatchEvent(new window.Event("input"))
+	}
+	const shown = () =>
+		[...root.querySelectorAll<HTMLElement>("[data-dex-results] > li")].filter((li) => !li.hidden)
+	return { root, query, shown, window }
+}
+
+describe("Cheats page (guides-nav spec §4.1)", () => {
+	it("lights Menu and marks the Cheats row", async () => {
+		const doc = await page("en")
+		expect(doc.querySelector("[data-menu-button]")?.classList.contains("lit")).toBe(true)
+		expect(text(doc.querySelector('[data-menu-panel] [aria-current="page"]'))).toBe("Cheats")
+	})
+
+	it("puts each cheat's name in an h3 under its group's h2", async () => {
+		const doc = await page("en")
+		const sections = [...doc.querySelectorAll("section.cheat-group")]
+		expect(sections).toHaveLength(5)
+		expect(sections.reduce((n, s) => n + s.querySelectorAll("h3").length, 0)).toBe(61)
+		for (const section of sections) expect(section.querySelector("h2")).not.toBeNull()
+	})
+
+	it("renders each group's shared sources once, under its h2", async () => {
+		const doc = await page("en")
+		const first = doc.querySelector("section.cheat-group")
+		expect(first?.querySelectorAll(".group-sources a")).toHaveLength(data.groups[0].sources.length)
+	})
+
+	it("names the cheats in English on nb", async () => {
+		const doc = await page("nb")
+		for (const h3 of doc.querySelectorAll("section.cheat-group h3")) {
+			expect(h3.getAttribute("lang")).toBe("en")
+		}
+	})
+
+	it("gives every group a jump chip with its count", async () => {
+		const doc = await page("en")
+		const chips = [...doc.querySelectorAll(".chip-list a")]
+		expect(chips.map((a) => a.getAttribute("href"))).toEqual(
+			data.groups.map((g) => `#group-${g.id}`)
+		)
+		expect(chips.map((a) => text(a.querySelector(".count")))).toEqual(["10", "11", "21", "3", "16"])
+	})
+
+	it("ships the search field hidden, for the script to show", async () => {
+		const doc = await page("en")
+		expect(doc.querySelector("[data-cheat-search]")?.hasAttribute("hidden")).toBe(true)
+	})
+
+	it.each(["en", "nb"] as const)("has no axe violations in %s", async (locale) => {
+		const doc = await page(locale)
+		expect(await axeViolations(`<!doctype html>${doc.documentElement.outerHTML}`)).toEqual([])
+	})
+
+	it("has no axe violations with the Menu panel open", async () => {
+		const doc = await page("en")
+		doc.querySelector("[data-menu-panel]")?.removeAttribute("popover")
+		expect(await axeViolations(`<!doctype html>${doc.documentElement.outerHTML}`)).toEqual([])
+	})
+})
+
+describe("Cheats search (spec §4.1)", () => {
+	it("finds all 16 screen filters with 'filter'", async () => {
+		const { query, shown } = await live("en")
+		query("filter")
+		expect(shown()).toHaveLength(16)
+	})
+
+	it.each(["penger", "250000", "250 000", "money"])("finds $250,000 with %j", async (word) => {
+		const { query, shown } = await live("nb")
+		query(word)
+		expect(shown().map((li) => text(li.querySelector(".cheat-name")))).toContain("$250,000")
+	})
+
+	it("hides the groups and the chips while a query is active", async () => {
+		const { root, query } = await live("en")
+		const tiles = root.querySelector<HTMLElement>("[data-dex-tiles]")
+		query("filter")
+		expect(tiles?.hidden).toBe(true)
+		query("")
+		expect(tiles?.hidden).toBe(false)
+	})
+
+	it("shows a query with markup or $& as text (Review Focus 4)", async () => {
+		const { root, query } = await live("en")
+		query("<b>$&")
+		const empty = root.querySelector("[data-dex-empty-text]")
+		expect(empty?.textContent).toContain("<b>$&")
+		expect(empty?.querySelector("b")).toBeNull()
+	})
+})

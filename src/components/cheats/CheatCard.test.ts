@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest"
+import { cheatSchema } from "../../model/cheats"
+import { renderDoc } from "../../test/render"
+import CheatCard from "./CheatCard.astro"
+
+const one = [{ url: "https://allthings.how/gta-6-cheats/", title: "Cheats" }]
+const two = [...one, { url: "https://www.ign.com/wikis/gta-6/Cheats", title: "Cheats" }]
+const cheat = (extra: object) =>
+	cheatSchema.parse({
+		id: "noir",
+		group: "screen-filters",
+		name: "Noir",
+		effect: { en: "Turns the screen black and white.", nb: "Gjør skjermen svart-hvit." },
+		...extra,
+	})
+const input = (sources: object[]) => ({
+	input: {
+		hold: { ps: ["L1", "R1"], xbox: ["LB", "RB"] },
+		dial: ["up", "right", "down", "left"],
+		sources,
+	},
+})
+const card = (props: object, locale = "en") =>
+	renderDoc(CheatCard, { props: { locale, heading: true, ...props } })
+const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
+
+describe("CheatCard (guides-nav spec §4.2)", () => {
+	it("names the cheat in an h3, in English on nb", async () => {
+		const doc = await card({ cheat: cheat({}) }, "nb")
+		const name = doc.querySelector("h3")
+		expect(text(name)).toBe("Noir")
+		expect(name?.getAttribute("lang")).toBe("en")
+		expect(text(doc.querySelector(".cheat-effect"))).toBe("Gjør skjermen svart-hvit.")
+	})
+
+	it("names it in a plain line in the search results, with no id", async () => {
+		const doc = await card({ cheat: cheat({}), heading: false })
+		expect(doc.querySelector("h3")).toBeNull()
+		expect(text(doc.querySelector(".cheat-name"))).toBe("Noir")
+		expect(doc.querySelector("[id]")).toBeNull()
+	})
+
+	it("shows only name and effect when no field has a source (Review Focus 5)", async () => {
+		const doc = await card({ cheat: cheat({}) })
+		expect(doc.querySelector(".cheat-line")).toBeNull()
+		expect(doc.querySelector(".tag")).toBeNull()
+		expect(doc.querySelector(".source-list")).toBeNull()
+	})
+
+	it("reads the input as one line, arrows hidden and directions named", async () => {
+		const doc = await card({ cheat: cheat(input(two)) })
+		const line = doc.querySelector(".cheat-input")
+		expect(text(line)).toContain("Hold L1 + R1 / LB + RB, then dial")
+		const arrows = [...(line?.querySelectorAll('[aria-hidden="true"]') ?? [])].map((a) => text(a))
+		expect(arrows).toEqual(["↑", "→", "↓", "←"])
+		const hidden = [...(line?.querySelectorAll(".visually-hidden") ?? [])].map((s) => text(s))
+		expect(hidden.join(" ")).toMatch(/Up.*Right.*Down.*Left/)
+		expect(line?.querySelector("span[aria-label]")).toBeNull()
+	})
+
+	it("names the directions in Norwegian on nb", async () => {
+		const doc = await card({ cheat: cheat(input(two)) }, "nb")
+		expect(text(doc.querySelector(".cheat-input .visually-hidden"))).toContain("Opp")
+	})
+
+	it("tags a field from one outlet, and not one from two", async () => {
+		expect(text((await card({ cheat: cheat(input(one)) })).querySelector(".tag"))).toBe(
+			"Not confirmed yet"
+		)
+		expect((await card({ cheat: cheat(input(two)) })).querySelector(".tag")).toBeNull()
+	})
+
+	it("lists the field's own sources on the card", async () => {
+		const doc = await card({ cheat: cheat(input(two)) })
+		expect(doc.querySelectorAll(".source-list a")).toHaveLength(2)
+	})
+})
