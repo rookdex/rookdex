@@ -189,7 +189,7 @@ describe("shipped seed", () => {
 			"wildlife/great-white-shark",
 		])
 	})
-	it("lists all 61 cheats in the game's five Cheats tabs, every one by name", () => {
+	it("lists all 61 cheats in the game's five Cheats tabs, each with a description", () => {
 		const tabs = seedGroups.filter((group) => group.category === "cheats")
 		expect(tabs.map((group) => [group.id, group.total])).toEqual([
 			["player", 10],

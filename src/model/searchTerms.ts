@@ -319,7 +319,7 @@ export const SEARCH_TERMS: SearchTerms = {
 	// is keyed "cheats/combat", so it takes none of the Combat challenges' words.
 	player: [...CHEAT, "player", "spiller"],
 	"cheats/combat": [...CHEAT, "combat", "kamp"],
-	"spawn-vehicle": [...CHEAT, "spawn vehicle", "spawn", "kjøretøy"],
+	"spawn-vehicle": [...CHEAT, "spawn vehicle", "spawn", "skaff kjøretøy", "kjøretøy"],
 	environment: [...CHEAT, "environment", "weather", "time of day", "miljø", "vær"],
 	"screen-filters": [
 		...CHEAT,
@@ -969,6 +969,9 @@ const BY_TYPE: ReadonlyArray<readonly [words: readonly string[], ids: readonly s
 	// Gellhorn's three race series share one venue set, so each Keep It PG race carries the series
 	// name. Superbikes and Supercars stay off: search matches inside words, so "bike" and "car"
 	// would list those races next to the vehicles.
+	// The money cheat's only name is "$250,000", and search keeps the comma, so the plain number and
+	// the money words need their own terms.
+	[["money", "cash", "250000", "250k", "penger", "kontanter"], ["cheats/250000"]],
 	[
 		["keep it pg"],
 		[

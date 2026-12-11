@@ -867,8 +867,8 @@ game puts its Cheats tile in the Progress menu (the tile shows up only after the
 | Screen Filters | 16 of 16 | IGN; AllThingsHow; etalongame |
 
 - **Names:** all three guides give the same 61 names in the same five groups, with two
-  exceptions. IGN calls two cheats Exploding Sports Balls and Fast Space, while AllThingsHow,
-  etalongame and Beebom call them Exploding Balls and Fast Forward. The majority names ship and
+  exceptions. IGN calls two cheats Exploding Sports Balls and Fast Space, while AllThingsHow and
+  etalongame call them Exploding Balls and Fast Forward. The majority names ship and
   IGN's are search aliases.
 - **Lazer:** the jet is Hauners P-996 Lazer, the casing the Vehicles category uses. Most cheat
   lists write LAZER; search ignores case.

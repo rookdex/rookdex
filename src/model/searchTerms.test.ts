@@ -64,6 +64,10 @@ describe("search terms (spec §3.2)", () => {
 			expect(words).toContain("cheat")
 			expect(words).toContain("juksekode")
 		}
+		const money = seedItems.find((item) => item.id === "cheats/250000")
+		expect(money && searchFields(money, SEARCH_TERMS, ITEM_TERMS)).toEqual(
+			expect.arrayContaining(["250000", "money", "penger"])
+		)
 		for (const words of fields("vehicles")) {
 			expect(words).toContain("vehicle")
 			expect(words).toContain("kjøretøy")
