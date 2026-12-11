@@ -22,7 +22,7 @@ const input = (sources: object[]) => ({
 	},
 })
 const card = (props: object, locale = "en") =>
-	renderDoc(CheatCard, { props: { locale, heading: true, groupUrls: [], ...props } })
+	renderDoc(CheatCard, { props: { locale, groupUrls: [], ...props } })
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
 
 describe("CheatCard (guides-nav spec §4.2)", () => {
@@ -35,7 +35,7 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 	})
 
 	it("names it in a plain line in the search results, with no id", async () => {
-		const doc = await card({ cheat: cheat({}), heading: false })
+		const doc = await card({ cheat: cheat({}), groupUrls: undefined })
 		expect(doc.querySelector("h3")).toBeNull()
 		expect(text(doc.querySelector(".cheat-name"))).toBe("Noir")
 		expect(doc.querySelector("[id]")).toBeNull()

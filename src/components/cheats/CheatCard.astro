@@ -9,24 +9,24 @@ import CheatInput from "./CheatInput.astro"
 interface Props {
 	cheat: Cheat
 	locale: Locale
-	/** An h3 under its group's h2 on the page; a plain line in the flat search results. */
-	heading: boolean
 	/**
-	 * The URLs its group already lists under the h2: the card does not repeat them. Pass these only
-	 * where that group list is on screen. The search results hide it, so their cards pass [].
+	 * The URLs its group lists under the h2. Present: the card sits under that h2 as an h3 with an id
+	 * and leaves those sources off. Absent: a plain line in the flat search results, where the group
+	 * list is hidden, so the card shows all its sources.
 	 */
-	groupUrls: string[]
+	groupUrls?: string[]
 }
 
 // One cheat (guides-nav spec §4.2): name, effect, input and unlock, each field with its own sources.
 // A source its group already lists is left off the card. No source, no line. A field from one outlet carries the text tag, never color alone.
-const { cheat, locale, heading, groupUrls } = Astro.props
+const { cheat, locale, groupUrls } = Astro.props
+const heading = groupUrls !== undefined
 const { t } = translator(locale)
 const lang = seedLang(locale)
 const own = [...(cheat.input?.sources ?? []), ...(cheat.unlock?.sources ?? [])]
 const unique = own.filter(
 	(source, index) =>
-		own.findIndex((s) => s.url === source.url) === index && !groupUrls.includes(source.url)
+		own.findIndex((s) => s.url === source.url) === index && !groupUrls?.includes(source.url)
 )
 const tiered = attachTiers(cheat.id, unique, allowlist)
 if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
