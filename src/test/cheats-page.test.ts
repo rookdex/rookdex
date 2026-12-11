@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs"
 import { JSDOM } from "jsdom"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import raw from "../data/cheats.json"
@@ -147,5 +148,12 @@ describe("Cheats search (spec §4.1)", () => {
 		const empty = root.querySelector("[data-dex-empty-text]")
 		expect(empty?.textContent).toContain("<b>$&")
 		expect(empty?.querySelector("b")).toBeNull()
+	})
+})
+
+describe("Cheats page search results spacing", () => {
+	it("keeps the .dex-results bottom margin the scoped .cheat-cards margin would drop", () => {
+		const css = readFileSync(new URL("../pages/[locale]/cheats.astro", import.meta.url), "utf8")
+		expect(css).toMatch(/\.cheat-cards\.dex-results \{\s*margin: 0 0 var\(--space-4\);/)
 	})
 })

@@ -164,4 +164,10 @@ const intro = [
 		padding: 0;
 		list-style: none;
 	}
+
+	/* The search results share the class, and this scoped margin would otherwise beat the global
+	   .dex-results rule, dropping its bottom margin to 0. */
+	.cheat-cards.dex-results {
+		margin: 0 0 var(--space-4);
+	}
 </style>
