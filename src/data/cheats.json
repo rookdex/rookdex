@@ -117,7 +117,7 @@
 			},
 			"effect": {
 				"en": "Adds $250,000 to your money right away.",
-				"nb": "Gir deg 250 000 dollar med en gang."
+				"nb": "Gir deg 250 000 dollar med en gang."
 			}
 		},
 		{
@@ -125,7 +125,7 @@
 			"group": "player",
 			"name": "Drunk",
 			"effect": {
-				"en": "Your partner and you are both drunk at once.",
+				"en": "Makes you and your partner drunk right away.",
 				"nb": "Du og partneren din blir fulle med en gang."
 			}
 		},
@@ -144,7 +144,7 @@
 			"name": "Raise Wanted Level",
 			"effect": {
 				"en": "Raises your wanted level everywhere on the map.",
-				"nb": "Øker ettersøktnivået ditt over hele kartet."
+				"nb": "Øker etterlysningsnivået ditt over hele kartet."
 			}
 		},
 		{
@@ -180,7 +180,7 @@
 			"name": "Body Armor",
 			"effect": {
 				"en": "Equips you with body armor.",
-				"nb": "Gir deg skuddsikker vest."
+				"nb": "Gir deg en skuddsikker vest."
 			}
 		},
 		{
@@ -189,7 +189,7 @@
 			"name": "Repair Vehicle",
 			"effect": {
 				"en": "Fully repairs the vehicle you are in.",
-				"nb": "Reparerer hele kjøretøyet du sitter i."
+				"nb": "Gjør kjøretøyet du sitter i som nytt."
 			}
 		},
 		{
@@ -243,7 +243,7 @@
 			"name": "Incendiary Ammo",
 			"effect": {
 				"en": "Every round you fire is incendiary.",
-				"nb": "Alle skuddene dine blir brannammunisjon."
+				"nb": "Du skyter med brannammunisjon."
 			}
 		},
 		{
@@ -292,7 +292,7 @@
 			},
 			"effect": {
 				"en": "Sports balls explode when they hit something.",
-				"nb": "Sportsballer eksploderer når de treffer noe."
+				"nb": "Baller eksploderer når de treffer noe."
 			}
 		},
 		{
@@ -508,7 +508,7 @@
 			"name": "Pause Time of Day",
 			"effect": {
 				"en": "Freezes the clock where it is now.",
-				"nb": "Stopper klokken på det tidspunktet det er nå."
+				"nb": "Stopper klokken der den står nå."
 			}
 		},
 		{
@@ -516,8 +516,8 @@
 			"group": "environment",
 			"name": "Cycle Weather",
 			"effect": {
-				"en": "Switches the weather to the next type.",
-				"nb": "Bytter til neste type vær."
+				"en": "Changes the weather.",
+				"nb": "Bytter til en annen værtype."
 			}
 		},
 		{
@@ -629,7 +629,7 @@
 			},
 			"effect": {
 				"en": "Blurs motion and makes the clouds race by.",
-				"nb": "Legger på bevegelsesuskarphet og får skyene til å gå fortere."
+				"nb": "Legger på bevegelsesuskarphet og får skyene til å drive fortere."
 			}
 		},
 		{
@@ -665,7 +665,7 @@
 			"name": "Hellscape",
 			"effect": {
 				"en": "Tints everything red and orange behind a heat haze.",
-				"nb": "Farger verden rød og oransje bak en varmedis."
+				"nb": "Farger verden rød og oransje bak et varmeflimmer."
 			}
 		}
 	]
