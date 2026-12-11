@@ -63,6 +63,17 @@ describe("the Settings switch (spoiler switch spec §2)", () => {
 		pageshow()
 		expect(box.checked).toBe(false)
 	})
+	it("sync and a restored page clear a stale status line", () => {
+		const { box, status, sync } = mount()
+		flip(box)
+		expect(status.textContent).toBe("Spoilers shown")
+		localStorage.clear()
+		sync()
+		expect(status.textContent).toBe("")
+		flip(box)
+		pageshow()
+		expect(status.textContent).toBe("")
+	})
 	it("the returned sync reads storage again after Delete all", () => {
 		localStorage.setItem(SPOILERS_KEY, "show")
 		const { box, sync } = mount()

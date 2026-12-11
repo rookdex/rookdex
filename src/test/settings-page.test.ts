@@ -172,7 +172,7 @@ describe("Settings page (spec §7)", () => {
 
 	// Retires the seed's first live item as well; it fails if the page stops shipping
 	// retiredItems(seedItems).
-	it("ships a retired spoiler item as a hash in the data block", async () => {
+	it("ships a retired spoiler item as a hash in the data block (spoiler switch spec §3)", async () => {
 		const { seedItems } = await import("../model/seed")
 		const first = seedItems.find((item) => !item.retired)
 		if (!first) throw new Error("The seed has no live item")
@@ -521,6 +521,18 @@ describe("Settings rows at large text", () => {
 		const wide = source.slice(source.indexOf("@media (min-width: 18em) {"))
 		expect(wide).toMatch(/^@media \(min-width: 18em\) \{\s*\.row \{\s*flex-direction: row;/)
 		expect(wide).toMatch(/dl \.row \{\s*grid-template-columns: minmax\(min-content, 1fr\) auto;/)
+	})
+})
+
+describe("Delete all and the Spoilers box (spoiler switch spec §2, A23)", () => {
+	it("runs the removed-row refresh and the spoiler sync in one onDeleted callback", () => {
+		const source = readFileSync(
+			new URL("../pages/[locale]/settings.astro", import.meta.url),
+			"utf8"
+		)
+		expect(source).toMatch(
+			/wireDeleteDialog\(danger, .*, \(\) => \{\s*refreshRemoved\?\.\(\)\s*syncSpoilers\(\)\s*\}\)/
+		)
 	})
 })
 

@@ -11,6 +11,8 @@ export function wireSpoilerSetting(
 	if (!box || !status) return () => {}
 	const sync = () => {
 		box.checked = readSpoilerSetting().mode === "hide"
+		// A message about an earlier change no longer describes the box.
+		status.textContent = ""
 	}
 	box.addEventListener("change", () => {
 		const mode = box.checked ? "hide" : "show"

@@ -851,7 +851,7 @@ describe("wireRemovedRow (spec §6)", () => {
 	})
 
 	// A retired spoiler item ships as a hash only, so its row never names it (spoiler switch spec §3, P3, A12, A19).
-	describe("a retired spoiler entry", () => {
+	describe("a retired spoiler entry (spoiler switch spec §3)", () => {
 		const hashed = async () => ({ hash: await webRetiredKey("places/ptt-raid"), spoiler: true })
 		const lang = (row: HTMLElement) => [...row.querySelectorAll("li")].map((li) => li.lang)
 
