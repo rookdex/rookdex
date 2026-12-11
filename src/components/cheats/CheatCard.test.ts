@@ -107,7 +107,7 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 	it("styles the arrows in CheatInput, where the scoped rule can reach them", () => {
 		const own = readFileSync(new URL("./CheatInput.astro", import.meta.url), "utf8")
 		const card = readFileSync(new URL("./CheatCard.astro", import.meta.url), "utf8")
-		expect(own.slice(own.indexOf("<style>"))).toMatch(/\.arrow \{[^}]*font-weight: 700/)
+		expect(own.slice(own.search(/<style[\s>]/))).toMatch(/\.arrow \{[^}]*font-weight: 700/)
 		expect(card).not.toMatch(/\.arrow\b/)
 	})
 

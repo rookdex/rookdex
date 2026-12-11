@@ -86,10 +86,10 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		);
 	}
 
-	/* While a chip has keyboard focus the row stops snapping: proximity snap pulled the chip back
-	   under the fade after scripts/chip-focus.ts scrolled it clear (measured at 320 px). Keyboard
-	   only, as the script is: a tapped chip leaves snapping on. */
-	.chip-list:has(a:focus-visible) {
+	/* While a chip has focus the row stops snapping: proximity snap pulled a keyboard-focused chip
+	   back under the fade after scripts/chip-focus.ts scrolled it clear (measured at 320 px). Any
+	   focus, not only keyboard focus: a browser without :has() would drop a narrower rule whole. */
+	.chip-list:focus-within {
 		scroll-snap-type: none;
 	}
 
