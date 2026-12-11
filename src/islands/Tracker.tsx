@@ -4,6 +4,7 @@ import {
 	type ReactNode,
 	type RefObject,
 	useEffect,
+	useLayoutEffect,
 	useMemo,
 	useRef,
 	useState,
@@ -14,8 +15,15 @@ import { type Edition, hiddenByEdition } from "../model/edition"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
 import { openingView } from "../model/savedView"
-import { type EmptyState, emptyState, type SearchView } from "../model/search"
+import {
+	type EmptyState,
+	emptyState,
+	normalize,
+	type SearchView,
+	type SpoilerMatch,
+} from "../model/search"
 import { perSet } from "../model/sets"
+import { hiddenBySpoilers } from "../model/spoilers"
 import { countItems, groupKey, perCategory, perGroup, recentFinds, shown } from "../model/stats"
 import {
 	chipGroups,
@@ -121,6 +129,12 @@ function arriveAt(box: HTMLElement) {
 	}
 }
 
+const NO_IDS: ReadonlySet<string> = new Set()
+/** No search Show in effect. */
+const NOT_OPENED = { query: "", ids: NO_IDS }
+/** The Hide found switch in the search row: a fallback focus target after a Show (plan P6). */
+const HIDE_FOUND_SELECTOR = ".tracker .search-toggle"
+
 // A reader's own move. Not `scroll`: a programmatic scroll fires it too.
 const USER_MOVE = ["wheel", "touchstart", "keydown", "pointerdown"] as const
 
@@ -205,11 +219,36 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	useSetParam(state.sets)
 	// The item a Dex or Sources back link points at stays visible on arrival, even if found.
 	const [arrival] = useState(() => hashItemId(window.location.hash) ?? undefined)
-	const search = useSearch(state, arrival, startView.query)
+	// Ids a search Show revealed, with the query it was made under. useSearch reads them only while
+	// that query stands, so a new query hides them in the same render (spoiler switch spec §5).
+	const [opened, setOpened] = useState<{ query: string; ids: ReadonlySet<string> }>(NOT_OPENED)
+	const search = useSearch({ ...state, opened }, arrival, startView.query)
 	// Ruling 9 and I4: only categories the model revealed show cards or chips, in list order, so a
 	// late or failed chunk never paints a card above one already on screen.
 	const revealed = new Set(chunkView.revealed)
-	const shownCards = search.view.visible.filter((item) => revealed.has(item.category))
+	// Memoized on the view and the revealed list, so the list items below hold between renders.
+	const shownCards = useMemo(
+		() => search.view.visible.filter((item) => chunkView.revealed.includes(item.category)),
+		[search.view.visible, chunkView.revealed]
+	)
+	const searching = normalize(search.query) !== ""
+	// Without a query, each list with hidden items ends in a more-hidden line; with one, the search
+	// lines speak instead (spoiler switch spec §5).
+	const lineIds = useMemo(
+		() => (searching ? NO_IDS : new Set(search.view.spoilers.flatMap((match) => match.ids))),
+		[searching, search.view.spoilers]
+	)
+	// The cards plus, in seed order, the hidden items that only count toward their list's line.
+	const listItems = useMemo(() => {
+		if (lineIds.size === 0) return shownCards
+		const listedIds = new Set(shownCards.map((item) => item.id))
+		return state.items.filter((item) => listedIds.has(item.id) || lineIds.has(item.id))
+	}, [lineIds, shownCards, state.items])
+	// The latest render's view, for a Show handler that reads the list right after its flushSync.
+	const latestView = useRef({ reveal, shownCards, view: search.view })
+	useLayoutEffect(() => {
+		latestView.current = { reveal, shownCards, view: search.view }
+	})
 	// The store and every needed chunk are in.
 	const dataReady = state.status === "ready" && chunkView.settled
 	// Closed groups and sets. A closed group renders no cards, so the fill counts only the cards in
@@ -359,9 +398,14 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		arrived.current = true
 		try {
 			if (box) return arriveAt(box)
-			// The list does not show the target: say why when the edition hides it (spec §6).
-			const hidden = hiddenByEdition(allItems, arrival ?? "", tracker.getState().edition)
-			if (hidden) live.say(hiddenLine(hidden.name))
+			// The list does not show the target: say why when Hide spoilers or the edition hides it.
+			// The spoiler line wins and never names the item (spoiler switch spec §5, edition spec §6).
+			const current = tracker.getState()
+			if (hiddenBySpoilers(allItems, arrival ?? "", current.spoilers)) live.say(t("spoilers.link"))
+			else {
+				const hidden = hiddenByEdition(allItems, arrival ?? "", current.edition)
+				if (hidden) live.say(hiddenLine(hidden.name))
+			}
 		} catch {
 			// A hash the page cannot read leaves the page as it is.
 		}
@@ -446,6 +490,95 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		}
 		const box = document.getElementById(`item-${id}`)
 		return box instanceof HTMLInputElement ? box : null
+	}
+
+	/** A list's Show, from its line or from the hash-link line (spoiler switch spec §5, §7). The
+	 *  items unhide, focus moves and the line leaves in this one handler (plan P5). `focusId` is
+	 *  the linked item. */
+	function showSpoilerList(key: string, focusId?: string) {
+		const ids = new Set(
+			state.items
+				.filter((item) => item.spoilerHidden && groupKey(item.category, item.group) === key)
+				.map((item) => item.id)
+		)
+		const elsewhere = view.elsewhere
+		let saved = true
+		flushSync(() => {
+			saved = tracker.showSpoilers([key]).saved
+		})
+		const count = landAfterShow(ids, elsewhere, key, focusId)
+		// A linked item the edition still hides: its line says why, in place of the count.
+		const edition =
+			focusId === undefined
+				? undefined
+				: hiddenByEdition(allItems, focusId, tracker.getState().edition)
+		const line = edition ? hiddenLine(edition.name) : shownText(count)
+		live.say(
+			saved ? (
+				line
+			) : (
+				<>
+					{line} {t("spoilers.blocked")}
+				</>
+			)
+		)
+	}
+
+	/** A search line's Show: these ids only, while the query stands, never saved (spec §5). */
+	function showMatches(match: SpoilerMatch) {
+		const elsewhere = view.elsewhere
+		flushSync(() =>
+			setOpened((old) => ({
+				query: search.query,
+				ids: new Set([...(old.query === search.query ? old.ids : []), ...match.ids]),
+			}))
+		)
+		live.say(shownText(landAfterShow(new Set(match.ids), elsewhere, match.key)))
+	}
+
+	/**
+	 * Focus after a Show, read from the list its flushSync rendered (plan P5, P6, P7, A9): the linked
+	 * item's card, else the first revealed card; then the edition line when a link was shown, the
+	 * group's summary, Clear filters (revealed matches outside the filters join that line), Hide
+	 * found, and last the search field. Returns how many revealed items became visible, on the list
+	 * or in the outside-your-filters count.
+	 */
+	function landAfterShow(
+		ids: ReadonlySet<string>,
+		elsewhereBefore: number,
+		key: string,
+		focusId?: string
+	): number {
+		const latest = latestView.current
+		const cards = latest.shownCards.filter((item) => ids.has(item.id))
+		const target = focusId ?? cards[0]?.id
+		const box = target === undefined ? null : latest.reveal(target)
+		if (box) arriveAt(box)
+		else {
+			const fallback =
+				(focusId === undefined
+					? null
+					: document.querySelector<HTMLElement>(".edition-hidden button")) ??
+				document.getElementById(`group-${key}`)?.closest("summary") ??
+				document.querySelector<HTMLElement>(".search-elsewhere-btn") ??
+				document.querySelector<HTMLElement>(HIDE_FOUND_SELECTOR) ??
+				searchField.current
+			fallback?.focus()
+		}
+		return cards.length + Math.max(latest.view.elsewhere - elsewhereBefore, 0)
+	}
+
+	/** What a Show says: how many items it made visible, or why none are when Hide found hides them. */
+	function shownText(count: number): string {
+		return count === 0 && search.hideFound
+			? t("tracker.search.allFound")
+			: plural("spoilers.shown", count)
+	}
+
+	/** A new query hides what a search Show revealed. Dropped here too, so typing the old query
+	 *  again does not bring the reveal back. */
+	function dropOpened() {
+		if (opened.ids.size > 0) setOpened(NOT_OPENED)
 	}
 
 	function openDialog(kind: "new" | "rename" | "edition" | "delete" | "deleted") {
@@ -624,7 +757,13 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	function resultsText(view: SearchView, query: string): string {
 		const kind = emptyState(view, query)
 		if (kind === "elsewhere") return t("tracker.search.resultsElsewhere", { count: view.elsewhere })
-		return emptyText(kind, query) ?? plural("tracker.search.results", view.visible.length)
+		// Hidden matches are counted, never named (spoiler switch spec §5).
+		const hidden = view.spoilers.reduce((sum, match) => sum + match.ids.length, 0)
+		if (kind === "spoilers") return plural("spoilers.searchNone", hidden)
+		const text = emptyText(kind, query)
+		if (text !== undefined) return text
+		const results = plural("tracker.search.results", view.visible.length)
+		return hidden > 0 ? `${results}. ${plural("spoilers.searchAlso", hidden)}` : results
 	}
 
 	// What to say for a view, or nothing. Nothing is spoken while a chunk is still on its
@@ -697,6 +836,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	}
 
 	function onQuery(query: string) {
+		dropOpened()
 		search.setQuery(query)
 		// An emptied box empties the region too: a polite region does not repeat identical text, so
 		// the same query typed again would otherwise be silent.
@@ -738,6 +878,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	}
 
 	function clearSearch() {
+		dropOpened()
 		search.clearQuery()
 		live.say(t("tracker.search.cleared"))
 	}
@@ -883,9 +1024,15 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		state.items.some(
 			(item) => item.edition === "ultimate" && !item.retired && revealed.has(item.category)
 		)
+	// Spoiler switch spec §5: a link to an item Hide spoilers hides. It wins over the edition line,
+	// because that line names the item.
+	const spoilerArrival =
+		dataReady && arrival ? hiddenBySpoilers(allItems, arrival, state.spoilers) : undefined
 	// Spec §6: a Dex or Sources link to an item this profile's edition hides.
 	const hiddenArrival =
-		dataReady && arrival ? hiddenByEdition(allItems, arrival, state.edition) : undefined
+		!spoilerArrival && dataReady && arrival
+			? hiddenByEdition(allItems, arrival, state.edition)
+			: undefined
 	// I9: no empty-state text while a needed chunk is on its way or has failed. The notice speaks then.
 	const listSettled = chunkView.settled && chunkView.failed.length === 0
 	const empty = emptyState({ ...view, visible: shownCards }, search.query)
@@ -898,14 +1045,18 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (search.query.trim() !== "" && text) live.sayLater(text)
 		else live.cancel()
 	}, [chunkView.settled])
-	const emptyMessage = listSettled ? emptyText(empty, search.query) : undefined
+	// Without a query, a list with hidden items keeps its more-hidden line on screen, so no empty
+	// text ever stands in for it (spoiler switch spec §5).
+	const moreLines = !searching && lineIds.size > 0
+	const emptyMessage = listSettled && !moreLines ? emptyText(empty, search.query) : undefined
 	// A chip or type row keeps its category on screen when no card is left (R17). A failed or
 	// loading view with no chips shows only the notice and the reserve, never "Nothing here yet."
 	// (amendment 6).
 	const showList =
 		shownChips.size > 0 ||
 		shownSetChips.size > 0 ||
-		(empty === "none" && (shownCards.length > 0 || listSettled))
+		(empty === "none" && (shownCards.length > 0 || listSettled)) ||
+		moreLines
 
 	if (state.status === "error") {
 		return (
@@ -988,6 +1139,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					onJump={jumpTo}
 					locale={locale}
 					itemLang={itemLang}
+					hiddenLabel={t("spoilers.hiddenItem")}
 					t={t}
 				/>
 				<div
@@ -1007,6 +1159,24 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 									</button>
 								</>
 							)}
+						</p>
+					)}
+					{spoilerArrival && (
+						<p className="hint spoiler-hidden">
+							<span>{t("spoilers.link")}</span>{" "}
+							{/* A hint's button, like Change edition on the edition line below. */}
+							<button
+								type="button"
+								onClick={() =>
+									showSpoilerList(
+										groupKey(spoilerArrival.category, spoilerArrival.group),
+										spoilerArrival.id
+									)
+								}
+							>
+								<span aria-hidden="true">{t("spoilers.show")}</span>
+								<span className="visually-hidden">{t("spoilers.showLink")}</span>
+							</button>
 						</p>
 					)}
 					{hiddenArrival && (
@@ -1034,7 +1204,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					)}
 					{showList && (
 						<ItemList
-							items={shownCards}
+							items={listItems}
 							records={state.records}
 							disabled={state.status !== "ready"}
 							categoryLabel={(id) => seedLabel(t, "category", id)}
@@ -1057,7 +1227,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							dexHref={dexHref}
 							itemLang={itemLang}
 							limit={fill.limit}
+							hiddenIds={lineIds}
+							onShowSpoilers={showSpoilerList}
 							t={t}
+							plural={plural}
 						/>
 					)}
 					{/* After the last card on the page: once it comes within a screen, more cards render. */}
@@ -1073,6 +1246,23 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							</button>
 						</p>
 					)}
+					{/* Hidden matches per list: how many, never which (spoiler switch spec §5). */}
+					{listSettled &&
+						searching &&
+						view.spoilers.map((match) => {
+							const list = seedLabel(t, "group", match.group)
+							return (
+								<p key={match.key} className="search-elsewhere spoiler-search">
+									<span>{plural("spoilers.search", match.ids.length, { list })}</span>{" "}
+									<button type="button" className="spoiler-show" onClick={() => showMatches(match)}>
+										<span aria-hidden="true">{t("spoilers.show")}</span>
+										<span className="visually-hidden">
+											{t("spoilers.showNamed", { count: match.ids.length, list })}
+										</span>
+									</button>
+								</p>
+							)
+						})}
 				</div>
 				<StatsRail
 					overall={overall}
@@ -1080,6 +1270,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 					hubHref={hubHref}
 					locale={locale}
 					itemLang={itemLang}
+					hiddenLabel={t("spoilers.hiddenItem")}
 					t={t}
 				/>
 			</div>

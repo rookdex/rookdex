@@ -5,7 +5,7 @@ import { translator } from "../../i18n"
 import type { TrackItem } from "../../model/trackItems"
 import { cardsThrough, ItemList, listCards } from "./ItemList"
 
-const { t } = translator("en")
+const { t, plural } = translator("en")
 const card = (n: number): TrackItem => ({
 	id: `collections/card-${n}`,
 	category: "collections",
@@ -49,7 +49,10 @@ function list(limit: number, extra: TrackItem[] = [], closed: ReadonlySet<string
 			onToggleSet={vi.fn()}
 			dexHref="/en/dex/"
 			limit={limit}
+			hiddenIds={new Set()}
+			onShowSpoilers={vi.fn()}
 			t={t}
+			plural={plural}
 		/>
 	)
 }
@@ -84,7 +87,10 @@ function listProps(
 		onToggleSet: vi.fn(),
 		dexHref: "/en/dex/",
 		limit: Number.POSITIVE_INFINITY,
+		hiddenIds: new Set<string>() as ReadonlySet<string>,
+		onShowSpoilers: vi.fn(),
 		t,
+		plural,
 	}
 }
 
@@ -270,7 +276,10 @@ describe("type rows (filters spec §3)", () => {
 		onToggleSet: vi.fn(),
 		dexHref: "/en/dex/",
 		limit,
+		hiddenIds: new Set<string>() as ReadonlySet<string>,
+		onShowSpoilers: vi.fn(),
 		t,
+		plural,
 	})
 	const typedList = (items: TrackItem[], sets: string[], limit = 50) =>
 		render(<ItemList {...props(items, sets, limit)} />)

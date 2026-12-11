@@ -13,6 +13,8 @@ interface Props {
 	locale: Locale
 	/** "en" on a page that is not English: the seed names stay English. */
 	itemLang?: "en"
+	/** Printed in place of a find that Hide spoilers hides (spoiler switch spec §5). */
+	hiddenLabel: string
 	t: Translate
 }
 
@@ -47,7 +49,7 @@ export function Bar({ id, label, count, countText }: BarProps) {
 }
 
 /** Desktop only (spec §5.2). Not a live region, so the changing times are never announced. */
-export function StatsRail({ overall, recent, hubHref, locale, itemLang, t }: Props) {
+export function StatsRail({ overall, recent, hubHref, locale, itemLang, hiddenLabel, t }: Props) {
 	const now = useNow()
 	const percent = percentFound(overall)
 	const countText = t("tracker.count", { done: overall.done, total: overall.total })
@@ -91,9 +93,14 @@ export function StatsRail({ overall, recent, hubHref, locale, itemLang, t }: Pro
 									<Icon />
 								</span>
 								<span className="find-text">
-									<span className="find-name" lang={itemLang}>
-										{find.item.name}
-									</span>{" "}
+									{/* The label is UI copy in the page's language, so it carries no lang. */}
+									{find.item.spoilerHidden ? (
+										<span className="find-name">{hiddenLabel}</span>
+									) : (
+										<span className="find-name" lang={itemLang}>
+											{find.item.name}
+										</span>
+									)}{" "}
 									<time className="find-when" dateTime={find.updated_at}>
 										{relativeTime(find.updated_at, now, locale)}
 									</time>

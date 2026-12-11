@@ -30,14 +30,30 @@ describe("jumpable (tracker refresh spec §5.3)", () => {
 describe("LastFound (tracker refresh spec §5.3)", () => {
 	it("renders nothing with no finds", () => {
 		const { container } = render(
-			<LastFound find={undefined} canJump={false} onJump={vi.fn()} locale="en" t={t} />
+			<LastFound
+				find={undefined}
+				canJump={false}
+				onJump={vi.fn()}
+				locale="en"
+				hiddenLabel="A hidden item"
+				t={t}
+			/>
 		)
 		expect(container).toBeEmptyDOMElement()
 	})
 
 	it("is a button that names the find and jumps to it", () => {
 		const onJump = vi.fn()
-		render(<LastFound find={find} canJump onJump={onJump} locale="en" t={t} />)
+		render(
+			<LastFound
+				find={find}
+				canJump
+				onJump={onJump}
+				locale="en"
+				hiddenLabel="A hidden item"
+				t={t}
+			/>
+		)
 		const row = screen.getByRole("button", { name: /^Last found Pelican/ })
 		expect(row.querySelector("time")).toHaveAttribute("datetime", find.updated_at)
 		expect(row.querySelector(".last-found-icon")).toHaveAttribute("aria-hidden", "true")
@@ -47,7 +63,14 @@ describe("LastFound (tracker refresh spec §5.3)", () => {
 
 	it("is plain text when there is nothing to jump to", () => {
 		const { container } = render(
-			<LastFound find={find} canJump={false} onJump={vi.fn()} locale="en" t={t} />
+			<LastFound
+				find={find}
+				canJump={false}
+				onJump={vi.fn()}
+				locale="en"
+				hiddenLabel="A hidden item"
+				t={t}
+			/>
 		)
 		expect(screen.queryByRole("button")).toBeNull()
 		expect(container.querySelector("p.last-found")).toHaveTextContent("Pelican")

@@ -1,5 +1,5 @@
 import { memo, useCallback, useLayoutEffect, useRef } from "react"
-import type { Translate } from "../../i18n"
+import type { Translate, Translator } from "../../i18n"
 import { itemType } from "../../model/itemType"
 import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
@@ -26,18 +26,24 @@ const none: Count = { done: 0, total: 0 }
  *  run outside any set and then its sets (`setSections`). */
 export interface CategoryCards {
 	category: string
-	groups: { group: string; sections: SetSection<TrackItem>[] }[]
+	/** `hidden`: spoiler items in this group that get the more-hidden line (spoiler switch spec §5). */
+	groups: { group: string; sections: SetSection<TrackItem>[]; hidden: number }[]
 }
+
+const NO_IDS: ReadonlySet<string> = new Set()
 
 /**
  * The shown cards in the order the list renders them, by category in `order`. Retired items are
  * left out. The list renders from it, and every jump that renders through to a card counts with
- * it (`cardsThrough`), so both agree on where a card sits.
+ * it (`cardsThrough`), so both agree on where a card sits. `items` may also hold, in seed order,
+ * the hidden items in `hiddenIds`: a hidden item never becomes a card, it counts toward its
+ * group's line, so a group of hidden items still shows.
  */
 export function listCards(
 	items: readonly TrackItem[],
 	order: readonly string[],
-	groupMeta: ReadonlyMap<string, { sets: SetMeta[] }>
+	groupMeta: ReadonlyMap<string, { sets: SetMeta[] }>,
+	hiddenIds: ReadonlySet<string> = NO_IDS
 ): CategoryCards[] {
 	const byCategory = new Map<string, TrackItem[]>()
 	for (const item of items) {
@@ -49,10 +55,14 @@ export function listCards(
 	return order.flatMap((category) => {
 		const list = byCategory.get(category)
 		if (!list) return []
-		const groups = [...groupItems(list)].map(([group, groupList]) => ({
-			group,
-			sections: setSections(groupList, groupMeta.get(groupKey(category, group))?.sets ?? []),
-		}))
+		const groups = [...groupItems(list)].map(([group, groupList]) => {
+			const cards = groupList.filter((item) => !hiddenIds.has(item.id))
+			return {
+				group,
+				sections: setSections(cards, groupMeta.get(groupKey(category, group))?.sets ?? []),
+				hidden: groupList.length - cards.length,
+			}
+		})
 		return [{ category, groups }]
 	})
 }
@@ -115,7 +125,12 @@ interface Props {
 	itemLang?: "en"
 	/** How many cards to render, in list order (`useFill`); the rest follow as the reader scrolls. */
 	limit: number
+	/** Hidden spoiler items inside `items` that only count toward their group's line (spec §5). */
+	hiddenIds: ReadonlySet<string>
+	/** The line's Show: opens the group's list (`groupKey`). */
+	onShowSpoilers: (key: string) => void
 	t: Translate
+	plural: Translator["plural"]
 }
 
 /** Sections per category, groups inside, one checkbox row per item. Retired items are hidden. */
@@ -143,7 +158,10 @@ export function ItemList({
 	dexHref,
 	itemLang,
 	limit,
+	hiddenIds,
+	onShowSpoilers,
 	t,
+	plural,
 }: Props) {
 	// The tracker passes new functions on every render. The rows get stable ones that call the
 	// latest, so a tick or a new step re-renders only the rows whose own props changed. A row
@@ -160,7 +178,9 @@ export function ItemList({
 	const listedText = (note: Listed | null) =>
 		note && <p className="item-listed">{t("tracker.listed", note)}</p>
 
-	const cards = new Map(listCards(items, order, groupMeta).map((c) => [c.category, c.groups]))
+	const cards = new Map(
+		listCards(items, order, groupMeta, hiddenIds).map((c) => [c.category, c.groups])
+	)
 	const typeRows = (category: string) =>
 		[...setChips.values()].filter((row) => row.category === category)
 	// A category with a chip or type row keeps its title and rows when no card is left (R17), so a
@@ -178,21 +198,26 @@ export function ItemList({
 	// fill; its heading shows as long as no card before it was cut. A category with a chip or type
 	// row always renders its title and rows, cards or not, so a chip press never unmounts the chip
 	// that has focus (R17); only its cards wait. Such a row past the cut moves down as earlier cards
-	// render. Planned in list order before rendering, so each group takes the next cards.
+	// render. Planned in list order before rendering, so each group takes the next cards. A group's
+	// more-hidden line marks the end of its list, so it waits until the group's last card renders. A
+	// group of hidden items spends none of the limit; it shows while no card before it was cut.
 	let left = limit
 	let cut = false
 	const plan = sections.flatMap((category) => {
-		const shownGroups = (cards.get(category) ?? []).flatMap(({ group, sections: parts }) => {
-			const key = groupKey(category, group)
-			if (closed.has(key)) return cut ? [] : [{ group, key, parts: [] }]
-			const kept = parts.flatMap((section) => {
-				const items = section.items.slice(0, Math.max(left, 0))
-				left -= items.length
-				if (items.length < section.items.length) cut = true
-				return items.length > 0 ? [{ ...section, items }] : []
-			})
-			return kept.length > 0 ? [{ group, key, parts: kept }] : []
-		})
+		const shownGroups = (cards.get(category) ?? []).flatMap(
+			({ group, sections: parts, hidden }) => {
+				const key = groupKey(category, group)
+				if (closed.has(key)) return cut ? [] : [{ group, key, parts: [], hidden }]
+				const kept = parts.flatMap((section) => {
+					const items = section.items.slice(0, Math.max(left, 0))
+					left -= items.length
+					if (items.length < section.items.length) cut = true
+					return items.length > 0 ? [{ ...section, items }] : []
+				})
+				const line = cut ? 0 : hidden
+				return kept.length > 0 || line > 0 ? [{ group, key, parts: kept, hidden: line }] : []
+			}
+		)
 		return shownGroups.length > 0 || hasRow(category) ? [{ category, groups: shownGroups }] : []
 	})
 
@@ -248,12 +273,13 @@ export function ItemList({
 						)}
 						{shownGroups.length > 0 && (
 							<div className="item-groups">
-								{shownGroups.map(({ group, key: groupId, parts }) => {
+								{shownGroups.map(({ group, key: groupId, parts, hidden }) => {
 									const meta = groupMeta.get(groupId)
 									const groupCount = groupCounts[groupId] ?? none
 									return (
 										<section
 											key={group}
+											id={`list-${groupId}`}
 											className="item-group"
 											aria-labelledby={`group-${category}/${group}`}
 										>
@@ -331,6 +357,26 @@ export function ItemList({
 														</details>
 													)
 												})}
+												{/* The list's end: how many it hides, never which (spoiler switch spec §5). */}
+												{hidden > 0 && (
+													<p className="spoiler-line">
+														<span>{plural("spoilers.more", hidden)}</span>{" "}
+														<button
+															type="button"
+															className="spoiler-show"
+															aria-controls={`list-${groupId}`}
+															onClick={() => onShowSpoilers(groupId)}
+														>
+															<span aria-hidden="true">{t("spoilers.show")}</span>
+															<span className="visually-hidden">
+																{t("spoilers.showNamed", {
+																	count: hidden,
+																	list: groupLabel(group),
+																})}
+															</span>
+														</button>
+													</p>
+												)}
 											</details>
 										</section>
 									)
