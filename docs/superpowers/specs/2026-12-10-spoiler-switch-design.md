@@ -28,6 +28,8 @@ The 10.12 version kept every spoiler name out of the pages: a separate data file
 - **No per-profile setting.** Spoilers are a device setting, like Hide found. Two players sharing one phone share it.
 - **No sync.** The setting stays on the device and is not in the backup file.
 - **No blur.** Hidden items are not rendered at all, so there is nothing to read through and nothing for a screen reader to reach.
+- **No checklist lines yet.** Checklist lines' `spoiler` field follows the switch when the 100 % view ships.
+- **Manual check.** I run an NVDA pass over Settings and the Show buttons before the PR and record it in the PR body.
 
 ## 2. The setting
 
