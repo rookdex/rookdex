@@ -83,6 +83,18 @@ describe("Guides hub (guides-nav spec §3)", () => {
 	})
 })
 
+describe("Guides hub card focus", () => {
+	it("draws one ring: the card's, with the title link's outline off only where :has() works", () => {
+		const css = readFileSync(
+			new URL("../pages/[locale]/guides/index.astro", import.meta.url),
+			"utf8"
+		)
+		const block = css.match(/@supports selector\(:has\(\*\)\) \{([\s\S]*?\n\t\})/)?.[1] ?? ""
+		expect(block).toMatch(/\.guide-card:has\(a:focus-visible\) \{[^}]*outline: 2px solid/)
+		expect(block).toMatch(/\.guide-card h2 a:focus-visible \{[^}]*outline: none/)
+	})
+})
+
 describe("Guides hub tag", () => {
 	it("resets the global .tag fill so the muted text keeps its contrast", () => {
 		const css = readFileSync(
