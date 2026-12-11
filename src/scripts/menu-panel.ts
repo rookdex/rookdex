@@ -7,7 +7,7 @@
 import { PANEL_EDGE, SCROLL_SLACK } from "../model/panel"
 
 /** The slice of `window` the panel reads. `window` satisfies it. */
-export type MenuPanelWindow = Pick<
+type MenuPanelWindow = Pick<
 	Window,
 	| "innerWidth"
 	| "innerHeight"

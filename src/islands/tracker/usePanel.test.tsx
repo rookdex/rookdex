@@ -2,7 +2,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import { useRef } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { PANEL_EDGE, PANEL_SETTLE_MS, SCROLL_SLACK, usePanel } from "./usePanel"
+import { PANEL_EDGE, SCROLL_SLACK } from "../../model/panel"
+import { PANEL_SETTLE_MS, usePanel } from "./usePanel"
 
 /** A card with its panel, then a second card and a link, the shape ItemRow renders. */
 function Card({ onOther, onLink }: { onOther: () => void; onLink: () => void }) {

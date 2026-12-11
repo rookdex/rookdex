@@ -13,8 +13,8 @@ export const CHEAT_GROUPS = [
 	"environment",
 	"screen-filters",
 ] as const
-export type CheatGroupId = (typeof CHEAT_GROUPS)[number]
-export const DIRECTIONS = ["up", "right", "down", "left"] as const
+type CheatGroupId = (typeof CHEAT_GROUPS)[number]
+const DIRECTIONS = ["up", "right", "down", "left"] as const
 export type Direction = (typeof DIRECTIONS)[number]
 
 /** https only (sourceInputSchema), one page per outlet, as guides cite (spec §4.3). */
@@ -63,7 +63,6 @@ export const cheatFileSchema = z.strictObject({
 export type CheatGroup = z.infer<typeof cheatGroupSchema>
 export type Cheat = z.infer<typeof cheatSchema>
 export type CheatInput = NonNullable<Cheat["input"]>
-export type CheatSourceInput = { url: string; title: string }
 
 /** Two or more distinct outlets back the field (spec §4.4). */
 export function isConfirmed(sources: { url: string }[]): boolean {
@@ -71,7 +70,7 @@ export function isConfirmed(sources: { url: string }[]): boolean {
 }
 
 /** Each group's search words in both languages, from #222's searchTerms.ts. */
-export const CHEAT_GROUP_TERMS: Record<CheatGroupId, readonly string[]> = {
+const CHEAT_GROUP_TERMS: Record<CheatGroupId, readonly string[]> = {
 	player: ["player", "spiller"],
 	combat: ["combat", "kamp"],
 	"spawn-vehicle": ["spawn vehicle", "spawn", "skaff kjøretøy", "kjøretøy", "vehicle"],

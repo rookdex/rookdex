@@ -44,7 +44,7 @@ export function resolveGuide<T extends { id: string }>(
 	return fb ? { entry: fb, fellBack: true } : undefined
 }
 
-export interface GuideCard {
+interface GuideCard {
 	slug: string
 	title: string
 	summary: string

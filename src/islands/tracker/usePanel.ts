@@ -1,8 +1,6 @@
 import { type RefObject, useEffect, useState } from "react"
 import { PANEL_EDGE, SCROLL_SLACK } from "../../model/panel"
 
-export { PANEL_EDGE, SCROLL_SLACK }
-
 /** A tap's click lands within this of its pointerup; a later click belongs to a new tap. */
 const CLICK_AFTER_UP_MS = 400
 /** A press that never ends (released outside the window) stops waiting for its click here. */
