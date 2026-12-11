@@ -2,7 +2,7 @@
 import { type Locale, seedLang, translator } from "../../i18n"
 import { type Cheat, isConfirmed } from "../../model/cheats"
 import { allowlist } from "../../model/seed"
-import { attachTiers } from "../../model/tiers"
+import { tieredOrThrow } from "../../model/tiers"
 import SourceList from "../SourceList.astro"
 import CheatInput from "./CheatInput.astro"
 
@@ -28,8 +28,7 @@ const unique = own.filter(
 	(source, index) =>
 		own.findIndex((s) => s.url === source.url) === index && !groupUrls?.includes(source.url)
 )
-const tiered = attachTiers(cheat.id, unique, allowlist)
-if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
+const tiered = tieredOrThrow(cheat.id, unique, allowlist)
 ---
 
 <div class="cheat" id={heading ? `cheat-${cheat.id}` : undefined}>
@@ -68,7 +67,7 @@ if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
 			</p>
 		)
 	}
-	{tiered.sources.length > 0 && <SourceList sources={tiered.sources} locale={locale} lang={lang} />}
+	{tiered.length > 0 && <SourceList sources={tiered} locale={locale} lang={lang} />}
 </div>
 
 <style>

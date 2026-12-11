@@ -5,6 +5,7 @@ import {
 	officialErrors,
 	pressEntry,
 	tierErrors,
+	tieredOrThrow,
 	tierItemSources,
 } from "./tiers"
 
@@ -124,5 +125,27 @@ describe("tierItemSources", () => {
 			"vehicles/a: source https://leaksite.example/x is blocked",
 			"vehicles/a: source https://example.com/x is unlisted",
 		])
+	})
+})
+
+describe("tieredOrThrow", () => {
+	it("returns the tiered sources when every host is listed", () => {
+		expect(tieredOrThrow("noir", [{ url: "https://www.ign.com/x", title: "IGN" }], list)).toEqual([
+			{ url: "https://www.ign.com/x", title: "IGN", tier: "press" },
+		])
+	})
+	it("throws every error at once, joined", () => {
+		expect(() =>
+			tieredOrThrow(
+				"noir",
+				[
+					{ url: "https://leaksite.example/x", title: "Leak" },
+					{ url: "https://example.com/x", title: "Other" },
+				],
+				list
+			)
+		).toThrow(
+			"noir: source https://leaksite.example/x is blocked; noir: source https://example.com/x is unlisted"
+		)
 	})
 })

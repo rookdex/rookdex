@@ -8,7 +8,7 @@ import { CloseIcon } from "../../islands/tracker/icons"
 import Base from "../../layouts/Base.astro"
 import { cheatSearchText, cheatSections } from "../../model/cheats"
 import { allowlist } from "../../model/seed"
-import { attachTiers } from "../../model/tiers"
+import { tieredOrThrow } from "../../model/tiers"
 
 export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale }, props: {} }))
@@ -26,11 +26,6 @@ const groups = (await getCollection("cheatGroups")).map((entry) => entry.data)
 const cheats = (await getCollection("cheats")).map((entry) => entry.data)
 const sections = cheatSections(groups, cheats)
 const lang = seedLang(loc)
-const groupSources = (id: string, sources: (typeof groups)[number]["sources"]) => {
-	const tiered = attachTiers(id, sources, allowlist)
-	if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
-	return tiered.sources
-}
 const intro = [
 	"cheats.intro.unlock",
 	"cheats.intro.phone",
@@ -87,7 +82,7 @@ const intro = [
 							<h2 id={`group-${group.id}`}>{group.name[loc]}</h2>
 							<div class="group-sources">
 								<p class="group-sources-label">{t("cheats.groupSources")}</p>
-								<SourceList sources={groupSources(group.id, group.sources)} locale={loc} lang={lang} />
+								<SourceList sources={tieredOrThrow(group.id, group.sources, allowlist)} locale={loc} lang={lang} />
 							</div>
 							<ul class="cheat-cards">
 								{inGroup.map((cheat) => (
