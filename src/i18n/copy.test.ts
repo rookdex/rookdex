@@ -20,6 +20,7 @@ const descriptionKeys = [
 	"settings.description",
 	"privacy.description",
 	"dex.indexDescription",
+	"guides.description",
 ] as const
 
 describe("copy rules (spec §9)", () => {

@@ -51,3 +51,31 @@ export function resolveGuide<T extends { id: string }>(
 	const fb = entries.find((e) => e.id === `${fallback}/${slug}`)
 	return fb ? { entry: fb, fellBack: true } : undefined
 }
+
+export interface GuideCard {
+	slug: string
+	title: string
+	summary: string
+	updated: Date
+	/** The reader's language has no copy, so the card shows the English one. */
+	fellBack: boolean
+}
+
+/** One card per guide for the Guides hub (guides-nav spec §3): the reader's language or the
+ *  fallback's, newest `updated` first, then by slug so two guides from one day keep their order. */
+export function guideCards<
+	T extends { id: string; data: { title: string; summary: string; updated: Date } },
+>(entries: T[], locale: string, fallback = "en"): GuideCard[] {
+	return guideSlugs(entries)
+		.map((slug) => {
+			const resolved = resolveGuide(entries, locale, slug, fallback)
+			if (!resolved) throw new Error(`No guide for slug: ${slug}`)
+			const { title, summary, updated } = resolved.entry.data
+			return { slug, title, summary, updated, fellBack: resolved.fellBack }
+		})
+		.sort(
+			(a, b) =>
+				b.updated.getTime() - a.updated.getTime() ||
+				(a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0)
+		)
+}

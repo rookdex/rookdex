@@ -1,0 +1,120 @@
+---
+import { getCollection } from "astro:content"
+import { getRelativeLocaleUrl } from "astro:i18n"
+import { isLocale, type Locale, locales, translator } from "../../../i18n"
+import Base from "../../../layouts/Base.astro"
+import { dottedDate } from "../../../model/days"
+import { guideCards } from "../../../model/guides"
+
+export function getStaticPaths() {
+	return locales.map((locale) => ({ params: { locale }, props: {} }))
+}
+
+// The Guides hub (guides-nav spec §3): one card per guide, newest first. The title is the card's
+// link, stretched over the card. Cheats get a link line under the cards, not a card: they are not
+// a guide, and without popover this is the way to their page.
+const { locale } = Astro.params
+if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
+const { t } = translator(locale as Locale)
+const cards = guideCards(await getCollection("guides"), locale)
+---
+
+<Base locale={locale} title={t("seo.titles.guides")} description={t("guides.description")} path="guides" wide>
+	<h1>{t("guides.heading")}</h1>
+	<ul class="guide-cards">
+		{
+			cards.map((card) => (
+				<li class="guide-card">
+					<h2 lang={card.fellBack ? "en" : undefined}>
+						<a href={getRelativeLocaleUrl(locale as Locale, `guides/${card.slug}`)}>{card.title}</a>
+					</h2>
+					<p class="guide-summary" lang={card.fellBack ? "en" : undefined}>
+						{card.summary}
+					</p>
+					<p class="guide-meta">
+						{t("guides.updated", { date: dottedDate(card.updated) })}
+						{card.fellBack && <span class="tag">{t("guides.englishTag")}</span>}
+					</p>
+				</li>
+			))
+		}
+	</ul>
+	<p>
+		<a class="go-link" href={getRelativeLocaleUrl(locale as Locale, "cheats")}>{t("guides.cheatsLink")}</a>
+	</p>
+</Base>
+
+<style>
+	/* One column on phones; each 20rem of width adds one, so wide screens get more cards across,
+	   never wider ones. */
+	.guide-cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+		gap: 12px;
+		margin: var(--space-3) 0 var(--space-4);
+		padding: 0;
+		list-style: none;
+	}
+
+	.guide-card {
+		position: relative;
+		display: grid;
+		gap: var(--space-1);
+		padding: var(--space-3);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--bg-raised);
+	}
+
+	.guide-card h2 {
+		margin: 0;
+		font-size: 1.125rem;
+		font-weight: 700;
+	}
+
+	.guide-card h2 a {
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	/* The whole card is the title's link target. */
+	.guide-card h2 a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius);
+	}
+
+	.guide-card:has(a:focus-visible) {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	.guide-summary {
+		margin: 0;
+		color: var(--text);
+	}
+
+	.guide-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 0.875rem;
+	}
+
+	.tag {
+		padding: 0 var(--space-2);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-size: 0.75rem;
+	}
+
+	@media (hover: hover) {
+		.guide-card:hover {
+			background: var(--bg-hover);
+		}
+	}
+</style>
