@@ -31,7 +31,7 @@
 			"name": "Western Zombie Bobber",
 			"status": "confirmed",
 			"aliases": ["Western Zombie Chopper"],
-			"description": "A bobber styled after the Harley-Davidson Fat Bob. Seen in Trailer 2.",
+			"description": "A bobber styled after the Harley-Davidson Fat Bob.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -59,7 +59,7 @@
 			"id": "vehicles/lcc-avarus",
 			"name": "LCC Avarus",
 			"status": "confirmed",
-			"description": "A stripped-down custom chopper from Liberty City Cycles, styled after a naked chopper build. Seen in Trailer 2.",
+			"description": "A stripped-down custom chopper from Liberty City Cycles, styled after a naked chopper build.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -81,7 +81,7 @@
 			"id": "vehicles/nagasaki-carbon-rs",
 			"name": "Nagasaki Carbon RS",
 			"status": "confirmed",
-			"description": "A sport bike styled after the Ducati 1199, seen in a red and white colorway in Trailer 1.",
+			"description": "A sport bike styled after the Ducati 1199.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -123,7 +123,7 @@
 			"id": "vehicles/dinka-double-t",
 			"name": "Dinka Double-T",
 			"status": "confirmed",
-			"description": "A sport bike styled after the Honda CBR. Seen in Trailer 1.",
+			"description": "A sport bike styled after the Honda CBR.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -196,7 +196,7 @@
 			"id": "vehicles/principe-lectro",
 			"name": "Principe Lectro",
 			"status": "confirmed",
-			"description": "A naked sport bike styled after the Ducati Streetfighter. Seen in An Extended Look.",
+			"description": "A naked sport bike styled after the Ducati Streetfighter.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -242,7 +242,7 @@
 			"id": "vehicles/maibatsu-sanchez",
 			"name": "Maibatsu Sanchez",
 			"status": "confirmed",
-			"description": "A dirt bike styled after motocross machines such as the Yamaha YZ450F and Kawasaki KX450F, built for off-road riding. Seen in Trailer 1.",
+			"description": "A dirt bike styled after motocross machines such as the Yamaha YZ450F and Kawasaki KX450F, built for off-road riding.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -271,7 +271,7 @@
 			"name": "Western Sovereign 107",
 			"status": "confirmed",
 			"aliases": ["Western Sovereign"],
-			"description": "A cruiser motorcycle styled after the Harley-Davidson Road King. Seen on a street of customized vehicles in Trailer 1.",
+			"description": "A cruiser motorcycle styled after the Harley-Davidson Road King.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -292,7 +292,7 @@
 			"name": "Nagasaki Street Blazer",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Blazer"],
-			"description": "A quad bike styled after the Yamaha YFZ450. A gang rides several through a neighborhood in Trailer 1.",
+			"description": "A quad bike styled after the Yamaha YFZ450.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -319,7 +319,7 @@
 			"name": "Pegassi Faggio",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A scooter styled after the Vespa. Seen in An Extended Look.",
+			"description": "A scooter styled after the Vespa.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",

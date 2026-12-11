@@ -42,7 +42,7 @@
 			"id": "vehicles/mammoth-dodo",
 			"name": "Mammoth Dodo",
 			"status": "confirmed",
-			"description": "A seaplane styled after the de Havilland Canada Beaver. Seen in Trailer 1.",
+			"description": "A seaplane styled after the de Havilland Canada Beaver.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -88,7 +88,7 @@
 			"name": "Lapwing Nimbus",
 			"status": "confirmed",
 			"aliases": ["Buckingham Nimbus"],
-			"description": "A business jet styled after the Cessna Citation X. Seen in Trailer 1.",
+			"description": "A business jet styled after the Cessna Citation X.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -105,7 +105,7 @@
 			"name": "Nagasaki Sea Sparrow",
 			"status": "confirmed",
 			"aliases": ["Sea Sparrow"],
-			"description": "A light helicopter styled after the Sikorsky S-300. Seen in Trailer 1.",
+			"description": "A light helicopter styled after the Sikorsky S-300.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -128,7 +128,7 @@
 			"name": "Lapwing Streamer 216-C",
 			"status": "confirmed",
 			"aliases": ["Mammoth Streamer216"],
-			"description": "A twin-engine utility plane styled after the de Havilland Canada Twin Otter. Seen in Trailer 2.",
+			"description": "A twin-engine utility plane styled after the de Havilland Canada Twin Otter.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -144,7 +144,7 @@
 			"id": "vehicles/buckingham-supervolito",
 			"name": "Buckingham SuperVolito",
 			"status": "confirmed",
-			"description": "A luxury helicopter styled after the Eurocopter EC145. Seen in Trailer 1.",
+			"description": "A luxury helicopter styled after the Eurocopter EC145.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -173,7 +173,7 @@
 			"name": "Buckingham Luxor",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A private jet styled after the Learjet 45. Seen in An Extended Look.",
+			"description": "A private jet styled after the Learjet 45.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -190,7 +190,7 @@
 			"name": "Buckingham Police Maverick",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A police helicopter styled after the Eurocopter AS350. Seen in Trailer 1.",
+			"description": "A police helicopter styled after the Eurocopter AS350.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",

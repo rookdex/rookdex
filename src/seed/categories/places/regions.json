@@ -55,7 +55,7 @@
 			"id": "places/mount-kalaga-national-park",
 			"name": "Mount Kalaga National Park",
 			"status": "confirmed",
-			"description": "A wilderness national park region of Leonida, one of the six named regions shown on the official Grand Theft Auto VI site.",
+			"description": "A wilderness national park region of Leonida, one of its six named regions.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",
@@ -72,7 +72,7 @@
 			"name": "Kelly County",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A county of Leonida named on a highway road sign in the first trailer.",
+			"description": "A county of Leonida named on highway road signs.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",

@@ -124,7 +124,7 @@
 			"name": "Calder Marquis",
 			"status": "confirmed",
 			"aliases": ["Marquis"],
-			"description": "A cabin cruiser returning from GTA V, previously owned by Michael De Santa, rendered with an updated paint job and blue stripes. Seen at the start of Trailer 2.",
+			"description": "A cabin cruiser returning from GTA V, previously owned by Michael De Santa, rendered with an updated paint job and blue stripes.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -200,7 +200,7 @@
 			"name": "Speeder 700 GT",
 			"status": "confirmed",
 			"aliases": ["Pegassi Speeder"],
-			"description": "A speedboat styled after the classic Italian runabout. Seen in Trailer 1.",
+			"description": "A speedboat styled after the classic Italian runabout.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -216,7 +216,7 @@
 			"id": "vehicles/shitzu-squalo",
 			"name": "Shitzu Squalo",
 			"status": "confirmed",
-			"description": "A speedboat built for fishing trips. The Ultimate Edition version is pink and blue, docked at Washington Beach and carries a crate of explosives. Also seen in Trailer 2.",
+			"description": "A speedboat built for fishing trips. The Ultimate Edition version is pink and blue, docked at Washington Beach and carries a crate of explosives.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -255,7 +255,7 @@
 			"name": "Shitzu Tropic",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A cabin cruiser styled after the Sea Ray Sundancer. Seen in Trailer 1.",
+			"description": "A cabin cruiser styled after the Sea Ray Sundancer.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -272,7 +272,7 @@
 			"name": "Nagasaki Dinghy",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A rigid inflatable boat. Seen in Trailer 2.",
+			"description": "A rigid inflatable boat.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -289,7 +289,7 @@
 			"name": "Speedophile Seashark",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A jet ski styled after the Sea-Doo RXT. Seen in Trailer 2.",
+			"description": "A jet ski styled after the Sea-Doo RXT.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",

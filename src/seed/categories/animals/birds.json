@@ -36,7 +36,6 @@
 			"id": "wildlife/american-flamingo",
 			"name": "American Flamingo",
 			"status": "confirmed",
-			"description": "Seen in Trailer 1.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -59,7 +58,6 @@
 			"name": "American Herring Gull",
 			"status": "confirmed",
 			"aliases": ["Herring Gull"],
-			"description": "Seen in Trailer 1.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",

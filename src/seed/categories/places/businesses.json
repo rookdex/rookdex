@@ -35,7 +35,7 @@
 			"id": "places/the-rusty-anchor",
 			"name": "The Rusty Anchor",
 			"status": "confirmed",
-			"description": "A dive bar in the Leonida Keys, shown with its sign in an official Leonida Keys screenshot.",
+			"description": "A dive bar in the Leonida Keys.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",
@@ -51,7 +51,7 @@
 			"id": "places/starlet-motel",
 			"name": "Starlet Motel",
 			"status": "confirmed",
-			"description": "A roadside motel in Port Gellhorn, shown with its neon sign in an official Port Gellhorn screenshot.",
+			"description": "A roadside motel in Port Gellhorn with a neon sign.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",
@@ -67,7 +67,7 @@
 			"id": "places/delights-cabaret",
 			"name": "Delights Cabaret",
 			"status": "confirmed",
-			"description": "A roadside cabaret club in Port Gellhorn, shown with its neon sign in an official Port Gellhorn screenshot.",
+			"description": "A roadside cabaret club in Port Gellhorn with a neon sign.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",
