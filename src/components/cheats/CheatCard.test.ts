@@ -22,7 +22,7 @@ const input = (sources: object[]) => ({
 	},
 })
 const card = (props: object, locale = "en") =>
-	renderDoc(CheatCard, { props: { locale, heading: true, ...props } })
+	renderDoc(CheatCard, { props: { locale, heading: true, groupUrls: [], ...props } })
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, " ").trim()
 
 describe("CheatCard (guides-nav spec §4.2)", () => {
@@ -74,6 +74,27 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 	it("lists the field's own sources on the card", async () => {
 		const doc = await card({ cheat: cheat(input(two)) })
 		expect(doc.querySelectorAll(".source-list a")).toHaveLength(2)
+	})
+
+	it("leaves off a source its group already lists, and keeps one it does not", async () => {
+		const doc = await card({
+			cheat: cheat(input(two)),
+			groupUrls: ["https://allthings.how/gta-6-cheats/"],
+		})
+		const urls = [...doc.querySelectorAll(".source-list a")].map((a) => a.getAttribute("href"))
+		expect(urls).toEqual(["https://www.ign.com/wikis/gta-6/Cheats"])
+	})
+
+	it("renders no source list when its group lists every field source, and still tags it", async () => {
+		const doc = await card({
+			cheat: cheat(input(one)),
+			groupUrls: ["https://allthings.how/gta-6-cheats/"],
+		})
+		expect(doc.querySelector(".source-list")).toBeNull()
+		expect(text(doc.querySelector(".tag"))).toBe("Not confirmed yet")
+		const two2 = await card({ cheat: cheat(input(two)), groupUrls: two.map((s) => s.url) })
+		expect(two2.querySelector(".source-list")).toBeNull()
+		expect(two2.querySelector(".tag")).toBeNull()
 	})
 
 	it("lets the card's one grid column shrink, so a long source title cannot widen it", () => {

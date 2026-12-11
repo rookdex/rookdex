@@ -70,6 +70,19 @@ describe("Cheats page (guides-nav spec §4.1)", () => {
 		expect(first?.querySelectorAll(".group-sources a")).toHaveLength(data.groups[0].sources.length)
 	})
 
+	it("does not repeat a group's sources on its cards", async () => {
+		const doc = await page("en")
+		for (const section of doc.querySelectorAll("section.cheat-group")) {
+			const listed = new Set(
+				[...section.querySelectorAll(".group-sources a")].map((a) => a.getAttribute("href"))
+			)
+			expect(listed.size).toBeGreaterThan(0)
+			for (const a of section.querySelectorAll(".cheat-cards a")) {
+				expect(listed.has(a.getAttribute("href"))).toBe(false)
+			}
+		}
+	})
+
 	it("names the cheats in English on nb", async () => {
 		const doc = await page("nb")
 		for (const h3 of doc.querySelectorAll("section.cheat-group h3")) {

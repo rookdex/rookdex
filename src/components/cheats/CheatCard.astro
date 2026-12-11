@@ -11,15 +11,20 @@ interface Props {
 	locale: Locale
 	/** An h3 under its group's h2 on the page; a plain line in the flat search results. */
 	heading: boolean
+	/** The URLs its group already lists under the h2: the card does not repeat them. */
+	groupUrls: string[]
 }
 
 // One cheat (guides-nav spec §4.2): name, effect, input and unlock, each field with its own sources.
-// No source, no line. A field from one outlet carries the text tag, never color alone.
-const { cheat, locale, heading } = Astro.props
+// A source its group already lists is left off the card. No source, no line. A field from one outlet carries the text tag, never color alone.
+const { cheat, locale, heading, groupUrls } = Astro.props
 const { t } = translator(locale)
 const lang = seedLang(locale)
 const own = [...(cheat.input?.sources ?? []), ...(cheat.unlock?.sources ?? [])]
-const unique = own.filter((source, index) => own.findIndex((s) => s.url === source.url) === index)
+const unique = own.filter(
+	(source, index) =>
+		own.findIndex((s) => s.url === source.url) === index && !groupUrls.includes(source.url)
+)
 const tiered = attachTiers(cheat.id, unique, allowlist)
 if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
 ---
