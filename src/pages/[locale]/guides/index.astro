@@ -33,7 +33,7 @@ const cards = guideCards(await getCollection("guides"), locale)
 					</p>
 					<p class="guide-meta">
 						{t("guides.updated", { date: dottedDate(card.updated) })}
-						{card.fellBack && <span class="tag">{t("guides.englishTag")}</span>}
+						{card.fellBack && <span class="tag tag-quiet">{t("guides.englishTag")}</span>}
 					</p>
 				</li>
 			))
@@ -110,19 +110,6 @@ const cards = guideCards(await getCollection("guides"), locale)
 		margin: 0;
 		color: var(--text-muted);
 		font-size: 0.875rem;
-	}
-
-	.tag {
-		padding: 0 var(--space-2);
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		/* The global .tag is a filled accent pill: reset what this quiet outlined tag does not want. */
-		background: none;
-		color: var(--text-muted);
-		font-size: 0.75rem;
-		font-weight: 500;
-		letter-spacing: normal;
-		text-transform: none;
 	}
 
 	@media (hover: hover) {

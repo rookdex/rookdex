@@ -111,10 +111,8 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 		expect(card).not.toMatch(/\.arrow\b/)
 	})
 
-	it("resets the global .tag fill so the muted text keeps its contrast", () => {
-		const css = readFileSync(new URL("./CheatCard.astro", import.meta.url), "utf8")
-		const tag = css.match(/\s\.tag \{[^}]*\}/)?.[0] ?? ""
-		expect(tag).toMatch(/background:\s*none/)
-		expect(tag).toMatch(/text-transform:\s*none/)
+	it("uses the quiet tag, so the muted text keeps its contrast", async () => {
+		const tag = (await card({ cheat: cheat(input(one)) })).querySelector(".tag")
+		expect(tag?.classList.contains("tag-quiet")).toBe(true)
 	})
 })

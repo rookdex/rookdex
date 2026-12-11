@@ -64,6 +64,7 @@ describe("Guides hub (guides-nav spec §3)", () => {
 		expect(card?.querySelector("h2")?.getAttribute("lang")).toBe("en")
 		expect(card?.querySelector(".guide-summary")?.getAttribute("lang")).toBe("en")
 		expect(text(card?.querySelector(".tag"))).toBe("På engelsk")
+		expect(card?.querySelector(".tag")?.classList.contains("tag-quiet")).toBe(true)
 		const own = doc.querySelector(".guide-card")
 		expect(own?.querySelector("h2")?.hasAttribute("lang")).toBe(false)
 		expect(own?.querySelector(".tag")).toBeNull()
@@ -92,17 +93,5 @@ describe("Guides hub card focus", () => {
 		const block = css.match(/@supports selector\(:has\(\*\)\) \{([\s\S]*?\n\t\})/)?.[1] ?? ""
 		expect(block).toMatch(/\.guide-card:has\(a:focus-visible\) \{[^}]*outline: 2px solid/)
 		expect(block).toMatch(/\.guide-card h2 a:focus-visible \{[^}]*outline: none/)
-	})
-})
-
-describe("Guides hub tag", () => {
-	it("resets the global .tag fill so the muted text keeps its contrast", () => {
-		const css = readFileSync(
-			new URL("../pages/[locale]/guides/index.astro", import.meta.url),
-			"utf8"
-		)
-		const tag = css.match(/\s\.tag \{[^}]*\}/)?.[0] ?? ""
-		expect(tag).toMatch(/background:\s*none/)
-		expect(tag).toMatch(/text-transform:\s*none/)
 	})
 })

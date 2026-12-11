@@ -3697,6 +3697,18 @@ html:has(.search-row) {
 	text-transform: uppercase;
 }
 
+/* The quiet tag: an outlined muted pill beside a field or a meta line. It resets the accent fill,
+   since muted text on the accent would lose its contrast. Same specificity as .tag, so it comes after. */
+.tag-quiet {
+	border-color: var(--border);
+	background: none;
+	color: var(--text-muted);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
 @media (hover: hover) {
 	a.ledger-row:hover {
 		background: var(--bg-hover);

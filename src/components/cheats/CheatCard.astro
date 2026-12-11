@@ -49,7 +49,7 @@ if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
 				{!isConfirmed(cheat.input.sources) && (
 					<>
 						<span class="visually-hidden">, </span>
-						<span class="tag">{t("cheats.unconfirmed")}</span>
+						<span class="tag tag-quiet">{t("cheats.unconfirmed")}</span>
 					</>
 				)}
 			</p>
@@ -62,7 +62,7 @@ if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
 				{!isConfirmed(cheat.unlock.sources) && (
 					<>
 						<span class="visually-hidden">, </span>
-						<span class="tag">{t("cheats.unconfirmed")}</span>
+						<span class="tag tag-quiet">{t("cheats.unconfirmed")}</span>
 					</>
 				)}
 			</p>
@@ -102,18 +102,9 @@ if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
 		font-weight: 500;
 	}
 
+	/* The pill itself is the global .tag-quiet; only its spacing from the field text is local. */
 	.tag {
 		display: inline-block;
 		margin-inline-start: var(--space-2);
-		padding: 0 var(--space-2);
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		/* The global .tag is a filled accent pill: reset what this quiet outlined tag does not want. */
-		background: none;
-		color: var(--text-muted);
-		font-size: 0.75rem;
-		font-weight: 500;
-		letter-spacing: normal;
-		text-transform: none;
 	}
 </style>
