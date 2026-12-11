@@ -333,6 +333,11 @@ describe("Dex spoiler cards (spoiler switch spec §5)", () => {
 		expect(text(line?.querySelector("button .visually-hidden"))).toBe("Show 9 hidden in Contacts")
 		expect(doc.body.innerHTML).toContain(spoilersPrepaintScript())
 		expect(moduleScript(doc)).not.toBeNull()
+		const nbLine = (await page("nb", "contacts")).querySelector(
+			'[data-spoiler-line="contacts/contacts"]'
+		)
+		expect(text(nbLine?.querySelector(":scope > span"))).toBe("9 til er skjult som spoilere")
+		expect(text(nbLine?.querySelector("button .visually-hidden"))).toBe("Vis 9 skjulte i Kontakter")
 	})
 
 	it("ships no spoiler script or wrapper on a page with no spoiler items and no unlock tips", async () => {

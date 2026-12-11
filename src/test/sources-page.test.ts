@@ -102,7 +102,7 @@ describe("Sources page (feedback spec §5)", () => {
 
 	it("ships the nine story contacts hidden, with one line at the end of Contacts", async () => {
 		const doc = await page("en")
-		const spoilers = live.filter((item) => item.spoiler === "story")
+		const spoilers = live.filter((item) => item.category === "contacts" && item.spoiler)
 		expect(spoilers.map((item) => item.id).sort()).toEqual(
 			Array.from({ length: 9 }, (_, n) => `contacts/story-contact-${n + 1}`)
 		)
@@ -113,9 +113,9 @@ describe("Sources page (feedback spec §5)", () => {
 			).toBe(true)
 			expect(entry?.parentElement?.getAttribute("data-spoiler-list")).toBe("contacts/contacts")
 		}
-		expect(doc.querySelectorAll(".spoiler-wrap")).toHaveLength(spoilers.length)
 		const section = doc.getElementById("cat-contacts")?.closest("section")
-		const lines = [...doc.querySelectorAll("[data-spoiler-line]")]
+		expect(section?.querySelectorAll(".spoiler-wrap")).toHaveLength(spoilers.length)
+		const lines = [...(section?.querySelectorAll("[data-spoiler-line]") ?? [])]
 		expect(lines.map((line) => text(line.querySelector(":scope > span")))).toEqual([
 			"9 more hidden in Contacts",
 		])
@@ -126,6 +126,9 @@ describe("Sources page (feedback spec §5)", () => {
 		expect(text(doc.querySelector('.chip-list a[href="#cat-contacts"] .count'))).toBe("10")
 		expect(doc.body.innerHTML).toContain(spoilersPrepaintScript())
 		expect(doc.querySelector('script[type="module"][src*="tracker/sources.astro"]')).not.toBeNull()
+		const nb = await page("nb")
+		const nbLine = nb.querySelector('[data-spoiler-line="contacts/contacts"]')
+		expect(text(nbLine?.querySelector(":scope > span"))).toBe("9 til er skjult i Kontakter")
 	})
 })
 
