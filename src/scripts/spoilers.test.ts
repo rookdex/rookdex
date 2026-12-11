@@ -89,6 +89,28 @@ describe("Dex page module (spoiler switch spec §5)", () => {
 		expect(line.hidden).toBe(true)
 	})
 
+	it("points the link Show at the linked card", () => {
+		mount("#contacts%2Fstory-contact-2")
+		const target = document
+			.querySelector("[data-spoiler-link-show]")
+			?.getAttribute("aria-controls") as string
+		expect(document.getElementById(target)).toBe(
+			document.getElementById("contacts/story-contact-2")
+		)
+	})
+
+	it("clears a stale line when the hash moves to a card that is not hidden", () => {
+		mount("#contacts%2Fstory-contact-2")
+		const line = document.querySelector("[data-spoiler-link]") as HTMLElement
+		expect(line.hidden).toBe(false)
+		const shown = document.createElement("article")
+		shown.id = "plain"
+		document.body.append(shown)
+		wire("#plain")
+		listeners.hashchange?.({})
+		expect(line.hidden).toBe(true)
+	})
+
 	it("focuses the group heading for a hash to an inner id with no card heading (plan A14)", () => {
 		mount("#contacts%2Fstory-contact-2-note")
 		const line = document.querySelector("[data-spoiler-link]") as HTMLElement

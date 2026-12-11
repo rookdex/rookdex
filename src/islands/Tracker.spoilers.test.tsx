@@ -208,6 +208,18 @@ describe("a link to a hidden item (spoiler switch spec §5)", () => {
 		await waitFor(() => expect(status().textContent).toBe("2 items shown"))
 	})
 
+	it("points the link Show at the results area, which exists", async () => {
+		window.history.replaceState(null, "", "/en/tracker/#item-contacts/story-contact-2")
+		await ready()
+		const line = await waitFor(() => {
+			const found = document.querySelector(".spoiler-hidden")
+			expect(found).toBeTruthy()
+			return found as HTMLElement
+		})
+		const target = within(line).getByRole("button").getAttribute("aria-controls") ?? ""
+		expect(document.getElementById(target)).toBeTruthy()
+	})
+
 	it("focuses an item in a closed group", async () => {
 		window.history.replaceState(null, "", "/en/tracker/#item-contacts/story-contact-2")
 		await ready()
@@ -288,6 +300,38 @@ describe("search and hidden items (spoiler switch spec §5)", () => {
 		fireEvent.keyDown(search(), { key: "Enter" })
 		await waitFor(() =>
 			expect(status().textContent).toBe("1 result. 3 more are hidden as spoilers.")
+		)
+	})
+
+	it("points each Show at the results area, which exists", async () => {
+		await ready()
+		type("secret")
+		const button = await screen.findByRole("button", { name: "Show 2 hidden in Contacts" })
+		const target = button.getAttribute("aria-controls") ?? ""
+		expect(target).not.toBe("")
+		expect(document.getElementById(target)).toBeTruthy()
+	})
+
+	it("adds the hidden matches to the outside-your-filters result", async () => {
+		installSeed([
+			...spoilerItems,
+			{
+				id: "contacts/secret-garden",
+				category: "contacts",
+				group: "contacts",
+				name: "Secret garden",
+				status: "confirmed",
+				sources: [src],
+			},
+		])
+		window.history.replaceState(null, "", "/en/tracker/?show=vehicles")
+		await ready()
+		type("secret")
+		fireEvent.keyDown(search(), { key: "Enter" })
+		await waitFor(() =>
+			expect(status().textContent).toBe(
+				"No results inside your filters. 1 outside them. 3 more are hidden as spoilers."
+			)
 		)
 	})
 

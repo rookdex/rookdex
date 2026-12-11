@@ -85,6 +85,8 @@ export function wireSpoilers(doc: Document, win: SpoilerWindow): void {
 	/** A link to a hidden card (`#<item id>`) says why and offers Show (spec §5). */
 	const checkHash = () => {
 		if (!linkLine || !linkShow) return
+		// A hashchange to a target that is not hidden clears a line left by the last one.
+		linkLine.hidden = true
 		let id = ""
 		try {
 			id = decodeURIComponent(win.location.hash.slice(1))
@@ -97,6 +99,7 @@ export function wireSpoilers(doc: Document, win: SpoilerWindow): void {
 		if (!wrapper?.hidden) return
 		const key = wrapper.getAttribute("data-spoiler-list") ?? ""
 		linkShow.onclick = () => reveal(key, id)
+		linkShow.setAttribute("aria-controls", id)
 		linkLine.hidden = false
 		say(linkLine.querySelector("span")?.textContent ?? "")
 	}

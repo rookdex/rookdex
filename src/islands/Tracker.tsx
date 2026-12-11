@@ -133,7 +133,7 @@ const NO_IDS: ReadonlySet<string> = new Set()
 /** No search Show in effect. */
 const NOT_OPENED = { query: "", ids: NO_IDS }
 /** The Hide found switch in the search row: a fallback focus target after a Show (plan P6). */
-const HIDE_FOUND_SELECTOR = ".tracker .search-toggle"
+const HIDE_FOUND_SELECTOR = ".tracker .search-row .search-toggle"
 
 // A reader's own move. Not `scroll`: a programmatic scroll fires it too.
 const USER_MOVE = ["wheel", "touchstart", "keydown", "pointerdown"] as const
@@ -756,9 +756,12 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// with a non-empty query, so "none" here means the list has results.
 	function resultsText(view: SearchView, query: string): string {
 		const kind = emptyState(view, query)
-		if (kind === "elsewhere") return t("tracker.search.resultsElsewhere", { count: view.elsewhere })
 		// Hidden matches are counted, never named (spoiler switch spec §5).
 		const hidden = view.spoilers.reduce((sum, match) => sum + match.ids.length, 0)
+		if (kind === "elsewhere") {
+			const outside = t("tracker.search.resultsElsewhere", { count: view.elsewhere })
+			return hidden > 0 ? `${outside} ${plural("spoilers.searchAlso", hidden)}` : outside
+		}
 		if (kind === "spoilers") return plural("spoilers.searchNone", hidden)
 		const text = emptyText(kind, query)
 		if (text !== undefined) return text
@@ -1144,6 +1147,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 				/>
 				<div
 					className={chunkView.reserve ? "tracker-results pending" : "tracker-results"}
+					id="tracker-results"
 					ref={results}
 					tabIndex={-1}
 					aria-busy={!chunkView.settled}
@@ -1167,6 +1171,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							{/* A hint's button, like Change edition on the edition line below. */}
 							<button
 								type="button"
+								aria-controls="tracker-results"
 								onClick={() =>
 									showSpoilerList(
 										groupKey(spoilerArrival.category, spoilerArrival.group),
@@ -1254,7 +1259,12 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 							return (
 								<p key={match.key} className="search-elsewhere spoiler-search">
 									<span>{plural("spoilers.search", match.ids.length, { list })}</span>{" "}
-									<button type="button" className="spoiler-show" onClick={() => showMatches(match)}>
+									<button
+										type="button"
+										className="spoiler-show"
+										aria-controls="tracker-results"
+										onClick={() => showMatches(match)}
+									>
 										<span aria-hidden="true">{t("spoilers.show")}</span>
 										<span className="visually-hidden">
 											{t("spoilers.showNamed", { count: match.ids.length, list })}

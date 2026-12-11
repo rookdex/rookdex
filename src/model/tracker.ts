@@ -512,12 +512,14 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		}
 	}
 	const groups = keepChips(deps.groups ?? [], chipGroups(deps.items, selected))
+	const startSpoilers = readSpoilers()
 	let state: TrackerState = {
 		status: "loading",
 		profiles: [],
 		profileId: "",
-		items: deps.items,
-		spoilers: readSpoilers(),
+		// Marked from the first state, so no card shows a spoiler item before boot lands.
+		items: viewItems(undefined, startSpoilers).items,
+		spoilers: startSpoilers,
 		seedGroups,
 		categories: categoryIds(deps.items),
 		chunks: {},

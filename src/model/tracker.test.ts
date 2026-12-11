@@ -1190,6 +1190,16 @@ describe("spoiler seam (spoiler switch spec §4)", () => {
 		expect(perCategory(shown(t.getState().items), {}).map((c) => c.total)).toEqual([3, 2, 1])
 	})
 
+	it("marks spoiler items in the very first state, before boot", () => {
+		const { tracker } = make({ items: spoilerItems, spoilers: memorySpoilers() })
+		expect(
+			tracker
+				.getState()
+				.items.filter((i) => i.spoilerHidden)
+				.map((i) => i.id)
+		).toEqual(["contacts/story-contact-1", "contacts/story-contact-2", ...story])
+	})
+
 	it("hides nothing when the stored setting is show", async () => {
 		const t = await start(memorySpoilers({ mode: "show", lists: [] }))
 		expect(hidden(t)).toEqual([])

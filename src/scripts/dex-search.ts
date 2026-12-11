@@ -95,6 +95,7 @@ export function wireDexSearch(root: HTMLElement, win: DexSearchWindow): void {
 			const button = document.createElement("button")
 			button.type = "button"
 			button.className = "spoiler-show"
+			button.setAttribute("aria-controls", results.id)
 			const label = document.createElement("span")
 			label.setAttribute("aria-hidden", "true")
 			label.textContent = copy.show

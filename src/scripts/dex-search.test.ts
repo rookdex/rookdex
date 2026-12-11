@@ -16,7 +16,7 @@ const HTML = `
 			<p role="status" data-dex-status></p>
 		</div>
 		<ul data-dex-tiles><li><a href="/en/dex/vehicles/">Vehicles</a></li></ul>
-		<ul data-dex-results hidden tabindex="-1">
+		<ul id="dex-results" data-dex-results hidden tabindex="-1">
 			<li hidden data-search="declasse tulip car cars bil biler"><a href="#t">Declasse Tulip</a></li>
 			<li hidden data-search="speedophile seashark boat boats bat bater"><a href="#s">Speedophile Seashark</a></li>
 			<li hidden data-search="american alligator reptile reptiles animal animals krypdyr dyr"><a href="#a">American alligator</a></li>
@@ -330,6 +330,14 @@ describe("wireDexSearch hidden spoiler matches (spoiler switch spec §5)", () =>
 		expect(page.status.textContent).toBe("2 items shown")
 		expect(page.lines.hidden).toBe(true)
 		expect(localStorage.length).toBe(0)
+	})
+
+	it("points each Show at the results list it reveals into", () => {
+		const page = build()
+		page.type("secret")
+		const target = page.lines.querySelector("button")?.getAttribute("aria-controls") ?? ""
+		expect(target).not.toBe("")
+		expect(document.getElementById(target)).toBe(document.querySelector("[data-dex-results]"))
 	})
 
 	it("hides them again on a new query", () => {
