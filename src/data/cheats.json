@@ -1,0 +1,672 @@
+{
+	"groups": [
+		{
+			"id": "player",
+			"name": {
+				"en": "Player",
+				"nb": "Spiller"
+			},
+			"sources": [
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Cheats",
+					"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+				},
+				{
+					"url": "https://allthings.how/gta-6-cheats/",
+					"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+				},
+				{
+					"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+					"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+				}
+			]
+		},
+		{
+			"id": "combat",
+			"name": {
+				"en": "Combat",
+				"nb": "Kamp"
+			},
+			"sources": [
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Cheats",
+					"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+				},
+				{
+					"url": "https://allthings.how/gta-6-cheats/",
+					"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+				},
+				{
+					"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+					"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+				}
+			]
+		},
+		{
+			"id": "spawn-vehicle",
+			"name": {
+				"en": "Spawn Vehicle",
+				"nb": "Skaff kjøretøy"
+			},
+			"sources": [
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Cheats",
+					"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+				},
+				{
+					"url": "https://allthings.how/gta-6-cheats/",
+					"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+				},
+				{
+					"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+					"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+				}
+			]
+		},
+		{
+			"id": "environment",
+			"name": {
+				"en": "Environment",
+				"nb": "Miljø"
+			},
+			"sources": [
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Cheats",
+					"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+				},
+				{
+					"url": "https://allthings.how/gta-6-cheats/",
+					"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+				},
+				{
+					"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+					"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+				}
+			]
+		},
+		{
+			"id": "screen-filters",
+			"name": {
+				"en": "Screen Filters",
+				"nb": "Skjermfiltre"
+			},
+			"sources": [
+				{
+					"url": "https://www.ign.com/wikis/gta-6/Cheats",
+					"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+				},
+				{
+					"url": "https://allthings.how/gta-6-cheats/",
+					"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+				},
+				{
+					"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+					"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+				}
+			]
+		}
+	],
+	"cheats": [
+		{
+			"id": "money-250000",
+			"group": "player",
+			"name": "$250,000",
+			"aliases": {
+				"en": ["money", "cash", "250000", "250k"],
+				"nb": ["penger", "kontanter"]
+			},
+			"effect": {
+				"en": "Adds $250,000 to your money right away.",
+				"nb": "Gir deg 250 000 dollar med en gang."
+			}
+		},
+		{
+			"id": "drunk",
+			"group": "player",
+			"name": "Drunk",
+			"effect": {
+				"en": "Your partner and you are both drunk at once.",
+				"nb": "Du og partneren din blir fulle med en gang."
+			}
+		},
+		{
+			"id": "raise-heat-level",
+			"group": "player",
+			"name": "Raise Heat Level",
+			"effect": {
+				"en": "Raises your heat level everywhere on the map.",
+				"nb": "Øker Heat-nivået ditt over hele kartet."
+			}
+		},
+		{
+			"id": "raise-wanted-level",
+			"group": "player",
+			"name": "Raise Wanted Level",
+			"effect": {
+				"en": "Raises your wanted level everywhere on the map.",
+				"nb": "Øker ettersøktnivået ditt over hele kartet."
+			}
+		},
+		{
+			"id": "unlimited-focus",
+			"group": "player",
+			"name": "Unlimited Focus",
+			"effect": {
+				"en": "Your Focus never runs out.",
+				"nb": "Du går aldri tom for Focus."
+			}
+		},
+		{
+			"id": "no-fall-damage",
+			"group": "player",
+			"name": "No Fall Damage",
+			"effect": {
+				"en": "Falls no longer hurt you.",
+				"nb": "Du tar ikke lenger skade når du faller."
+			}
+		},
+		{
+			"id": "parachute",
+			"group": "player",
+			"name": "Parachute",
+			"effect": {
+				"en": "Puts a parachute in your loadout.",
+				"nb": "Legger en fallskjerm i utstyret ditt."
+			}
+		},
+		{
+			"id": "body-armor",
+			"group": "player",
+			"name": "Body Armor",
+			"effect": {
+				"en": "Equips you with body armor.",
+				"nb": "Gir deg skuddsikker vest."
+			}
+		},
+		{
+			"id": "repair-vehicle",
+			"group": "player",
+			"name": "Repair Vehicle",
+			"effect": {
+				"en": "Fully repairs the vehicle you are in.",
+				"nb": "Reparerer hele kjøretøyet du sitter i."
+			}
+		},
+		{
+			"id": "unlimited-nitrous",
+			"group": "player",
+			"name": "Unlimited Nitrous",
+			"effect": {
+				"en": "Your vehicle never runs out of nitrous or fuel.",
+				"nb": "Kjøretøyet ditt går aldri tomt for nitro eller drivstoff."
+			}
+		},
+		{
+			"id": "max-ammo",
+			"group": "combat",
+			"name": "Max Ammo",
+			"effect": {
+				"en": "Fills the ammo for every weapon to the maximum.",
+				"nb": "Fyller opp ammunisjonen til alle våpnene dine."
+			}
+		},
+		{
+			"id": "infinite-ammo",
+			"group": "combat",
+			"name": "Infinite Ammo",
+			"effect": {
+				"en": "Your ammo never runs out, but you still reload.",
+				"nb": "Du går aldri tom for ammunisjon, men må fortsatt lade om."
+			}
+		},
+		{
+			"id": "no-reload",
+			"group": "combat",
+			"name": "No Reload",
+			"effect": {
+				"en": "You never reload, and your ammo never runs out.",
+				"nb": "Du går aldri tom for ammunisjon og trenger aldri å lade om."
+			}
+		},
+		{
+			"id": "all-explosive-weapons",
+			"group": "combat",
+			"name": "All Explosive Weapons",
+			"effect": {
+				"en": "Puts every explosive weapon in your loadout, fully stocked.",
+				"nb": "Legger alle eksplosive våpen i utstyret ditt, med full ammunisjon."
+			}
+		},
+		{
+			"id": "incendiary-ammo",
+			"group": "combat",
+			"name": "Incendiary Ammo",
+			"effect": {
+				"en": "Every round you fire is incendiary.",
+				"nb": "Alle skuddene dine blir brannammunisjon."
+			}
+		},
+		{
+			"id": "exploding-bottles",
+			"group": "combat",
+			"name": "Exploding Bottles",
+			"effect": {
+				"en": "Bottles explode when they take damage.",
+				"nb": "Flasker eksploderer når de blir skadet."
+			}
+		},
+		{
+			"id": "explosive-shotgun",
+			"group": "combat",
+			"name": "Explosive Shotgun",
+			"effect": {
+				"en": "Gives you a Mason & Keen Shortstraw that shoots explosive rounds.",
+				"nb": "Gir deg en Mason & Keen Shortstraw som skyter eksplosive patroner."
+			}
+		},
+		{
+			"id": "hauners-h-at",
+			"group": "combat",
+			"name": "Hauners H-AT",
+			"effect": {
+				"en": "Puts a Hauners H-AT in your loadout.",
+				"nb": "Legger en Hauners H-AT i utstyret ditt."
+			}
+		},
+		{
+			"id": "attack-force",
+			"group": "combat",
+			"name": "Attack Force",
+			"effect": {
+				"en": "Targets you shoot or hit in melee go flying.",
+				"nb": "Skudd og slag i nærkamp sender målene flygende."
+			}
+		},
+		{
+			"id": "exploding-balls",
+			"group": "combat",
+			"name": "Exploding Balls",
+			"aliases": {
+				"en": ["Exploding Sports Balls"],
+				"nb": []
+			},
+			"effect": {
+				"en": "Sports balls explode when they hit something.",
+				"nb": "Sportsballer eksploderer når de treffer noe."
+			}
+		},
+		{
+			"id": "vehicle-force",
+			"group": "combat",
+			"name": "Vehicle Force",
+			"effect": {
+				"en": "Anyone your vehicle hits goes flying.",
+				"nb": "Alle som kjøretøyet ditt treffer, blir sendt flygende."
+			}
+		},
+		{
+			"id": "interstate-ambulance",
+			"group": "spawn-vehicle",
+			"name": "Interstate Ambulance",
+			"effect": {
+				"en": "Gives you an Interstate Ambulance.",
+				"nb": "Gir deg en Interstate Ambulance."
+			}
+		},
+		{
+			"id": "airboat-09",
+			"group": "spawn-vehicle",
+			"name": "Airboat 09",
+			"effect": {
+				"en": "Gives you an Airboat 09.",
+				"nb": "Gir deg en Airboat 09."
+			}
+		},
+		{
+			"id": "bravado-banshee",
+			"group": "spawn-vehicle",
+			"name": "Bravado Banshee",
+			"effect": {
+				"en": "Gives you a Bravado Banshee.",
+				"nb": "Gir deg en Bravado Banshee."
+			}
+		},
+		{
+			"id": "tuff-bmx",
+			"group": "spawn-vehicle",
+			"name": "Tuff BMX",
+			"effect": {
+				"en": "Gives you a Tuff BMX.",
+				"nb": "Gir deg en Tuff BMX."
+			}
+		},
+		{
+			"id": "maibatsu-boomazoom",
+			"group": "spawn-vehicle",
+			"name": "Maibatsu Boomazoom",
+			"effect": {
+				"en": "Gives you a Maibatsu Boomazoom.",
+				"nb": "Gir deg en Maibatsu Boomazoom."
+			}
+		},
+		{
+			"id": "nagasaki-carbon-rs",
+			"group": "spawn-vehicle",
+			"name": "Nagasaki Carbon RS",
+			"effect": {
+				"en": "Gives you a Nagasaki Carbon RS.",
+				"nb": "Gir deg en Nagasaki Carbon RS."
+			}
+		},
+		{
+			"id": "vapid-dominator-65",
+			"group": "spawn-vehicle",
+			"name": "'65 Vapid Dominator",
+			"effect": {
+				"en": "Gives you a '65 Vapid Dominator.",
+				"nb": "Gir deg en '65 Vapid Dominator."
+			}
+		},
+		{
+			"id": "progen-emerus",
+			"group": "spawn-vehicle",
+			"name": "Progen Emerus",
+			"effect": {
+				"en": "Gives you a Progen Emerus.",
+				"nb": "Gir deg en Progen Emerus."
+			}
+		},
+		{
+			"id": "inflatable-flamingo",
+			"group": "spawn-vehicle",
+			"name": "Inflatable Flamingo",
+			"effect": {
+				"en": "Gives you an Inflatable Flamingo.",
+				"nb": "Gir deg en Inflatable Flamingo."
+			}
+		},
+		{
+			"id": "mtl-pumper",
+			"group": "spawn-vehicle",
+			"name": "MTL Pumper",
+			"effect": {
+				"en": "Gives you an MTL Pumper.",
+				"nb": "Gir deg en MTL Pumper."
+			}
+		},
+		{
+			"id": "vapid-stanier-g2-taxi",
+			"group": "spawn-vehicle",
+			"name": "Vapid Stanier G2 Taxi",
+			"effect": {
+				"en": "Gives you a Vapid Stanier G2 Taxi.",
+				"nb": "Gir deg en Vapid Stanier G2 Taxi."
+			}
+		},
+		{
+			"id": "hauners-p-996-lazer",
+			"group": "spawn-vehicle",
+			"name": "Hauners P-996 Lazer",
+			"effect": {
+				"en": "Gives you a Hauners P-996 Lazer.",
+				"nb": "Gir deg et Hauners P-996 Lazer."
+			}
+		},
+		{
+			"id": "hvy-bulldozer",
+			"group": "spawn-vehicle",
+			"name": "HVY Bulldozer",
+			"effect": {
+				"en": "Gives you an HVY Bulldozer.",
+				"nb": "Gir deg en HVY Bulldozer."
+			}
+		},
+		{
+			"id": "lapwing-mallard",
+			"group": "spawn-vehicle",
+			"name": "Lapwing Mallard",
+			"effect": {
+				"en": "Gives you a Lapwing Mallard.",
+				"nb": "Gir deg et Lapwing Mallard."
+			}
+		},
+		{
+			"id": "brimstone-golfer",
+			"group": "spawn-vehicle",
+			"name": "Brimstone Golfer",
+			"effect": {
+				"en": "Gives you a Brimstone Golfer.",
+				"nb": "Gir deg en Brimstone Golfer."
+			}
+		},
+		{
+			"id": "hauners-rhino-tank",
+			"group": "spawn-vehicle",
+			"name": "Hauners Rhino Tank",
+			"effect": {
+				"en": "Gives you a Hauners Rhino Tank.",
+				"nb": "Gir deg en Hauners Rhino Tank."
+			}
+		},
+		{
+			"id": "maibatsu-sanchez",
+			"group": "spawn-vehicle",
+			"name": "Maibatsu Sanchez",
+			"effect": {
+				"en": "Gives you a Maibatsu Sanchez.",
+				"nb": "Gir deg en Maibatsu Sanchez."
+			}
+		},
+		{
+			"id": "nagasaki-sea-sparrow",
+			"group": "spawn-vehicle",
+			"name": "Nagasaki Sea Sparrow",
+			"effect": {
+				"en": "Gives you a Nagasaki Sea Sparrow.",
+				"nb": "Gir deg et Nagasaki Sea Sparrow."
+			}
+		},
+		{
+			"id": "speeder-700-gt",
+			"group": "spawn-vehicle",
+			"name": "Speeder 700 GT",
+			"effect": {
+				"en": "Gives you a Speeder 700 GT.",
+				"nb": "Gir deg en Speeder 700 GT."
+			}
+		},
+		{
+			"id": "truffade-thrax",
+			"group": "spawn-vehicle",
+			"name": "Truffade Thrax",
+			"effect": {
+				"en": "Gives you a Truffade Thrax.",
+				"nb": "Gir deg en Truffade Thrax."
+			}
+		},
+		{
+			"id": "western-zombie-bobber",
+			"group": "spawn-vehicle",
+			"name": "Western Zombie Bobber",
+			"effect": {
+				"en": "Gives you a Western Zombie Bobber.",
+				"nb": "Gir deg en Western Zombie Bobber."
+			}
+		},
+		{
+			"id": "move-time-forward",
+			"group": "environment",
+			"name": "Move Time Forward",
+			"effect": {
+				"en": "Moves the clock ahead.",
+				"nb": "Stiller klokken fremover."
+			}
+		},
+		{
+			"id": "pause-time-of-day",
+			"group": "environment",
+			"name": "Pause Time of Day",
+			"effect": {
+				"en": "Freezes the clock where it is now.",
+				"nb": "Stopper klokken på det tidspunktet det er nå."
+			}
+		},
+		{
+			"id": "cycle-weather",
+			"group": "environment",
+			"name": "Cycle Weather",
+			"effect": {
+				"en": "Switches the weather to the next type.",
+				"nb": "Bytter til neste type vær."
+			}
+		},
+		{
+			"id": "golden-hour",
+			"group": "screen-filters",
+			"name": "Golden Hour",
+			"effect": {
+				"en": "A warm gold tint in a widescreen frame.",
+				"nb": "Gir bildet et varmt, gyllent skjær i bredformat."
+			}
+		},
+		{
+			"id": "powdered-sugar",
+			"group": "screen-filters",
+			"name": "Powdered Sugar",
+			"effect": {
+				"en": "Washes the world white, with glittering highlights.",
+				"nb": "Gjør verden hvit, med glitrende lyspunkter."
+			}
+		},
+		{
+			"id": "pinhole",
+			"group": "screen-filters",
+			"name": "Pinhole",
+			"effect": {
+				"en": "Makes the picture look shot through a pinhole camera.",
+				"nb": "Får bildet til å se ut som det er tatt med et hullkamera."
+			}
+		},
+		{
+			"id": "neon-jungle",
+			"group": "screen-filters",
+			"name": "Neon Jungle",
+			"effect": {
+				"en": "Lights up the world with neon highlights.",
+				"nb": "Lyser opp verden med neonfargede lyspunkter."
+			}
+		},
+		{
+			"id": "yesteryear",
+			"group": "screen-filters",
+			"name": "Yesteryear",
+			"effect": {
+				"en": "Makes the screen look like an old black and white TV.",
+				"nb": "Får skjermen til å se ut som en gammel svart-hvitt-TV."
+			}
+		},
+		{
+			"id": "cataclysm",
+			"group": "screen-filters",
+			"name": "Cataclysm",
+			"effect": {
+				"en": "Fills the world with thick, murky smoke.",
+				"nb": "Fyller verden med tykk, grumsete røyk."
+			}
+		},
+		{
+			"id": "videotape",
+			"group": "screen-filters",
+			"name": "Videotape",
+			"effect": {
+				"en": "Makes the picture look like an old videotape.",
+				"nb": "Får bildet til å se ut som et gammelt videobånd."
+			}
+		},
+		{
+			"id": "dark-mirror",
+			"group": "screen-filters",
+			"name": "Dark Mirror",
+			"effect": {
+				"en": "Turns the world upside down and black.",
+				"nb": "Snur verden opp ned og gjør den svart."
+			}
+		},
+		{
+			"id": "migraine",
+			"group": "screen-filters",
+			"name": "Migraine",
+			"effect": {
+				"en": "Blurs and warps the picture.",
+				"nb": "Gjør bildet uskarpt og forvrengt."
+			}
+		},
+		{
+			"id": "dollhouse",
+			"group": "screen-filters",
+			"name": "Dollhouse",
+			"effect": {
+				"en": "Bright, vivid colors in a narrow frame.",
+				"nb": "Klare, sterke farger i en smal ramme."
+			}
+		},
+		{
+			"id": "bubblegum",
+			"group": "screen-filters",
+			"name": "Bubblegum",
+			"effect": {
+				"en": "Paints everything purple and yellow, with glittering highlights.",
+				"nb": "Farger verden lilla og gul, med glitrende lyspunkter."
+			}
+		},
+		{
+			"id": "fast-forward",
+			"group": "screen-filters",
+			"name": "Fast Forward",
+			"aliases": {
+				"en": ["Fast Space"],
+				"nb": []
+			},
+			"effect": {
+				"en": "Blurs motion and makes the clouds race by.",
+				"nb": "Legger på bevegelsesuskarphet og får skyene til å gå fortere."
+			}
+		},
+		{
+			"id": "fisheye",
+			"group": "screen-filters",
+			"name": "Fisheye",
+			"effect": {
+				"en": "Bends the picture like a fisheye lens.",
+				"nb": "Bøyer bildet som et fiskeøyeobjektiv."
+			}
+		},
+		{
+			"id": "faded-glory",
+			"group": "screen-filters",
+			"name": "Faded Glory",
+			"effect": {
+				"en": "Makes the screen look like an old color TV.",
+				"nb": "Får skjermen til å se ut som en gammel farge-TV."
+			}
+		},
+		{
+			"id": "pixel-art",
+			"group": "screen-filters",
+			"name": "Pixel Art",
+			"effect": {
+				"en": "Pixelates the picture.",
+				"nb": "Gjør bildet pikselert."
+			}
+		},
+		{
+			"id": "hellscape",
+			"group": "screen-filters",
+			"name": "Hellscape",
+			"effect": {
+				"en": "Tints everything red and orange behind a heat haze.",
+				"nb": "Farger verden rød og oransje bak en varmedis."
+			}
+		}
+	]
+}
