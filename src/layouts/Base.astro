@@ -13,7 +13,14 @@ import Mark from "../components/Mark.astro"
 import TabBar from "../components/TabBar.astro"
 import { defaultLocale, type Locale, locales, translator } from "../i18n"
 import { jsonLd, SITE } from "../model/seo"
-import { currentTab, TAB_PATHS, type Tab } from "../model/tabs"
+import {
+	currentTab,
+	MENU_PATHS,
+	type MenuPage,
+	menuPageOf,
+	TAB_PATHS,
+	type Tab,
+} from "../model/tabs"
 import "../styles/global.css"
 
 interface Props {
@@ -25,6 +32,8 @@ interface Props {
 	path: string
 	/** Overrides the tab `path` implies; `null` marks none (the 404 passes "" but is not Dashboard). */
 	tab?: Tab | null
+	/** The Menu page this page sits under when its path doesn't say so (Privacy under Settings). */
+	menuPage?: MenuPage
 	/** false drops the canonical, hreflang links, og:url and JSON-LD: the 404 has no address of
 	 *  its own and is served with a real 404 status, so it needs no noindex (SEO spec §4.4). */
 	indexable?: boolean
@@ -45,6 +54,7 @@ const {
 	description,
 	path,
 	tab,
+	menuPage: menuPageProp,
 	indexable = true,
 	wide = false,
 	cardsWide = false,
@@ -52,7 +62,10 @@ const {
 } = Astro.props
 const { t } = translator(locale)
 const current = currentTab(path, tab)
-const sub = current !== null && path !== TAB_PATHS[current]
+// Menu is a button with no page of its own, so it is never "sub"; its rows say page or true.
+const sub = current !== null && current !== "menu" && path !== TAB_PATHS[current]
+const menuPage = menuPageProp ?? menuPageOf(path)
+const menuSub = menuPage !== null && path !== MENU_PATHS[menuPage]
 const canonical = getAbsoluteLocaleUrl(locale, path)
 const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 ---
@@ -132,7 +145,7 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			</a>
 			<LanguageSwitch locale={locale} path={path} />
 		</header>
-		<TabBar locale={locale} current={current} sub={sub} />
+		<TabBar locale={locale} current={current} sub={sub} menuPage={menuPage} menuSub={menuSub} />
 		<div
 			class="update-notice"
 			data-update-notice

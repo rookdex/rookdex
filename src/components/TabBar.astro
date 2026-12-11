@@ -1,29 +1,47 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n"
 import { type Locale, translator } from "../i18n"
-import { TAB_PATHS, TABS, type Tab } from "../model/tabs"
+import {
+	LINK_TABS,
+	MENU_PAGES,
+	MENU_PATHS,
+	type MenuPage,
+	TAB_PATHS,
+	type Tab,
+} from "../model/tabs"
 import TabIcon from "./TabIcon.astro"
 
 interface Props {
 	locale: Locale
-	/** The tab to mark with aria-current; null marks none. */
+	/** The tab to light; null lights none. */
 	current: Tab | null
-	/** The page sits below the current tab (the Sources page under Tracker): the tab stays lit
-	 *  but says "true", because it links to a different page (feedback spec §5). */
+	/** The page sits below the current tab (Sources under Tracker, a guide under Guides): the tab
+	 *  stays lit but says "true", because it links to a different page (feedback spec §5). */
 	sub?: boolean
+	/** The Menu page this page is, or sits under (Privacy under Settings). */
+	menuPage?: MenuPage | null
+	/** The page sits below `menuPage`: its row says "true", not "page". */
+	menuSub?: boolean
 }
 
-// Bottom bar on phones, a text row under the header from 768 px (spec §5). Zero JavaScript.
-const { locale, current, sub = false } = Astro.props
+// Bottom bar on phones, a text row under the header from 768 px (spec §5). On phones, Menu is a
+// button that opens a popover list of links (guides-nav spec §2.2): the browser opens and closes
+// it, and scripts/menu-panel.ts adds the closes and the placement it lacks. From 768 px the Menu
+// pages are text tabs in the row (`tab-wide`) and the Menu item is hidden; CSS picks, so the row
+// works without popover. The current Menu page's row and wide tab carry aria-current, so a screen
+// reader hears it where the link is; the button only looks lit.
+const { locale, current, sub = false, menuPage = null, menuSub = false } = Astro.props
 const { t } = translator(locale)
+const panelId = "menu-panel"
 ---
 
 <nav class="tabbar" aria-label={t("nav.label")}>
 	<ul>
 		{
-			TABS.map((id) => (
+			LINK_TABS.map((id) => (
 				<li>
 					<a
+						class="tab"
 						href={getRelativeLocaleUrl(locale, TAB_PATHS[id])}
 						aria-current={id === current ? (sub ? "true" : "page") : undefined}
 					>
@@ -33,5 +51,46 @@ const { t } = translator(locale)
 				</li>
 			))
 		}
+		{
+			MENU_PAGES.map((id) => (
+				<li class="tab-wide">
+					<a
+						class="tab"
+						href={getRelativeLocaleUrl(locale, MENU_PATHS[id])}
+						aria-current={id === menuPage ? (menuSub ? "true" : "page") : undefined}
+					>
+						<span>{t(`nav.${id}`)}</span>
+					</a>
+				</li>
+			))
+		}
+		<li class="tab-menu-item">
+			<button
+				type="button"
+				class:list={["tab", "tab-menu", { lit: current === "menu" }]}
+				popovertarget={panelId}
+				data-menu-button
+			>
+				<TabIcon name="menu" />
+				<span>{t("nav.menu")}</span>
+			</button>
+		</li>
 	</ul>
+	<div id={panelId} class="nav-panel" popover="auto" data-menu-panel>
+		<ul aria-label={t("nav.menu")}>
+			{
+				MENU_PAGES.map((id) => (
+					<li>
+						<a
+							href={getRelativeLocaleUrl(locale, MENU_PATHS[id])}
+							aria-current={id === menuPage ? (menuSub ? "true" : "page") : undefined}
+						>
+							<TabIcon name={id} />
+							<span>{t(`nav.${id}`)}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
 </nav>

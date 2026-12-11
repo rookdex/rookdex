@@ -39,41 +39,49 @@ describe("main navigation (spec §5, §12)", () => {
 	})
 
 	it.each([
-		["", "Dashboard"],
-		["dex", "Dex"],
-		["tracker", "Tracker"],
-		["news", "News"],
-		["settings", "Settings"],
-	])("marks the tab for path %j as %s", async (path, label) => {
+		["", "Dashboard", 1],
+		["dex", "Dex", 1],
+		["tracker", "Tracker", 1],
+		["guides", "Guides", 1],
+		// A Menu page shows twice: the wide tab from 768 px and the panel row (plan P7).
+		["news", "News", 2],
+		["settings", "Settings", 2],
+	])("marks the tab for path %j as %s", async (path, label, count) => {
 		const doc = await page(path)
 		const current = doc.querySelectorAll('nav[aria-label="Main"] [aria-current="page"]')
-		expect(current).toHaveLength(1)
-		expect(current[0].textContent?.trim()).toBe(label)
+		expect(current).toHaveLength(count)
+		for (const el of current) expect(el.textContent?.trim()).toBe(label)
 	})
 
-	it("marks no tab on a guide, or when the page passes tab={null}", async () => {
-		for (const doc of [await page("guides/before-you-start"), await page("", { tab: null })]) {
-			expect(doc.querySelector('nav[aria-label="Main"] [aria-current]')).toBeNull()
-		}
+	it("lights Guides with true on a guide, and no tab when the page passes tab={null}", async () => {
+		const guide = await page("guides/before-you-start")
+		const lit = guide.querySelectorAll('nav[aria-label="Main"] [aria-current]')
+		expect(lit).toHaveLength(1)
+		expect(lit[0].textContent?.trim()).toBe("Guides")
+		expect(lit[0].getAttribute("aria-current")).toBe("true")
+		const none = await page("", { tab: null })
+		expect(none.querySelector('nav[aria-label="Main"] [aria-current]')).toBeNull()
 	})
 
 	it("links every tab in the page's language", async () => {
 		const doc = await page("", { locale: "nb" })
-		const links = [...doc.querySelectorAll('nav[aria-label="Hoved"] a')]
+		const links = [...doc.querySelectorAll('nav[aria-label="Hoved"] > ul > li > a')]
 		expect(links.map((a) => a.getAttribute("href"))).toEqual([
 			"/nb/",
 			"/nb/dex/",
 			"/nb/tracker/",
+			"/nb/guides/",
 			"/nb/news/",
+			"/nb/cheats/",
 			"/nb/settings/",
 		])
-		expect(links[4].textContent?.trim()).toBe("Inn­stillinger")
+		expect(links[6].textContent?.trim()).toBe("Inn­stillinger")
 	})
 
 	it("hides every tab icon from assistive tech", async () => {
 		const doc = await page("")
 		const icons = [...doc.querySelectorAll('nav[aria-label="Main"] svg')]
-		expect(icons).toHaveLength(5)
+		expect(icons).toHaveLength(8)
 		for (const icon of icons) expect(icon.getAttribute("aria-hidden")).toBe("true")
 	})
 
