@@ -58,6 +58,16 @@ const itemLang = seedLang(locale)
 		data-other={t("tracker.search.results.other")}
 		data-no-match={t("tracker.search.noMatch")}
 		data-cleared={t("tracker.search.cleared")}
+		data-spoiler-one={t("spoilers.search.one")}
+		data-spoiler-other={t("spoilers.search.other")}
+		data-spoiler-none-one={t("spoilers.searchNone.one")}
+		data-spoiler-none-other={t("spoilers.searchNone.other")}
+		data-spoiler-also-one={t("spoilers.searchAlso.one")}
+		data-spoiler-also-other={t("spoilers.searchAlso.other")}
+		data-spoiler-show={t("spoilers.show")}
+		data-spoiler-named={t("spoilers.showNamed")}
+		data-shown-one={t("spoilers.shown.one")}
+		data-shown-other={t("spoilers.shown.other")}
 	>
 		{/* A div with the role, not <search>: Testing Library cannot find <search> (tracker SearchBar). */}
 		<div class="dex-search" role="search">
@@ -106,16 +116,28 @@ const itemLang = seedLang(locale)
 		</ul>
 		<ul class="dex-results" hidden tabindex="-1" aria-label={t("dex.search.resultsLabel")} data-dex-results>
 			{
-				rows.map((row) => (
-					<li hidden data-search={row.search}>
-						<a class="dex-row" href={row.href}>
-							<span class="row-name" lang={itemLang}>{row.name}</span>
-							<span class="row-meta">{row.place}</span>
-						</a>
-					</li>
-				))
+				rows.map((row) =>
+					row.list ? (
+						<li hidden data-spoiler-list={row.list} data-spoiler-label={row.listLabel}>
+							<div data-nosnippet data-search={row.search}>
+								<a class="dex-row" href={row.href}>
+									<span class="row-name" lang={itemLang}>{row.name}</span>
+									<span class="row-meta">{row.place}</span>
+								</a>
+							</div>
+						</li>
+					) : (
+						<li hidden data-search={row.search}>
+							<a class="dex-row" href={row.href}>
+								<span class="row-name" lang={itemLang}>{row.name}</span>
+								<span class="row-meta">{row.place}</span>
+							</a>
+						</li>
+					)
+				)
 			}
 		</ul>
+		<div class="dex-spoiler-lines" hidden data-dex-spoilers></div>
 		<div class="dex-no-match" hidden data-dex-empty>
 			<p data-dex-empty-text></p>
 			<button type="button" data-dex-clear>{t("tracker.search.clear")}</button>
@@ -268,6 +290,22 @@ const itemLang = seedLang(locale)
 	.row-meta {
 		color: var(--text-muted);
 		font-size: 0.8125rem;
+	}
+
+	.dex-spoiler-lines {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0 0 var(--space-4);
+		color: var(--text-muted);
+		font-size: 0.875rem;
+	}
+
+	.dex-spoiler-lines p {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		margin: 0;
 	}
 
 	.dex-no-match {

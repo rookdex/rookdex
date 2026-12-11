@@ -241,3 +241,117 @@ describe("wireDexSearch (Dex search spec §3)", () => {
 		expect(document.activeElement).toBe(document.body)
 	})
 })
+
+describe("wireDexSearch hidden spoiler matches (spoiler switch spec §5)", () => {
+	const SPOILER_HTML = HTML.replace(
+		"<div data-dex-search ",
+		`<div data-dex-search data-spoiler-one="1 match hidden in {list}"
+			data-spoiler-other="{count} matches hidden in {list}"
+			data-spoiler-none-one="No results you can see. 1 is hidden as a spoiler."
+			data-spoiler-none-other="No results you can see. {count} are hidden as spoilers."
+			data-spoiler-also-one="1 more is hidden as a spoiler."
+			data-spoiler-also-other="{count} more are hidden as spoilers."
+			data-spoiler-show="Show" data-spoiler-named="Show {count} hidden in {list}"
+			data-shown-one="1 item shown" data-shown-other="{count} items shown" `
+	)
+		.replace(
+			"<div data-dex-empty hidden>",
+			`<div class="dex-spoiler-lines" hidden data-dex-spoilers></div>
+			<div data-dex-empty hidden>`
+		)
+		.replace(
+			'<li hidden data-search="american',
+			`<li hidden data-spoiler-list="contacts/contacts" data-spoiler-label="Contacts"><div data-nosnippet data-search="secret one"><a class="dex-row" href="#x1">Secret One</a></div></li>
+			<li hidden data-spoiler-list="contacts/contacts" data-spoiler-label="Contacts"><div data-nosnippet data-search="secret two"><a class="dex-row" href="#x2">Secret Two</a></div></li>
+			<li hidden data-search="american`
+		)
+
+	beforeEach(() => {
+		localStorage.clear()
+	})
+
+	function build(stored?: Record<string, string>) {
+		for (const [key, value] of Object.entries(stored ?? {})) localStorage.setItem(key, value)
+		const html = document.body
+		html.innerHTML = SPOILER_HTML
+		const pageshow: (() => void)[] = []
+		const win: DexSearchWindow = {
+			innerHeight: 800,
+			addEventListener: (_type, listener) => pageshow.push(listener),
+		}
+		const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
+			document.querySelector(selector) as T
+		const input = $<HTMLInputElement>("[data-dex-input]")
+		wireDexSearch($("[data-dex-search]"), win)
+		return {
+			input,
+			lines: $("[data-dex-spoilers]"),
+			status: $("[data-dex-status]"),
+			count: $("[data-dex-count]"),
+			empty: $("[data-dex-empty]"),
+			visible: () =>
+				[...document.querySelectorAll("[data-dex-results] > li:not([hidden]) a")].map(
+					(a) => a.textContent
+				),
+			type(value: string) {
+				input.value = value
+				input.dispatchEvent(new Event("input", { bubbles: true }))
+			},
+		}
+	}
+
+	it("counts hidden matches per list and shows no row and no No-match box", () => {
+		const page = build()
+		page.type("secret")
+		expect(page.visible()).toEqual([])
+		expect(page.lines.hidden).toBe(false)
+		expect(page.lines.querySelector("span")?.textContent).toBe("2 matches hidden in Contacts")
+		const button = page.lines.querySelector("button")
+		expect(button?.textContent).toBe("ShowShow 2 hidden in Contacts")
+		expect(button?.querySelector(".visually-hidden")?.textContent).toBe("Show 2 hidden in Contacts")
+		expect(page.empty.hidden).toBe(true)
+		vi.advanceTimersByTime(SETTLE_MS * 2)
+		expect(page.status.textContent).toBe("No results you can see. 2 are hidden as spoilers.")
+	})
+
+	it("adds the also sentence when plain rows match too", () => {
+		const page = build()
+		page.type("s")
+		expect(page.visible()).toContain("Speedophile Seashark")
+		expect(page.count.textContent).toMatch(/results? 2 more are hidden as spoilers\.$/)
+	})
+
+	it("Show unhides the rows, focuses the first link, says so and stores nothing", () => {
+		const page = build()
+		page.type("secret")
+		page.lines.querySelector("button")?.click()
+		expect(page.visible()).toEqual(["Secret One", "Secret Two"])
+		expect(document.activeElement?.textContent).toBe("Secret One")
+		expect(page.status.textContent).toBe("2 items shown")
+		expect(page.lines.hidden).toBe(true)
+		expect(localStorage.length).toBe(0)
+	})
+
+	it("hides them again on a new query", () => {
+		const page = build()
+		page.type("secret")
+		page.lines.querySelector("button")?.click()
+		page.type("secret one")
+		expect(page.visible()).toEqual([])
+		expect(page.lines.querySelector("span")?.textContent).toBe("1 match hidden in Contacts")
+	})
+
+	it("shows the rows like any other when the switch is off", () => {
+		const page = build({ "rookdex.spoilers": "show" })
+		page.type("secret")
+		expect(page.visible()).toEqual(["Secret One", "Secret Two"])
+		expect(page.lines.hidden).toBe(true)
+	})
+
+	it("shows the rows of an opened list", () => {
+		const page = build({ "rookdex.spoiler-lists": '["contacts/contacts"]' })
+		page.type("secret")
+		expect(page.visible()).toEqual(["Secret One", "Secret Two"])
+		expect(page.lines.hidden).toBe(true)
+	})
+})
