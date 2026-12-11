@@ -1,0 +1,92 @@
+{
+	"group": "player",
+	"order": 1,
+	"total": 10,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Cheats",
+			"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+		},
+		{
+			"url": "https://allthings.how/gta-6-cheats/",
+			"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+		},
+		{
+			"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+			"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+		}
+	],
+	"items": [
+		{
+			"id": "cheats/250000",
+			"name": "$250,000",
+			"status": "confirmed",
+			"description": "Adds $250,000 to your money right away.",
+			"sources": []
+		},
+		{
+			"id": "cheats/drunk",
+			"name": "Drunk",
+			"status": "confirmed",
+			"description": "Gets you and your partner drunk on the spot.",
+			"sources": []
+		},
+		{
+			"id": "cheats/raise-heat-level",
+			"name": "Raise Heat Level",
+			"status": "confirmed",
+			"description": "Raises your heat level everywhere on the map.",
+			"sources": []
+		},
+		{
+			"id": "cheats/raise-wanted-level",
+			"name": "Raise Wanted Level",
+			"status": "confirmed",
+			"description": "Raises your wanted level everywhere on the map.",
+			"sources": []
+		},
+		{
+			"id": "cheats/unlimited-focus",
+			"name": "Unlimited Focus",
+			"status": "confirmed",
+			"description": "Your Focus never runs out.",
+			"sources": []
+		},
+		{
+			"id": "cheats/no-fall-damage",
+			"name": "No Fall Damage",
+			"status": "confirmed",
+			"description": "Falls no longer hurt you.",
+			"sources": []
+		},
+		{
+			"id": "cheats/parachute",
+			"name": "Parachute",
+			"status": "confirmed",
+			"description": "Puts a parachute in your loadout.",
+			"sources": []
+		},
+		{
+			"id": "cheats/body-armor",
+			"name": "Body Armor",
+			"status": "confirmed",
+			"description": "Puts body armor in your loadout.",
+			"sources": []
+		},
+		{
+			"id": "cheats/repair-vehicle",
+			"name": "Repair Vehicle",
+			"status": "confirmed",
+			"description": "Fully repairs the vehicle you are in.",
+			"sources": []
+		},
+		{
+			"id": "cheats/unlimited-nitrous",
+			"name": "Unlimited Nitrous",
+			"status": "confirmed",
+			"description": "Your vehicle never runs out of nitrous or fuel.",
+			"sources": []
+		}
+	]
+}

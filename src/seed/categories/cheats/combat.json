@@ -1,0 +1,100 @@
+{
+	"group": "combat",
+	"order": 2,
+	"total": 11,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Cheats",
+			"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+		},
+		{
+			"url": "https://allthings.how/gta-6-cheats/",
+			"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+		},
+		{
+			"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+			"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+		}
+	],
+	"items": [
+		{
+			"id": "cheats/max-ammo",
+			"name": "Max Ammo",
+			"status": "confirmed",
+			"description": "Fills the ammo for every weapon to the maximum.",
+			"sources": []
+		},
+		{
+			"id": "cheats/infinite-ammo",
+			"name": "Infinite Ammo",
+			"status": "confirmed",
+			"description": "Your ammo never runs out, but you still reload.",
+			"sources": []
+		},
+		{
+			"id": "cheats/no-reload",
+			"name": "No Reload",
+			"status": "confirmed",
+			"description": "Your ammo never runs out and you never reload.",
+			"sources": []
+		},
+		{
+			"id": "cheats/all-explosive-weapons",
+			"name": "All Explosive Weapons",
+			"status": "confirmed",
+			"description": "Puts every explosive weapon in your loadout, fully stocked.",
+			"sources": []
+		},
+		{
+			"id": "cheats/incendiary-ammo",
+			"name": "Incendiary Ammo",
+			"status": "confirmed",
+			"description": "Every round you fire is incendiary.",
+			"sources": []
+		},
+		{
+			"id": "cheats/exploding-bottles",
+			"name": "Exploding Bottles",
+			"status": "confirmed",
+			"description": "Bottles explode when they take damage.",
+			"sources": []
+		},
+		{
+			"id": "cheats/explosive-shotgun",
+			"name": "Explosive Shotgun",
+			"status": "confirmed",
+			"description": "Puts a Mason & Keen Shortstraw that fires explosive shells in your loadout.",
+			"sources": []
+		},
+		{
+			"id": "cheats/hauners-h-at",
+			"name": "Hauners H-AT",
+			"status": "confirmed",
+			"description": "Puts a Hauners H-AT in your loadout.",
+			"sources": []
+		},
+		{
+			"id": "cheats/attack-force",
+			"name": "Attack Force",
+			"status": "confirmed",
+			"description": "Bullets and melee hits send targets flying.",
+			"sources": []
+		},
+		{
+			"id": "cheats/exploding-balls",
+			"name": "Exploding Balls",
+			"aliases": ["Exploding Sports Balls"],
+			"status": "confirmed",
+			"description": "Sports balls explode when they hit something.",
+			"sources": []
+		},
+		{
+			"id": "cheats/vehicle-force",
+			"name": "Vehicle Force",
+			"status": "confirmed",
+			"description": "Anyone your vehicle hits goes flying.",
+			"sources": []
+		}
+	]
+}

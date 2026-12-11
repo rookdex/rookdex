@@ -1,0 +1,43 @@
+{
+	"group": "environment",
+	"order": 4,
+	"total": 3,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Cheats",
+			"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+		},
+		{
+			"url": "https://allthings.how/gta-6-cheats/",
+			"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+		},
+		{
+			"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+			"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+		}
+	],
+	"items": [
+		{
+			"id": "cheats/move-time-forward",
+			"name": "Move Time Forward",
+			"status": "confirmed",
+			"description": "Moves the clock ahead.",
+			"sources": []
+		},
+		{
+			"id": "cheats/pause-time-of-day",
+			"name": "Pause Time of Day",
+			"status": "confirmed",
+			"description": "Stops the clock at the current time of day.",
+			"sources": []
+		},
+		{
+			"id": "cheats/cycle-weather",
+			"name": "Cycle Weather",
+			"status": "confirmed",
+			"description": "Changes the weather.",
+			"sources": []
+		}
+	]
+}

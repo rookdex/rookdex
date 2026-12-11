@@ -8,6 +8,7 @@ import {
 	AtIcon,
 	CameraIcon,
 	ChallengesIcon,
+	CheatsIcon,
 	ChecklistIcon,
 	ClockIcon,
 	CollectionsIcon,
@@ -46,6 +47,7 @@ describe("categoryIcon (tracker refresh spec §4.2)", () => {
 		expect(categoryIcon("contacts")).toBe(ContactsIcon)
 		expect(categoryIcon("gangs")).toBe(GangsIcon)
 		expect(categoryIcon("robberies")).toBe(RobberiesIcon)
+		expect(categoryIcon("cheats")).toBe(CheatsIcon)
 	})
 
 	it("keeps the Activities icon apart from the Report flag on every row", () => {

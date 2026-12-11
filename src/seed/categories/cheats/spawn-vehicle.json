@@ -1,0 +1,169 @@
+{
+	"group": "spawn-vehicle",
+	"order": 3,
+	"total": 21,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Cheats",
+			"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+		},
+		{
+			"url": "https://allthings.how/gta-6-cheats/",
+			"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+		},
+		{
+			"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+			"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+		}
+	],
+	"items": [
+		{
+			"id": "cheats/interstate-ambulance",
+			"name": "Interstate Ambulance",
+			"status": "confirmed",
+			"description": "Spawns an Interstate Ambulance.",
+			"sources": []
+		},
+		{
+			"id": "cheats/airboat-09",
+			"name": "Airboat 09",
+			"status": "confirmed",
+			"description": "Spawns an Airboat 09.",
+			"sources": []
+		},
+		{
+			"id": "cheats/bravado-banshee",
+			"name": "Bravado Banshee",
+			"status": "confirmed",
+			"description": "Spawns a Bravado Banshee.",
+			"sources": []
+		},
+		{
+			"id": "cheats/tuff-bmx",
+			"name": "Tuff BMX",
+			"status": "confirmed",
+			"description": "Spawns a Tuff BMX.",
+			"sources": []
+		},
+		{
+			"id": "cheats/maibatsu-boomazoom",
+			"name": "Maibatsu Boomazoom",
+			"status": "confirmed",
+			"description": "Spawns a Maibatsu Boomazoom.",
+			"sources": []
+		},
+		{
+			"id": "cheats/nagasaki-carbon-rs",
+			"name": "Nagasaki Carbon RS",
+			"status": "confirmed",
+			"description": "Spawns a Nagasaki Carbon RS.",
+			"sources": []
+		},
+		{
+			"id": "cheats/65-vapid-dominator",
+			"name": "'65 Vapid Dominator",
+			"status": "confirmed",
+			"description": "Spawns a '65 Vapid Dominator.",
+			"sources": []
+		},
+		{
+			"id": "cheats/progen-emerus",
+			"name": "Progen Emerus",
+			"status": "confirmed",
+			"description": "Spawns a Progen Emerus.",
+			"sources": []
+		},
+		{
+			"id": "cheats/inflatable-flamingo",
+			"name": "Inflatable Flamingo",
+			"status": "confirmed",
+			"description": "Spawns an Inflatable Flamingo.",
+			"sources": []
+		},
+		{
+			"id": "cheats/mtl-pumper",
+			"name": "MTL Pumper",
+			"status": "confirmed",
+			"description": "Spawns an MTL Pumper.",
+			"sources": []
+		},
+		{
+			"id": "cheats/vapid-stanier-g2-taxi",
+			"name": "Vapid Stanier G2 Taxi",
+			"status": "confirmed",
+			"description": "Spawns a Vapid Stanier G2 Taxi.",
+			"sources": []
+		},
+		{
+			"id": "cheats/hauners-p-996-lazer",
+			"name": "Hauners P-996 Lazer",
+			"status": "confirmed",
+			"description": "Spawns a Hauners P-996 Lazer.",
+			"sources": []
+		},
+		{
+			"id": "cheats/hvy-bulldozer",
+			"name": "HVY Bulldozer",
+			"status": "confirmed",
+			"description": "Spawns an HVY Bulldozer.",
+			"sources": []
+		},
+		{
+			"id": "cheats/lapwing-mallard",
+			"name": "Lapwing Mallard",
+			"status": "confirmed",
+			"description": "Spawns a Lapwing Mallard.",
+			"sources": []
+		},
+		{
+			"id": "cheats/brimstone-golfer",
+			"name": "Brimstone Golfer",
+			"status": "confirmed",
+			"description": "Spawns a Brimstone Golfer.",
+			"sources": []
+		},
+		{
+			"id": "cheats/hauners-rhino-tank",
+			"name": "Hauners Rhino Tank",
+			"status": "confirmed",
+			"description": "Spawns a Hauners Rhino Tank.",
+			"sources": []
+		},
+		{
+			"id": "cheats/maibatsu-sanchez",
+			"name": "Maibatsu Sanchez",
+			"status": "confirmed",
+			"description": "Spawns a Maibatsu Sanchez.",
+			"sources": []
+		},
+		{
+			"id": "cheats/nagasaki-sea-sparrow",
+			"name": "Nagasaki Sea Sparrow",
+			"status": "confirmed",
+			"description": "Spawns a Nagasaki Sea Sparrow.",
+			"sources": []
+		},
+		{
+			"id": "cheats/speeder-700-gt",
+			"name": "Speeder 700 GT",
+			"status": "confirmed",
+			"description": "Spawns a Speeder 700 GT.",
+			"sources": []
+		},
+		{
+			"id": "cheats/truffade-thrax",
+			"name": "Truffade Thrax",
+			"status": "confirmed",
+			"description": "Spawns a Truffade Thrax.",
+			"sources": []
+		},
+		{
+			"id": "cheats/western-zombie-bobber",
+			"name": "Western Zombie Bobber",
+			"status": "confirmed",
+			"description": "Spawns a Western Zombie Bobber.",
+			"sources": []
+		}
+	]
+}

@@ -1,0 +1,135 @@
+{
+	"group": "screen-filters",
+	"order": 5,
+	"total": 16,
+	"sort": "name",
+	"sources": [
+		{
+			"url": "https://www.ign.com/wikis/gta-6/Cheats",
+			"title": "GTA 6 Cheats - GTA 6 Guide - IGN"
+		},
+		{
+			"url": "https://allthings.how/gta-6-cheats/",
+			"title": "GTA 6: Every Cheat Code and How to Unlock All 61"
+		},
+		{
+			"url": "https://etalongame.com/en/gta-6-cheat-codes/",
+			"title": "GTA 6: Cheat codes for PS5 and Xbox: how to unlock and enter them"
+		}
+	],
+	"items": [
+		{
+			"id": "cheats/golden-hour",
+			"name": "Golden Hour",
+			"status": "confirmed",
+			"description": "A warm gold tint in a widescreen frame.",
+			"sources": []
+		},
+		{
+			"id": "cheats/powdered-sugar",
+			"name": "Powdered Sugar",
+			"status": "confirmed",
+			"description": "Turns the world white with sparkling highlights.",
+			"sources": []
+		},
+		{
+			"id": "cheats/pinhole",
+			"name": "Pinhole",
+			"status": "confirmed",
+			"description": "Makes the picture look shot through a pinhole camera.",
+			"sources": []
+		},
+		{
+			"id": "cheats/neon-jungle",
+			"name": "Neon Jungle",
+			"status": "confirmed",
+			"description": "Lights up the world with neon highlights.",
+			"sources": []
+		},
+		{
+			"id": "cheats/yesteryear",
+			"name": "Yesteryear",
+			"status": "confirmed",
+			"description": "Makes the screen look like an old black and white TV.",
+			"sources": []
+		},
+		{
+			"id": "cheats/cataclysm",
+			"name": "Cataclysm",
+			"status": "confirmed",
+			"description": "Fills the world with thick, murky smoke.",
+			"sources": []
+		},
+		{
+			"id": "cheats/videotape",
+			"name": "Videotape",
+			"status": "confirmed",
+			"description": "Makes the picture look like an old videotape.",
+			"sources": []
+		},
+		{
+			"id": "cheats/dark-mirror",
+			"name": "Dark Mirror",
+			"status": "confirmed",
+			"description": "Turns the world upside down and black.",
+			"sources": []
+		},
+		{
+			"id": "cheats/migraine",
+			"name": "Migraine",
+			"status": "confirmed",
+			"description": "Blurs and warps the picture.",
+			"sources": []
+		},
+		{
+			"id": "cheats/dollhouse",
+			"name": "Dollhouse",
+			"status": "confirmed",
+			"description": "Bright, vivid colors in a narrow frame.",
+			"sources": []
+		},
+		{
+			"id": "cheats/bubblegum",
+			"name": "Bubblegum",
+			"status": "confirmed",
+			"description": "Paints the world purple and yellow with sparkling highlights.",
+			"sources": []
+		},
+		{
+			"id": "cheats/fast-forward",
+			"name": "Fast Forward",
+			"aliases": ["Fast Space"],
+			"status": "confirmed",
+			"description": "Adds motion blur and speeds up the clouds.",
+			"sources": []
+		},
+		{
+			"id": "cheats/fisheye",
+			"name": "Fisheye",
+			"status": "confirmed",
+			"description": "Bends the picture like a fisheye lens.",
+			"sources": []
+		},
+		{
+			"id": "cheats/faded-glory",
+			"name": "Faded Glory",
+			"status": "confirmed",
+			"description": "Makes the screen look like an old color TV.",
+			"sources": []
+		},
+		{
+			"id": "cheats/pixel-art",
+			"name": "Pixel Art",
+			"status": "confirmed",
+			"description": "Pixelates the picture.",
+			"sources": []
+		},
+		{
+			"id": "cheats/hellscape",
+			"name": "Hellscape",
+			"status": "confirmed",
+			"description": "Turns the world red and orange under a heat haze.",
+			"sources": []
+		}
+	]
+}

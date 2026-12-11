@@ -58,6 +58,12 @@ describe("search terms (spec §3.2)", () => {
 				.filter((item) => item.category === category)
 				.map((item) => searchFields(item, SEARCH_TERMS, {}))
 		for (const words of fields("activities")) expect(words).not.toContain("challenge")
+		// Cheats' Combat tab shares the id "combat" with the Combat challenges.
+		for (const words of fields("cheats")) {
+			expect(words).not.toContain("challenge")
+			expect(words).toContain("cheat")
+			expect(words).toContain("juksekode")
+		}
 		for (const words of fields("vehicles")) {
 			expect(words).toContain("vehicle")
 			expect(words).toContain("kjøretøy")

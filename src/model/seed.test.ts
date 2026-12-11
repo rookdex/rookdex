@@ -189,6 +189,22 @@ describe("shipped seed", () => {
 			"wildlife/great-white-shark",
 		])
 	})
+	it("lists all 61 cheats in the game's five Cheats tabs, every one by name", () => {
+		const tabs = seedGroups.filter((group) => group.category === "cheats")
+		expect(tabs.map((group) => [group.id, group.total])).toEqual([
+			["player", 10],
+			["combat", 11],
+			["spawn-vehicle", 21],
+			["environment", 3],
+			["screen-filters", 16],
+		])
+		const cheats = seedItems.filter((item) => item.category === "cheats")
+		for (const tab of tabs) {
+			const live = cheats.filter((item) => item.group === tab.id && !item.retired)
+			expect(live, tab.id).toHaveLength(tab.total ?? 0)
+		}
+		expect(cheats.every((item) => item.description !== undefined)).toBe(true)
+	})
 	it("keeps the pre-launch animal ids under their released names, the old name as an alias", () => {
 		const item = (id: string) => seedItems.find((i) => i.id === id)
 		expect(item("wildlife/pigeon")).toMatchObject({ name: "Rock Pigeon", aliases: ["Pigeon"] })
@@ -216,9 +232,10 @@ describe("shipped seed", () => {
 			"gangs",
 			"robberies",
 			"challenges",
+			"cheats",
 			"places",
 		])
-		expect(seedItems).toHaveLength(3174)
+		expect(seedItems).toHaveLength(3235)
 		expect(seedItems.find((i) => i.id === "wildlife/pelican")).toMatchObject({
 			category: "animals",
 			group: "birds",

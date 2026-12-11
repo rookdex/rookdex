@@ -5,6 +5,7 @@
 import { normalize, type SearchTerms } from "./search"
 
 const CHALLENGE = ["challenge", "challenges", "utfordring", "utfordringer"]
+const CHEAT = ["cheat", "cheats", "cheat code", "cheat codes", "juksekode", "juksekoder"]
 // Every vehicle group carries the category word, so "vehicle" finds cars and boats, not only the
 // Vehicle challenges.
 const VEHICLE = ["vehicle", "vehicles", "kjøretøy"]
@@ -314,6 +315,22 @@ export const SEARCH_TERMS: SearchTerms = {
 	survival: [...CHALLENGE, "survival", "survivalist", "overlevelse"],
 	vehicle: [...CHALLENGE, ...VEHICLE],
 	equipment: ["equipment", "gear", "tool", "tools", "utstyr", "verktøy"],
+	// Cheats' tabs. Each carries the category word, so "cheat" and "juksekode" find all five. Combat
+	// is keyed "cheats/combat", so it takes none of the Combat challenges' words.
+	player: [...CHEAT, "player", "spiller"],
+	"cheats/combat": [...CHEAT, "combat", "kamp"],
+	"spawn-vehicle": [...CHEAT, "spawn vehicle", "spawn", "kjøretøy"],
+	environment: [...CHEAT, "environment", "weather", "time of day", "miljø", "vær"],
+	"screen-filters": [
+		...CHEAT,
+		"screen filters",
+		"screen filter",
+		"filter",
+		"filters",
+		"skjermfiltre",
+		"skjermfilter",
+		"filtre",
+	],
 	// Weapons' tabs. Each carries the category word, so "weapon" and "våpen" find all four. Class
 	// words like "pistol" or "rifle" stay off the tabs, since a group word matches every item in
 	// the group: they live on the class sets below. "firearm" stays off too: search matches inside

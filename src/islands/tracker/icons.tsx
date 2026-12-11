@@ -106,6 +106,16 @@ export function ChallengesIcon() {
 	)
 }
 
+/** A D-pad, the buttons every cheat is typed on: the game's Cheats tile. */
+export function CheatsIcon() {
+	return (
+		<svg {...common} aria-hidden="true">
+			<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" />
+			<circle cx="12" cy="12" r="1" />
+		</svg>
+	)
+}
+
 /** A toolbox: the game's Equipment tile. */
 export function EquipmentIcon() {
 	return (
@@ -192,6 +202,7 @@ const byCategory: Record<string, () => ReactElement> = {
 	activities: ActivitiesIcon,
 	animals: AnimalsIcon,
 	challenges: ChallengesIcon,
+	cheats: CheatsIcon,
 	collections: CollectionsIcon,
 	contacts: ContactsIcon,
 	equipment: EquipmentIcon,

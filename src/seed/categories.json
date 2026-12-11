@@ -10,6 +10,7 @@
 		{ "id": "gangs" },
 		{ "id": "robberies" },
 		{ "id": "challenges" },
+		{ "id": "cheats" },
 		{ "id": "places" },
 		{ "id": "story", "spoiler": "story" }
 	]
