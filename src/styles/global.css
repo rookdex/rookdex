@@ -3564,7 +3564,7 @@ html:has(.search-row) {
 	display: none;
 }
 
-/* A hidden find reads in the meta color (spoiler switch spec ง5 Hub). */
+/* A hidden find reads in the meta color (spoiler switch spec ยง5 Hub). */
 .recent-name-hidden {
 	color: var(--text-muted);
 }

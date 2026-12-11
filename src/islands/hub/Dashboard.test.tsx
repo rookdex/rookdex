@@ -7,8 +7,8 @@ import { axe } from "vitest-axe"
 import { createProfile } from "../../model/profiles"
 import { setDone } from "../../model/progress"
 import { DB_NAME, openStore } from "../../model/store"
-import { SPOILERS_KEY } from "../seenFlag"
 import { fixtures, installSeed, resetBrowser, stubIndex } from "../../test/tracker-fixtures"
+import { SPOILERS_KEY } from "../seenFlag"
 import { Dashboard, type DashboardProps } from "./Dashboard"
 
 /** While `hold` is set, every tick or untick waits for it before it writes, so a race can be staged. */
@@ -466,7 +466,7 @@ describe("the seed index file (plan review ruling 3)", () => {
 	})
 })
 
-describe("hidden finds (spoiler switch spec ง5 Hub)", () => {
+describe("hidden finds (spoiler switch spec ยง5 Hub)", () => {
 	const secret = {
 		id: "wildlife/story-animal-1",
 		category: "animals",
@@ -502,7 +502,9 @@ describe("hidden finds (spoiler switch spec ง5 Hub)", () => {
 		})
 		await ready()
 		expect(tile("Closest: Animals")).toHaveTextContent("66%")
-		const titles = within(next()).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)
+		const titles = within(next())
+			.getAllByRole("heading", { level: 3 })
+			.map((h) => h.textContent)
 		expect(titles.some((title) => title?.startsWith("Animals"))).toBe(false)
 		expect(titles.some((title) => title?.startsWith("Vehicles"))).toBe(true)
 		expect(document.body.textContent).not.toMatch(/Secret bird/)
