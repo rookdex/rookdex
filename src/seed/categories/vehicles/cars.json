@@ -94,7 +94,7 @@
 			"set": "coupes",
 			"name": "Ubermacht Cypher",
 			"status": "confirmed",
-			"description": "A sports coupe styled after the BMW M2. Seen in Trailer 1.",
+			"description": "A sports coupe styled after the BMW M2.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -119,7 +119,7 @@
 			"name": "'90 Annis Elegy",
 			"status": "confirmed",
 			"aliases": ["Annis Elegy '90"],
-			"description": "A sports car styled after the Nissan Skyline GT-R. Seen in Trailer 1.",
+			"description": "A sports car styled after the Nissan Skyline GT-R.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -136,7 +136,7 @@
 			"set": "coupes",
 			"name": "Fathom FR36",
 			"status": "confirmed",
-			"description": "A sports coupe styled after the Infiniti G35. Seen in An Extended Look.",
+			"description": "A sports coupe styled after the Infiniti G35.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -154,7 +154,7 @@
 			"name": "'85 Karin Futo",
 			"status": "confirmed",
 			"aliases": ["Karin Futo"],
-			"description": "A compact sports coupe styled after the Toyota AE86. Seen in Trailer 1.",
+			"description": "A compact sports coupe styled after the Toyota AE86.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -196,7 +196,7 @@
 			"set": "coupes",
 			"name": "Maibatsu Penumbra",
 			"status": "confirmed",
-			"description": "A sports coupe styled after the Mitsubishi Eclipse. Seen in Trailer 2.",
+			"description": "A sports coupe styled after the Mitsubishi Eclipse.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -218,7 +218,7 @@
 			"name": "'97 Maibatsu Penumbra FF",
 			"status": "confirmed",
 			"aliases": ["Maibatsu Penumbra FF"],
-			"description": "A sports coupe styled after the second-generation Mitsubishi Eclipse. Seen in An Extended Look.",
+			"description": "A sports coupe styled after the second-generation Mitsubishi Eclipse.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -236,7 +236,7 @@
 			"name": "'82 Imponte Ruiner",
 			"status": "confirmed",
 			"aliases": ["Imponte Ruiner"],
-			"description": "A muscle car styled after the Pontiac Trans Am. Seen in Trailer 1.",
+			"description": "A muscle car styled after the Pontiac Trans Am.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -264,7 +264,7 @@
 			"set": "coupes",
 			"name": "Emperor Vectre",
 			"status": "confirmed",
-			"description": "A sports coupe styled after the Lexus RC F. Seen in Trailer 2.",
+			"description": "A sports coupe styled after the Lexus RC F.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -281,7 +281,7 @@
 			"set": "coupes",
 			"name": "Buckingham Windsor Drop",
 			"status": "confirmed",
-			"description": "A luxury convertible styled after the Rolls-Royce Dawn. Seen in the Launch Trailer.",
+			"description": "A luxury convertible styled after the Rolls-Royce Dawn.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/517572321a549a/watch-the-grand-theft-auto-vi-launch-trailer",
@@ -299,7 +299,7 @@
 			"name": "'65 Albany Buccaneer",
 			"status": "confirmed",
 			"aliases": ["Albany Buccaneer"],
-			"description": "A muscle car styled after the Buick Riviera. Seen in Trailer 1.",
+			"description": "A muscle car styled after the Buick Riviera.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -324,7 +324,7 @@
 			"name": "'72 Declasse Tulip",
 			"status": "confirmed",
 			"aliases": ["Declasse Tulip"],
-			"description": "A four-door muscle car styled after a 1972 Chevrolet Chevelle Malibu, red with black stripes and a black soft-top roof. Jason and Lucia drive it in Trailer 1.",
+			"description": "A four-door muscle car styled after a 1972 Chevrolet Chevelle Malibu, red with black stripes and a black soft-top roof.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -346,7 +346,7 @@
 			"name": "'65 Dundreary Chino",
 			"status": "confirmed",
 			"aliases": ["Vapid Chino"],
-			"description": "A lowrider styled after the 1965 Lincoln Continental. Seen in Trailer 1.",
+			"description": "A lowrider styled after the 1965 Lincoln Continental.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -374,7 +374,7 @@
 			"set": "muscle-cars",
 			"name": "Vapid Dominator",
 			"status": "confirmed",
-			"description": "A muscle car styled after the Ford Mustang. Seen in Trailer 1.",
+			"description": "A muscle car styled after the Ford Mustang.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -391,7 +391,7 @@
 			"set": "muscle-cars",
 			"name": "Vapid Dominator ASP",
 			"status": "confirmed",
-			"description": "A muscle car styled after the Ford Mustang SVT Cobra R. Seen in Trailer 1.",
+			"description": "A muscle car styled after the Ford Mustang SVT Cobra R.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -409,7 +409,7 @@
 			"name": "Vapid Dominator GT",
 			"status": "confirmed",
 			"aliases": ["Vapid Dominator GTX"],
-			"description": "A muscle car styled after the modern Ford Mustang. Seen in Trailer 1.",
+			"description": "A muscle car styled after the modern Ford Mustang.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -441,7 +441,7 @@
 			"name": "'70 Vapid Ganado",
 			"status": "confirmed",
 			"aliases": ["Vapid Ganado"],
-			"description": "Jason's well-worn low-riding pickup, styled after the 1970 Ford Ranchero. Seen in Trailer 2 and the key art. The Ultimate Edition adds an exclusive Retro Build.",
+			"description": "Jason's well-worn low-riding pickup, styled after the 1970 Ford Ranchero. The Ultimate Edition adds an exclusive Retro Build.",
 			"sources": [
 				{
 					"kind": "game",
@@ -470,7 +470,7 @@
 			"set": "muscle-cars",
 			"name": "Bravado Gauntlet Hellfire",
 			"status": "confirmed",
-			"description": "A muscle car styled after the Dodge Challenger Demon. Seen in Trailer 1.",
+			"description": "A muscle car styled after the Dodge Challenger Demon.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -517,7 +517,7 @@
 			"name": "'77 Imponte Phoenix",
 			"status": "confirmed",
 			"aliases": ["Imponte Phoenix"],
-			"description": "A muscle car styled after the second-generation Pontiac Firebird. Seen in Trailer 2.",
+			"description": "A muscle car styled after the second-generation Pontiac Firebird.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -546,7 +546,7 @@
 			"name": "'56 Vapid Slamvan",
 			"status": "confirmed",
 			"aliases": ["Vapid Slamvan"],
-			"description": "A rat-rod pickup styled after the 1950s Ford F-Series. Seen in Trailer 1.",
+			"description": "A rat-rod pickup styled after the 1950s Ford F-Series.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -571,7 +571,7 @@
 			"name": "'78 Declasse Tulip M-100",
 			"status": "confirmed",
 			"aliases": ["Declasse Tulip M-100"],
-			"description": "A muscle car styled after a late-1970s Chevrolet Malibu, seen in bright magenta paint in Trailer 1.",
+			"description": "A muscle car styled after a late-1970s Chevrolet Malibu.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -741,7 +741,7 @@
 			"name": "Mer-Can Outlaw",
 			"status": "confirmed",
 			"aliases": ["Nagasaki Outlaw"],
-			"description": "A side-by-side off-roader styled after the Can-Am Maverick X3. Seen in Trailer 1.",
+			"description": "A side-by-side off-roader styled after the Can-Am Maverick X3.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -776,7 +776,7 @@
 			"set": "pickups",
 			"name": "Bravado Bison",
 			"status": "confirmed",
-			"description": "A pickup truck styled after the fourth-generation Dodge Ram. Seen in Trailer 2.",
+			"description": "A pickup truck styled after the fourth-generation Dodge Ram.",
 			"sources": [
 				{
 					"kind": "game",
@@ -801,7 +801,7 @@
 			"set": "pickups",
 			"name": "Bravado Bison 1800",
 			"status": "confirmed",
-			"description": "A pickup truck styled after the Ram 1500. Seen in Trailer 2.",
+			"description": "A pickup truck styled after the Ram 1500.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -826,7 +826,7 @@
 			"name": "'95 Bravado Bison 900",
 			"status": "confirmed",
 			"aliases": ["Bravado Bison 900 '95"],
-			"description": "A pickup truck styled after the second-generation Dodge Ram. Seen in Trailer 1.",
+			"description": "A pickup truck styled after the second-generation Dodge Ram.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -844,7 +844,7 @@
 			"name": "'84 Declasse Bobcat XL",
 			"status": "confirmed",
 			"aliases": ["Declasse Bobcat XL"],
-			"description": "A pickup truck styled after the fourth-generation Chevrolet C/K. Seen in Trailer 1.",
+			"description": "A pickup truck styled after the fourth-generation Chevrolet C/K.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -861,7 +861,7 @@
 			"set": "pickups",
 			"name": "Vapid Caracara 4x4",
 			"status": "confirmed",
-			"description": "An off-road pickup styled after the Ford F-150 Raptor. Jason's landlord Brian Heder owns one in Trailer 2.",
+			"description": "An off-road pickup styled after the Ford F-150 Raptor.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -901,7 +901,7 @@
 			"name": "'86 Declasse Rancher",
 			"status": "confirmed",
 			"aliases": ["Declasse Rancher"],
-			"description": "A full-size off-roader styled after an older Chevrolet Suburban. Seen on the highway in Trailer 2.",
+			"description": "A full-size off-roader styled after an older Chevrolet Suburban.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -929,7 +929,7 @@
 			"set": "pickups",
 			"name": "Vapid Reclaimer",
 			"status": "confirmed",
-			"description": "A pickup truck styled after the Ford Ranger. Seen in Trailer 1.",
+			"description": "A pickup truck styled after the Ford Ranger.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -960,7 +960,7 @@
 			"set": "pickups",
 			"name": "Vapid Sandking XL",
 			"status": "confirmed",
-			"description": "A lifted pickup styled after the Ford Super Duty. Seen in Trailer 1.",
+			"description": "A lifted pickup styled after the Ford Super Duty.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1036,7 +1036,7 @@
 			"name": "'19 Bravado Buffalo",
 			"status": "confirmed",
 			"aliases": ["Bravado Buffalo"],
-			"description": "A sports sedan styled after the Dodge Charger. Seen in Trailer 1.",
+			"description": "A sports sedan styled after the Dodge Charger.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1061,7 +1061,7 @@
 			"name": "'85 Albany Emperor",
 			"status": "confirmed",
 			"aliases": ["Albany Emperor"],
-			"description": "A large sedan styled after the late-1970s Cadillac Sedan de Ville. Seen during an arrest scene in Trailer 2.",
+			"description": "A large sedan styled after the late-1970s Cadillac Sedan de Ville.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1083,7 +1083,7 @@
 			"name": "'98 Karin Feroci",
 			"status": "confirmed",
 			"aliases": ["Karin Feroci"],
-			"description": "A sedan styled after the first-generation Lexus GS 300. Seen in An Extended Look.",
+			"description": "A sedan styled after the first-generation Lexus GS 300.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -1135,7 +1135,7 @@
 			"set": "sedans",
 			"name": "Karin Intruder",
 			"status": "confirmed",
-			"description": "A sedan styled after the Infiniti Q45. Seen in Trailer 1.",
+			"description": "A sedan styled after the Infiniti Q45.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1156,7 +1156,7 @@
 			"set": "sedans",
 			"name": "Ocelot Jugular",
 			"status": "confirmed",
-			"description": "A sports sedan styled after the Jaguar XE SV Project 8. Seen in Trailer 1.",
+			"description": "A sports sedan styled after the Jaguar XE SV Project 8.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1173,7 +1173,7 @@
 			"set": "sedans",
 			"name": "Vapid Lowline",
 			"status": "confirmed",
-			"description": "A sedan styled after the Ford Taurus. Seen in An Extended Look.",
+			"description": "A sedan styled after the Ford Taurus.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -1197,7 +1197,7 @@
 			"set": "sedans",
 			"name": "Schyster PMP 700",
 			"status": "confirmed",
-			"description": "A sedan styled after the Chrysler 300. Seen in Trailer 1.",
+			"description": "A sedan styled after the Chrysler 300.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1222,7 +1222,7 @@
 			"set": "sedans",
 			"name": "Albany Primo",
 			"status": "confirmed",
-			"description": "A sedan styled after the late-1980s Pontiac Bonneville. Seen in Trailer 1.",
+			"description": "A sedan styled after the late-1980s Pontiac Bonneville.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1286,7 +1286,7 @@
 			"name": "Obey Tailgater S",
 			"status": "confirmed",
 			"aliases": ["Obey Tailgater"],
-			"description": "A sedan styled after the Audi A6. Seen in Trailer 1.",
+			"description": "A sedan styled after the Audi A6.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1328,7 +1328,7 @@
 			"set": "sports-cars",
 			"name": "Bravado Banshee",
 			"status": "confirmed",
-			"description": "A sports car styled after the Dodge Viper, in blue chrome and white. Seen in a line of sports cars outside a hotel in Trailer 2.",
+			"description": "A sports car styled after the Dodge Viper.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1353,7 +1353,7 @@
 			"set": "sports-cars",
 			"name": "Grotti Carbonizzare",
 			"status": "confirmed",
-			"description": "A sports car styled after the Ferrari 458 Italia. Seen in Trailer 1.",
+			"description": "A sports car styled after the Ferrari 458 Italia.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1379,7 +1379,7 @@
 			"name": "Pfister Comet S2",
 			"status": "confirmed",
 			"aliases": ["Pfister Comet S2 Cabrio"],
-			"description": "A sports car styled after the Porsche 911 Turbo S. A convertible one is seen in Trailer 1.",
+			"description": "A sports car styled after the Porsche 911 Turbo S.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1411,7 +1411,7 @@
 			"set": "sports-cars",
 			"name": "Invetero Coquette",
 			"status": "confirmed",
-			"description": "A sports car styled after the Chevrolet Corvette C7. Seen in Trailer 2.",
+			"description": "A sports car styled after the Chevrolet Corvette C7.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1428,7 +1428,7 @@
 			"set": "sports-cars",
 			"name": "Invetero Coquette D10",
 			"status": "confirmed",
-			"description": "A sports car styled after the Chevrolet Corvette C8. Seen in Trailer 1.",
+			"description": "A sports car styled after the Chevrolet Corvette C8.",
 			"sources": [
 				{
 					"kind": "game",
@@ -1453,7 +1453,7 @@
 			"set": "sports-cars",
 			"name": "Pfister Growler",
 			"status": "confirmed",
-			"description": "A sports car styled after the Porsche 718 Cayman. Seen in Trailer 2.",
+			"description": "A sports car styled after the Porsche 718 Cayman.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1481,7 +1481,7 @@
 			"set": "sports-cars",
 			"name": "Pfister Neon",
 			"status": "confirmed",
-			"description": "An electric sports car styled after the Porsche Taycan. Seen in An Extended Look.",
+			"description": "An electric sports car styled after the Porsche Taycan.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -1498,7 +1498,7 @@
 			"set": "sports-cars",
 			"name": "Benefactor Schafter V12",
 			"status": "confirmed",
-			"description": "A luxury sedan styled after the Brabus E V12. Seen in Trailer 1.",
+			"description": "A luxury sedan styled after the Brabus E V12.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1524,7 +1524,7 @@
 			"name": "'85 Ubermacht Sentinel",
 			"status": "confirmed",
 			"aliases": ["Ubermacht Sentinel Classic"],
-			"description": "A classic sports coupe styled after the BMW E30 M3. Jason and Lucia drive it from outside their apartment in An Extended Look, with a working retractable soft top.",
+			"description": "A classic sports coupe styled after the BMW E30 M3, with a working retractable soft top.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -1546,7 +1546,7 @@
 			"name": "Emperor Sultan",
 			"status": "confirmed",
 			"aliases": ["Karin Sultan"],
-			"description": "A sports sedan styled after the Mitsubishi Lancer Evolution. Seen in Trailer 1.",
+			"description": "A sports sedan styled after the Mitsubishi Lancer Evolution.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1614,7 +1614,7 @@
 			"set": "supercars",
 			"name": "Progen Emerus",
 			"status": "confirmed",
-			"description": "A supercar styled after the McLaren Senna. Seen in An Extended Look.",
+			"description": "A supercar styled after the McLaren Senna.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -1632,7 +1632,7 @@
 			"name": "Piccia Furia",
 			"status": "confirmed",
 			"aliases": ["Grotti Furia"],
-			"description": "A supercar styled after modern Ferraris such as the SF90 Stradale. Seen racing down a highway in Trailer 1.",
+			"description": "A supercar styled after modern Ferraris such as the SF90 Stradale.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1658,7 +1658,7 @@
 			"name": "'96 Pegassi Infernus",
 			"status": "confirmed",
 			"aliases": ["Pegassi Infernus Classic"],
-			"description": "A classic supercar styled after the Lamborghini Diablo. Seen in An Extended Look.",
+			"description": "A classic supercar styled after the Lamborghini Diablo.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -1675,7 +1675,7 @@
 			"set": "supercars",
 			"name": "Grotti Itali RSX",
 			"status": "confirmed",
-			"description": "A sports car styled after the Ferrari SF90 Stradale. Seen in An Extended Look.",
+			"description": "A sports car styled after the Ferrari SF90 Stradale.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -1692,7 +1692,7 @@
 			"set": "supercars",
 			"name": "Pegassi Tempesta",
 			"status": "confirmed",
-			"description": "A supercar styled after the Lamborghini Huracán. Seen in Trailer 2.",
+			"description": "A supercar styled after the Lamborghini Huracán.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1724,7 +1724,7 @@
 			"name": "Granforma Zorrusso",
 			"status": "confirmed",
 			"aliases": ["Pegassi Zorrusso"],
-			"description": "A supercar styled after the Italdesign Zerouno. Seen racing down a highway with a passenger standing through the roof in Trailer 1.",
+			"description": "A supercar styled after the Italdesign Zerouno.",
 			"sources": [
 				{
 					"kind": "game",
@@ -1749,7 +1749,7 @@
 			"set": "suvs",
 			"name": "Vapid Aleutian",
 			"status": "confirmed",
-			"description": "A full-size SUV styled after the Ford Expedition. Seen in Trailer 2.",
+			"description": "A full-size SUV styled after the Ford Expedition.",
 			"sources": [
 				{
 					"kind": "game",
@@ -1777,7 +1777,7 @@
 			"set": "suvs",
 			"name": "Pfister Astron",
 			"status": "confirmed",
-			"description": "A SUV styled after the Porsche Macan. Seen in Trailer 2.",
+			"description": "An SUV styled after the Porsche Macan.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1794,7 +1794,6 @@
 			"set": "suvs",
 			"name": "Gallivanter Baller",
 			"status": "confirmed",
-			"description": "An SUV parked in the background of a motel fight in Trailer 2.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1839,7 +1838,7 @@
 			"set": "suvs",
 			"name": "Benefactor Dubsta",
 			"status": "confirmed",
-			"description": "A luxury off-roader styled after the Mercedes-Benz G-Class. Seen in Trailer 1.",
+			"description": "A luxury off-roader styled after the Mercedes-Benz G-Class.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1856,7 +1855,7 @@
 			"set": "suvs",
 			"name": "Declasse Granger",
 			"status": "confirmed",
-			"description": "A full-size SUV styled after the Chevrolet Suburban. Seen in Trailer 2.",
+			"description": "A full-size SUV styled after the Chevrolet Suburban.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1873,7 +1872,7 @@
 			"set": "suvs",
 			"name": "Declasse Granger 3600LX",
 			"status": "confirmed",
-			"description": "A full-size SUV styled after the Chevrolet Suburban. Seen in Trailer 1.",
+			"description": "A full-size SUV styled after the Chevrolet Suburban.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1902,7 +1901,7 @@
 			"name": "'95 Annis Hellion",
 			"status": "confirmed",
 			"aliases": ["Annis Hellion"],
-			"description": "An off-road SUV styled after the Nissan Patrol. Seen in Trailer 1.",
+			"description": "An off-road SUV styled after the Nissan Patrol.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1937,7 +1936,7 @@
 			"set": "suvs",
 			"name": "Dundreary Landstalker XL",
 			"status": "confirmed",
-			"description": "A luxury SUV styled after the Lincoln Navigator. Seen in Trailers 1 and 2.",
+			"description": "A luxury SUV styled after the Lincoln Navigator.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -1969,7 +1968,7 @@
 			"set": "suvs",
 			"name": "Vapid Montagne",
 			"status": "confirmed",
-			"description": "A SUV styled after the Ford Explorer. Seen in Trailer 2.",
+			"description": "An SUV styled after the Ford Explorer.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -1993,7 +1992,7 @@
 			"set": "suvs",
 			"name": "Ubermacht Rebla GTS",
 			"status": "confirmed",
-			"description": "A SUV styled after the BMW X5. Seen in An Extended Look.",
+			"description": "An SUV styled after the BMW X5.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -2017,7 +2016,7 @@
 			"set": "suvs",
 			"name": "Benefactor XLS",
 			"status": "confirmed",
-			"description": "A SUV styled after the Mercedes-Benz GL-Class. Seen in An Extended Look.",
+			"description": "An SUV styled after the Mercedes-Benz GL-Class.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -2068,7 +2067,7 @@
 			"name": "'98 Declasse Burrito",
 			"status": "confirmed",
 			"aliases": ["Declasse Burrito"],
-			"description": "A van styled after the Chevrolet Express. Seen in Trailer 1 and An Extended Look.",
+			"description": "A van styled after the Chevrolet Express.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2108,7 +2107,7 @@
 			"name": "Vapid Rumpo",
 			"status": "confirmed",
 			"aliases": ["Bravado Rumpo"],
-			"description": "A van styled after the Ford E-Series. Seen in Trailer 1.",
+			"description": "A van styled after the Ford E-Series.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2150,7 +2149,7 @@
 			"set": "vans",
 			"name": "Vapid Speedo",
 			"status": "confirmed",
-			"description": "A van styled after the Chevrolet Express. Seen in Trailer 1.",
+			"description": "A van styled after the Chevrolet Express.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2185,7 +2184,7 @@
 			"set": "vans",
 			"name": "Karin Vivanite",
 			"status": "confirmed",
-			"description": "A minivan styled after the Toyota Sienna. Seen in An Extended Look.",
+			"description": "A minivan styled after the Toyota Sienna.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -2203,7 +2202,7 @@
 			"name": "'74 Bravado Youga",
 			"status": "confirmed",
 			"aliases": ["Bravado Youga Classic"],
-			"description": "A van styled after the second-generation Ford Econoline. Seen in Trailer 1.",
+			"description": "A van styled after the second-generation Ford Econoline.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2227,7 +2226,7 @@
 			"name": "Canis Terminus",
 			"status": "confirmed",
 			"retired": true,
-			"description": "An off-road SUV styled after the Jeep Wrangler Rubicon. Seen in An Extended Look.",
+			"description": "An off-road SUV styled after the Jeep Wrangler Rubicon.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -2244,7 +2243,7 @@
 			"name": "Ubermacht Zion Cabrio",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A convertible styled after the BMW 6 Series. Seen in An Extended Look.",
+			"description": "A convertible styled after the BMW 6 Series.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/newswire/article/4k138k8okkk483/grand-theft-auto-vi-an-extended-look-now-playing",
@@ -2261,7 +2260,7 @@
 			"name": "Albany Buccaneer Custom",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A low-riding custom muscle car styled after the Buick Riviera. Seen in Trailer 1.",
+			"description": "A low-riding custom muscle car styled after the Buick Riviera.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2286,7 +2285,7 @@
 			"name": "Bravado Buffalo STX",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A muscle sedan styled after the 2015 Dodge Charger. Seen in Trailer 1.",
+			"description": "A muscle sedan styled after the 2015 Dodge Charger.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2303,7 +2302,7 @@
 			"name": "Vapid Caracara",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A six-wheeled pickup styled after the Hennessey VelociRaptor 6x6. Seen in Trailer 1.",
+			"description": "A six-wheeled pickup styled after the Hennessey VelociRaptor 6x6.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2320,7 +2319,7 @@
 			"name": "Pfister Comet Retro Custom",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A widebody sports car styled after the Porsche 911 (930). Seen in Trailer 1.",
+			"description": "A widebody sports car styled after the Porsche 911 (930).",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2341,7 +2340,7 @@
 			"name": "Vapid Liberator",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A monster truck styled after Bigfoot-style show trucks. Seen in the Thrillbilly Mud Club clip in Trailer 1.",
+			"description": "A monster truck styled after Bigfoot-style show trucks.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2362,7 +2361,7 @@
 			"name": "Bravado Gauntlet Classic",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A muscle car styled after the first-generation Dodge Challenger. Seen in Trailer 1.",
+			"description": "A muscle car styled after the first-generation Dodge Challenger.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2379,7 +2378,7 @@
 			"name": "Grotti Itali GTO",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A sports car styled after the Ferrari 812 Superfast. Seen in Trailer 1.",
+			"description": "A sports car styled after the Ferrari 812 Superfast.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2396,7 +2395,7 @@
 			"name": "Obey Omnis e-GT",
 			"status": "confirmed",
 			"retired": true,
-			"description": "An electric sports sedan styled after the Audi e-tron GT. Seen in Trailer 1.",
+			"description": "An electric sports sedan styled after the Audi e-tron GT.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2413,7 +2412,7 @@
 			"name": "Declasse Sabre Turbo",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A muscle car styled after the Chevrolet Chevelle. Seen in Trailer 1.",
+			"description": "A muscle car styled after the Chevrolet Chevelle.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2430,7 +2429,7 @@
 			"name": "Canis Seminole Frontier",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A SUV styled after the Jeep Cherokee (XJ). Seen in Trailer 1.",
+			"description": "An SUV styled after the Jeep Cherokee (XJ).",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2447,7 +2446,7 @@
 			"name": "Zirconium Stratum",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A station wagon styled after the Honda Accord wagon. Seen in Trailer 1.",
+			"description": "A station wagon styled after the Honda Accord wagon.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -2464,7 +2463,7 @@
 			"name": "Ubermacht Sentinel XS",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A sports coupe styled after the BMW M3 (E92). Seen in Trailer 2.",
+			"description": "A sports coupe styled after the BMW M3 (E92).",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -2481,7 +2480,7 @@
 			"name": "Enus Windsor",
 			"status": "confirmed",
 			"retired": true,
-			"description": "A luxury coupe styled after the Rolls-Royce Wraith. Seen in Trailer 2.",
+			"description": "A luxury coupe styled after the Rolls-Royce Wraith.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",

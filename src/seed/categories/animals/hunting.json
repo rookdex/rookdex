@@ -24,7 +24,6 @@
 			"id": "wildlife/american-alligator",
 			"name": "American Alligator",
 			"status": "confirmed",
-			"description": "Seen in Trailer 1.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
@@ -151,7 +150,6 @@
 			"id": "wildlife/green-iguana",
 			"name": "Green Iguana",
 			"status": "confirmed",
-			"description": "Seen in Trailer 2.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
@@ -205,7 +203,6 @@
 			"name": "Leonida Panther",
 			"status": "confirmed",
 			"aliases": ["Florida panther"],
-			"description": "Seen in screenshots released with Trailer 2.",
 			"sources": [
 				{
 					"url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
