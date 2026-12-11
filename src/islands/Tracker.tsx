@@ -10,7 +10,7 @@ import {
 	useState,
 } from "react"
 import { flushSync } from "react-dom"
-import { type Locale, seedLabel, seedLang, translator } from "../i18n"
+import { type Locale, seedLabel, seedLang, seedPlace, translator } from "../i18n"
 import { type Edition, hiddenByEdition } from "../model/edition"
 import { hubPhase } from "../model/launch"
 import { activeProfiles, deletedProfiles } from "../model/profiles"
@@ -764,7 +764,11 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		}
 		if (kind === "spoilers") return plural("spoilers.searchNone", hidden)
 		const text = emptyText(kind, query)
-		if (text !== undefined) return text
+		if (text !== undefined) {
+			return kind === "all-found" && hidden > 0
+				? `${text} ${plural("spoilers.searchAlso", hidden)}`
+				: text
+		}
 		const results = plural("tracker.search.results", view.visible.length)
 		return hidden > 0 ? `${results}. ${plural("spoilers.searchAlso", hidden)}` : results
 	}
@@ -1267,7 +1271,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 									>
 										<span aria-hidden="true">{t("spoilers.show")}</span>
 										<span className="visually-hidden">
-											{t("spoilers.showNamed", { count: match.ids.length, list })}
+											{t("spoilers.showNamed", {
+												count: match.ids.length,
+												list: seedPlace(t, match.category, match.group),
+											})}
 										</span>
 									</button>
 								</p>

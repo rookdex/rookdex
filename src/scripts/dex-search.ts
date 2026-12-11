@@ -144,7 +144,7 @@ export function wireDexSearch(root: HTMLElement, win: DexSearchWindow): void {
 		if (shown > 0) {
 			let line = fill(shown === 1 ? copy.one : copy.other, { count: String(shown) })
 			if (hiddenCount > 0) {
-				line += ` ${fill(hiddenCount === 1 ? copy.alsoOne : copy.alsoOther, vars)}`
+				line += `. ${fill(hiddenCount === 1 ? copy.alsoOne : copy.alsoOther, vars)}`
 			}
 			count.textContent = line
 			return line

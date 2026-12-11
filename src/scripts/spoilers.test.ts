@@ -155,6 +155,31 @@ describe("Dex page module (spoiler switch spec §5)", () => {
 		).toBe(false)
 	})
 
+	it("a bfcache restore checks the hash again, so the link line matches the restored cards", () => {
+		mount("#contacts%2Fstory-contact-2")
+		const line = document.querySelector("[data-spoiler-link]") as HTMLElement
+		;(line.querySelector("button") as HTMLButtonElement).click()
+		expect(line.hidden).toBe(true)
+		localStorage.removeItem(SPOILER_LISTS_KEY)
+		listeners.pageshow?.({ persisted: true })
+		expect(wrap("contacts/story-contact-2")).toBe(true)
+		expect(line.hidden).toBe(false)
+	})
+
+	it("a bfcache restore keeps a list open that a failed save revealed for this page", () => {
+		mount()
+		vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+			throw new Error("SecurityError")
+		})
+		show("contacts/contacts").click()
+		listeners.pageshow?.({ persisted: true })
+		expect(wrap("contacts/story-contact-1")).toBe(false)
+		expect(wrap("vehicles/story-car-1")).toBe(true)
+		expect(
+			(document.querySelector('[data-spoiler-line="contacts/contacts"]') as HTMLElement).hidden
+		).toBe(true)
+	})
+
 	it("a bfcache restore closes unlock tips after the switch turned on, on a page with no status region (plan A13)", () => {
 		localStorage.setItem(SPOILERS_KEY, "show")
 		document.body.innerHTML = GATE_PAGE

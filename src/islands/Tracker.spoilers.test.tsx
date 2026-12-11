@@ -98,6 +98,16 @@ describe("hidden lists (spoiler switch spec §5)", () => {
 		expect(screen.queryByText("Nothing here yet.")).toBeNull()
 	})
 
+	it("names a Show with its category when two categories share a group name", async () => {
+		installSeed([
+			...spoilerItems,
+			{ ...contact(5, "Secret five", { spoiler: "story" }), category: "story", group: "contacts" },
+		])
+		await ready()
+		expect(await screen.findByRole("button", { name: "Show 2 hidden in Contacts" })).toBeTruthy()
+		expect(screen.getByRole("button", { name: "Show 1 hidden in story · Contacts" })).toBeTruthy()
+	})
+
 	it("a category whose items are all hidden renders its header and lines", async () => {
 		window.history.replaceState(null, "", "/en/tracker/?show=story")
 		await renderSettled(<Tracker locale="en" />)
@@ -383,6 +393,25 @@ describe("search and hidden items (spoiler switch spec §5)", () => {
 		await waitFor(() =>
 			expect(status().textContent).toBe(
 				"Everything that matches is found. Turn off Hide found to see it."
+			)
+		)
+	})
+
+	it("adds the hidden spoiler count to the all-found line when other matches stay hidden", async () => {
+		installSeed([
+			contact(0, "Known"),
+			contact(1, "Secret one"),
+			contact(2, "Secret two", { spoiler: "story" }),
+			spoilerItems[4],
+		])
+		await seedProfile()
+		await markDone("contacts/story-contact-1")
+		localStorage.setItem(HIDE_FOUND_KEY, "1")
+		await ready()
+		type("secret")
+		await waitFor(() =>
+			expect(status().textContent).toBe(
+				"Everything that matches is found. Turn off Hide found to see it. 1 more is hidden as a spoiler."
 			)
 		)
 	})

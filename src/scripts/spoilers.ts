@@ -30,18 +30,21 @@ export function wireSpoilers(doc: Document, win: SpoilerWindow): void {
 	// The mode the pre-paint applied. Unlock tips follow only a change of mode, so a tip the reader
 	// opened stays open after Back (plan A26).
 	let mode = readSpoilerSetting().mode
+	// Lists a Show opened for this page only because the save failed (spec §2): still open after Back.
+	const unsaved = new Set<string>()
 
 	/** The pre-paint's pass again, for a page the browser restored from the bfcache. */
 	const apply = () => {
 		const setting = readSpoilerSetting()
 		const shows = (key: string | null) =>
-			setting.mode === "show" || setting.lists.includes(key ?? "")
+			setting.mode === "show" || setting.lists.includes(key ?? "") || unsaved.has(key ?? "")
 		for (const node of wrappers) node.hidden = !shows(node.getAttribute("data-spoiler-list"))
 		for (const line of lines) line.hidden = shows(line.getAttribute("data-spoiler-line"))
 		if (setting.mode !== mode) {
 			for (const gate of gates) gate.open = setting.mode === "show"
 			mode = setting.mode
 		}
+		checkHash()
 	}
 
 	const focus = (target: HTMLElement) => {
@@ -66,6 +69,7 @@ export function wireSpoilers(doc: Document, win: SpoilerWindow): void {
 		for (const line of inList(lines, "data-spoiler-line", key)) line.hidden = true
 		if (linkLine) linkLine.hidden = true
 		const { saved } = openSpoilerLists([key])
+		if (!saved) unsaved.add(key)
 		if (!status) return
 		const form =
 			new Intl.PluralRules(doc.documentElement.lang || "en").select(list.length) === "one"

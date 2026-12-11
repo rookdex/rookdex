@@ -318,7 +318,7 @@ describe("wireDexSearch hidden spoiler matches (spoiler switch spec §5)", () =>
 		const page = build()
 		page.type("s")
 		expect(page.visible()).toContain("Speedophile Seashark")
-		expect(page.count.textContent).toMatch(/results? 2 more are hidden as spoilers\.$/)
+		expect(page.count.textContent).toMatch(/results?\. 2 more are hidden as spoilers\.$/)
 	})
 
 	it("Show unhides the rows, focuses the first link, says so and stores nothing", () => {
