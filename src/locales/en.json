@@ -98,7 +98,7 @@
 	"cheats.description": "Every GTA 6 cheat in one place: what each one does, the buttons and dial pattern to enter it on the phone, and how it unlocks, with sources.",
 	"cheats.intro.unlock": "Cheats unlock after the main story, each through its own condition.",
 	"cheats.intro.phone": "You enter them on the in-game phone.",
-	"cheats.intro.saving": "While a cheat is on, you can't save and achievements stay locked.",
+	"cheats.intro.saving": "Once you turn a cheat on, saving and achievements stay off for the rest of the session.",
 	"cheats.intro.unconfirmed": "An input marked Not confirmed yet comes from one site only and may trigger a different cheat.",
 	"cheats.filters": "Groups",
 	"cheats.search.label": "Search cheats",

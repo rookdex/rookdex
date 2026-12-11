@@ -122,11 +122,15 @@ describe("Cheats search (spec §4.1)", () => {
 		expect(shown()).toHaveLength(16)
 	})
 
-	it.each(["penger", "250000", "250 000", "money"])("finds $250,000 with %j", async (word) => {
-		const { query, shown } = await live("nb")
-		query(word)
-		expect(shown().map((li) => text(li.querySelector(".cheat-name")))).toContain("$250,000")
-	})
+	// The name goes in as a row value: vitest reads a literal `$250` in the title as a token.
+	it.each(["penger", "250000", "250 000", "money"].map((word) => ["$250,000", word]))(
+		"finds %s with %j",
+		async (name, word) => {
+			const { query, shown } = await live("nb")
+			query(word)
+			expect(shown().map((li) => text(li.querySelector(".cheat-name")))).toContain(name)
+		}
+	)
 
 	it("hides the groups and the chips while a query is active", async () => {
 		const { root, query } = await live("en")
