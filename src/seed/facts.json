@@ -306,12 +306,12 @@
 		"id": "facts/metacritic-score",
 		"claim_key": "review-scores-metacritic",
 		"name": {
-			"en": "Rated 99 on Metacritic, Game of the Year",
-			"nb": "99 på Metacritic og årets spill"
+			"en": "Rated 99 on Metacritic",
+			"nb": "99 på Metacritic"
 		},
 		"summary": {
-			"en": "Take-Two calls it the highest-rated game of all time, with a score of 99 on Metacritic. When reviews went live on 18 November, GamesRadar counted 107 of them and none were mixed or negative. On 10 December it won Game of the Year at The Game Awards, along with several other awards.",
-			"nb": "Take-Two kaller det tidenes best vurderte spill, med 99 på Metacritic. Da anmeldelsene kom 18. november, talte GamesRadar 107 av dem, og ingen var blandede eller negative. 10. desember vant det Game of the Year under The Game Awards, i tillegg til flere andre priser."
+			"en": "Take-Two calls it the highest-rated game of all time, with a score of 99 on Metacritic. When reviews went live on 18 November, GamesRadar counted 107 of them and none were mixed or negative.",
+			"nb": "Take-Two kaller det tidenes best vurderte spill, med 99 på Metacritic. Da anmeldelsene kom 18. november, talte GamesRadar 107 av dem, og ingen var blandede eller negative."
 		},
 		"announced": "2026-11-20",
 		"sources": [
@@ -322,14 +322,6 @@
 			{
 				"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-metacritic-score-makes-it-the-highest-rated-game-of-all-time-matching-the-og-zelda-ocarina-of-time/",
 				"title": "GTA 6 Metacritic score makes it the highest-rated game of all time"
-			},
-			{
-				"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-boss-says-players-still-want-single-player-experiences-of-all-shapes-and-sizes-as-rockstar-steamrolls-the-game-awards-and-bags-goty/",
-				"title": "GTA 6 boss says players still want \"single-player experiences of all shapes and sizes\""
-			},
-			{
-				"url": "https://rockstarintel.com/gta-vi-wins-game-of-the-year-at-the-game-awards/",
-				"title": "GTA VI Wins Game of the Year At The Game Awards"
 			}
 		]
 	},
@@ -372,6 +364,33 @@
 			{
 				"url": "https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin",
 				"title": "CircoLoco Records Presents Vice City Dreamin'"
+			}
+		]
+	},
+	{
+		"id": "facts/game-awards",
+		"claim_key": "game-awards-goty",
+		"name": {
+			"en": "Game of the Year at The Game Awards",
+			"nb": "Årets spill under The Game Awards"
+		},
+		"summary": {
+			"en": "Grand Theft Auto VI won Game of the Year and several other awards at The Game Awards on 10 December, among them Best Narrative, Best Score and Music and Best Game Direction. Studio head Rob Nelson accepted the top award and said players still want great single-player games.",
+			"nb": "Grand Theft Auto VI vant Game of the Year og flere andre priser under The Game Awards 10. desember, blant dem Best Narrative, Best Score and Music og Best Game Direction. Studiosjef Rob Nelson tok imot hovedprisen og sa at spillerne fortsatt vil ha gode enspillerspill."
+		},
+		"announced": "2026-12-10",
+		"sources": [
+			{
+				"url": "https://thegameawards.com/winners/game-of-the-year",
+				"title": "Game of the Year Winner"
+			},
+			{
+				"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-boss-says-players-still-want-single-player-experiences-of-all-shapes-and-sizes-as-rockstar-steamrolls-the-game-awards-and-bags-goty/",
+				"title": "GTA 6 boss says players still want \"single-player experiences of all shapes and sizes\""
+			},
+			{
+				"url": "https://rockstarintel.com/gta-vi-wins-game-of-the-year-at-the-game-awards/",
+				"title": "GTA VI Wins Game of the Year At The Game Awards"
 			}
 		]
 	}
