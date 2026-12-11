@@ -115,6 +115,23 @@ describe("Dex index page (category pages spec §6)", () => {
 		expect(doc.querySelector("[data-dex-empty]")?.hasAttribute("hidden")).toBe(true)
 	})
 
+	it("keeps each story contact's name and search text inside data-nosnippet", async () => {
+		const doc = await page("en")
+		const contacts = live.filter((item) => item.category === "contacts" && item.spoiler)
+		expect(contacts).toHaveLength(9)
+		for (const item of contacts) {
+			const link = doc.querySelector(`[data-dex-results] a[href$="#${item.id}"]`)
+			const row = link?.closest("li")
+			expect(row?.getAttribute("data-spoiler-list")).toBe("contacts/contacts")
+			expect(row?.hasAttribute("data-search")).toBe(false)
+			const wrap = row?.querySelector(":scope > div[data-nosnippet][data-search]")
+			expect(wrap?.contains(link ?? null)).toBe(true)
+			expect(text(wrap?.querySelector(".row-name"))).toBe(item.name)
+			// Outside the wrapper the row holds no text.
+			expect(text(row)).toBe(text(wrap))
+		}
+	})
+
 	it("marks item names as English on the Norwegian page only", async () => {
 		const nbName = (await page("nb")).querySelector("[data-dex-results] .row-name")
 		const enName = (await page("en")).querySelector("[data-dex-results] .row-name")

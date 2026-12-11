@@ -100,18 +100,40 @@ describe("Sources page (feedback spec §5)", () => {
 		}
 	})
 
-	it("ships no spoiler script or wrapper while the seed has no spoiler items", async () => {
+	it("ships the nine story contacts hidden, with one line at the end of Contacts", async () => {
 		const doc = await page("en")
-		expect(
-			doc.querySelector(".spoiler-wrap, [data-spoiler-line], [data-spoiler-status]")
-		).toBeNull()
-		expect(doc.body.innerHTML).not.toContain(spoilersPrepaintScript())
-		expect(doc.querySelector('script[type="module"][src*="tracker/sources.astro"]')).toBeNull()
+		const spoilers = live.filter((item) => item.category === "contacts" && item.spoiler)
+		expect(spoilers.map((item) => item.id).sort()).toEqual(
+			Array.from({ length: 9 }, (_, n) => `contacts/story-contact-${n + 1}`)
+		)
+		for (const item of spoilers) {
+			const entry = doc.getElementById(item.id)
+			expect(
+				entry?.matches("div.spoiler-wrap[data-nosnippet][hidden] > article.source-entry")
+			).toBe(true)
+			expect(entry?.parentElement?.getAttribute("data-spoiler-list")).toBe("contacts/contacts")
+		}
+		const section = doc.getElementById("cat-contacts")?.closest("section")
+		expect(section?.querySelectorAll(".spoiler-wrap")).toHaveLength(spoilers.length)
+		const lines = [...(section?.querySelectorAll("[data-spoiler-line]") ?? [])]
+		expect(lines.map((line) => text(line.querySelector(":scope > span")))).toEqual([
+			"9 more hidden in Contacts",
+		])
+		expect(section?.lastElementChild).toBe(lines[0])
+		// No contact's name in the line (spec §5).
+		for (const item of spoilers) expect(lines[0]?.textContent).not.toContain(item.name)
+		// Counts never hide (spec §4): the Contacts chip counts all ten.
+		expect(text(doc.querySelector('.chip-list a[href="#cat-contacts"] .count'))).toBe("10")
+		expect(doc.body.innerHTML).toContain(spoilersPrepaintScript())
+		expect(doc.querySelector('script[type="module"][src*="tracker/sources.astro"]')).not.toBeNull()
+		const nb = await page("nb")
+		const nbLine = nb.querySelector('[data-spoiler-line="contacts/contacts"]')
+		expect(text(nbLine?.querySelector(":scope > span"))).toBe("9 til er skjult i Kontakter")
 	})
 })
 
 describe("Sources page spoiler entries (spoiler switch spec §5)", () => {
-	// The shipped seed has no story spoilers yet, so this test marks one bird as a spoiler.
+	// The animals seed has no story spoilers, so this test marks one bird as a spoiler.
 	const birds = live.filter((item) => item.category === "animals" && item.group === "birds")
 
 	it("wraps a spoiler entry, counts it in a line at the section's end and keeps the chip count", async () => {
@@ -134,7 +156,7 @@ describe("Sources page spoiler entries (spoiler switch spec §5)", () => {
 				entry?.matches("div.spoiler-wrap[data-nosnippet][hidden] > article.source-entry")
 			).toBe(true)
 			expect(entry?.parentElement?.getAttribute("data-spoiler-list")).toBe("animals/birds")
-			expect(doc.querySelectorAll(".spoiler-wrap")).toHaveLength(1)
+			expect(doc.querySelectorAll('.spoiler-wrap[data-spoiler-list^="animals/"]')).toHaveLength(1)
 			const section = doc.getElementById("cat-animals")?.closest("section")
 			const lines = [...(section?.querySelectorAll("[data-spoiler-line]") ?? [])]
 			expect(lines.map((line) => text(line.querySelector(":scope > span")))).toEqual([
