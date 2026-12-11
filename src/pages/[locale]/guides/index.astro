@@ -109,7 +109,13 @@ const cards = guideCards(await getCollection("guides"), locale)
 		padding: 0 var(--space-2);
 		border: 1px solid var(--border);
 		border-radius: 999px;
+		/* The global .tag is a filled accent pill: reset what this quiet outlined tag does not want. */
+		background: none;
+		color: var(--text-muted);
 		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: normal;
+		text-transform: none;
 	}
 
 	@media (hover: hover) {

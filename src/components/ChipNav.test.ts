@@ -57,6 +57,10 @@ describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)
 		)
 	})
 
+	it("stops snapping while a chip has focus, so the focus scroll is not undone", () => {
+		expect(rule(phone, ".chip-list:focus-within")).toMatch(/scroll-snap-type:\s*none/)
+	})
+
 	it("hides the scrollbar on touch and shows a thin one with a mouse (plan P9)", () => {
 		expect(rule(phone, ".chip-list")).toMatch(/scrollbar-width:\s*none/)
 		expect(phone).toMatch(

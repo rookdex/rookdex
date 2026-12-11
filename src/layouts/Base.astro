@@ -174,6 +174,7 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 		</p>
 		<script>
 			import "../lib/picker.js"
+			import { wireChipFocus } from "../scripts/chip-focus"
 			import { markCurrentChoice } from "../scripts/current-choice"
 			import { fillSystemRows, wireLanguageChoice } from "../scripts/language-choice"
 			import { wireMenuPanel } from "../scripts/menu-panel"
@@ -184,6 +185,7 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			const el = document.getElementById("offline-notice")
 			if (el) wireOfflineNotice(el, window, el.dataset.text ?? "")
 			wireTooltips(document)
+			wireChipFocus(document)
 			// Reading window.localStorage itself throws when site data is blocked.
 			const storage = () => {
 				try {

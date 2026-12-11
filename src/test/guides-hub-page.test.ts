@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { describe, expect, it, vi } from "vitest"
 import GuidesHub from "../pages/[locale]/guides/index.astro"
 import { axeViolations } from "./axe"
@@ -79,5 +80,17 @@ describe("Guides hub (guides-nav spec §3)", () => {
 	it.each(["en", "nb"] as const)("has no axe violations in %s", async (locale) => {
 		const doc = await page(locale)
 		expect(await axeViolations(`<!doctype html>${doc.documentElement.outerHTML}`)).toEqual([])
+	})
+})
+
+describe("Guides hub tag", () => {
+	it("resets the global .tag fill so the muted text keeps its contrast", () => {
+		const css = readFileSync(
+			new URL("../pages/[locale]/guides/index.astro", import.meta.url),
+			"utf8"
+		)
+		const tag = css.match(/\s\.tag \{[^}]*\}/)?.[0] ?? ""
+		expect(tag).toMatch(/background:\s*none/)
+		expect(tag).toMatch(/text-transform:\s*none/)
 	})
 })

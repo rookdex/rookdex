@@ -86,6 +86,12 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		);
 	}
 
+	/* While a chip has focus the row stops snapping: proximity snap pulled a keyboard-focused chip
+	   back under the fade after scripts/chip-focus.ts scrolled it clear (measured at 320 px). */
+	.chip-list:focus-within {
+		scroll-snap-type: none;
+	}
+
 	/* With a mouse, a thin scrollbar tells a narrow window the row scrolls (plan P9). */
 	@media (hover: hover) and (pointer: fine) {
 		.chip-list {
