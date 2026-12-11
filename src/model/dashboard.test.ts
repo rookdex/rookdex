@@ -11,6 +11,7 @@ import {
 } from "./dashboard"
 import type { Fact, ProgressRecord, Rumour, SeedItem } from "./schema"
 import type { Records } from "./stats"
+import type { TrackItem } from "./trackItems"
 
 const src = { url: "https://www.rockstargames.com/VI", title: "Site", tier: "official" as const }
 function item(id: string, group = "g", extra: Partial<SeedItem> = {}): SeedItem {
@@ -339,5 +340,41 @@ describe("categoryRows", () => {
 			{ id: "vehicles", done: 0, total: 1, groups: ["bikes"] },
 			{ id: "animals", done: 1, total: 3, groups: ["birds", "reptiles"] },
 		])
+	})
+})
+
+describe("What's next skips hidden items (spoiler switch spec §5 Hub)", () => {
+	const hiddenContact = (n: number): TrackItem => ({
+		...item(`contacts/story-contact-${n}`, "contacts", { spoiler: "story" }),
+		spoilerHidden: true,
+	})
+
+	it("moves past a category whose open items are all hidden", () => {
+		const list: TrackItem[] = [
+			hiddenContact(1),
+			hiddenContact(2),
+			item("vehicles/alpha", "cars"),
+			item("vehicles/beta", "cars"),
+		]
+		const r = records({ "contacts/story-contact-1": "2026-11-20T10:00:00Z" })
+		expect(closestCategory(list, r)).toBe("contacts")
+		const next = nextGroups(list, r, 6)
+		expect(next.map((g) => g.category)).toEqual(["vehicles"])
+		expect(next[0]?.items.some((i) => i.spoilerHidden)).toBe(false)
+	})
+
+	it("keeps the game's count in left and room by rows listed (A4, A24)", () => {
+		const list: TrackItem[] = [
+			item("contacts/known", "contacts"),
+			hiddenContact(1),
+			hiddenContact(2),
+			item("vehicles/alpha", "cars"),
+			item("vehicles/beta", "cars"),
+		]
+		const next = nextGroups(list, {}, 3)
+		const contacts = next.find((g) => g.category === "contacts")
+		expect(contacts?.left).toBe(3)
+		expect(contacts?.items).toHaveLength(1)
+		expect(next.reduce((n, g) => n + g.items.length, 0)).toBe(3)
 	})
 })

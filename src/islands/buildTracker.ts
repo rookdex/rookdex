@@ -2,7 +2,13 @@ import { createChunkLoader } from "../model/chunks"
 import { openStore } from "../model/store"
 import { createTracker, type Tracker } from "../model/tracker"
 import { indexItems, type SeedIndex } from "../model/trackItems"
-import { activeProfileStorage, countBackupTick, HINT_SEEN_KEY, readFlag } from "./seenFlag"
+import {
+	activeProfileStorage,
+	countBackupTick,
+	HINT_SEEN_KEY,
+	readFlag,
+	spoilerStorage,
+} from "./seenFlag"
 
 export interface BuildOptions {
 	selected?: string[]
@@ -48,6 +54,7 @@ export function buildTracker(
 		installed: window.matchMedia("(display-mode: standalone)").matches,
 		hintSeen: readFlag(HINT_SEEN_KEY),
 		activeProfile: activeProfileStorage,
+		spoilers: spoilerStorage,
 		// Ticks from the hub count too: the reminder is about everything since the last backup.
 		onTick: countBackupTick,
 	})

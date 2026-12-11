@@ -20,6 +20,15 @@ import {
 import { countDoneSince as countDoneRecords, listRecords, writeDone } from "./progress"
 import type { ExportFile, Profile, ProgressRecord } from "./schema"
 import { type SetMeta, setKey } from "./sets"
+import {
+	forSpoilers,
+	knownSetting,
+	memorySpoilers,
+	type SpoilerSetting,
+	type SpoilerStore,
+	sameSetting,
+	spoilerLists,
+} from "./spoilers"
 import { countItems, groupKey, type Records, shown } from "./stats"
 import type { Store } from "./store"
 import { categoryIds, groupItems, type TrackItem, withText } from "./trackItems"
@@ -61,6 +70,8 @@ export interface TrackerState {
 	items: TrackItem[]
 	/** The active profile's edition; undefined while it has not chosen (edition spec §4). */
 	edition?: Edition
+	/** Hide spoilers and the opened lists, as read at boot, on refresh and after each Show (spoiler switch spec §4). */
+	spoilers: SpoilerSetting
 	/** Group headers after the edition seam: each group's sets and the game's totals as this
 	 *  profile counts them (edition spec §5). */
 	seedGroups: EditionGroup[]
@@ -89,6 +100,8 @@ export interface TrackerDeps {
 	items: TrackItem[]
 	/** Group headers in display order. The edition seam raises their totals for an Ultimate profile. */
 	seedGroups?: EditionGroup[]
+	/** The Hide spoilers setting; in memory and hiding when absent. */
+	spoilers?: SpoilerStore
 	/** Loads a category's card text. Leave undefined where no card is shown (the hub). */
 	loadChunk?: (category: string) => Promise<ChunkOutcome>
 	/** Calls `retry` when the browser comes back online; returns the unsubscribe. */
@@ -150,6 +163,8 @@ export interface Tracker {
 	renameProfile(id: string, name: string): Promise<void>
 	/** Saves what the active profile owns and shows its items (edition spec §6). */
 	setEdition(edition: Edition): Promise<void>
+	/** Opens these lists on this device and shows their items. `saved` is false when storage refused. */
+	showSpoilers(keys: readonly string[]): { saved: boolean }
 	deleteProfile(id: string): Promise<void>
 	restoreProfile(id: string): Promise<void>
 	/**
@@ -475,12 +490,34 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	// Every item with the card text that has landed. state.items is this list after the edition
 	// seam, so text merges here and hidden items still get theirs for when they come back.
 	let all: TrackItem[] = deps.items
+	const spoilerStore = deps.spoilers ?? memorySpoilers()
+	// Fixed for the page: Show can only open a list that holds a spoiler item.
+	const knownLists = spoilerLists(deps.items)
+	// Lists opened by a Show whose write failed: they stay open for this page, also across refresh().
+	const unsaved = new Set<string>()
+	const readSpoilers = (): SpoilerSetting => {
+		const read = knownSetting(spoilerStore.read(), knownLists)
+		if (read.mode === "show") {
+			unsaved.clear()
+			return read
+		}
+		return { mode: read.mode, lists: [...new Set([...read.lists, ...unsaved])] }
+	}
+	/** Both seams, always from `all`: edition first, so Standard never sees an Ultimate spoiler item. */
+	const viewItems = (edition: Edition | undefined, spoilers: SpoilerSetting) => {
+		const view = forEdition(all, seedGroups, edition)
+		return {
+			groups: view.groups,
+			items: forSpoilers(view.items, spoilers.mode, new Set(spoilers.lists)),
+		}
+	}
 	const groups = keepChips(deps.groups ?? [], chipGroups(deps.items, selected))
 	let state: TrackerState = {
 		status: "loading",
 		profiles: [],
 		profileId: "",
 		items: deps.items,
+		spoilers: readSpoilers(),
 		seedGroups,
 		categories: categoryIds(deps.items),
 		chunks: {},
@@ -519,12 +556,17 @@ export function createTracker(deps: TrackerDeps): Tracker {
 		for (const listener of listeners) listener()
 	}
 
-	/** Items, group headers and chips for `edition`, worked out from every item (spec §5). */
-	function editionView(edition: Edition | undefined): Partial<TrackerState> {
-		const view = forEdition(all, seedGroups, edition)
+	/** Items, group headers and chips for `edition` and `spoilers`, worked out from every item (edition
+	 *  spec §5, spoiler switch spec §4). Chips read `shown()`, so the switch never changes a chip row. */
+	function editionView(
+		edition: Edition | undefined,
+		spoilers: SpoilerSetting = state.spoilers
+	): Partial<TrackerState> {
+		const view = viewItems(edition, spoilers)
 		const groups = keepChips(state.groups, chipGroups(view.items, state.selected))
 		return {
 			edition,
+			spoilers,
 			items: view.items,
 			seedGroups: view.groups,
 			groups,
@@ -595,7 +637,7 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				if (outcome.ok) all = withText(all, outcome.text)
 				set(
 					{
-						...(outcome.ok ? { items: forEdition(all, seedGroups, state.edition).items } : {}),
+						...(outcome.ok ? { items: viewItems(state.edition, state.spoilers).items } : {}),
 						chunks,
 						revealed: revealNow(chunks, state.selected),
 					},
@@ -804,6 +846,9 @@ export function createTracker(deps: TrackerDeps): Tracker {
 	async function reread(follow: boolean, retry: boolean | "offline"): Promise<void> {
 		if (retry) retryFailed(retry === "offline")
 		await guard(async () => {
+			// Another tab may have flipped the switch (spoiler switch spec §10): apply it on return.
+			const spoilers = readSpoilers()
+			if (!sameSetting(spoilers, state.spoilers)) set(editionView(state.edition, spoilers))
 			// A switch, tick or import while a read ran is newer than what it read, so the read
 			// starts again from there. Three tries; a player still busy after that sees the
 			// change on the next return to the page.
@@ -907,6 +952,18 @@ export function createTracker(deps: TrackerDeps): Tracker {
 				await renameProfileRecord(db, id, name)
 				set({ profiles: await listProfiles(db), error: undefined })
 			}),
+		showSpoilers(keys) {
+			const wanted = keys.filter((key) => knownLists.has(key))
+			const saved = spoilerStore.open(wanted)
+			if (!saved) for (const key of wanted) unsaved.add(key)
+			// A saved write reads storage again, so a list another tab opened shows here too.
+			const stored = saved ? readSpoilers() : state.spoilers
+			const lists = [
+				...new Set([...stored.lists, ...(saved ? [] : state.spoilers.lists), ...wanted]),
+			]
+			set(editionView(state.edition, { mode: stored.mode, lists }))
+			return { saved }
+		},
 		setEdition: (edition) =>
 			guard(async () => {
 				const db = ready()
