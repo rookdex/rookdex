@@ -103,7 +103,7 @@ export function cheatSearchText(cheat: Cheat, group: CheatGroup): string {
 	)
 }
 
-/** The groups in file order, each with its cheats sorted by name. Fails on a cheat in an unknown
+/** The groups in the spec's order (CHEAT_GROUPS), each with its cheats sorted by name. Fails on a cheat in an unknown
  *  group and on a group with no cheats, so a typo can't hide a cheat or leave an empty section. */
 export function cheatSections(
 	groups: CheatGroup[],
@@ -114,7 +114,10 @@ export function cheatSections(
 		if (!known.has(cheat.group))
 			throw new Error(`Cheat ${cheat.id} is in unknown group ${cheat.group}`)
 	}
-	return groups.map((group) => {
+	const ordered = [...groups].sort(
+		(a, b) => CHEAT_GROUPS.indexOf(a.id) - CHEAT_GROUPS.indexOf(b.id)
+	)
+	return ordered.map((group) => {
 		const own = cheats
 			.filter((cheat) => cheat.group === group.id)
 			.sort((a, b) => a.name.localeCompare(b.name, "en"))

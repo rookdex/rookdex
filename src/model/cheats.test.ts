@@ -109,6 +109,12 @@ describe("cheatSearchText and cheatSections (spec §4.1)", () => {
 		expect(sections[1].cheats.map((c) => c.name)).toEqual(["Aged", "Blur"])
 	})
 
+	it("orders the groups as the spec lists them, whatever order they arrive in", () => {
+		const a = cheatSchema.parse({ ...base, id: "a", name: "Aged" })
+		const sections = cheatSections([group, player], [money, a])
+		expect(sections.map((s) => s.group.id)).toEqual(["player", "screen-filters"])
+	})
+
 	it("fails on a cheat whose group is missing, and on an empty group", () => {
 		expect(() => cheatSections([group], [money])).toThrow("player")
 		expect(() => cheatSections([player, group], [money])).toThrow("screen-filters")

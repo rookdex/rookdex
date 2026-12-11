@@ -12,9 +12,11 @@ import { renderDoc } from "./render"
 vi.mock("astro:content", async () => {
 	const { cheatFileSchema: schema } = await import("../model/cheats")
 	const data = schema.parse((await import("../data/cheats.json")).default)
+	// The groups arrive reversed, as the real content layer returns them in id order, so the page
+	// has to sort them itself.
 	return {
 		getCollection: async (name: string) =>
-			(name === "cheatGroups" ? data.groups : data.cheats).map((entry) => ({
+			(name === "cheatGroups" ? [...data.groups].reverse() : data.cheats).map((entry) => ({
 				id: entry.id,
 				data: entry,
 			})),
