@@ -866,6 +866,8 @@ This report names none of them for the same reason.
 
 - **Order:** PowerPyx's list, alphabetical by first name. No source gives the order of the game's
   Contacts screen, so this is inferred. I accepted it on 11.12.2026.
-- **Surnames:** for story-contact-2, story-contact-3 and story-contact-6, the GamesRadar page gives
-  the first name only, so the surname rests on PowerPyx alone.
+- **Surnames:** the GamesRadar pages give first names only for story-contact-2, story-contact-3
+  and story-contact-6. My game's Contacts screen confirms the full names of 2 and 3, so they cite it.
+  I haven't unlocked 6 yet. Its surname rests on PowerPyx plus a fan site's in-game capture
+  (09.12.2026), which is not on the allowlist.
 - **Nickname:** story-contact-5 gets the search alias the GamesRadar cast page prints.
