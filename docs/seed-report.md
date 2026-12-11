@@ -852,3 +852,28 @@ group changes. The fixes are about which group an entry sits in.
 | places/paradise-garage | Paradise Garage | a bonus garage, not one of the 8 the Garages group counts |
 | places/the-lake | Lake Leonida | a body of water, not a landmark |
 | places/gambit-bay | Gambit Bay | a body of water, not a landmark |
+
+### Cheats from the Progress menu, 11.12.2026
+
+A new category, Cheats, with all 61 cheats as items: 61 new ids. It sits after Challenges, where the
+game puts its Cheats tile in the Progress menu (the tile shows up only after the story ends).
+
+| Group (tab) | Items | Names from |
+|---|---|---|
+| Player | 10 of 10 | IGN; AllThingsHow; etalongame |
+| Combat | 11 of 11 | IGN; AllThingsHow; etalongame |
+| Spawn Vehicle | 21 of 21 | IGN; AllThingsHow; etalongame |
+| Environment | 3 of 3 | IGN; AllThingsHow; etalongame |
+| Screen Filters | 16 of 16 | IGN; AllThingsHow; etalongame |
+
+- **Names:** all three guides give the same 61 names in the same five groups, with two
+  exceptions. IGN calls two cheats Exploding Sports Balls and Fast Space, while AllThingsHow,
+  etalongame and Beebom call them Exploding Balls and Fast Forward. The majority names ship and
+  IGN's are search aliases.
+- **Lazer:** the jet is Hauners P-996 Lazer, the casing the Vehicles category uses. Most cheat
+  lists write LAZER; search ignores case.
+- **Not shipped:** the button inputs and the unlock challenges. An input ships only when two
+  sources agree on it, and this change does not compare them one by one, so the cards say only
+  what each cheat does. Both can follow in their own change.
+- **No game screen yet:** I have no photo of the Cheats tile, so no item has a `game` source.
+  Group order follows the guides; items sort by name.

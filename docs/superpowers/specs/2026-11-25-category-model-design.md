@@ -39,6 +39,7 @@ Category order follows the game's Progress tiles, then Places, then Story. Group
 | `gangs` Gangs | one group per gang (9), operations as items | 39 operations |
 | `robberies` Robberies | one group per robbery type (11; the crime PR ships 10 and holds ATMs back until a total is published), locations as items | per group |
 | `challenges` Challenges | combat, criminal, exploration, fitness, shopping, sports, survival, vehicle | 80 (8 x 10) |
+| `cheats` Cheats | player, combat, spawn-vehicle, environment, screen-filters (added 11.12.2026; the tile shows only after the story ends) | 61 (10, 11, 21, 3, 16) |
 | `places` Places | regions, cities, neighborhoods, keys, landmarks, businesses, pay-n-sprays, mod-shops, garages | my own; 19, 12 (14 on Ultimate) and 8 for the last three |
 | `story` Story (spoiler) | one group per chapter | not seeded yet |
 
