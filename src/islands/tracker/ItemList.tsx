@@ -1,5 +1,5 @@
 import { memo, useCallback, useLayoutEffect, useRef } from "react"
-import type { Translate, Translator } from "../../i18n"
+import { seedPlace, type Translate, type Translator } from "../../i18n"
 import { itemType } from "../../model/itemType"
 import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
@@ -371,7 +371,7 @@ export function ItemList({
 															<span className="visually-hidden">
 																{t("spoilers.showNamed", {
 																	count: hidden,
-																	list: groupLabel(group),
+																	list: seedPlace(t, category, group),
 																})}
 															</span>
 														</button>

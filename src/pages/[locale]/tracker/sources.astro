@@ -5,7 +5,15 @@ import SpoilerLine from "../../../components/dex/SpoilerLine.astro"
 import SpoilerStatus from "../../../components/dex/SpoilerStatus.astro"
 import SpoilerWrap from "../../../components/dex/SpoilerWrap.astro"
 import SourceList from "../../../components/SourceList.astro"
-import { isLocale, type Locale, locales, seedLabel, seedLang, translator } from "../../../i18n"
+import {
+	isLocale,
+	type Locale,
+	locales,
+	seedLabel,
+	seedLang,
+	seedPlace,
+	translator,
+} from "../../../i18n"
 import Base from "../../../layouts/Base.astro"
 import { scriptHash } from "../../../model/root-resolver"
 import { categoryIds, groupItems, seedItems } from "../../../model/seed"
@@ -80,7 +88,7 @@ const itemLang = seedLang(locale)
 						list={key}
 						ids={ids}
 						text={plural("spoilers.moreIn", ids.length, { list: seedLabel(t, "group", group) })}
-						name={t("spoilers.showNamed", { count: ids.length, list: seedLabel(t, "group", group) })}
+						name={t("spoilers.showNamed", { count: ids.length, list: seedPlace(t, section.category, group) })}
 						show={t("spoilers.show")}
 					/>
 				))}

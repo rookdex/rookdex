@@ -147,7 +147,9 @@ describe("Sources page spoiler entries (spoiler switch spec §5)", () => {
 			const button = lines[0]?.querySelector("button[data-spoiler-show]")
 			expect(button?.hasAttribute("hidden")).toBe(true)
 			expect(button?.getAttribute("aria-controls")).toBe(secretId)
-			expect(text(button?.querySelector(".visually-hidden"))).toBe("Show 1 hidden in Birds")
+			expect(text(button?.querySelector(".visually-hidden"))).toBe(
+				"Show 1 hidden in Animals · Birds"
+			)
 			// Counts never hide (spec §4): the Animals chip still counts the hidden entry.
 			const chip = doc.querySelector('.chip-list a[href="#cat-animals"] .count')
 			expect(chip?.textContent).toBe(

@@ -4,7 +4,6 @@ import {
 	hasKey,
 	type Key,
 	type PluralKey,
-	seedLabel,
 	seedPlace,
 	type Translate,
 	type Translator,
@@ -121,7 +120,10 @@ export function dexSearchRows(
 				search: searchText(item, terms, itemTerms),
 				// Spoiler switch spec §5: the page wraps these rows in data-nosnippet and the search counts them.
 				...(isSpoiler(item)
-					? { list: groupKey(category.id, group.id), listLabel: seedLabel(t, "group", group.id) }
+					? {
+							list: groupKey(category.id, group.id),
+							listLabel: seedPlace(t, category.id, group.id),
+						}
 					: {}),
 			}))
 		)
