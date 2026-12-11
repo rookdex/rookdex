@@ -272,7 +272,7 @@ describe("merged group words (category model spec §2)", () => {
 })
 
 describe("emptyState (spec §4)", () => {
-	const empty = { visible: [], elsewhere: 0, hiddenCount: 0 }
+	const empty = { visible: [], elsewhere: 0, hiddenCount: 0, spoilers: [] }
 	it("picks the messages in the spec's order", () => {
 		expect(emptyState({ ...empty, visible: [items[0]] }, "x")).toBe("none")
 		expect(emptyState({ ...empty, elsewhere: 2, hiddenCount: 3 }, "x")).toBe("elsewhere")
@@ -409,5 +409,82 @@ describe("type chips narrow the view (filters spec §4)", () => {
 		})
 		expect(view.visible).toEqual([])
 		expect(view.elsewhere).toBe(1)
+	})
+})
+
+describe("hidden spoiler matches (spoiler switch spec §5)", () => {
+	const secret = (id: string, group: string, name: string) =>
+		({ ...item(id, group, name), spoiler: "story", spoilerHidden: true }) as unknown as TrackItem
+	const list = [
+		...(items as unknown as TrackItem[]),
+		secret("contacts/story-contact-1", "contacts", "Secret Pelican Friend"),
+		secret("contacts/story-contact-2", "contacts", "Secret Boss"),
+		secret("story/story-beat-1", "chapter-1", "Secret beat"),
+	]
+	const run = (input: Partial<Parameters<typeof searchView>[0]>) =>
+		searchView({
+			items: list,
+			selected: [],
+			groups: [],
+			query: "",
+			hidden: new Set(),
+			terms,
+			itemTerms: {},
+			...input,
+		})
+
+	it("never lists a hidden item and never counts it elsewhere", () => {
+		const view = run({ query: "pelican", selected: ["vehicles"] })
+		expect(view.visible).toEqual([])
+		expect(view.elsewhere).toBe(1)
+		expect(view.spoilers).toEqual([
+			{
+				key: "contacts/contacts",
+				category: "contacts",
+				group: "contacts",
+				ids: ["contacts/story-contact-1"],
+			},
+		])
+	})
+
+	it("gives the spoilers empty state when hidden items are the only matches", () => {
+		const view = run({ query: "boss", selected: ["vehicles"] })
+		expect(view.elsewhere).toBe(0)
+		expect(view.spoilers[0]?.ids).toEqual(["contacts/story-contact-2"])
+		expect(emptyState(view, "boss")).toBe("spoilers")
+	})
+
+	it("gives one entry per list, in seed order", () => {
+		expect(run({ query: "secret" }).spoilers.map((m) => [m.key, m.ids.length])).toEqual([
+			["contacts/contacts", 2],
+			["story/chapter-1", 1],
+		])
+	})
+
+	it("lists opened ids like any other match and leaves the rest counted", () => {
+		const view = run({
+			query: "secret",
+			opened: new Set(["contacts/story-contact-1", "contacts/story-contact-2"]),
+		})
+		expect(view.visible.map((i) => i.id)).toEqual([
+			"contacts/story-contact-1",
+			"contacts/story-contact-2",
+		])
+		expect(view.spoilers.map((m) => m.key)).toEqual(["story/chapter-1"])
+	})
+
+	it("with no query, counts hidden items inside the filters only", () => {
+		expect(run({ selected: ["story"] }).spoilers.map((m) => m.key)).toEqual(["story/chapter-1"])
+		expect(run({}).spoilers.map((m) => m.key)).toEqual(["contacts/contacts", "story/chapter-1"])
+	})
+
+	it("skips a category whose text has not landed, as the list does", () => {
+		expect(run({ revealed: new Set(["vehicles"]) }).spoilers).toEqual([])
+	})
+
+	it("keeps no-match when nothing matches at all", () => {
+		const view = run({ query: "zzz" })
+		expect(view.spoilers).toEqual([])
+		expect(emptyState(view, "zzz")).toBe("no-match")
 	})
 })
