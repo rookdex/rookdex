@@ -16,22 +16,6 @@
 			]
 		},
 		{
-			"id": "places/vc-port",
-			"name": "VC Port",
-			"status": "confirmed",
-			"description": "The Vice City port, billed by Rockstar as the cruise ship capital of the world.",
-			"sources": [
-				{
-					"url": "https://www.rockstargames.com/VI/only-in-leonida",
-					"title": "Only in Leonida - Grand Theft Auto VI - Rockstar Games"
-				},
-				{
-					"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-locations/",
-					"title": "Every GTA 6 location revealed"
-				}
-			]
-		},
-		{
 			"id": "places/the-city-airport",
 			"name": "Vice City International Airport",
 			"status": "confirmed",
@@ -67,6 +51,7 @@
 			"id": "places/the-lake",
 			"name": "Lake Leonida",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A lake named by Rockstar on its editions page, where it placed One-Eyed Willie's Mod Shop (released as One-Eyed Willie's Auto Shop). The shop sits just north of the lake.",
 			"sources": [
 				{
@@ -79,6 +64,7 @@
 			"id": "places/gambit-bay",
 			"name": "Gambit Bay",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A bay Rockstar names as a fishing spot in its Ultimate Edition text for the Shitzu Squalo boat.",
 			"sources": [
 				{
@@ -91,6 +77,7 @@
 			"id": "places/paradise-garage",
 			"name": "Paradise Garage",
 			"status": "confirmed",
+			"retired": true,
 			"description": "An Ultimate Edition garage in Watson Bay with a weapon locker and a secure drop for stolen goods to be fenced.",
 			"sources": [
 				{

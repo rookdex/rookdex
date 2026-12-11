@@ -71,6 +71,7 @@
 			"id": "places/kelly-county",
 			"name": "Kelly County",
 			"status": "confirmed",
+			"retired": true,
 			"description": "A county of Leonida named on a highway road sign in the first trailer.",
 			"sources": [
 				{

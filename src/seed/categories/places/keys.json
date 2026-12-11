@@ -32,6 +32,122 @@
 				{
 					"url": "https://www.gamespot.com/articles/things-we-noticed-in-the-gta-6-launch-trailer/",
 					"title": "10 Things We Noticed In The GTA 6 Launch Trailer - GameSpot"
+				},
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				}
+			]
+		},
+		{
+			"id": "places/key-lento",
+			"name": "Key Lento",
+			"status": "confirmed",
+			"description": "A key along Route 1A, south of Hamlet.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/shoeless-keys",
+			"name": "Shoeless Keys",
+			"status": "confirmed",
+			"description": "A group of keys in the island chain south of the mainland.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/corsair-key",
+			"name": "Corsair Key",
+			"status": "confirmed",
+			"description": "A key in the island chain south of the mainland.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/abismo-key",
+			"name": "Abismo Key",
+			"status": "confirmed",
+			"description": "A key in the island chain south of the mainland.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/maroon-key",
+			"name": "Maroon Key",
+			"status": "confirmed",
+			"description": "A key in the island chain south of the mainland.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/permit-keys",
+			"name": "Permit Keys",
+			"status": "confirmed",
+			"description": "A group of keys in the island chain south of the mainland.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
+				}
+			]
+		},
+		{
+			"id": "places/riquezas-keys",
+			"name": "Riquezas Keys",
+			"status": "confirmed",
+			"description": "A group of keys in the island chain south of the mainland.",
+			"sources": [
+				{
+					"url": "https://allthings.how/gta-6-map-leonida-official/",
+					"title": "Official GTA 6 Map: Leonida’s Five Counties and Every Vice City District"
+				},
+				{
+					"url": "https://www.powerpyx.com/gta-6-full-world-map-revealed/",
+					"title": "GTA 6 Full World Map Revealed"
 				}
 			]
 		}
