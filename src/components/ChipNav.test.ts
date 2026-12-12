@@ -48,7 +48,9 @@ describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)
 		const row = rule(phone, ".chip-list")
 		expect(row).toMatch(/--chip-gutter:\s*min\(var\(--space-3\),\s*5vw\)/)
 		expect(row).toMatch(/margin-inline:\s*calc\(-1 \* var\(--chip-gutter\)\)/)
-		expect(row).toMatch(/padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--space-1\)\)/)
+		expect(row).toMatch(
+			/padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--space-1\)\)/
+		)
 	})
 
 	it("leaves room above and below for the focus ring, which the scroll box would clip", () => {
