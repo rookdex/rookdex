@@ -114,7 +114,7 @@ Each cheat is one card:
 
 - **Name** as an `h3` under its group's `h2`, in English as the game names it, with `lang={seedLang(locale)}` as Dex names have.
 - **What it does**, in the page's language.
-- **Input:** one line for both platforms, for example "Hold L1 + R1 / LB + RB, then dial ↑ → ↓ ←". A component renders it from structured data (§ 4.3). Each arrow is `<span aria-hidden="true">↑</span>` plus a visually hidden direction name from copy keys (`cheats.dir.up`: Up / «Opp», and Right, Down, Left / «Høyre», «Ned», «Venstre»). No `set:html`, and no `aria-label` on a `span`.
+- **Input:** one line for both platforms, for example "Hold L1 + R1 / LB + RB, then dial ↑ → ↓ ←". A component renders it from structured data (§ 4.3). Each button is a `<kbd>` key. Each arrow is a key with one SVG arrow, turned per direction by a CSS rule on `data-dir` (the site's Inter subset lacks ↑ → ↓ ←, and the CSP drops inline `style`), hidden with `aria-hidden="true"`, plus a visually hidden direction name from copy keys (`cheats.dir.up`: Up / «Opp», and Right, Down, Left / «Høyre», «Ned», «Venstre»). No `set:html`, and no `aria-label` on a `span`.
 - **Unlocks:** the condition, for example "Unlocks: finish 50 meditations".
 - **Not confirmed yet** / «Ikke bekreftet ennå»: a text tag from copy keys, never color alone, on an input or unlock condition that only one outlet gives (§ 4.4).
 - **Sources:** a field's own sources, minus any its group already lists. Group sources sit under the `h2`, so a screen reader doesn't meet the same links 61 times. A card in the search results lists all of its sources, because the search hides the groups and their lists.
@@ -211,3 +211,5 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 > Amended 11.12.2026 after the round 2 mockup: all seven pages in one row from 768 px (no Menu there), and chip rows that scroll sideways on phones.
 >
 > Amended again 11.12.2026 after the build: a card leaves off the sources its group lists (except in the search results), Push Square is the only outlet research added, and the saving claim says "for the rest of the session" as the sources do.
+>
+> Amended 12.12.2026 after the by-hand check: the Cheats page now follows the approved mockup. The intro is one paragraph, each group heading shows its count, sources are one line of outlet links ("Sources: ign.com · allthings.how"), each field label sits on its own line, and buttons and arrows are drawn as keys.
