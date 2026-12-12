@@ -94,15 +94,19 @@ tieredOrThrow(cheat.id, unique, allowlist)
 		background: var(--bg-raised);
 	}
 
+	/* The name is the card's anchor, as on the Dex cards: a size and weight step above the 1rem body,
+	   in full ink with extra room under it, over gray body text, so it stands out at every width. */
 	.cheat-name {
-		margin: 0;
+		margin: 0 0 var(--space-1);
 		font-family: var(--font-heading);
-		font-size: 1.0625rem;
-		font-weight: 600;
+		font-size: 1.1875rem;
+		font-weight: 700;
+		line-height: 1.3;
 	}
 
 	.cheat-effect {
 		margin: 0;
+		color: var(--text-muted);
 	}
 
 	/* minmax(0, 1fr) as on the card: an auto column grows to the longest word, and Norwegian
@@ -114,16 +118,18 @@ tieredOrThrow(cheat.id, unique, allowlist)
 		margin: var(--space-2) 0 0;
 	}
 
-	/* The labels rule: the field name sits on its own line, smaller and muted, over its value. */
+	/* The labels rule, inverted to match the gray body: the field name sits on its own line, smaller
+	   and in full ink, over its gray value. The keys keep full ink from CheatInput. */
 	.cheat-label {
 		margin-bottom: 2px;
-		color: var(--text-muted);
+		color: var(--text);
 		font-size: 0.8125rem;
 		font-weight: 500;
 	}
 
 	.cheat-line dd {
 		margin: 0;
+		color: var(--text-muted);
 		overflow-wrap: anywhere;
 	}
 
