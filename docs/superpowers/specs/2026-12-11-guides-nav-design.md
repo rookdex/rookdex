@@ -146,12 +146,13 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 
 - **Addresses:** every current page keeps its address. `/guides` and `/cheats` are new.
 - **Chip rows (`ChipNav`) on phones.** Every chip row changes, not only Cheats: Dex group and set rows, the Dex "More" row, the Tracker's browse row and Sources. The markup stays a list of links; only `ChipNav`'s styles change.
-  - Below 768 px the row never wraps. It scrolls sideways (`overflow-x: auto`), and labels don't break (`white-space: nowrap`), so a long label at 200 % text makes the row longer, never the page wider.
+  - Below 768 px the row never wraps. It scrolls sideways (`overflow-x: auto`), so a long label at 200 % text makes the row longer, never the page wider.
+  - A chip is never wider than the row's visible box (`max-width: 100%` on the item and the link). Only a chip that would be wider wraps its label (`overflow-wrap: anywhere`), so its focus ring can still scroll clear of the fade. A chip that fits keeps its one line. Corners are `1.5em`, a full pill on one line and rounded corners on a wrapped chip. *(Amended 12.12.2026: the first build kept every label on one line, so a chip wider than the row could never show its focus ring whole at 320 px and 200 % text.)*
   - The row bleeds to the screen edges: a negative margin equal to `.wrap`'s phone padding (`min(var(--space-3), 5vw)`), with the same padding inside. The first chip lines up with the heading at rest, and chips scroll out at the screen edge.
   - The far edge fades (`mask-image`, `var(--space-5)` wide), so the cut-off chip shows there is more. The near edge fades only inside the padding, so the first chip at rest is never faded. The end padding is as wide as the fade, so the last chip clears it at the end of the row.
   - `scroll-snap-type: x proximity`, each chip `scroll-snap-align: start`. `scroll-padding-inline` matches the padding and the fade, so a chip that gets keyboard focus scrolls clear of the fade with its focus ring whole (WCAG 2.4.11).
   - The scrollbar is hidden on touch screens (`scrollbar-width: none`) and thin under `(hover: hover) and (pointer: fine)`, so a mouse user in a narrow window sees the row scrolls.
-  - From 768 px: today's wrap, with the 200 % text rules (`max-width: 100%`, `overflow-wrap: anywhere`).
+  - From 768 px: today's wrap, with the same label rules.
 - **Offline:** `integrations/precache.mjs` precaches every built page, so both new pages work offline with no change there. The tab bar is on every page, so this deploy makes every installed copy re-download its pages once. It ships as one deploy, batched with any content waiting.
 - **No new Play bundle.** The app loads the live site, and the shortcut addresses don't change.
 - **Play listing:** after it ships, rerun `node docs/android/screenshots.mjs` and swap the store screenshots, which will still show the old five tabs.
@@ -190,7 +191,7 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
   - the panel's bottom edge sits on the bar's top edge (0 px apart), in the 3 + 2 layout too;
   - at 768 px in nb, the seven tabs on one line, the last one inside the row.
 - **Resize across 768 px:** open Menu at 700 px and widen to 800 px. The panel closes and the row shows all seven.
-- **Chip rows at 320 px**, on Dex Vehicles, the Tracker, Sources and Cheats, in en and nb and at 200 % text: one row, 44 px; the first chip's left edge on the heading's; the page never scrolls sideways; at the end of a row the last chip clears the fade; Tab into a row and the focused chip scrolls clear of the fade.
+- **Chip rows at 320 px**, on Dex Vehicles, the Tracker, Sources and Cheats, in en and nb and at 200 % text: one row, 44 px chips, where a chip wider than the row wraps its label and no other does; the first chip's left edge on the heading's; the page never scrolls sideways; at the end of a row the last chip clears the fade; Tab into a row and the focused chip scrolls clear of the fade.
 - **Landscape phone:** 740 by 360 px at 200 % text. Every row in the panel is reachable by scrolling inside it.
 - **Keyboard and NVDA:** open the Menu, move through it, close with Esc, and focus lands back on Menu. Tab past the last row and the panel closes. NVDA says collapsed or expanded on the Menu button, and reads one cheat input aloud in each language. At 1280 px, Tab through the row: News, Cheats and Settings are links, and the current one is announced as the current page.
 - **Installed app:** on the phone, Android Back closes the open panel without leaving the page. Pick News, press Back, and the panel is closed. The long-press shortcuts still open Tracker, Dex and News.

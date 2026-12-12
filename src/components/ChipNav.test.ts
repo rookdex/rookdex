@@ -28,10 +28,18 @@ describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)
 		expect(rule(phone, ".chip-list li")).toMatch(/scroll-snap-align:\s*start/)
 	})
 
-	it("keeps a label on one line, so 200 % text lengthens the row, never the page", () => {
-		// "Tjenestekjøretøy" and "Neighborhoods" each pushed a Dex page past 320 px when chips wrapped.
-		expect(rule(phone, ".chip-list a")).toMatch(/white-space:\s*nowrap/)
-		expect(rule(phone, ".chip-list a")).not.toMatch(/overflow-wrap/)
+	it("wraps only the label of a chip wider than the row, so its focus ring can clear the fade", () => {
+		// Her ruling 12.12.2026: "Motorsykler og sykler 29" at 320 px and 200 % text wraps inside its
+		// chip; a chip that fits stays one line, since nothing else sets its width.
+		expect(rule(phone, ".chip-list li")).toMatch(/max-width:\s*100%/)
+		const chip = rule(phone, ".chip-list a")
+		expect(chip).toMatch(/max-width:\s*100%/)
+		expect(chip).toMatch(/overflow-wrap:\s*anywhere/)
+		expect(chip).not.toMatch(/white-space:\s*nowrap/)
+	})
+
+	it("rounds a wrapped chip's corners instead of turning it into a circle", () => {
+		expect(rule(phone, ".chip-list a")).toMatch(/border-radius:\s*1\.5em/)
 	})
 
 	it("bleeds to the screen edges by exactly .wrap's phone padding", () => {
@@ -77,12 +85,5 @@ describe("ChipNav from 768 px: today's wrap", () => {
 		expect(row).toMatch(/mask-image:\s*none/)
 		expect(row).toMatch(/margin:\s*0 0 var\(--space-4\)/)
 		expect(row).toMatch(/padding:\s*0;/)
-	})
-
-	it("lets a long chip label break instead of widening the page at 200 % text", () => {
-		expect(rule(wide, ".chip-list li")).toMatch(/max-width:\s*100%/)
-		expect(rule(wide, ".chip-list a")).toMatch(/max-width:\s*100%/)
-		expect(rule(wide, ".chip-list a")).toMatch(/overflow-wrap:\s*anywhere/)
-		expect(rule(wide, ".chip-list a")).toMatch(/white-space:\s*normal/)
 	})
 })
