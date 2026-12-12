@@ -29,7 +29,7 @@ describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)
 	})
 
 	it("wraps only the label of a chip wider than the row, so its focus ring can clear the fade", () => {
-		// Her ruling 12.12.2026: "Motorsykler og sykler 29" at 320 px and 200 % text wraps inside its
+		// Decided 12.12.2026: "Motorsykler og sykler 29" at 320 px and 200 % text wraps inside its
 		// chip; a chip that fits stays one line, since nothing else sets its width.
 		expect(rule(phone, ".chip-list li")).toMatch(/max-width:\s*100%/)
 		const chip = rule(phone, ".chip-list a")
@@ -38,15 +38,17 @@ describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)
 		expect(chip).not.toMatch(/white-space:\s*nowrap/)
 	})
 
-	it("rounds a wrapped chip's corners instead of turning it into a circle", () => {
-		expect(rule(phone, ".chip-list a")).toMatch(/border-radius:\s*1\.5em/)
+	it("rounds a wrapped chip's corners by half a one-line chip, so it gets corners, not round ends", () => {
+		expect(rule(phone, ".chip-list a")).toMatch(
+			/border-radius:\s*max\(calc\(var\(--tap\) \/ 2\), calc\(0\.75em \+ 1px\)\)/
+		)
 	})
 
 	it("bleeds to the screen edges by exactly .wrap's phone padding", () => {
 		const row = rule(phone, ".chip-list")
 		expect(row).toMatch(/--chip-gutter:\s*min\(var\(--space-3\),\s*5vw\)/)
 		expect(row).toMatch(/margin-inline:\s*calc\(-1 \* var\(--chip-gutter\)\)/)
-		expect(row).toMatch(/padding-inline:\s*var\(--chip-gutter\) var\(--space-5\)/)
+		expect(row).toMatch(/padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--space-1\)\)/)
 	})
 
 	it("leaves room above and below for the focus ring, which the scroll box would clip", () => {

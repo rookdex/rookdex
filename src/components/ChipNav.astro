@@ -59,9 +59,10 @@ const { label, chips, headingId, landmark = true } = Astro.props
 	/* Phones: one row that scrolls sideways (guides-nav spec §5). It bleeds to the screen edges
 	   by .wrap's phone padding, so chips scroll out at the edge and the first one lines up with
 	   the heading. The far edge fades to show there is more. The end padding and the scroll
-	   padding clear the fade, so the last chip and a focused chip are never under it. The block
-	   padding gives the focus ring (2 px + 2 px offset) room the scroll box would clip; the
-	   negative block margin keeps the chips where they sat before. */
+	   padding are the fade plus space-1, room for the focus ring (2 px + 2 px offset), so neither
+	   the last chip nor a focused chip is ever under the fade, ring included. The block padding
+	   gives the ring room the scroll box would clip; the negative block margin keeps the chips
+	   where they sat before. */
 	.chip-list {
 		--chip-gutter: min(var(--space-3), 5vw);
 		display: flex;
@@ -70,7 +71,7 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		margin-block: calc(-1 * var(--space-1)) calc(var(--space-4) - var(--space-1));
 		margin-inline: calc(-1 * var(--chip-gutter));
 		padding-block: var(--space-1);
-		padding-inline: var(--chip-gutter) var(--space-5);
+		padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--space-1));
 		list-style: none;
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
@@ -100,10 +101,10 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		}
 	}
 
-	/* A chip never grows past the row's visible box (inside the end fade): at 320 px and 200 % text
-	   "Motorsykler og sykler 29" would not fit, and a focused chip wider than the box could never
-	   scroll clear of the fade with its ring whole (WCAG 2.4.11). Its label wraps instead; a chip
-	   that fits keeps its one line, since it is only as wide as its text (her ruling 12.12.2026). */
+	/* A chip never grows past the row's content box, which matches the snapport: at 320 px and
+	   200 % text "Motorsykler og sykler 29" would not fit, and a focused chip wider than that could
+	   never scroll clear of the fade with its ring whole (WCAG 2.4.11). Its label wraps instead; a
+	   chip that fits keeps its one line, since it is only as wide as its text (decided 12.12.2026). */
 	.chip-list li {
 		flex: none;
 		max-width: 100%;
@@ -118,9 +119,9 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		min-height: var(--tap);
 		padding: 0 var(--space-3);
 		border: 1px solid var(--border);
-		/* Half a line box: a full pill on one line at any text size, rounded corners, not a circle,
-		   on a chip whose label wraps. */
-		border-radius: 1.5em;
+		/* Half a one-line chip (44 px, or a 1.5 line box plus the 2 px border at large text): a full
+		   pill on one line, rounded corners, not round ends, on a chip whose label wraps. */
+		border-radius: max(calc(var(--tap) / 2), calc(0.75em + 1px));
 		background: var(--bg-raised);
 		color: var(--text);
 		font-size: 0.9375rem;
