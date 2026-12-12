@@ -77,7 +77,7 @@ It is the first of two specs. The second covers guide lists you can tick, starti
 - The 18rem value was measured with the old labels. Re-measure `--tabbar-wrap` and `--tabbar-h` with the five new labels in both languages («Guider», «Meny»), and adjust only if they no longer fit.
 - **The 768 px row:** all seven items on one line in both languages at 768 px, nothing past the right edge.
 - **Story and Multiplayer make nine.** Re-measure the row at 768 px when they join. If nine no longer fit, their spec decides between a tighter row and the Menu coming back from 768 px.
-- All items in a row share one height and one label baseline at every width.
+- All items in a row share one height and one label baseline at every width, except a chip whose label wraps (§ 5).
 
 ## 3. Guides hub
 
@@ -180,13 +180,13 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 - **Cheats search:** "filter" returns 16, «penger» and "250000" find $250,000, and the groups hide while a query is active.
 - **Guides hub:** newest-first order with the slug tie-break, the same in en and nb; dates match `dd.mm.yyyy`; the English-only fallback carries `lang="en"` and the tag on `nb`; the Cheats link is there in both languages.
 - **Copy and sitemap:** `guides.description` and `cheats.description` are in `descriptionKeys` (120 to 160 characters). The sitemap lists `/en/cheats` and `/nb/guides`.
-- **Chip rows:** `ChipNav`'s styles scroll below 768 px (no wrap, `nowrap` labels, the fade and the scroll padding) and wrap from 768 px with the 200 % text rules.
+- **Chip rows:** `ChipNav`'s styles scroll below 768 px (no row wrap, labels that wrap only past the row width, the fade and the scroll padding) and wrap from 768 px with the 200 % text rules.
 - **Accessibility:** axe on `/guides`, `/cheats` and a page with the Menu panel open, in both languages.
 
 ### 6.2 By hand
 
 - **Layout:** measured screenshots of the `preview` build at 320, 768, 1024, 1280, 1600 and 1920 px, and 320 px with 200 % text (CDP `Page.setFontSizes`), in en and nb. Check:
-  - items in a row share one height and one baseline;
+  - items in a row share one height and one baseline, except a chip whose label wraps (§ 5);
   - nothing clips;
   - the panel's bottom edge sits on the bar's top edge (0 px apart), in the 3 + 2 layout too;
   - at 768 px in nb, the seven tabs on one line, the last one inside the row.

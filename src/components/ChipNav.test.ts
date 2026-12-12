@@ -55,10 +55,18 @@ describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)
 
 	it("leaves room above and below for the focus ring, which the scroll box would clip", () => {
 		const row = rule(phone, ".chip-list")
-		expect(row).toMatch(/padding-block:\s*var\(--space-1\)/)
+		expect(row).toMatch(/padding-block:\s*var\(--ring-room\)/)
 		expect(row).toMatch(
-			/margin-block:\s*calc\(-1 \* var\(--space-1\)\) calc\(var\(--space-4\) - var\(--space-1\)\)/
+			/margin-block:\s*calc\(-1 \* var\(--ring-room\)\) calc\(var\(--space-4\) - var\(--ring-room\)\)/
 		)
+	})
+
+	it("budgets the 4 px focus ring even below 100 % text, at both edges and above and below", () => {
+		const row = rule(phone, ".chip-list")
+		expect(row).toMatch(/--ring-room:\s*max\(var\(--space-1\),\s*4px\);/)
+		expect(row).toMatch(/black calc\(var\(--chip-gutter\) - var\(--ring-room\)\)/)
+		// The radius is half this line box, so the chip sets it instead of inheriting it.
+		expect(rule(phone, ".chip-list a")).toMatch(/line-height:\s*1\.5;/)
 	})
 
 	it("fades the far edge and scrolls a focused chip clear of the fade", () => {
@@ -92,12 +100,9 @@ describe("ChipNav from 768 px: today's wrap", () => {
 	})
 
 	it("keeps the phone label wrap, so a long label at 200 % text never widens the page", () => {
-		// "Tjenestekjøretøy" and "Neighborhoods" each pushed a page past its width when a label could not break.
-		expect(wide).not.toMatch(/white-space:\s*nowrap|max-width:\s*none|overflow-wrap:\s*normal/)
-	})
-
-	it("budgets the 4 px focus ring even below 100 % text", () => {
-		expect(rule(phone, ".chip-list")).toMatch(/--ring-room:\s*max\(var\(--space-1\),\s*4px\)/)
-		expect(rule(phone, ".chip-list a")).toMatch(/line-height:\s*1\.5/)
+		// "Tjenestekjøretøy" and "Neighborhoods" each pushed a page past its width when a label could
+		// not break. The phone rules already cap and wrap it; the 768 px block must not touch either.
+		expect(rule(wide, ".chip-list a")).toBe("")
+		expect(rule(wide, ".chip-list li")).toBe("")
 	})
 })
