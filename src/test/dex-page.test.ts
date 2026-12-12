@@ -63,6 +63,19 @@ describe("Dex category page (category pages spec §5)", () => {
 		}
 	)
 
+	it.each(["en", "nb"] as const)("gives Dex headings a spoken count in %s", async (locale) => {
+		const doc = await page(locale, "animals")
+		const headings = [...doc.querySelectorAll(".dex-group h2")]
+		expect(headings.length).toBeGreaterThan(0)
+		for (const heading of headings) {
+			const badge = heading.querySelector(".count")
+			const count = text(badge)
+			expect(badge?.getAttribute("aria-hidden")).toBe("true")
+			const noun = locale === "nb" ? "ting" : count === "1" ? "item" : "items"
+			expect(text(heading.querySelector(".visually-hidden"))).toBe(`, ${count} ${noun}`)
+		}
+	})
+
 	it("shows each item's name, type and group, and description", async () => {
 		const doc = await page("en", "collections")
 		const { t } = translator("en")

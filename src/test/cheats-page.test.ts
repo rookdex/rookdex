@@ -76,6 +76,20 @@ describe("Cheats page (guides-nav spec §4.1)", () => {
 		expect(counts).toEqual(["10", "11", "21", "3", "16"])
 	})
 
+	it.each(["en", "nb"] as const)("gives cheat headings a spoken count in %s", async (locale) => {
+		const doc = await page(locale)
+		const headings = [...doc.querySelectorAll("section.cheat-group h2")]
+		expect(headings).toHaveLength(5)
+		for (const heading of headings) {
+			const badge = heading.querySelector(".count")
+			const count = text(badge)
+			expect(badge?.getAttribute("aria-hidden")).toBe("true")
+			expect(text(heading.querySelector(".visually-hidden"))).toBe(
+				`, ${count} ${locale === "en" ? "cheats" : "juksekoder"}`
+			)
+		}
+	})
+
 	it("does not repeat a group's sources on its cards", async () => {
 		const doc = await page("en")
 		for (const section of doc.querySelectorAll("section.cheat-group")) {
