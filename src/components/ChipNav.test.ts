@@ -49,7 +49,7 @@ describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)
 		expect(row).toMatch(/--chip-gutter:\s*min\(var\(--space-3\),\s*5vw\)/)
 		expect(row).toMatch(/margin-inline:\s*calc\(-1 \* var\(--chip-gutter\)\)/)
 		expect(row).toMatch(
-			/padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--space-1\)\)/
+			/padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--ring-room\)\)/
 		)
 	})
 
@@ -65,7 +65,7 @@ describe("ChipNav on phones: one row that scrolls sideways (guides-nav spec §5)
 		const row = rule(phone, ".chip-list")
 		expect(row).toMatch(/mask-image:\s*linear-gradient\(/)
 		expect(row).toMatch(
-			/scroll-padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--space-1\)\)/
+			/scroll-padding-inline:\s*var\(--chip-gutter\) calc\(var\(--space-5\) \+ var\(--ring-room\)\)/
 		)
 	})
 
@@ -89,5 +89,15 @@ describe("ChipNav from 768 px: today's wrap", () => {
 		expect(row).toMatch(/mask-image:\s*none/)
 		expect(row).toMatch(/margin:\s*0 0 var\(--space-4\)/)
 		expect(row).toMatch(/padding:\s*0;/)
+	})
+
+	it("keeps the phone label wrap, so a long label at 200 % text never widens the page", () => {
+		// "Tjenestekjøretøy" and "Neighborhoods" each pushed a page past its width when a label could not break.
+		expect(wide).not.toMatch(/white-space:\s*nowrap|max-width:\s*none|overflow-wrap:\s*normal/)
+	})
+
+	it("budgets the 4 px focus ring even below 100 % text", () => {
+		expect(rule(phone, ".chip-list")).toMatch(/--ring-room:\s*max\(var\(--space-1\),\s*4px\)/)
+		expect(rule(phone, ".chip-list a")).toMatch(/line-height:\s*1\.5/)
 	})
 })

@@ -59,29 +59,31 @@ const { label, chips, headingId, landmark = true } = Astro.props
 	/* Phones: one row that scrolls sideways (guides-nav spec §5). It bleeds to the screen edges
 	   by .wrap's phone padding, so chips scroll out at the edge and the first one lines up with
 	   the heading. The far edge fades to show there is more. The end padding and the scroll
-	   padding are the fade plus space-1, room for the focus ring (2 px + 2 px offset), so neither
+	   padding are the fade plus --ring-room, room for the focus ring (2 px + 2 px offset), so neither
 	   the last chip nor a focused chip is ever under the fade, ring included. The block padding
 	   gives the ring room the scroll box would clip; the negative block margin keeps the chips
 	   where they sat before. */
 	.chip-list {
 		--chip-gutter: min(var(--space-3), 5vw);
+		/* The focus ring is 4 px at any text size; space-1 alone is less below 100 % text. */
+		--ring-room: max(var(--space-1), 4px);
 		display: flex;
 		flex-wrap: nowrap;
 		gap: var(--space-2);
 		margin-block: calc(-1 * var(--space-1)) calc(var(--space-4) - var(--space-1));
 		margin-inline: calc(-1 * var(--chip-gutter));
 		padding-block: var(--space-1);
-		padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--space-1));
+		padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--ring-room));
 		list-style: none;
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x proximity;
-		scroll-padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--space-1));
+		scroll-padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--ring-room));
 		scrollbar-width: none;
 		mask-image: linear-gradient(
 			to right,
 			transparent,
-			black calc(var(--chip-gutter) - var(--space-1)),
+			black calc(var(--chip-gutter) - var(--ring-room)),
 			black calc(100% - var(--space-5)),
 			transparent
 		);
@@ -125,6 +127,8 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		background: var(--bg-raised);
 		color: var(--text);
 		font-size: 0.9375rem;
+		/* Set here, not inherited: the radius above is half of this line box. */
+		line-height: 1.5;
 		overflow-wrap: anywhere;
 		text-decoration: none;
 		transition: background-color 120ms, border-color 120ms;
