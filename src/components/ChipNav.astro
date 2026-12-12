@@ -129,6 +129,10 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		font-size: 0.9375rem;
 		/* Set here, not inherited: the radius above is half of this line box. */
 		line-height: 1.5;
+		/* Break a long word at a hyphenation point first ("Motor-sykler", not "Motorsy/kler");
+		   `anywhere` stays as the fallback for a word with no hyphenation point that fits.
+		   Chromium never hyphenates a capitalized English word, so "Watercraft" still breaks anywhere. */
+		hyphens: auto;
 		overflow-wrap: anywhere;
 		text-decoration: none;
 		transition: background-color 120ms, border-color 120ms;
