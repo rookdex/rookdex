@@ -69,6 +69,15 @@ export function attachTiers(
 	return { sources: tiered, errors }
 }
 
+/** As attachTiers, for a page that renders the sources: a blocked or unlisted source fails the
+ *  build instead of shipping without its tier. The list stays a parameter, since this module sits
+ *  below seed.ts, which owns the allowlist. */
+export function tieredOrThrow(id: string, sources: SourceInput[], list: Allowlist): Source[] {
+	const tiered = attachTiers(id, sources, list)
+	if (tiered.errors.length > 0) throw new Error(tiered.errors.join("; "))
+	return tiered.sources
+}
+
 /** As attachTiers, for item sources: a game screen has no URL and passes through. */
 export function tierItemSources(
 	id: string,

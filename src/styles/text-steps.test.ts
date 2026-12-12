@@ -26,4 +26,11 @@ describe("text steps: titles in full ink, body and meta muted", () => {
 		expect(rules(".dash-day")).toContain("color: var(--text-muted);")
 		expect(rules(".dash-day")).not.toContain("color: var(--text);")
 	})
+
+	// The global .tag is a filled accent pill; muted text on that fill would lose its contrast.
+	it("resets the accent fill and the capitals in the quiet tag", () => {
+		expect(rules(".tag-quiet")).toContain("background: none;")
+		expect(rules(".tag-quiet")).toContain("text-transform: none;")
+		expect(rules(".tag-quiet")).toContain("color: var(--text-muted);")
+	})
 })

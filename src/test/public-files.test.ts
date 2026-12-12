@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import { SHORTCUT_TABS, TAB_PATHS } from "../model/tabs"
+import { SHORTCUT_PATHS } from "../model/tabs"
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8")
 
@@ -224,9 +224,9 @@ describe("manifest app shortcuts", () => {
 	const shortcuts: ManifestShortcut[] = manifest.shortcuts ?? []
 	const en = JSON.parse(read("src/locales/en.json"))
 
-	it("has one shortcut per shortcut tab, in order, named like the English tab", () => {
-		expect(shortcuts.map((s) => s.url)).toEqual(SHORTCUT_TABS.map((id) => `/?tab=${id}`))
-		expect(shortcuts.map((s) => s.name)).toEqual(SHORTCUT_TABS.map((id) => en[`nav.${id}`]))
+	it("has one shortcut per shortcut path, in order, named like the English tab or Menu row", () => {
+		expect(shortcuts.map((s) => s.url)).toEqual(SHORTCUT_PATHS.map(({ id }) => `/?tab=${id}`))
+		expect(shortcuts.map((s) => s.name)).toEqual(SHORTCUT_PATHS.map(({ id }) => en[`nav.${id}`]))
 		// Android's launcher shows three or four, and its menu fits about ten characters a label.
 		expect(shortcuts.length).toBeLessThanOrEqual(4)
 		for (const shortcut of shortcuts) {
@@ -243,9 +243,9 @@ describe("manifest app shortcuts", () => {
 		}
 	})
 
-	it("points every shortcut tab at a page that exists", () => {
-		for (const id of SHORTCUT_TABS) {
-			const page = `src/pages/[locale]/${TAB_PATHS[id]}`
+	it("points every shortcut at a page that exists", () => {
+		for (const { id, path } of SHORTCUT_PATHS) {
+			const page = `src/pages/[locale]/${path}`
 			const found = [`${page}.astro`, `${page}/index.astro`].some((file) =>
 				existsSync(new URL(`../../${file}`, import.meta.url))
 			)

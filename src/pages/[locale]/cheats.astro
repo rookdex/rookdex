@@ -1,0 +1,176 @@
+---
+import { getCollection } from "astro:content"
+import ChipNav from "../../components/ChipNav.astro"
+import CheatCard from "../../components/cheats/CheatCard.astro"
+import CheatSources from "../../components/cheats/CheatSources.astro"
+import { isLocale, type Locale, locales, translator } from "../../i18n"
+import { CloseIcon } from "../../islands/tracker/icons"
+import Base from "../../layouts/Base.astro"
+import { cheatSearchText, cheatSections } from "../../model/cheats"
+import { allowlist } from "../../model/seed"
+import { tieredOrThrow } from "../../model/tiers"
+
+export function getStaticPaths() {
+	return locales.map((locale) => ({ params: { locale }, props: {} }))
+}
+
+// Cheats (guides-nav spec §4): not a guide and not tickable. One h2 section per group with its
+// shared sources once, a chip row of jumps, and the Dex's search: while a query is active the
+// groups hide and one flat list of the same cards shows. The search ships hidden, so a page
+// without JavaScript shows every cheat and no dead field.
+const { locale } = Astro.params
+if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
+const loc = locale as Locale
+const { t } = translator(loc)
+const groups = (await getCollection("cheatGroups")).map((entry) => entry.data)
+const cheats = (await getCollection("cheats")).map((entry) => entry.data)
+const sections = cheatSections(groups, cheats)
+const intro = [
+	"cheats.intro.unlock",
+	"cheats.intro.phone",
+	"cheats.intro.saving",
+	"cheats.intro.unconfirmed",
+] as const
+---
+
+<Base locale={loc} title={t("seo.titles.cheats")} description={t("cheats.description")} path="cheats" cardsWide>
+	<h1>{t("cheats.heading")}</h1>
+	{/* One paragraph, as the approved mockup: four short paragraphs read as a stack of loose lines. */}
+	<p class="lede">{intro.map((key) => t(key)).join(" ")}</p>
+	<div
+		data-dex-search
+		data-one={t("tracker.search.results.one")}
+		data-other={t("tracker.search.results.other")}
+		data-no-match={t("tracker.search.noMatch")}
+		data-cleared={t("tracker.search.cleared")}
+	>
+		{/* A div with the role, not <search>: Testing Library cannot find <search> (tracker SearchBar). */}
+		<div class="dex-search" role="search" hidden data-cheat-search>
+			<label for="cheat-search" class="visually-hidden">{t("cheats.search.label")}</label>
+			<div class="search-field">
+				<input
+					id="cheat-search"
+					type="search"
+					maxlength="100"
+					autocomplete="off"
+					enterkeyhint="search"
+					placeholder={t("cheats.search.placeholder")}
+					data-dex-input
+				/>
+				<button type="button" class="search-clear" hidden data-dex-clear>
+					<CloseIcon />
+					<span class="visually-hidden">{t("tracker.search.clear")}</span>
+				</button>
+			</div>
+			<p class="dex-search-count" hidden aria-hidden="true" data-dex-count></p>
+			<p class="visually-hidden" role="status" data-dex-status></p>
+		</div>
+		<div data-dex-tiles>
+			<ChipNav
+				label={t("cheats.filters")}
+				chips={sections.map(({ group, cheats: inGroup }) => ({
+					href: `#group-${group.id}`,
+					label: group.name[loc],
+					count: inGroup.length,
+				}))}
+			/>
+			{
+				sections.map(({ group, cheats: inGroup }) => {
+					const groupUrls = group.sources.map((s) => s.url)
+					return (
+						<section class="cheat-group" aria-labelledby={`group-${group.id}`}>
+							<h2 id={`group-${group.id}`}>
+								{group.name[loc]} <span class="count">{inGroup.length}</span>
+							</h2>
+							<CheatSources
+								class="group-sources"
+								urls={tieredOrThrow(group.id, group.sources, allowlist).map((s) => s.url)}
+								locale={loc}
+							/>
+							<ul class="cheat-cards">
+								{inGroup.map((cheat) => (
+									<li>
+										<CheatCard cheat={cheat} locale={loc} groupUrls={groupUrls} />
+									</li>
+								))}
+							</ul>
+						</section>
+					)
+				})
+			}
+		</div>
+		<ul class="cheat-cards dex-results" hidden tabindex="-1" aria-label={t("dex.search.resultsLabel")} data-dex-results>
+			{
+				sections.flatMap(({ group, cheats: inGroup }) =>
+					inGroup.map((cheat) => (
+						<li hidden data-search={cheatSearchText(cheat, group)}>
+							<CheatCard cheat={cheat} locale={loc} />
+						</li>
+					))
+				)
+			}
+		</ul>
+		<div class="dex-no-match" hidden data-dex-empty>
+			<p data-dex-empty-text></p>
+			<button type="button" data-dex-clear>{t("tracker.search.clear")}</button>
+		</div>
+	</div>
+</Base>
+
+<script>
+	import { wireDexSearch } from "../../scripts/dex-search"
+
+	const root = document.querySelector<HTMLElement>("[data-dex-search]")
+	const field = root?.querySelector<HTMLElement>("[data-cheat-search]")
+	if (root && field) {
+		field.hidden = false
+		wireDexSearch(root, window)
+	}
+</script>
+
+<style>
+	h1 {
+		font-size: 1.75rem;
+		font-weight: 700;
+		margin-bottom: var(--space-1);
+	}
+
+	.lede {
+		max-width: var(--measure);
+		margin: 0 0 var(--space-4);
+		color: var(--text-muted);
+		line-height: 1.5;
+	}
+
+	.cheat-group {
+		margin-top: var(--space-5);
+	}
+
+	.cheat-group h2 {
+		margin: 0 0 var(--space-1);
+		font-size: 1.375rem;
+	}
+
+	.cheat-group h2 .count {
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--text-muted);
+	}
+
+	/* One column on phones; each 20rem adds one, so wide screens get more cards across. */
+	.cheat-cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+		gap: 12px;
+		margin: var(--space-3) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* The search results share the class, and this scoped margin would otherwise beat the global
+	   .dex-results rule, dropping its bottom margin to 0. */
+	.cheat-cards.dex-results {
+		margin: 0 0 var(--space-4);
+	}
+</style>

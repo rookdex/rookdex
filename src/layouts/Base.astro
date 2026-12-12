@@ -13,7 +13,14 @@ import Mark from "../components/Mark.astro"
 import TabBar from "../components/TabBar.astro"
 import { defaultLocale, type Locale, locales, translator } from "../i18n"
 import { jsonLd, SITE } from "../model/seo"
-import { currentTab, TAB_PATHS, type Tab } from "../model/tabs"
+import {
+	currentTab,
+	MENU_PATHS,
+	type MenuPage,
+	menuPageOf,
+	TAB_PATHS,
+	type Tab,
+} from "../model/tabs"
 import "../styles/global.css"
 
 interface Props {
@@ -25,6 +32,9 @@ interface Props {
 	path: string
 	/** Overrides the tab `path` implies; `null` marks none (the 404 passes "" but is not Dashboard). */
 	tab?: Tab | null
+	/** The Menu page this page sits under when its path doesn't say so (Privacy under Settings).
+	 *  It lights the Menu tab too, since that page lives behind the Menu button. */
+	menuPage?: MenuPage
 	/** false drops the canonical, hreflang links, og:url and JSON-LD: the 404 has no address of
 	 *  its own and is served with a real 404 status, so it needs no noindex (SEO spec §4.4). */
 	indexable?: boolean
@@ -45,14 +55,18 @@ const {
 	description,
 	path,
 	tab,
+	menuPage: menuPageProp,
 	indexable = true,
 	wide = false,
 	cardsWide = false,
 	fillScreen = false,
 } = Astro.props
 const { t } = translator(locale)
-const current = currentTab(path, tab)
-const sub = current !== null && path !== TAB_PATHS[current]
+const current = menuPageProp ? "menu" : currentTab(path, tab)
+// Menu is a button with no page of its own, so it is never "sub"; its rows say page or true.
+const sub = current !== null && current !== "menu" && path !== TAB_PATHS[current]
+const menuPage = menuPageProp ?? menuPageOf(path)
+const menuSub = menuPage !== null && path !== MENU_PATHS[menuPage]
 const canonical = getAbsoluteLocaleUrl(locale, path)
 const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 ---
@@ -132,7 +146,7 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			</a>
 			<LanguageSwitch locale={locale} path={path} />
 		</header>
-		<TabBar locale={locale} current={current} sub={sub} />
+		<TabBar locale={locale} current={current} sub={sub} menuPage={menuPage} menuSub={menuSub} />
 		<div
 			class="update-notice"
 			data-update-notice
@@ -161,8 +175,10 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 		</p>
 		<script>
 			import "../lib/picker.js"
+			import { wireChipFocus } from "../scripts/chip-focus"
 			import { markCurrentChoice } from "../scripts/current-choice"
 			import { fillSystemRows, wireLanguageChoice } from "../scripts/language-choice"
+			import { wireMenuPanel } from "../scripts/menu-panel"
 			import { wireOfflineNotice } from "../scripts/offline-notice"
 			import { wireTooltips } from "../scripts/tooltip"
 			import "../scripts/register-sw"
@@ -170,6 +186,7 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			const el = document.getElementById("offline-notice")
 			if (el) wireOfflineNotice(el, window, el.dataset.text ?? "")
 			wireTooltips(document)
+			wireChipFocus(document)
 			// Reading window.localStorage itself throws when site data is blocked.
 			const storage = () => {
 				try {
@@ -181,6 +198,9 @@ const ogLocale: Record<Locale, string> = { en: "en_US", nb: "nb_NO" }
 			fillSystemRows(document, navigator)
 			markCurrentChoice(document, storage)
 			wireLanguageChoice(document, storage)
+			const menuPanel = document.querySelector<HTMLElement>("[data-menu-panel]")
+			const menuButton = document.querySelector<HTMLElement>("[data-menu-button]")
+			if (menuPanel && menuButton) wireMenuPanel(menuPanel, menuButton, window)
 		</script>
 		<Footer locale={locale} />
 	</body>

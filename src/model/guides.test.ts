@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { guideSchema, guideSlugs, resolveGuide, splitGuideId } from "./guides"
+import { guideCards, guideSchema, guideSlugs, resolveGuide, splitGuideId } from "./guides"
 
 const entries = [{ id: "en/before-you-start" }, { id: "nb/before-you-start" }, { id: "en/regions" }]
 
@@ -86,5 +86,44 @@ describe("guide sources are https only (feedback spec §9)", () => {
 
 	it("accepts https", () => {
 		expect(guideSchema.safeParse({ ...base, sources: ["https://example.com/"] }).success).toBe(true)
+	})
+})
+
+const cardEntry = (id: string, title: string, updated: string) => ({
+	id,
+	data: { title, summary: `${title}.`, updated: new Date(updated) },
+})
+
+describe("guideCards (guides-nav spec §3)", () => {
+	const cardEntries = [
+		cardEntry("en/b-guide", "B", "2026-11-27"),
+		cardEntry("en/a-guide", "A", "2026-11-27"),
+		cardEntry("en/newest", "Newest", "2026-12-01"),
+		cardEntry("nb/b-guide", "B nb", "2026-11-27"),
+		cardEntry("nb/a-guide", "A nb", "2026-11-27"),
+	]
+
+	it("puts the newest first, then sorts by slug, the same in both languages", () => {
+		expect(guideCards(cardEntries, "en").map((c) => c.slug)).toEqual([
+			"newest",
+			"a-guide",
+			"b-guide",
+		])
+		expect(guideCards(cardEntries, "nb").map((c) => c.slug)).toEqual([
+			"newest",
+			"a-guide",
+			"b-guide",
+		])
+	})
+
+	it("falls back to English on nb, flagged, with the English date", () => {
+		const newest = guideCards(cardEntries, "nb")[0]
+		expect(newest).toMatchObject({ title: "Newest", fellBack: true })
+		expect(newest.updated.toISOString().slice(0, 10)).toBe("2026-12-01")
+		expect(guideCards(cardEntries, "nb")[1]).toMatchObject({ title: "A nb", fellBack: false })
+	})
+
+	it("fails loudly on a slug with no English copy to fall back to", () => {
+		expect(() => guideCards([cardEntry("nb/only-nb", "X", "2026-12-01")], "en")).toThrow("only-nb")
 	})
 })

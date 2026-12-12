@@ -1,0 +1,152 @@
+---
+import { type Locale, seedLang, translator } from "../../i18n"
+import { type Cheat, isConfirmed } from "../../model/cheats"
+import { allowlist } from "../../model/seed"
+import { tieredOrThrow } from "../../model/tiers"
+import CheatInput from "./CheatInput.astro"
+import CheatSources from "./CheatSources.astro"
+
+interface Props {
+	cheat: Cheat
+	locale: Locale
+	/**
+	 * The URLs its group lists under the h2. Present: the card sits under that h2 as an h3 with an id
+	 * and leaves those sources off. Absent: a plain line in the flat search results, where the group
+	 * list is hidden, so the card shows all its sources.
+	 */
+	groupUrls?: string[]
+}
+
+// One cheat (guides-nav spec §4.2): name, effect, input and unlock, each field with its own sources.
+// A source its group already lists is left off the card. No source, no line. A field from one outlet carries the text tag, never color alone.
+const { cheat, locale, groupUrls } = Astro.props
+const heading = groupUrls !== undefined
+const { t } = translator(locale)
+const lang = seedLang(locale)
+const own = [...(cheat.input?.sources ?? []), ...(cheat.unlock?.sources ?? [])]
+const unique = own.filter(
+	(source, index) =>
+		own.findIndex((s) => s.url === source.url) === index && !groupUrls?.includes(source.url)
+)
+// Throws on an outlet outside the allowlist, as every source list on the site does.
+tieredOrThrow(cheat.id, unique, allowlist)
+---
+
+<div class="cheat" id={heading ? `cheat-${cheat.id}` : undefined}>
+	{
+		heading ? (
+			<h3 class="cheat-name" lang={lang}>{cheat.name}</h3>
+		) : (
+			<p class="cheat-name" lang={lang}>{cheat.name}</p>
+		)
+	}
+	<p class="cheat-effect">{cheat.effect[locale]}</p>
+	{
+		(cheat.input || cheat.unlock) && (
+			<dl class="cheat-fields">
+				{cheat.input && (
+					<div class="cheat-line">
+						<dt class="cheat-label">{t("cheats.inputLabel")}</dt>
+						<dd class="cheat-keys">
+							<CheatInput input={cheat.input} locale={locale} />
+							{!isConfirmed(cheat.input.sources) && (
+								<>
+									<span class="visually-hidden">, </span>
+									<span class="tag tag-quiet">{t("cheats.unconfirmed")}</span>
+								</>
+							)}
+						</dd>
+					</div>
+				)}
+				{cheat.unlock && (
+					<div class="cheat-line">
+						<dt class="cheat-label">{t("cheats.unlockLabel")}</dt>
+						<dd>
+							{cheat.unlock[locale]}
+							{!isConfirmed(cheat.unlock.sources) && (
+								<>
+									<span class="visually-hidden">, </span>
+									<span class="tag tag-quiet">{t("cheats.unconfirmed")}</span>
+								</>
+							)}
+						</dd>
+					</div>
+				)}
+			</dl>
+		)
+	}
+	{unique.length > 0 && <CheatSources urls={unique.map((source) => source.url)} locale={locale} />}
+</div>
+
+<style>
+	/* One column that may shrink below its widest content, so a long unbreakable word cannot widen
+	   the track past the card at 320 px and 200 % text (Review Focus 6). align-content: start keeps
+	   the rows packed at the top when the grid row stretches the card to its neighbor's height. */
+	.cheat {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: var(--space-1);
+		height: 100%;
+		padding: var(--space-3);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--bg-raised);
+	}
+
+	/* The name is the card's anchor, as on the Dex cards: a size and weight step above the 1rem body,
+	   in full ink with extra room under it, over gray body text, so it stands out at every width. */
+	.cheat-name {
+		margin: 0 0 var(--space-1);
+		font-family: var(--font-heading);
+		font-size: 1.1875rem;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+
+	.cheat-effect {
+		margin: 0;
+		color: var(--text-muted);
+	}
+
+	/* minmax(0, 1fr) as on the card: an auto column grows to the longest word, and Norwegian
+	   unlocks such as «kriminalitetsutfordringer» pushed the card past 320 px at 200 % text. */
+	.cheat-fields {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin: var(--space-2) 0 0;
+	}
+
+	/* The labels rule, inverted to match the gray body: the field name sits on its own line, smaller
+	   and in full ink, over its gray value. The keys keep full ink from CheatInput. */
+	.cheat-label {
+		margin-bottom: 2px;
+		color: var(--text);
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+
+	.cheat-line dd {
+		margin: 0;
+		color: var(--text-muted);
+		overflow-wrap: anywhere;
+	}
+
+	/* Room for the keys (1.6em of a smaller font) on a wrapped line. Only the input line: the unlock
+	   text keeps the body line height, so its label sits as close as the input's. */
+	.cheat-line .cheat-keys {
+		line-height: 1.9;
+	}
+
+	/* The pill itself is the global .tag-quiet; only its spacing from the field text is local. */
+	.tag {
+		display: inline-block;
+		margin-inline-start: var(--space-2);
+		line-height: 1.5;
+	}
+
+	.cheat :global(.cheat-sources) {
+		margin-top: var(--space-2);
+	}
+</style>

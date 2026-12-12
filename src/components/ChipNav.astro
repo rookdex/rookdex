@@ -15,8 +15,9 @@ interface Props {
 	landmark?: boolean
 }
 
-// A row of 44 px chip links (category pages spec §5.1, the Sources page's chips). Used for in-page
-// jumps and for links between pages.
+// A row of 44 px chip links (category pages spec §5.1, the Sources page's chips): one row that
+// scrolls sideways on phones, wrapping from 768 px (guides-nav spec §5). Used for in-page jumps and
+// for links between pages.
 const { label, chips, headingId, landmark = true } = Astro.props
 ---
 
@@ -55,33 +56,84 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		font-size: 1.125rem;
 	}
 
+	/* Phones: one row that scrolls sideways (guides-nav spec §5). It bleeds to the screen edges
+	   by .wrap's phone padding, so chips scroll out at the edge and the first one lines up with
+	   the heading. The far edge fades to show there is more. The end padding and the scroll
+	   padding are the fade plus --ring-room, room for the focus ring (2 px + 2 px offset), so neither
+	   the last chip nor a focused chip is ever under the fade, ring included. The block padding
+	   gives the ring room the scroll box would clip; the negative block margin keeps the chips
+	   where they sat before. */
 	.chip-list {
+		--chip-gutter: min(var(--space-3), 5vw);
+		/* The focus ring is 4 px at any text size; space-1 alone is less below 100 % text. */
+		--ring-room: max(var(--space-1), 4px);
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		gap: var(--space-2);
-		margin: 0 0 var(--space-4);
-		padding: 0;
+		margin-block: calc(-1 * var(--ring-room)) calc(var(--space-4) - var(--ring-room));
+		margin-inline: calc(-1 * var(--chip-gutter));
+		padding-block: var(--ring-room);
+		padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--ring-room));
 		list-style: none;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline: var(--chip-gutter) calc(var(--space-5) + var(--ring-room));
+		scrollbar-width: none;
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			black calc(var(--chip-gutter) - var(--ring-room)),
+			black calc(100% - var(--space-5)),
+			transparent
+		);
 	}
 
-	/* A long label breaks inside the chip instead of widening a phone at 200 % text. */
+	/* While a chip has focus the row stops snapping: proximity snap pulled a keyboard-focused chip
+	   back under the fade after scripts/chip-focus.ts scrolled it clear (measured at 320 px). Any
+	   focus, not only keyboard focus: a browser without :has() would drop a narrower rule whole. */
+	.chip-list:focus-within {
+		scroll-snap-type: none;
+	}
+
+	/* With a mouse, a thin scrollbar tells a narrow window the row scrolls (plan P9). */
+	@media (hover: hover) and (pointer: fine) {
+		.chip-list {
+			scrollbar-width: thin;
+		}
+	}
+
+	/* A chip never grows past the row's content box, which matches the snapport: at 320 px and
+	   200 % text "Motorsykler og sykler 29" would not fit, and a focused chip wider than that could
+	   never scroll clear of the fade with its ring whole (WCAG 2.4.11). Its label wraps instead; a
+	   chip that fits keeps its one line, since it is only as wide as its text (decided 12.12.2026). */
 	.chip-list li {
+		flex: none;
 		max-width: 100%;
+		scroll-snap-align: start;
 	}
 
 	.chip-list a {
 		display: inline-flex;
-		max-width: 100%;
-		overflow-wrap: anywhere;
 		align-items: center;
 		gap: var(--space-2);
+		max-width: 100%;
 		min-height: var(--tap);
 		padding: 0 var(--space-3);
 		border: 1px solid var(--border);
-		border-radius: 999px;
+		/* Half a one-line chip (44 px, or a 1.5 line box plus the 2 px border at large text): a full
+		   pill on one line, rounded corners, not round ends, on a chip whose label wraps. */
+		border-radius: max(calc(var(--tap) / 2), calc(0.75em + 1px));
 		background: var(--bg-raised);
 		color: var(--text);
 		font-size: 0.9375rem;
+		/* Set here, not inherited: the radius above is half of this line box. */
+		line-height: 1.5;
+		/* Break a long word at a hyphenation point first ("Motor-sykler", not "Motorsy/kler");
+		   `anywhere` stays as the fallback for a word with no hyphenation point that fits.
+		   Chromium never hyphenates a capitalized English word, so "Watercraft" still breaks anywhere. */
+		hyphens: auto;
+		overflow-wrap: anywhere;
 		text-decoration: none;
 		transition: background-color 120ms, border-color 120ms;
 	}
@@ -109,5 +161,16 @@ const { label, chips, headingId, landmark = true } = Astro.props
 		overflow-wrap: normal;
 		color: var(--text-muted);
 		font-size: 0.75rem;
+	}
+
+	/* From 768 px the chips themselves wrap onto more rows, as before. */
+	@media (min-width: 768px) {
+		.chip-list {
+			flex-wrap: wrap;
+			margin: 0 0 var(--space-4);
+			padding: 0;
+			overflow-x: visible;
+			mask-image: none;
+		}
 	}
 </style>

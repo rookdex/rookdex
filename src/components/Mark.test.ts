@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import { SHORTCUT_TABS } from "../model/tabs"
+import { SHORTCUT_PATHS } from "../model/tabs"
 
 const icon = readFileSync(new URL("../../public/icon.svg", import.meta.url), "utf8")
 const mark = readFileSync(new URL("./Mark.astro", import.meta.url), "utf8")
@@ -89,7 +89,7 @@ describe("app shortcut icon parity", () => {
 		)
 	}
 
-	it.each(SHORTCUT_TABS)("draws the %s tab's own icon", (tab) => {
+	it.each(SHORTCUT_PATHS.map(({ id }) => id))("draws the %s tab's own icon", (tab) => {
 		const start = tabIcon.indexOf(`name === "${tab}" && (`)
 		expect(start).toBeGreaterThanOrEqual(0)
 		const fragment = tabIcon.slice(start, tabIcon.indexOf("</>", start))

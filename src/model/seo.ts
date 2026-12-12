@@ -33,6 +33,8 @@ export function indexablePaths(guideSlugs: string[], categoryIds: string[]): str
 		),
 		"news",
 		"privacy",
+		"guides",
+		"cheats",
 		...validSlugs(guideSlugs).map((slug) => `guides/${slug}`),
 	]
 }

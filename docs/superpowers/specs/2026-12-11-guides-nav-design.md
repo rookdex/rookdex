@@ -77,7 +77,7 @@ It is the first of two specs. The second covers guide lists you can tick, starti
 - The 18rem value was measured with the old labels. Re-measure `--tabbar-wrap` and `--tabbar-h` with the five new labels in both languages («Guider», «Meny»), and adjust only if they no longer fit.
 - **The 768 px row:** all seven items on one line in both languages at 768 px, nothing past the right edge.
 - **Story and Multiplayer make nine.** Re-measure the row at 768 px when they join. If nine no longer fit, their spec decides between a tighter row and the Menu coming back from 768 px.
-- All items in a row share one height and one label baseline at every width.
+- All items in a row share one height and one label baseline at every width, except a chip whose label wraps (§ 5).
 
 ## 3. Guides hub
 
@@ -99,7 +99,7 @@ It is the first of two specs. The second covers guide lists you can tick, starti
 - **Intro, only what sources confirm:**
   - cheats unlock after the main story, each through its own condition;
   - you enter them on the phone;
-  - saving and achievements are off while a cheat is active.
+  - once a cheat is on, saving and achievements stay off for the rest of the session.
 - **Groups:** Player 10, Combat 11, Spawn vehicle 21, Environment 3, Screen filters 16 (61 in all), each an `h2` section, items sorted by name within the group. Each group's shared sources render once under its `h2`.
 - **Filters:** a `ChipNav` row of jump links, one per group with its count, the same zero-JS pattern as the Dex (filters spec §5). It meets the rule that every section gets filters.
 - **Search, the Dex model** (`src/scripts/dex-search.ts`):
@@ -114,10 +114,10 @@ Each cheat is one card:
 
 - **Name** as an `h3` under its group's `h2`, in English as the game names it, with `lang={seedLang(locale)}` as Dex names have.
 - **What it does**, in the page's language.
-- **Input:** one line for both platforms, for example "Hold L1 + R1 / LB + RB, then dial ↑ → ↓ ←". A component renders it from structured data (§ 4.3). Each arrow is `<span aria-hidden="true">↑</span>` plus a visually hidden direction name from copy keys (`cheats.dir.up`: Up / «Opp», and Right, Down, Left / «Høyre», «Ned», «Venstre»). No `set:html`, and no `aria-label` on a `span`.
+- **Input:** one line for both platforms, for example "Hold L1 + R1 / LB + RB, then dial ↑ → ↓ ←". A component renders it from structured data (§ 4.3). Each button is a `<kbd>` key. Each arrow is a key with one SVG arrow, turned per direction by a CSS rule on `data-dir` (the site's Inter subset lacks ↑ → ↓ ←, and the CSP drops inline `style`), hidden with `aria-hidden="true"`, plus a visually hidden direction name from copy keys (`cheats.dir.up`: Up / «Opp», and Right, Down, Left / «Høyre», «Ned», «Venstre»). No `set:html`, and no `aria-label` on a `span`.
 - **Unlocks:** the condition, for example "Unlocks: finish 50 meditations".
 - **Not confirmed yet** / «Ikke bekreftet ennå»: a text tag from copy keys, never color alone, on an input or unlock condition that only one outlet gives (§ 4.4).
-- **Sources:** only a field's own sources, listed on the card. Group sources sit under the `h2`, so a screen reader doesn't meet the same five links 61 times.
+- **Sources:** a field's own sources, minus any its group already lists. Group sources sit under the `h2`, so a screen reader doesn't meet the same links 61 times. A card in the search results lists all of its sources, because the search hides the groups and their lists.
 
 Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat card and nowhere else.
 
@@ -132,7 +132,7 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
   - optional `unlock`: `{ en, nb, sources }`.
 - Every `sources` list is https only and one page per outlet (`duplicateOutlet`, as guides do).
 - **Confirmed is derived, never typed in.** The model calls a field confirmed when its own sources span two or more distinct outlets. No `confirmed` flag exists in the file, so a wrong hand-set `true` can't slip through.
-- Group sources from #222 carry over: IGN, AllThingsHow, etalongame. Research adds GTABase and Push Square (§ 7).
+- Group sources from #222 carry over: IGN, AllThingsHow, etalongame. Research adds Push Square to every group (§ 7). GTABase answered 403, so it isn't cited.
 - #222 gets closed when this merges. Its 61 names and sources move here. Its ids never shipped, so nothing is retired and `shipped-ids.txt` does not change.
 
 ### 4.4 Sourcing, own words and spoilers
@@ -146,12 +146,13 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 
 - **Addresses:** every current page keeps its address. `/guides` and `/cheats` are new.
 - **Chip rows (`ChipNav`) on phones.** Every chip row changes, not only Cheats: Dex group and set rows, the Dex "More" row, the Tracker's browse row and Sources. The markup stays a list of links; only `ChipNav`'s styles change.
-  - Below 768 px the row never wraps. It scrolls sideways (`overflow-x: auto`), and labels don't break (`white-space: nowrap`), so a long label at 200 % text makes the row longer, never the page wider.
+  - Below 768 px the row never wraps. It scrolls sideways (`overflow-x: auto`), so a long label at 200 % text makes the row longer, never the page wider.
+  - A chip is never wider than the row's content box, which matches the snapport (`max-width: 100%` on the item and the link), so its focus ring fits clear of the fade. Only a chip that would be wider wraps its label (`hyphens: auto`, with `overflow-wrap: anywhere` as the fallback), so its focus ring can still scroll clear of the fade. A chip that fits keeps its one line. A wrapped chip is taller than its neighbors, which stay at the top of the row: the one accepted exception to one height per row of controls, since stretching every chip to the tallest would turn a whole row into 92 to 182 px chips at 200 % text. The corner radius is half a one-line chip (`max(calc(var(--tap) / 2), calc(0.75em + 1px))`), a full pill on one line and rounded corners on a wrapped chip. *(Amended 12.12.2026: the first build kept every label on one line, so a chip wider than the row could never show its focus ring whole at 320 px and 200 % text. Amended again the same day: `anywhere` alone split "Motorsykler" with no hyphen, so the label hyphenates first. Chromium doesn't hyphenate a capitalized English word, so an English label that wraps still breaks anywhere.)*
   - The row bleeds to the screen edges: a negative margin equal to `.wrap`'s phone padding (`min(var(--space-3), 5vw)`), with the same padding inside. The first chip lines up with the heading at rest, and chips scroll out at the screen edge.
-  - The far edge fades (`mask-image`, `var(--space-5)` wide), so the cut-off chip shows there is more. The near edge fades only inside the padding, so the first chip at rest is never faded. The end padding is as wide as the fade, so the last chip clears it at the end of the row.
+  - The far edge fades (`mask-image`, `var(--space-5)` wide), so the cut-off chip shows there is more. The near edge fades only inside the padding, so the first chip at rest is never faded. The end padding is the fade plus `--ring-room` (`max(var(--space-1), 4px)`, the 4 px ring at any text size), so the last chip clears it with its focus ring whole at the end of the row.
   - `scroll-snap-type: x proximity`, each chip `scroll-snap-align: start`. `scroll-padding-inline` matches the padding and the fade, so a chip that gets keyboard focus scrolls clear of the fade with its focus ring whole (WCAG 2.4.11).
   - The scrollbar is hidden on touch screens (`scrollbar-width: none`) and thin under `(hover: hover) and (pointer: fine)`, so a mouse user in a narrow window sees the row scrolls.
-  - From 768 px: today's wrap, with the 200 % text rules (`max-width: 100%`, `overflow-wrap: anywhere`).
+  - From 768 px: today's wrap, with the same label rules.
 - **Offline:** `integrations/precache.mjs` precaches every built page, so both new pages work offline with no change there. The tab bar is on every page, so this deploy makes every installed copy re-download its pages once. It ships as one deploy, batched with any content waiting.
 - **No new Play bundle.** The app loads the live site, and the shortcut addresses don't change.
 - **Play listing:** after it ships, rerun `node docs/android/screenshots.mjs` and swap the store screenshots, which will still show the old five tabs.
@@ -179,18 +180,18 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 - **Cheats search:** "filter" returns 16, «penger» and "250000" find $250,000, and the groups hide while a query is active.
 - **Guides hub:** newest-first order with the slug tie-break, the same in en and nb; dates match `dd.mm.yyyy`; the English-only fallback carries `lang="en"` and the tag on `nb`; the Cheats link is there in both languages.
 - **Copy and sitemap:** `guides.description` and `cheats.description` are in `descriptionKeys` (120 to 160 characters). The sitemap lists `/en/cheats` and `/nb/guides`.
-- **Chip rows:** `ChipNav`'s styles scroll below 768 px (no wrap, `nowrap` labels, the fade and the scroll padding) and wrap from 768 px with the 200 % text rules.
+- **Chip rows:** `ChipNav`'s styles scroll below 768 px (no row wrap, labels that wrap only past the row width, the fade and the scroll padding) and wrap from 768 px with the 200 % text rules.
 - **Accessibility:** axe on `/guides`, `/cheats` and a page with the Menu panel open, in both languages.
 
 ### 6.2 By hand
 
 - **Layout:** measured screenshots of the `preview` build at 320, 768, 1024, 1280, 1600 and 1920 px, and 320 px with 200 % text (CDP `Page.setFontSizes`), in en and nb. Check:
-  - items in a row share one height and one baseline;
+  - items in a row share one height and one baseline, except a chip whose label wraps (§ 5);
   - nothing clips;
   - the panel's bottom edge sits on the bar's top edge (0 px apart), in the 3 + 2 layout too;
   - at 768 px in nb, the seven tabs on one line, the last one inside the row.
 - **Resize across 768 px:** open Menu at 700 px and widen to 800 px. The panel closes and the row shows all seven.
-- **Chip rows at 320 px**, on Dex Vehicles, the Tracker, Sources and Cheats, in en and nb and at 200 % text: one row, 44 px; the first chip's left edge on the heading's; the page never scrolls sideways; at the end of a row the last chip clears the fade; Tab into a row and the focused chip scrolls clear of the fade.
+- **Chip rows at 320 px**, on Dex Vehicles, the Tracker, Sources and Cheats, in en and nb and at 200 % text: one row; one-line chips at least 44 px tall (47 px at 200 % text: a 1.5 line box plus the border); a chip wider than the row wraps its label and no other does; the first chip's left edge on the heading's; the page never scrolls sideways; at the end of a row the last chip clears the fade; Tab into a row and the focused chip scrolls clear of the fade.
 - **Landscape phone:** 740 by 360 px at 200 % text. Every row in the panel is reachable by scrolling inside it.
 - **Keyboard and NVDA:** open the Menu, move through it, close with Esc, and focus lands back on Menu. Tab past the last row and the panel closes. NVDA says collapsed or expanded on the Menu button, and reads one cheat input aloud in each language. At 1280 px, Tab through the row: News, Cheats and Settings are links, and the current one is announced as the current page.
 - **Installed app:** on the phone, Android Back closes the open panel without leaving the page. Pick News, press Back, and the panel is closed. The long-press shortcuts still open Tracker, Dex and News.
@@ -201,7 +202,7 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 
 ## 7. Research before the cheats content
 
-- Match every input and unlock condition across IGN, AllThingsHow, etalongame, GTABase and Push Square. Record per cheat which sources agree.
+- Match every input and unlock condition across IGN, AllThingsHow, etalongame, GTABase and Push Square. Record per cheat which sources agree. (GTABase answered 403, so the match ran on the other four.)
 - Confirm the intro's three claims (unlock after the story, entered on the phone, saving and achievements off) with two sources each. Leave out any that don't reach two.
 - Write `effect` and `unlock` in Norwegian alongside the English.
 - Read IGN's terms of use before the content PR, and check every `effect` against the cited pages for copied sentences (§ 4.4).
@@ -209,3 +210,7 @@ Spawn-only vehicles (Airboat 09, Inflatable Flamingo) are named on their cheat c
 > Stress-tested 2026-12-11 (skill 963c211): 12 applied, 3 adapted, 0 decided by me.
 >
 > Amended 11.12.2026 after the round 2 mockup: all seven pages in one row from 768 px (no Menu there), and chip rows that scroll sideways on phones.
+>
+> Amended again 11.12.2026 after the build: a card leaves off the sources its group lists (except in the search results), Push Square is the only outlet research added, and the saving claim says "for the rest of the session" as the sources do.
+>
+> Amended 12.12.2026 after the by-hand check: the Cheats page now follows the approved mockup. The intro is one paragraph, each group heading shows its count, sources are one line of outlet links ("Sources: ign.com · allthings.how"), each field label sits on its own line, and buttons and arrows are drawn as keys.

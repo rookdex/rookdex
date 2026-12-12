@@ -1,9 +1,6 @@
 import { type RefObject, useEffect, useState } from "react"
+import { PANEL_EDGE, SCROLL_SLACK } from "../../model/panel"
 
-/** The panel keeps this far from the screen's top and bottom edges. */
-export const PANEL_EDGE = 8
-/** A tap can nudge the page a few pixels; only a scroll past this closes the panel. */
-export const SCROLL_SLACK = 8
 /** A tap's click lands within this of its pointerup; a later click belongs to a new tap. */
 const CLICK_AFTER_UP_MS = 400
 /** A press that never ends (released outside the window) stops waiting for its click here. */

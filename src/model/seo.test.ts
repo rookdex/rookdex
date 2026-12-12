@@ -23,7 +23,7 @@ describe("validSlugs (SEO spec §4.1)", () => {
 })
 
 describe("indexablePaths (SEO spec §4.1, category pages spec §9)", () => {
-	it("lists home, the tracker pages, the Dex, news, privacy, then each guide once", () => {
+	it("lists home, the tracker pages, the Dex, news, privacy, the Guides hub, then each guide once", () => {
 		expect(
 			indexablePaths(["before-you-start", "before-you-start"], ["wildlife", "places"])
 		).toEqual([
@@ -35,6 +35,8 @@ describe("indexablePaths (SEO spec §4.1, category pages spec §9)", () => {
 			"dex/wildlife",
 			"news",
 			"privacy",
+			"guides",
+			"cheats",
 			"guides/before-you-start",
 		])
 	})
