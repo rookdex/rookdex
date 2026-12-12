@@ -3,8 +3,8 @@ import { type Locale, seedLang, translator } from "../../i18n"
 import { type Cheat, isConfirmed } from "../../model/cheats"
 import { allowlist } from "../../model/seed"
 import { tieredOrThrow } from "../../model/tiers"
-import SourceList from "../SourceList.astro"
 import CheatInput from "./CheatInput.astro"
+import CheatSources from "./CheatSources.astro"
 
 interface Props {
 	cheat: Cheat
@@ -28,7 +28,8 @@ const unique = own.filter(
 	(source, index) =>
 		own.findIndex((s) => s.url === source.url) === index && !groupUrls?.includes(source.url)
 )
-const tiered = tieredOrThrow(cheat.id, unique, allowlist)
+// Throws on an outlet outside the allowlist, as every source list on the site does.
+tieredOrThrow(cheat.id, unique, allowlist)
 ---
 
 <div class="cheat" id={heading ? `cheat-${cheat.id}` : undefined}>
@@ -41,41 +42,50 @@ const tiered = tieredOrThrow(cheat.id, unique, allowlist)
 	}
 	<p class="cheat-effect">{cheat.effect[locale]}</p>
 	{
-		cheat.input && (
-			<p class="cheat-line">
-				<span class="cheat-label">{t("cheats.inputLabel")}</span>{" "}
-				<CheatInput input={cheat.input} locale={locale} />
-				{!isConfirmed(cheat.input.sources) && (
-					<>
-						<span class="visually-hidden">, </span>
-						<span class="tag tag-quiet">{t("cheats.unconfirmed")}</span>
-					</>
+		(cheat.input || cheat.unlock) && (
+			<dl class="cheat-fields">
+				{cheat.input && (
+					<div class="cheat-line">
+						<dt class="cheat-label">{t("cheats.inputLabel")}</dt>
+						<dd class="cheat-keys">
+							<CheatInput input={cheat.input} locale={locale} />
+							{!isConfirmed(cheat.input.sources) && (
+								<>
+									<span class="visually-hidden">, </span>
+									<span class="tag tag-quiet">{t("cheats.unconfirmed")}</span>
+								</>
+							)}
+						</dd>
+					</div>
 				)}
-			</p>
+				{cheat.unlock && (
+					<div class="cheat-line">
+						<dt class="cheat-label">{t("cheats.unlockLabel")}</dt>
+						<dd>
+							{cheat.unlock[locale]}
+							{!isConfirmed(cheat.unlock.sources) && (
+								<>
+									<span class="visually-hidden">, </span>
+									<span class="tag tag-quiet">{t("cheats.unconfirmed")}</span>
+								</>
+							)}
+						</dd>
+					</div>
+				)}
+			</dl>
 		)
 	}
-	{
-		cheat.unlock && (
-			<p class="cheat-line">
-				<span class="cheat-label">{t("cheats.unlockLabel")}</span> {cheat.unlock[locale]}
-				{!isConfirmed(cheat.unlock.sources) && (
-					<>
-						<span class="visually-hidden">, </span>
-						<span class="tag tag-quiet">{t("cheats.unconfirmed")}</span>
-					</>
-				)}
-			</p>
-		)
-	}
-	{tiered.length > 0 && <SourceList sources={tiered} locale={locale} lang={lang} />}
+	{unique.length > 0 && <CheatSources urls={unique.map((source) => source.url)} locale={locale} />}
 </div>
 
 <style>
-	/* One column that may shrink below its widest content: a source title with a long unbreakable
-	   tail otherwise widens the track past the card at 320 px and 200 % text (Review Focus 6). */
+	/* One column that may shrink below its widest content, so a long unbreakable word cannot widen
+	   the track past the card at 320 px and 200 % text (Review Focus 6). align-content: start keeps
+	   the rows packed at the top when the grid row stretches the card to its neighbor's height. */
 	.cheat {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
 		gap: var(--space-1);
 		height: 100%;
 		padding: var(--space-3);
@@ -86,24 +96,51 @@ const tiered = tieredOrThrow(cheat.id, unique, allowlist)
 
 	.cheat-name {
 		margin: 0;
-		font-size: 1rem;
-		font-weight: 700;
+		font-family: var(--font-heading);
+		font-size: 1.0625rem;
+		font-weight: 600;
 	}
 
-	.cheat-effect,
-	.cheat-line {
+	.cheat-effect {
 		margin: 0;
 	}
 
-	/* The labels rule: the field name stands apart from its value by color and weight. */
+	/* minmax(0, 1fr) as on the card: an auto column grows to the longest word, and Norwegian
+	   unlocks such as «kriminalitetsutfordringer» pushed the card past 320 px at 200 % text. */
+	.cheat-fields {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		margin: var(--space-2) 0 0;
+	}
+
+	/* The labels rule: the field name sits on its own line, smaller and muted, over its value. */
 	.cheat-label {
+		margin-bottom: 2px;
 		color: var(--text-muted);
+		font-size: 0.8125rem;
 		font-weight: 500;
+	}
+
+	.cheat-line dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	/* Room for the keys (1.6em of a smaller font) on a wrapped line. Only the input line: the unlock
+	   text keeps the body line height, so its label sits as close as the input's. */
+	.cheat-line .cheat-keys {
+		line-height: 1.9;
 	}
 
 	/* The pill itself is the global .tag-quiet; only its spacing from the field text is local. */
 	.tag {
 		display: inline-block;
 		margin-inline-start: var(--space-2);
+		line-height: 1.5;
+	}
+
+	.cheat :global(.cheat-sources) {
+		margin-top: var(--space-2);
 	}
 </style>

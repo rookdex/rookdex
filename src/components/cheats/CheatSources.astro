@@ -1,0 +1,62 @@
+---
+import { type Locale, translator } from "../../i18n"
+import { outletOf } from "../../model/outlet"
+import ExternalLink from "../ExternalLink.astro"
+
+interface Props {
+	urls: string[]
+	locale: Locale
+	class?: string
+}
+
+// One quiet line of outlet links, "Sources: ign.com · allthings.how" (the approved Cheats mockup).
+// The group's line under its h2 and a card's own line share it. Every outlet cites one page
+// (onePagePerOutlet), so the outlet names the link. Links in a line of text are the inline
+// exception to the 44 px target; the · between them is hidden from screen readers.
+const { urls, locale, class: className } = Astro.props
+const { t } = translator(locale)
+---
+
+<p class:list={["cheat-sources", className]}>
+	<span class="cheat-sources-label">{t("cheats.sourcesLabel")}</span>
+	{
+		urls.map((url, index) => (
+			<>
+				{index > 0 && (
+					<>
+						{" "}
+						<span aria-hidden="true">·</span>
+					</>
+				)}{" "}
+				<ExternalLink href={url} locale={locale}>{outletOf(url)}</ExternalLink>
+			</>
+		))
+	}
+</p>
+
+<style>
+	.cheat-sources {
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 0.875rem;
+		line-height: 1.6;
+	}
+
+	.cheat-sources-label {
+		font-weight: 500;
+	}
+
+	.cheat-sources :global(a) {
+		color: var(--link);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+		white-space: nowrap;
+	}
+
+	.cheat-sources :global(.ext-icon) {
+		width: 0.875em;
+		height: 0.875em;
+		margin-inline-start: 1px;
+		vertical-align: -0.0625em;
+	}
+</style>

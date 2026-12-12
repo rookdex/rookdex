@@ -45,15 +45,22 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 		const doc = await card({ cheat: cheat({}) })
 		expect(doc.querySelector(".cheat-line")).toBeNull()
 		expect(doc.querySelector(".tag")).toBeNull()
-		expect(doc.querySelector(".source-list")).toBeNull()
+		expect(doc.querySelector(".cheat-sources")).toBeNull()
 	})
 
 	it("reads the input as one line, arrows hidden and directions named", async () => {
 		const doc = await card({ cheat: cheat(input(two)) })
 		const line = doc.querySelector(".cheat-input")
 		expect(text(line)).toContain("Hold L1 + R1 / LB + RB, then dial")
-		const arrows = [...(line?.querySelectorAll('[aria-hidden="true"]') ?? [])].map((a) => text(a))
-		expect(arrows).toEqual(["↑", "→", "↓", "←"])
+		expect([...(line?.querySelectorAll("kbd") ?? [])].map((k) => text(k))).toEqual([
+			"L1",
+			"R1",
+			"LB",
+			"RB",
+		])
+		const arrows = [...(line?.querySelectorAll('.arrow[aria-hidden="true"]') ?? [])]
+		expect(arrows.map((a) => a.getAttribute("data-dir"))).toEqual(["up", "right", "down", "left"])
+		expect(arrows.every((a) => a.querySelector("svg") && text(a) === "")).toBe(true)
 		const hidden = [...(line?.querySelectorAll(".visually-hidden") ?? [])].map((s) => text(s))
 		expect(hidden.join(" ")).toMatch(/Up.*Right.*Down.*Left/)
 		expect(line?.querySelector("span[aria-label]")).toBeNull()
@@ -73,7 +80,7 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 
 	it("lists the field's own sources on the card", async () => {
 		const doc = await card({ cheat: cheat(input(two)) })
-		expect(doc.querySelectorAll(".source-list a")).toHaveLength(2)
+		expect(doc.querySelectorAll(".cheat-sources a")).toHaveLength(2)
 	})
 
 	it("leaves off a source its group already lists, and keeps one it does not", async () => {
@@ -81,7 +88,7 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 			cheat: cheat(input(two)),
 			groupUrls: ["https://allthings.how/gta-6-cheats/"],
 		})
-		const urls = [...doc.querySelectorAll(".source-list a")].map((a) => a.getAttribute("href"))
+		const urls = [...doc.querySelectorAll(".cheat-sources a")].map((a) => a.getAttribute("href"))
 		expect(urls).toEqual(["https://www.ign.com/wikis/gta-6/Cheats"])
 	})
 
@@ -90,10 +97,10 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 			cheat: cheat(input(one)),
 			groupUrls: ["https://allthings.how/gta-6-cheats/"],
 		})
-		expect(doc.querySelector(".source-list")).toBeNull()
+		expect(doc.querySelector(".cheat-sources")).toBeNull()
 		expect(text(doc.querySelector(".tag"))).toBe("Not confirmed yet")
 		const two2 = await card({ cheat: cheat(input(two)), groupUrls: two.map((s) => s.url) })
-		expect(two2.querySelector(".source-list")).toBeNull()
+		expect(two2.querySelector(".cheat-sources")).toBeNull()
 		expect(two2.querySelector(".tag")).toBeNull()
 	})
 
@@ -102,13 +109,30 @@ describe("CheatCard (guides-nav spec §4.2)", () => {
 		expect(css).toMatch(/\.cheat \{[^}]*grid-template-columns: minmax\(0, 1fr\)/)
 	})
 
-	// A parent's scoped style never reaches a child component's spans, so the bold arrow rule has to
-	// live in CheatInput, which renders them.
-	it("styles the arrows in CheatInput, where the scoped rule can reach them", () => {
+	// The site's CSP drops inline style attributes, so a rotate() in style="" left every arrow
+	// pointing up. The turn lives in CheatInput's own styles, the only scope that reaches the svg.
+	it("turns the arrows in CheatInput's CSS, never in a style attribute", async () => {
 		const own = readFileSync(new URL("./CheatInput.astro", import.meta.url), "utf8")
-		const card = readFileSync(new URL("./CheatCard.astro", import.meta.url), "utf8")
-		expect(own.slice(own.search(/<style[\s>]/))).toMatch(/\.arrow \{[^}]*font-weight: 700/)
-		expect(card).not.toMatch(/\.arrow\b/)
+		const css = own.slice(own.search(/<style[\s>]/))
+		expect(css).toMatch(/\.arrow\[data-dir="right"\] svg \{\s*transform: rotate\(90deg\)/)
+		expect(css).toMatch(/\.arrow\[data-dir="down"\] svg \{\s*transform: rotate\(180deg\)/)
+		expect(css).toMatch(/\.arrow\[data-dir="left"\] svg \{\s*transform: rotate\(270deg\)/)
+		const doc = await card({ cheat: cheat(input(two)) })
+		expect(doc.querySelector(".cheat-input [style]")).toBeNull()
+	})
+
+	// A card stretched to its row neighbor's height spread the spare space between its lines.
+	it("packs the card's lines at the top, and lets the field column shrink", () => {
+		const css = readFileSync(new URL("./CheatCard.astro", import.meta.url), "utf8")
+		expect(css).toMatch(/\.cheat \{[^}]*align-content: start/)
+		expect(css).toMatch(/\.cheat-fields \{[^}]*grid-template-columns: minmax\(0, 1fr\)/)
+	})
+
+	it("puts each field's label on its own line over the value", async () => {
+		const doc = await card({ cheat: cheat(input(two)) })
+		const line = doc.querySelector("dl.cheat-fields > .cheat-line")
+		expect(text(line?.querySelector("dt"))).toBe("Input")
+		expect(line?.querySelector("dd .cheat-input")).not.toBeNull()
 	})
 
 	it("uses the quiet tag, so the muted text keeps its contrast", async () => {

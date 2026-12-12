@@ -2,8 +2,8 @@
 import { getCollection } from "astro:content"
 import ChipNav from "../../components/ChipNav.astro"
 import CheatCard from "../../components/cheats/CheatCard.astro"
-import SourceList from "../../components/SourceList.astro"
-import { isLocale, type Locale, locales, seedLang, translator } from "../../i18n"
+import CheatSources from "../../components/cheats/CheatSources.astro"
+import { isLocale, type Locale, locales, translator } from "../../i18n"
 import { CloseIcon } from "../../islands/tracker/icons"
 import Base from "../../layouts/Base.astro"
 import { cheatSearchText, cheatSections } from "../../model/cheats"
@@ -25,7 +25,6 @@ const { t } = translator(loc)
 const groups = (await getCollection("cheatGroups")).map((entry) => entry.data)
 const cheats = (await getCollection("cheats")).map((entry) => entry.data)
 const sections = cheatSections(groups, cheats)
-const lang = seedLang(loc)
 const intro = [
 	"cheats.intro.unlock",
 	"cheats.intro.phone",
@@ -36,7 +35,8 @@ const intro = [
 
 <Base locale={loc} title={t("seo.titles.cheats")} description={t("cheats.description")} path="cheats" cardsWide>
 	<h1>{t("cheats.heading")}</h1>
-	{intro.map((key) => <p class="lede">{t(key)}</p>)}
+	{/* One paragraph, as the approved mockup: four short paragraphs read as a stack of loose lines. */}
+	<p class="lede">{intro.map((key) => t(key)).join(" ")}</p>
 	<div
 		data-dex-search
 		data-one={t("tracker.search.results.one")}
@@ -79,11 +79,14 @@ const intro = [
 					const groupUrls = group.sources.map((s) => s.url)
 					return (
 						<section class="cheat-group" aria-labelledby={`group-${group.id}`}>
-							<h2 id={`group-${group.id}`}>{group.name[loc]}</h2>
-							<div class="group-sources">
-								<p class="group-sources-label">{t("cheats.groupSources")}</p>
-								<SourceList sources={tieredOrThrow(group.id, group.sources, allowlist)} locale={loc} lang={lang} />
-							</div>
+							<h2 id={`group-${group.id}`}>
+								{group.name[loc]} <span class="count">{inGroup.length}</span>
+							</h2>
+							<CheatSources
+								class="group-sources"
+								urls={tieredOrThrow(group.id, group.sources, allowlist).map((s) => s.url)}
+								locale={loc}
+							/>
 							<ul class="cheat-cards">
 								{inGroup.map((cheat) => (
 									<li>
@@ -133,9 +136,10 @@ const intro = [
 	}
 
 	.lede {
-		margin: 0 0 var(--space-1);
+		max-width: var(--measure);
+		margin: 0 0 var(--space-4);
 		color: var(--text-muted);
-		font-size: 0.875rem;
+		line-height: 1.5;
 	}
 
 	.cheat-group {
@@ -144,13 +148,14 @@ const intro = [
 
 	.cheat-group h2 {
 		margin: 0 0 var(--space-1);
-		font-size: 1.25rem;
+		font-size: 1.375rem;
 	}
 
-	.group-sources-label {
-		margin: 0;
-		color: var(--text-muted);
+	.cheat-group h2 .count {
+		font-family: var(--font-sans);
 		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--text-muted);
 	}
 
 	/* One column on phones; each 20rem adds one, so wide screens get more cards across. */

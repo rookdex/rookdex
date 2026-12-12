@@ -1,29 +1,59 @@
 ---
 import { type Locale, translator } from "../../i18n"
-import type { CheatInput, Direction } from "../../model/cheats"
+import type { CheatInput } from "../../model/cheats"
 
 interface Props {
 	input: CheatInput
 	locale: Locale
 }
 
-// One line for both platforms (guides-nav spec §4.2): "Hold L1 + R1 / LB + RB, then dial ↑ → ↓ ←".
-// Each arrow is hidden from screen readers and followed by its direction's name, visually hidden.
-const ARROWS: Record<Direction, string> = { up: "↑", right: "→", down: "↓", left: "←" }
+// One line for both platforms (guides-nav spec §4.2): "Hold L1 + R1 / LB + RB, then dial ↑ → ↓ ←",
+// with each button and arrow drawn as a key (the approved mockup). The arrows are one SVG turned
+// per direction, not the ↑ → ↓ ← characters: the site's Inter subset lacks them, and the fallback
+// fonts drew ↑ ↓ bold and ← → thin. The turn is CSS by data-dir: the site's CSP drops inline style
+// attributes. Each arrow is hidden from screen readers and followed by its
+// direction's name, visually hidden.
 const { input, locale } = Astro.props
 const { t } = translator(locale)
-const buttons = input.hold
-	? `${input.hold.ps.join(" + ")} / ${input.hold.xbox.join(" + ")}`
-	: undefined
+// The copy keeps its word order per language; the marker splits it around the buttons.
+const MARK = "\u0001"
+const [before, after] = input.hold
+	? t("cheats.holdThenDial", { buttons: MARK }).split(MARK)
+	: [t("cheats.dial"), undefined]
+const keys = (names: readonly string[]) =>
+	names.flatMap((name, i) => (i === 0 ? [name] : ["+", name]))
 ---
 
 <span class="cheat-input">
-	{buttons ? t("cheats.holdThenDial", { buttons }) : t("cheats.dial")}
+	{before}
+	{
+		input.hold && (
+			<>
+				{keys(input.hold.ps).map((part) => (part === "+" ? " + " : <kbd>{part}</kbd>))}
+				{" / "}
+				{keys(input.hold.xbox).map((part) => (part === "+" ? " + " : <kbd>{part}</kbd>))}
+				{after}
+			</>
+		)
+	}
 	{
 		input.dial.map((direction, index) => (
 			<>
 				{" "}
-				<span class="arrow" aria-hidden="true">{ARROWS[direction]}</span>
+				<span class="key arrow" aria-hidden="true" data-dir={direction}>
+					<svg
+						viewBox="0 0 24 24"
+						width="16"
+						height="16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M12 19V5M6 11l6-6 6 6" />
+					</svg>
+				</span>
 				<span class="visually-hidden">{`${index === 0 ? "" : ","} ${t(`cheats.dir.${direction}`)}`}</span>
 			</>
 		))
@@ -31,8 +61,44 @@ const buttons = input.hold
 </span>
 
 <style>
-	/* Here, not in CheatCard: a parent's scoped style never reaches the spans this component renders. */
+	/* Here, not in CheatCard: a parent's scoped style never reaches the elements this component
+	   renders. Sizes in em, so the keys grow with 200 % text. */
+	kbd,
+	.key {
+		display: inline-grid;
+		place-items: center;
+		box-sizing: border-box;
+		min-width: 1.75em;
+		height: 1.6em;
+		padding: 0 0.35em;
+		border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+		border-bottom-width: 2px;
+		border-radius: 5px;
+		background: var(--bg-hover);
+		color: var(--text);
+		font: 600 0.875em/1 var(--font-sans);
+		vertical-align: middle;
+	}
+
 	.arrow {
-		font-weight: 700;
+		width: 1.75em;
+		padding: 0;
+	}
+
+	.arrow svg {
+		width: 1em;
+		height: 1em;
+	}
+
+	.arrow[data-dir="right"] svg {
+		transform: rotate(90deg);
+	}
+
+	.arrow[data-dir="down"] svg {
+		transform: rotate(180deg);
+	}
+
+	.arrow[data-dir="left"] svg {
+		transform: rotate(270deg);
 	}
 </style>

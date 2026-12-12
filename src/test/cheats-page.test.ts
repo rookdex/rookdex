@@ -70,6 +70,12 @@ describe("Cheats page (guides-nav spec §4.1)", () => {
 		expect(first?.querySelectorAll(".group-sources a")).toHaveLength(data.groups[0].sources.length)
 	})
 
+	it("counts each group's cheats in its h2", async () => {
+		const doc = await page("en")
+		const counts = [...doc.querySelectorAll("section.cheat-group h2 .count")].map((c) => text(c))
+		expect(counts).toEqual(["10", "11", "21", "3", "16"])
+	})
+
 	it("does not repeat a group's sources on its cards", async () => {
 		const doc = await page("en")
 		for (const section of doc.querySelectorAll("section.cheat-group")) {
