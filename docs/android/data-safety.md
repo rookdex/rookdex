@@ -12,7 +12,7 @@ Answering No skips the encryption, deletion and per-data-type questions. Play th
 
 ## Network Error Logging (Cloudflare)
 
-Cloudflare adds `NEL` and `Report-To` headers to every response from rookdex.app, so the browser reports pages that fail to load to Cloudflare. A report holds the IP address and the address that failed, and it goes to Cloudflare as the host, not to Rookdex. The privacy page discloses it under Hosting. It is the host's diagnostics, the same footing as the IP address below, so the answer stays No. Turning it off in the Cloudflare dashboard would remove the question entirely.
+Off since 2026-12-15, in the Cloudflare dashboard under the rookdex.app zone, Network. Responses no longer carry `NEL` or `Report-To` headers, so browsers send Cloudflare no failed-load reports, and the privacy page no longer mentions them. If the toggle is ever turned back on, the Hosting text on the privacy page has to say so again in the same change.
 
 ## If Play asks about the IP address
 

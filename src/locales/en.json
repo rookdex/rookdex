@@ -656,7 +656,7 @@
 	"privacy.securityTitle": "How your data is kept safe",
 	"privacy.securityBody": "Your profiles and progress never leave your device, so there is no copy on a server for anyone to take. The site is served over HTTPS only, and your browser keeps Rookdex's data apart from every other site. An export file is yours to keep: store it somewhere safe.",
 	"privacy.hostingTitle": "Hosting",
-	"privacy.hostingBody": "Cloudflare serves the site. Like any web host, it sees your IP address so it can deliver the pages to you. Rookdex runs no server code of its own and keeps no logs. Cloudflare also asks your browser to report pages that fail to load (Network Error Logging). Such a report holds your IP address and the address that failed, and it goes to Cloudflare, not to me.",
+	"privacy.hostingBody": "Cloudflare serves the site. Like any web host, it sees your IP address so it can deliver the pages to you. Rookdex runs no server code of its own and keeps no logs.",
 	"privacy.hostingBasis": "Cloudflare does this for Rookdex as a data processor, under its data processing agreement. Its network is global, so a request may be handled outside the EEA, and that agreement covers it with the EU's standard contractual clauses or the EU-U.S. Data Privacy Framework. The legal basis is a legitimate interest in delivering the site to you safely (GDPR Article 6(1)(f)). Rookdex keeps nothing itself, so there is nothing to retain or delete on its side.",
 	"privacy.object": "You have the right to object to this processing at any time (GDPR Article 21). Write to the address under \"Who runs Rookdex\".",
 	"privacy.hostingLink": "Cloudflare's privacy policy",
