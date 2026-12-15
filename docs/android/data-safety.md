@@ -12,11 +12,13 @@ Answering No skips the encryption, deletion and per-data-type questions. Play th
 
 ## Network Error Logging (Cloudflare)
 
-Off since 15.12.2026, in the Cloudflare dashboard under the rookdex.app zone, Network. Responses from rookdex.app no longer carry Cloudflare's `NEL` or `Report-To` headers. A browser that visited before then keeps the cached policy for up to its `max_age` (7 days), so the privacy page kept the disclosure until 23.12.2026 and drops it from that day. `public/_headers` also sends `NEL: {"max_age":0}`, which deletes a cached policy on the next response (W3C Network Error Logging, § 4.2 step 8), so a returning browser stops reporting even if it never reaches the 7 days.
+Off in the Cloudflare dashboard (zone, Network) for rookdex.app since 15.12.2026 and for rookdex.com, which only redirects to rookdex.app. Responses carry no Cloudflare `NEL` or `Report-To` header. A browser that visited before then keeps the cached policy for up to its `max_age` (7 days), so the privacy page kept the disclosure until 23.12.2026 and drops it from that day.
 
-Preview builds on `*.workers.dev` (wrangler `preview_urls`, linked from PR comments) still get the headers, because that zone belongs to Cloudflare and the toggle does not reach it. Previews exist only to test a PR, so the privacy page describes rookdex.app only.
+Since #244, `public/_headers` also sends `NEL: {"max_age":0}` on rookdex.app, which deletes a cached policy on the next response (W3C Network Error Logging, § 4.2 step 8). A returning browser stops reporting before its 7 days run out. The rookdex.com redirect answers before `_headers` applies, so policies cached for that origin simply expire.
 
-If the toggle is ever turned back on, the Hosting text on the privacy page has to describe it again in the same change. The Data safety answer still stays No then: a report is the host's diagnostics, on the same footing as the IP address below.
+Preview builds on `*.workers.dev` (wrangler `preview_urls`, linked from PR comments) sit in Cloudflare's own zone, which the toggle does not reach, so they used to send Cloudflare's headers. With the `_headers` line they send only `NEL: {"max_age":0}`, because Cloudflare leaves its own header out when the response already has one (checked on the #244 preview, 15.12.2026). The privacy page describes rookdex.app, and previews exist only to test a PR.
+
+If the toggle is ever turned back on, the Hosting text on the privacy page has to describe it again in the same change, and the `NEL` line in `public/_headers` has to go, or it deletes the new policy on every response. The Data safety answer still stays No then: a report is the host's diagnostics, on the same footing as the IP address below.
 
 ## If Play asks about the IP address
 
