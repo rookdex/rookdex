@@ -1,6 +1,6 @@
 # Data safety
 
-Play Console, Policy, App content, Data safety. The answers rest on the privacy page (`/en/privacy/`, Android spec §3), checked against the code on 16.10.2026, on 27.10.2026 after the Settings redesign, on 02.12.2026 against every storage key in `src/` and the live response headers, and on 15.12.2026 against every storage key again (the spoiler keys were missing).
+Play Console, Policy, App content, Data safety. The answers rest on the privacy page (`/en/privacy/`, Android spec §3), checked against the code on 16.10.2026, on 27.10.2026 after the Settings redesign, on 02.12.2026 against every storage key in `src/` and the live response headers, and on 15.12.2026 against every storage key again (the spoiler keys were missing) and the live response headers (Network Error Logging off).
 
 ## Data collection and security
 
@@ -12,9 +12,9 @@ Answering No skips the encryption, deletion and per-data-type questions. Play th
 
 ## Network Error Logging (Cloudflare)
 
-Off since 15.12.2026, in the Cloudflare dashboard under the rookdex.app zone, Network. Responses from rookdex.app no longer carry `NEL` or `Report-To` headers. A browser that visited before then keeps the cached policy until its `max_age` (7 days) runs out, so the privacy page kept the disclosure until 23.12.2026 and drops it from that day.
+Off since 15.12.2026, in the Cloudflare dashboard under the rookdex.app zone, Network. Responses from rookdex.app no longer carry Cloudflare's `NEL` or `Report-To` headers. A browser that visited before then keeps the cached policy for up to its `max_age` (7 days), so the privacy page kept the disclosure until 23.12.2026 and drops it from that day. `public/_headers` also sends `NEL: {"max_age":0}`, which deletes a cached policy on the next response (W3C Network Error Logging, § 4.2 step 8), so a returning browser stops reporting even if it never reaches the 7 days.
 
-Preview builds on `*.workers.dev` (wrangler `preview_urls`, linked from PR comments) still get the headers, because that zone belongs to Cloudflare and the toggle does not reach it. Previews are for testing a PR, not the app people use, so the privacy page describes rookdex.app only.
+Preview builds on `*.workers.dev` (wrangler `preview_urls`, linked from PR comments) still get the headers, because that zone belongs to Cloudflare and the toggle does not reach it. Previews exist only to test a PR, so the privacy page describes rookdex.app only.
 
 If the toggle is ever turned back on, the Hosting text on the privacy page has to describe it again in the same change. The Data safety answer still stays No then: a report is the host's diagnostics, on the same footing as the IP address below.
 
