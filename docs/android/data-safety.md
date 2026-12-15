@@ -1,6 +1,6 @@
 # Data safety
 
-Play Console, Policy, App content, Data safety. The answers rest on the privacy page (`/en/privacy/`, Android spec §3), checked against the code on 2026-10-16, on 2026-10-27 after the Settings redesign, on 2026-12-02 against every storage key in `src/` and the live response headers, and on 2026-12-15 against every storage key again (the spoiler keys were missing).
+Play Console, Policy, App content, Data safety. The answers rest on the privacy page (`/en/privacy/`, Android spec §3), checked against the code on 16.10.2026, on 27.10.2026 after the Settings redesign, on 02.12.2026 against every storage key in `src/` and the live response headers, and on 15.12.2026 against every storage key again (the spoiler keys were missing).
 
 ## Data collection and security
 
@@ -12,7 +12,11 @@ Answering No skips the encryption, deletion and per-data-type questions. Play th
 
 ## Network Error Logging (Cloudflare)
 
-Off since 2026-12-15, in the Cloudflare dashboard under the rookdex.app zone, Network. Responses no longer carry `NEL` or `Report-To` headers, so browsers send Cloudflare no failed-load reports, and the privacy page no longer mentions them. If the toggle is ever turned back on, the Hosting text on the privacy page has to say so again in the same change.
+Off since 15.12.2026, in the Cloudflare dashboard under the rookdex.app zone, Network. Responses from rookdex.app no longer carry `NEL` or `Report-To` headers. A browser that visited before then keeps the cached policy until its `max_age` (7 days) runs out, so the privacy page kept the disclosure until 23.12.2026 and drops it from that day.
+
+Preview builds on `*.workers.dev` (wrangler `preview_urls`, linked from PR comments) still get the headers, because that zone belongs to Cloudflare and the toggle does not reach it. Previews are for testing a PR, not the app people use, so the privacy page describes rookdex.app only.
+
+If the toggle is ever turned back on, the Hosting text on the privacy page has to describe it again in the same change. The Data safety answer still stays No then: a report is the host's diagnostics, on the same footing as the IP address below.
 
 ## If Play asks about the IP address
 
@@ -22,7 +26,7 @@ Ephemeral processing is not the reason. Play's guidance says ephemerally process
 
 ## Share, Send feedback, Check for updates and Report
 
-Settings gained the first three rows on 2026-10-26, and each tracker item has a Report button. None of them changes the answer:
+Settings gained the first three rows on 26.10.2026, and each tracker item has a Report button. None of them changes the answer:
 
 - **Share Rookdex** opens the phone's own share sheet with the site's address. The user picks where it goes; Rookdex sends nothing.
 - **Send feedback** is a `mailto:` link to feedback@rookdex.app. The user's own email app writes and sends the message, so the app never handles it.
