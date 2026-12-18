@@ -18,7 +18,8 @@
 			"id": "gangs/sound4sound-studio",
 			"name": "Sound4Sound Studio",
 			"status": "confirmed",
-			"description": "In Vice City. Only one guide names this operation so far.",
+			"description": "In Vice City.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": [],
 			"aliases": ["Sound4Sond Studio"]
 		},
@@ -26,28 +27,30 @@
 			"id": "gangs/la-perle-trap-house",
 			"name": "La Perle Trap House",
 			"status": "confirmed",
-			"description": "In Vice City. Only one guide names this operation so far.",
+			"description": "In Vice City.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/illegal-sneaker-trade",
 			"name": "Illegal Sneaker Trade",
 			"status": "confirmed",
-			"description": "Only one guide names this operation so far.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/janjaks-garage",
 			"name": "JanJak's Garage",
 			"status": "confirmed",
-			"description": "In Vice City. Only one guide names this operation so far.",
+			"description": "In Vice City.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/parlor-apartments",
 			"name": "Parlor Apartments",
 			"status": "confirmed",
-			"description": "Only one guide names this operation so far.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		}
 	]

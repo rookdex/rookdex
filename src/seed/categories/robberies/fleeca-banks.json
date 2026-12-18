@@ -44,7 +44,8 @@
 			"set": "small-banks",
 			"name": "Fleeca - Peacock Bay",
 			"status": "confirmed",
-			"description": "On Gloriana Key, Vice-Dale County. Only one guide names this bank so far.",
+			"description": "On Gloriana Key, Vice-Dale County.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -52,7 +53,7 @@
 			"set": "small-banks",
 			"name": "Fleeca - Washington Beach",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -60,7 +61,7 @@
 			"set": "small-banks",
 			"name": "Fleeca - Ocean Beach (small)",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -68,7 +69,8 @@
 			"set": "vault-banks",
 			"name": "Fleeca - VCIA",
 			"status": "confirmed",
-			"description": "At Vice City International Airport. Only one guide names this bank so far.",
+			"description": "At Vice City International Airport.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -76,7 +78,7 @@
 			"set": "vault-banks",
 			"name": "Fleeca - Tequesta",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -84,7 +86,7 @@
 			"set": "vault-banks",
 			"name": "Fleeca - Downtown",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -92,7 +94,7 @@
 			"set": "vault-banks",
 			"name": "Fleeca - Ocean Beach (vault)",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		}
 	]

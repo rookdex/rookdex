@@ -699,7 +699,7 @@
 			"set": "magazines",
 			"name": "Special Friends Force",
 			"status": "confirmed",
-			"description": "Only one source names this so far, so the name may change once the game shows it.",
+			"sourceNote": "Only one source names this so far, so the name may change once the game shows it.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
@@ -828,7 +828,7 @@
 			"set": "magazines",
 			"name": "Ratface",
 			"status": "confirmed",
-			"description": "Only one source names this so far, so the name may change once the game shows it.",
+			"sourceNote": "Only one source names this so far, so the name may change once the game shows it.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
@@ -970,7 +970,7 @@
 			"set": "magazines",
 			"name": "The Johnsons",
 			"status": "confirmed",
-			"description": "Only one source names this so far, so the name may change once the game shows it.",
+			"sourceNote": "Only one source names this so far, so the name may change once the game shows it.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/",
@@ -4134,7 +4134,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Ashore 2",
 			"status": "confirmed",
-			"description": "PowerPyx calls this one the Lucia version.",
+			"sourceNote": "PowerPyx calls this one the Lucia version.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4151,7 +4151,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Ashore 3",
 			"status": "confirmed",
-			"description": "PowerPyx calls this one the Jason version.",
+			"sourceNote": "PowerPyx calls this one the Jason version.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4168,7 +4168,7 @@
 			"set": "luxury-watches",
 			"name": "Novak Laurent Argonaut 2",
 			"status": "confirmed",
-			"description": "PowerPyx calls this one the Jason version.",
+			"sourceNote": "PowerPyx calls this one the Jason version.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4185,7 +4185,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Ashore 4",
 			"status": "confirmed",
-			"description": "PowerPyx calls this one the Black Ceramic version.",
+			"sourceNote": "PowerPyx calls this one the Black Ceramic version.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4266,7 +4266,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Ashore 5",
 			"status": "confirmed",
-			"description": "PowerPyx lists this one as a variant of the model.",
+			"sourceNote": "PowerPyx lists this one as a variant of the model.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4315,7 +4315,7 @@
 			"set": "luxury-watches",
 			"name": "Novak Laurent Argonaut 4",
 			"status": "confirmed",
-			"description": "PowerPyx lists this one as a variant of the model.",
+			"sourceNote": "PowerPyx lists this one as a variant of the model.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4348,7 +4348,7 @@
 			"set": "luxury-watches",
 			"name": "Crowex Ambassador 3",
 			"status": "confirmed",
-			"description": "PowerPyx lists this one as a variant of the model.",
+			"sourceNote": "PowerPyx lists this one as a variant of the model.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4365,7 +4365,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Ashore Chrono 2",
 			"status": "confirmed",
-			"description": "PowerPyx lists this one as a variant of the model.",
+			"sourceNote": "PowerPyx lists this one as a variant of the model.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4398,7 +4398,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Quantum 2",
 			"status": "confirmed",
-			"description": "PowerPyx lists this one as a variant of the model.",
+			"sourceNote": "PowerPyx lists this one as a variant of the model.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4431,7 +4431,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Ashore 6",
 			"status": "confirmed",
-			"description": "PowerPyx calls this one the Silver version.",
+			"sourceNote": "PowerPyx calls this one the Silver version.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4448,7 +4448,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Ashore 7",
 			"status": "confirmed",
-			"description": "PowerPyx lists this one as a variant of the model.",
+			"sourceNote": "PowerPyx lists this one as a variant of the model.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
@@ -4497,7 +4497,7 @@
 			"set": "luxury-watches",
 			"name": "Novak Laurent Haute Grandeur 2",
 			"status": "confirmed",
-			"description": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
+			"sourceNote": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
 			"sources": [
 				{
 					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
@@ -4514,7 +4514,7 @@
 			"set": "luxury-watches",
 			"name": "Novak Laurent Haute Grandeur 3",
 			"status": "confirmed",
-			"description": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
+			"sourceNote": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
 			"sources": [
 				{
 					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
@@ -4531,7 +4531,7 @@
 			"set": "luxury-watches",
 			"name": "Novak Laurent Haute Grandeur 4",
 			"status": "confirmed",
-			"description": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
+			"sourceNote": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
 			"sources": [
 				{
 					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
@@ -4548,7 +4548,7 @@
 			"set": "luxury-watches",
 			"name": "B&G Ark Royal Quantum 3",
 			"status": "confirmed",
-			"description": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
+			"sourceNote": "PowerPyx has not named this watch yet; mapmaster.io and IGN do.",
 			"sources": [
 				{
 					"url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Luxury%20Watch",
