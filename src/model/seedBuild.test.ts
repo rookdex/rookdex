@@ -667,3 +667,14 @@ describe("ciShippedErrors", () => {
 		])
 	})
 })
+
+describe("source notes (item descriptions spec §3)", () => {
+	it("carry from the group file onto the built item", () => {
+		const input = validInput()
+		const note = "Only one guide names this bird so far."
+		pelican(input).sourceNote = note
+		const built = buildSeed(input)
+		expect(built.errors).toEqual([])
+		expect(built.items.find((i) => i.id === pelican(input).id)?.sourceNote).toBe(note)
+	})
+})
