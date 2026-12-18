@@ -603,7 +603,7 @@ export function ciGapsErrors(
 		.flatMap((id) => {
 			if (shipped.has(id))
 				return [
-					`${id}: shipped with a description, so it can't join ${GAPS_FILE}; keep its description`,
+					`${id}: shipped off ${GAPS_FILE}, so it can't join it; keep its description (or write one, if it was retired without one)`,
 				]
 			return (replaces.get(id) ?? [])
 				.filter((old) => shipped.has(old) && !onMainList.has(old))

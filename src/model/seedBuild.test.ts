@@ -747,7 +747,7 @@ describe("ciGapsErrors (item descriptions spec §5)", () => {
 	})
 	it("stops a shipped item with a description from joining", () => {
 		expect(ciGapsErrors(mainGaps, "animals/gull\nanimals/heron\n", mainShipped, seed)).toEqual([
-			"animals/heron: shipped with a description, so it can't join missing-descriptions.txt; keep its description",
+			"animals/heron: shipped off missing-descriptions.txt, so it can't join it; keep its description (or write one, if it was retired without one)",
 		])
 	})
 	it("lets an id leave the list", () => {
@@ -767,7 +767,7 @@ describe("ciGapsErrors (item descriptions spec §5)", () => {
 	})
 	it("still holds when main's list has no ids left", () => {
 		expect(ciGapsErrors("# gaps\n", "animals/heron\n", mainShipped, seed)).toEqual([
-			"animals/heron: shipped with a description, so it can't join missing-descriptions.txt; keep its description",
+			"animals/heron: shipped off missing-descriptions.txt, so it can't join it; keep its description (or write one, if it was retired without one)",
 		])
 	})
 })
