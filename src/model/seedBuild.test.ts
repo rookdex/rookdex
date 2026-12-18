@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest"
 import { type FixtureInput, game, ign, ignNordic, radar, validInput } from "../test/seed-fixture"
-import { buildSeed, ciShippedErrors, parseShipped, shippedIdErrors, sortKey } from "./seedBuild"
+import {
+	buildSeed,
+	ciShippedErrors,
+	gapsListErrors,
+	parseShipped,
+	shippedIdErrors,
+	sortKey,
+} from "./seedBuild"
 
 function errorsAfter(change: (input: FixtureInput) => void): string {
 	const input = validInput()
@@ -616,6 +623,12 @@ describe("sortKey (spec §3)", () => {
 })
 
 describe("parseShipped", () => {
+	it("names the file it reads in its errors", () => {
+		expect(parseShipped("Animals/A\n").errors).toEqual(['shipped-ids.txt: "Animals/A" is not an id'])
+		expect(parseShipped("Animals/A\n", "missing-descriptions.txt").errors).toEqual([
+			'missing-descriptions.txt: "Animals/A" is not an id',
+		])
+	})
 	it("reads LF and CRLF the same and skips comments and blank lines", () => {
 		const lf = parseShipped("# list\nanimals/a\n\nanimals/b\n")
 		const crlf = parseShipped("# list\r\nanimals/a\r\n\r\nanimals/b\r\n")
@@ -664,6 +677,54 @@ describe("ciShippedErrors", () => {
 	it("checks once main has a list", () => {
 		expect(ciShippedErrors("# ids\nanimals/a\n", "", [])).toEqual([
 			"shipped-ids.txt drops animals/a, which is on main",
+		])
+	})
+})
+
+describe("gapsListErrors (item descriptions spec §4)", () => {
+	const items = [
+		{ id: "animals/dodo", retired: true },
+		{ id: "animals/gull" },
+		{ id: "animals/heron", description: "A wading bird of the Leonida wetlands." },
+		{ id: "animals/pelican" },
+	]
+	const list = "# Live items still waiting for a description.\nanimals/gull\nanimals/pelican\n"
+
+	it("passes when the list names exactly the live items without a description", () => {
+		expect(gapsListErrors(list, items)).toEqual([])
+	})
+	it("reads CRLF, a byte order mark and blank lines the same as LF", () => {
+		expect(gapsListErrors("\uFEFF# gaps\r\nanimals/gull\r\n\r\nanimals/pelican\r\n", items)).toEqual(
+			[]
+		)
+	})
+	it("names a live item without a description that the list misses", () => {
+		expect(gapsListErrors("animals/gull\n", items)).toEqual([
+			"animals/pelican: no description; add it to missing-descriptions.txt or write one",
+		])
+	})
+	it("names a listed item that has a description now (a stale id)", () => {
+		expect(gapsListErrors("animals/gull\nanimals/heron\nanimals/pelican\n", items)).toEqual([
+			"missing-descriptions.txt: animals/heron has a description now; take it off",
+		])
+	})
+	it("names a retired item and an id that is not in the seed", () => {
+		expect(
+			gapsListErrors("animals/dodo\nanimals/gull\nanimals/pelican\nanimals/zebra\n", items)
+		).toEqual([
+			"missing-descriptions.txt: animals/dodo is retired; take it off",
+			"missing-descriptions.txt: animals/zebra is not a seed item",
+		])
+	})
+	it("names a duplicate id and an unsorted list", () => {
+		expect(gapsListErrors("animals/pelican\nanimals/gull\nanimals/gull\n", items)).toEqual([
+			"missing-descriptions.txt: animals/gull is listed twice",
+			"missing-descriptions.txt: animals/gull is out of order; keep the list sorted",
+		])
+	})
+	it("names a line that is not an id, with this file's name", () => {
+		expect(gapsListErrors("Animals/Gull\nanimals/gull\nanimals/pelican\n", items)).toEqual([
+			'missing-descriptions.txt: "Animals/Gull" is not an id',
 		])
 	})
 })

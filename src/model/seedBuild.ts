@@ -65,14 +65,19 @@ function byName(a: SeedItem, b: SeedItem): number {
 	return collator.compare(sortKey(a.name), sortKey(b.name))
 }
 
-export function parseShipped(text: string): { ids: string[]; errors: string[] } {
+/** A list of ids, one per line: shipped-ids.txt and missing-descriptions.txt share the format.
+ *  `#` lines and blank lines are skipped; `trim` also drops a byte order mark. */
+export function parseShipped(
+	text: string,
+	file = "shipped-ids.txt"
+): { ids: string[]; errors: string[] } {
 	const ids: string[] = []
 	const errors: string[] = []
 	for (const raw of text.split(/\r?\n/)) {
 		const line = raw.trim()
 		if (line === "" || line.startsWith("#")) continue
 		if (idSchema.safeParse(line).success) ids.push(line)
-		else errors.push(`shipped-ids.txt: "${line}" is not an id`)
+		else errors.push(`${file}: "${line}" is not an id`)
 	}
 	return { ids, errors }
 }
@@ -545,4 +550,35 @@ export function ciShippedErrors(
 ): string[] {
 	if (mainText.trim() === "") return []
 	return shippedIdErrors(parseShipped(mainText).ids, parseShipped(headText).ids, seed)
+}
+
+export const GAPS_FILE = "missing-descriptions.txt"
+
+/** Item descriptions spec §4: the gaps list names exactly the live items without a description,
+ *  once each, sorted by code point. Writing a description forces its id off in the same PR. */
+export function gapsListErrors(
+	text: string,
+	items: readonly { id: string; retired?: boolean; description?: string }[]
+): string[] {
+	const { ids, errors } = parseShipped(text, GAPS_FILE)
+	const byId = new Map(items.map((item) => [item.id, item]))
+	const listed = new Set(ids)
+	return [
+		...errors,
+		...duplicates(ids).map((id) => `${GAPS_FILE}: ${id} is listed twice`),
+		...ids.flatMap((id, i) =>
+			i > 0 && ids[i - 1] > id ? [`${GAPS_FILE}: ${id} is out of order; keep the list sorted`] : []
+		),
+		...ids.flatMap((id) => {
+			const item = byId.get(id)
+			if (item === undefined) return [`${GAPS_FILE}: ${id} is not a seed item`]
+			if (item.retired) return [`${GAPS_FILE}: ${id} is retired; take it off`]
+			if (item.description !== undefined)
+				return [`${GAPS_FILE}: ${id} has a description now; take it off`]
+			return []
+		}),
+		...items
+			.filter((item) => !item.retired && item.description === undefined && !listed.has(item.id))
+			.map((item) => `${item.id}: no description; add it to ${GAPS_FILE} or write one`),
+	]
 }
