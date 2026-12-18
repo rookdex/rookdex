@@ -658,7 +658,7 @@
 	"privacy.securityTitle": "Slik holdes dataene dine trygge",
 	"privacy.securityBody": "Profilene og fremgangen din forlater aldri enheten, så det finnes ingen kopi på en server som noen kan få tak i. Nettstedet leveres bare over HTTPS, og nettleseren holder dataene til Rookdex adskilt fra alle andre nettsteder. En eksportfil er din: oppbevar den et trygt sted.",
 	"privacy.hostingTitle": "Drift",
-	"privacy.hostingBody": "Cloudflare leverer nettstedet. Som alle nettverter ser Cloudflare IP-adressen din for å kunne levere sidene. Rookdex kjører ingen egen serverkode og fører ingen logger. Cloudflare ber også nettleseren din om å melde fra når en side ikke lastes (Network Error Logging). En slik melding inneholder IP-adressen din og adressen som feilet, og den går til Cloudflare, ikke til meg.",
+	"privacy.hostingBody": "Cloudflare leverer nettstedet. Som alle nettverter ser Cloudflare IP-adressen din for å kunne levere sidene. Rookdex kjører ingen egen serverkode og fører ingen logger.",
 	"privacy.hostingBasis": "Cloudflare gjør dette for Rookdex som databehandler, etter sin databehandleravtale. Nettverket er globalt, så en forespørsel kan bli behandlet utenfor EØS, og avtalen dekker det med EUs standard personvernbestemmelser eller EU-U.S. Data Privacy Framework. Behandlingsgrunnlaget er en berettiget interesse i å levere nettstedet trygt til deg (personvernforordningen artikkel 6 nr. 1 bokstav f). Rookdex lagrer ingenting selv, så det finnes ingenting å oppbevare eller slette hos Rookdex.",
 	"privacy.object": "Du har rett til å protestere mot denne behandlingen når som helst (personvernforordningen artikkel 21). Skriv til adressen under «Hvem som driver Rookdex».",
 	"privacy.hostingLink": "Cloudflares personvernerklæring (på engelsk)",
