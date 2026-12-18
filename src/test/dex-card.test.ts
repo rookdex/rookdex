@@ -245,7 +245,9 @@ describe("DexCard extras (spec §8.8)", () => {
 
 	it("marks the note as English on nb and leaves it out when there is none", async () => {
 		const noted: SeedItem = { ...base, sourceNote: "Only one guide names this car so far." }
-		expect((await card(noted, "nb")).querySelector(".source-note > p")?.getAttribute("lang")).toBe("en")
+		expect((await card(noted, "nb")).querySelector(".source-note > p")?.getAttribute("lang")).toBe(
+			"en"
+		)
 		expect((await card(base)).querySelector(".source-note")).toBeNull()
 	})
 

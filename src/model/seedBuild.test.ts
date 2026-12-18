@@ -625,7 +625,9 @@ describe("sortKey (spec §3)", () => {
 
 describe("parseShipped", () => {
 	it("names the file it reads in its errors", () => {
-		expect(parseShipped("Animals/A\n").errors).toEqual(['shipped-ids.txt: "Animals/A" is not an id'])
+		expect(parseShipped("Animals/A\n").errors).toEqual([
+			'shipped-ids.txt: "Animals/A" is not an id',
+		])
 		expect(parseShipped("Animals/A\n", "missing-descriptions.txt").errors).toEqual([
 			'missing-descriptions.txt: "Animals/A" is not an id',
 		])
@@ -695,9 +697,9 @@ describe("gapsListErrors (item descriptions spec §4)", () => {
 		expect(gapsListErrors(list, items)).toEqual([])
 	})
 	it("reads CRLF, a byte order mark and blank lines the same as LF", () => {
-		expect(gapsListErrors("\uFEFF# gaps\r\nanimals/gull\r\n\r\nanimals/pelican\r\n", items)).toEqual(
-			[]
-		)
+		expect(
+			gapsListErrors("\uFEFF# gaps\r\nanimals/gull\r\n\r\nanimals/pelican\r\n", items)
+		).toEqual([])
 	})
 	it("names a live item without a description that the list misses", () => {
 		expect(gapsListErrors("animals/gull\n", items)).toEqual([
