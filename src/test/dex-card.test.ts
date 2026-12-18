@@ -218,8 +218,50 @@ describe("DexCard extras (spec §8.8)", () => {
 		expect(css).not.toMatch(/grid-template-columns:\s*max-content/)
 	})
 
+	it("puts the source note first in the folded Sources row, never on the card face (item descriptions spec §6)", async () => {
+		const noted: SeedItem = {
+			...base,
+			description: "A two-door supercar.",
+			sourceNote: "Only one guide names this car so far.",
+		}
+		const doc = await card(noted)
+		const notes = doc.querySelectorAll(".source-note")
+		expect(notes).toHaveLength(1)
+		const note = notes[0]
+		expect(flat(note)).toBe("Only one guide names this car so far.")
+		// Google honors data-nosnippet on div, span and section only, so the wrapper is a div.
+		expect(note.tagName).toBe("DIV")
+		// On an English page the note inherits the page's lang (seedLang gives undefined); the nb test
+		// below checks lang="en".
+		expect(note.querySelector(":scope > p")?.hasAttribute("lang")).toBe(false)
+		expect(note.closest("details.card-sources")).not.toBeNull()
+		expect(note.nextElementSibling?.classList.contains("source-list")).toBe(true)
+		expect(note.hasAttribute("data-nosnippet")).toBe(true)
+		expect(flat(doc.querySelector("p.desc"))).toBe("A two-door supercar.")
+		// The label counts sources only; the note adds nothing to it.
+		expect(flat(doc.querySelector("details.card-sources summary"))).toBe("Sources (1)")
+		expect((doc.querySelector("details.card-sources") as HTMLDetailsElement).open).toBe(false)
+	})
+
+	it("marks the note as English on nb and leaves it out when there is none", async () => {
+		const noted: SeedItem = { ...base, sourceNote: "Only one guide names this car so far." }
+		expect((await card(noted, "nb")).querySelector(".source-note > p")?.getAttribute("lang")).toBe("en")
+		expect((await card(base)).querySelector(".source-note")).toBeNull()
+	})
+
+	// jsdom has no layout, so the rule is checked; Task 8 of the plan measures it at 320 px and 200 % text.
+	it("lets a long word in the note wrap instead of pushing the card wider", () => {
+		const css = readFileSync(new URL("../components/dex/DexCard.astro", import.meta.url), "utf8")
+		const rule = css.match(/\.source-note p \{[^}]*\}/)?.[0] ?? ""
+		expect(rule).toContain("overflow-wrap: anywhere")
+		expect(rule).toContain("color: var(--text-muted)")
+		expect(rule).not.toMatch(/font-size\s*:/)
+	})
+
 	it("passes axe with every extra", async () => {
 		expect(await axeViolations(page(await card(full)))).toEqual([])
 		expect(await axeViolations(page(await card(standout)))).toEqual([])
+		const noted: SeedItem = { ...full, sourceNote: "Only one guide names this car so far." }
+		expect(await axeViolations(page(await card(noted)))).toEqual([])
 	})
 })
