@@ -34,7 +34,7 @@
 			"set": "mariana-county",
 			"name": "The Siren's Chest",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -42,7 +42,7 @@
 			"set": "mariana-county",
 			"name": "Victoria Lee Jeweler",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -50,7 +50,7 @@
 			"set": "vicedale-county",
 			"name": "Donovan Banks & Co.",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -58,7 +58,7 @@
 			"set": "vicedale-county",
 			"name": "Plush",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -66,7 +66,7 @@
 			"set": "vicedale-county",
 			"name": "Icegem Diamonds & Watches",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -74,7 +74,7 @@
 			"set": "vicedale-county",
 			"name": "Richardson Jewelry & Diamonds",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -82,7 +82,7 @@
 			"set": "vicedale-county",
 			"name": "All That Glitters",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -90,7 +90,7 @@
 			"set": "vicedale-county",
 			"name": "Peacock",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -98,7 +98,7 @@
 			"set": "vicedale-county",
 			"name": "The Jewelry Place",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -106,7 +106,7 @@
 			"set": "vicedale-county",
 			"name": "Crown Jewels",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -127,7 +127,7 @@
 			"set": "vicedale-county",
 			"name": "Roval Jewelry",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -135,7 +135,7 @@
 			"set": "vicedale-county",
 			"name": "Covgari",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -143,7 +143,7 @@
 			"set": "vicedale-county",
 			"name": "Akoya Jewelers",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": [],
 			"aliases": ["Ayoka Jewelers"]
 		},
@@ -152,7 +152,7 @@
 			"set": "vicedale-county",
 			"name": "Marshal's",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -172,7 +172,7 @@
 			"set": "vicedale-county",
 			"name": "Legendary Custom Jewelry",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -180,7 +180,7 @@
 			"set": "leonard-county",
 			"name": "Brilliant Cuts",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -188,7 +188,7 @@
 			"set": "leonard-county",
 			"name": "Skala",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -196,7 +196,7 @@
 			"set": "leonard-county",
 			"name": "Kowalski",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		}
 	]

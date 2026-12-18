@@ -34,7 +34,7 @@
 			"set": "mariana-county",
 			"name": "Timeless Peculiars",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -42,7 +42,7 @@
 			"set": "vicedale-county",
 			"name": "Hamlet Pawn",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -50,7 +50,7 @@
 			"set": "vicedale-county",
 			"name": "Joyeria Empenos",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -58,7 +58,7 @@
 			"set": "vicedale-county",
 			"name": "Ernesto's Pawn",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -78,7 +78,7 @@
 			"set": "vicedale-county",
 			"name": "Fast Cash",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -86,7 +86,7 @@
 			"set": "vicedale-county",
 			"name": "Dorado Pawn Shop",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -108,7 +108,7 @@
 			"set": "vicedale-county",
 			"name": "Down Town Pawn",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -116,7 +116,7 @@
 			"set": "vicedale-county",
 			"name": "Vice City Pawn",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -124,7 +124,7 @@
 			"set": "vicedale-county",
 			"name": "Pawn Stash",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -132,7 +132,7 @@
 			"set": "vicedale-county",
 			"name": "Casa De Empeno",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": [],
 			"aliases": ["Casa de Empeño"]
 		},
@@ -177,7 +177,7 @@
 			"set": "kelly-county",
 			"name": "Florence & Co.",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		}
 	]

@@ -18,21 +18,24 @@
 			"id": "gangs/saber-shipping-yard",
 			"name": "Saber Shipping Yard",
 			"status": "confirmed",
-			"description": "In Vice City. Only one guide names this operation so far.",
+			"description": "In Vice City.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/casa-guardia",
 			"name": "Casa Guardia",
 			"status": "confirmed",
-			"description": "In Vice City. Only one guide names this operation so far.",
+			"description": "In Vice City.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/saber-shipping-facility",
 			"name": "Saber Shipping Facility",
 			"status": "confirmed",
-			"description": "In Vice City. Only one guide names this operation so far.",
+			"description": "In Vice City.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		}
 	]

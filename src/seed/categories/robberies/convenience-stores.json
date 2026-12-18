@@ -40,7 +40,7 @@
 			"set": "mariana-county",
 			"name": "Xero Food Mart - Southwind",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -48,7 +48,7 @@
 			"set": "mariana-county",
 			"name": "Leonida Key Lento Mini Mart",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -68,7 +68,7 @@
 			"set": "mariana-county",
 			"name": "Randy's Big Gas Mart",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -90,7 +90,7 @@
 			"set": "mariana-county",
 			"name": "Jim's Mini Mart",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -98,7 +98,7 @@
 			"set": "mariana-county",
 			"name": "Xero Food Mart - Grassrivers 1",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -106,7 +106,7 @@
 			"set": "mariana-county",
 			"name": "Xero Food Mart - Grassrivers 2",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -114,7 +114,7 @@
 			"set": "mariana-county",
 			"name": "Xero Food Mart - Capri",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -122,7 +122,7 @@
 			"set": "mariana-county",
 			"name": "LTD Food Mart - Capri",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -130,7 +130,7 @@
 			"set": "vicedale-county",
 			"name": "Leonida Truck Stop",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -138,7 +138,7 @@
 			"set": "vicedale-county",
 			"name": "Globe Oil Food Center - Hamlet",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -146,7 +146,7 @@
 			"set": "vicedale-county",
 			"name": "Righto Cash & Carry",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -154,7 +154,7 @@
 			"set": "vicedale-county",
 			"name": "Ramon's Groceries",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -162,7 +162,7 @@
 			"set": "vicedale-county",
 			"name": "LTD Food Mart - Hamlet",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -170,7 +170,7 @@
 			"set": "vicedale-county",
 			"name": "247 - Hamlet",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -178,7 +178,7 @@
 			"set": "vicedale-county",
 			"name": "Xero Food Mart - Southside",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -186,7 +186,7 @@
 			"set": "vicedale-county",
 			"name": "RON Stop'N'Snack - Southside",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -194,7 +194,7 @@
 			"set": "vicedale-county",
 			"name": "Wells Rosa",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -202,7 +202,7 @@
 			"set": "vicedale-county",
 			"name": "247 - West Vice-Dale County",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -210,7 +210,7 @@
 			"set": "vicedale-county",
 			"name": "Xero Food Mart - Tequesta",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -218,7 +218,7 @@
 			"set": "vicedale-county",
 			"name": "Quick Picks Mini Mart",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -226,7 +226,7 @@
 			"set": "vicedale-county",
 			"name": "247 - Downtown",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -234,7 +234,7 @@
 			"set": "vicedale-county",
 			"name": "RON Stop'N'Snack - Little Cuba",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -242,7 +242,7 @@
 			"set": "vicedale-county",
 			"name": "Xero Food Mart - Salton",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -250,7 +250,7 @@
 			"set": "vicedale-county",
 			"name": "RON Stop'N'Snack - Salton",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -258,7 +258,7 @@
 			"set": "vicedale-county",
 			"name": "Delgado & Sons",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -266,7 +266,7 @@
 			"set": "vicedale-county",
 			"name": "RON Stop'N'Snack - Balsero 1",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -274,7 +274,7 @@
 			"set": "vicedale-county",
 			"name": "RON Stop'N'Snack - Balsero 2",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": [],
 			"aliases": ["RON Stop'N'Snack - Balerso 2"]
 		},
@@ -283,7 +283,7 @@
 			"set": "vicedale-county",
 			"name": "Globe Oil Food Center - Crosstown",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -304,7 +304,7 @@
 			"set": "vicedale-county",
 			"name": "XYZ Market",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -312,7 +312,7 @@
 			"set": "vicedale-county",
 			"name": "Xero Food Mart - Crosstown",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -320,7 +320,7 @@
 			"set": "vicedale-county",
 			"name": "Emilio's Auto Center Food Store",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -328,7 +328,7 @@
 			"set": "vicedale-county",
 			"name": "Rico's Convenience Store",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -336,7 +336,7 @@
 			"set": "vicedale-county",
 			"name": "Xero Food Mart - Rockridge",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -344,7 +344,7 @@
 			"set": "vicedale-county",
 			"name": "Blessed Food Market",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -352,7 +352,7 @@
 			"set": "vicedale-county",
 			"name": "Vetiver Minimarket",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -360,7 +360,7 @@
 			"set": "vicedale-county",
 			"name": "247 - Bayside",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -368,7 +368,7 @@
 			"set": "vicedale-county",
 			"name": "Xero Food Mart - La Perle",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -376,7 +376,7 @@
 			"set": "vicedale-county",
 			"name": "RON Stop'N'Snack - Bayside",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -384,7 +384,7 @@
 			"set": "vicedale-county",
 			"name": "247 - Washington Beach",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -392,7 +392,7 @@
 			"set": "vicedale-county",
 			"name": "RON Stop'N'Snack - Washington Beach",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -400,7 +400,7 @@
 			"set": "vicedale-county",
 			"name": "A&L Surf Mart",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -408,7 +408,7 @@
 			"set": "vicedale-county",
 			"name": "247 - Ocean Beach",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -416,7 +416,7 @@
 			"set": "vicedale-county",
 			"name": "LTD Food Mart - Ocean Beach",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -424,7 +424,7 @@
 			"set": "vicedale-county",
 			"name": "!Superprecios! Market",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": [],
 			"aliases": ["!Superprecious! Market"]
 		},
@@ -433,7 +433,7 @@
 			"set": "leonard-county",
 			"name": "Xero Food Mart - Belville",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -441,7 +441,7 @@
 			"set": "leonard-county",
 			"name": "247 - Belville",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -449,7 +449,7 @@
 			"set": "leonard-county",
 			"name": "Alpha Convenience Store - Belville",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -457,7 +457,7 @@
 			"set": "leonard-county",
 			"name": "Xero Food Mart - Waning Sands",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -465,7 +465,7 @@
 			"set": "leonard-county",
 			"name": "247 - Waning Sands",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -473,7 +473,7 @@
 			"set": "kelly-county",
 			"name": "Xero Food Mart - Buckskin Swamp 1",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -481,7 +481,7 @@
 			"set": "kelly-county",
 			"name": "Xero Food Mart - Buckskin Swamp 2",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -489,7 +489,7 @@
 			"set": "kelly-county",
 			"name": "Xero Food Mart - South Kelly County",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -497,7 +497,7 @@
 			"set": "kelly-county",
 			"name": "Emerald Springs Country Store",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -505,7 +505,7 @@
 			"set": "kelly-county",
 			"name": "Tucker's Citrus Farms",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -513,7 +513,7 @@
 			"set": "kelly-county",
 			"name": "247 - Emerald Springs",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -521,7 +521,7 @@
 			"set": "kelly-county",
 			"name": "Xero Food Mart - Ambrosia",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -529,7 +529,7 @@
 			"set": "kelly-county",
 			"name": "Cane Grocery",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -537,7 +537,7 @@
 			"set": "kelly-county",
 			"name": "Bunch Farms Country Store",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -545,7 +545,7 @@
 			"set": "kelly-county",
 			"name": "Alpha Convenience Store - Gellhorn",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -570,7 +570,7 @@
 			"set": "kelly-county",
 			"name": "247 - Port Gellhorn",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -578,7 +578,7 @@
 			"set": "kelly-county",
 			"name": "Dale's Shopwell",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -586,7 +586,7 @@
 			"set": "kelly-county",
 			"name": "Eager Beaver Express",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -594,7 +594,7 @@
 			"set": "lummox-county",
 			"name": "Huck's Pump N Go",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -615,7 +615,7 @@
 			"set": "lummox-county",
 			"name": "Redshaw's General Store",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -623,7 +623,7 @@
 			"set": "lummox-county",
 			"name": "247 - Millport",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -631,7 +631,7 @@
 			"set": "lummox-county",
 			"name": "Xero Food Mart - Millport",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -639,7 +639,7 @@
 			"set": "lummox-county",
 			"name": "Trotman's Supermarket",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		}
 	]
