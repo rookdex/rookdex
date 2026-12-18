@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { type FixtureInput, game, ign, ignNordic, radar, validInput } from "../test/seed-fixture"
 import {
 	buildSeed,
+	ciGapsErrors,
 	ciShippedErrors,
 	gapsListErrors,
 	parseShipped,
@@ -725,6 +726,46 @@ describe("gapsListErrors (item descriptions spec §4)", () => {
 	it("names a line that is not an id, with this file's name", () => {
 		expect(gapsListErrors("Animals/Gull\nanimals/gull\nanimals/pelican\n", items)).toEqual([
 			'missing-descriptions.txt: "Animals/Gull" is not an id',
+		])
+	})
+})
+
+describe("ciGapsErrors (item descriptions spec §5)", () => {
+	const mainShipped = "# ids\nanimals/gull\nanimals/heron\nanimals/pelican\n"
+	const mainGaps = "# gaps\nanimals/gull\n"
+	const seed = [
+		{ id: "animals/egret" },
+		{ id: "animals/gull" },
+		{ id: "animals/heron" },
+		{ id: "animals/pelican" },
+	]
+
+	it("lets a new item join the list", () => {
+		expect(ciGapsErrors(mainGaps, "animals/egret\nanimals/gull\n", mainShipped, seed)).toEqual([])
+	})
+	it("stops a shipped item with a description from joining", () => {
+		expect(ciGapsErrors(mainGaps, "animals/gull\nanimals/heron\n", mainShipped, seed)).toEqual([
+			"animals/heron: shipped with a description, so it can't join missing-descriptions.txt; keep its description",
+		])
+	})
+	it("lets an id leave the list", () => {
+		expect(ciGapsErrors(mainGaps, "# gaps\n", mainShipped, seed)).toEqual([])
+	})
+	it("stops a new item that replaces a shipped id with a description", () => {
+		const renamed = [...seed, { id: "animals/great-heron", replaces: ["animals/heron"] }]
+		expect(
+			ciGapsErrors(mainGaps, "animals/great-heron\nanimals/gull\n", mainShipped, renamed)
+		).toEqual([
+			"animals/great-heron: replaces animals/heron, which shipped off missing-descriptions.txt; write a description for animals/great-heron (this also fires when animals/heron was retired without one)",
+		])
+	})
+	it("lets a new item replace an id that was on main's list", () => {
+		const renamed = [...seed, { id: "animals/laughing-gull", replaces: ["animals/gull"] }]
+		expect(ciGapsErrors(mainGaps, "animals/laughing-gull\n", mainShipped, renamed)).toEqual([])
+	})
+	it("still holds when main's list has no ids left", () => {
+		expect(ciGapsErrors("# gaps\n", "animals/heron\n", mainShipped, seed)).toEqual([
+			"animals/heron: shipped with a description, so it can't join missing-descriptions.txt; keep its description",
 		])
 	})
 })

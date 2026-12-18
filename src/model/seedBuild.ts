@@ -582,3 +582,34 @@ export function gapsListErrors(
 			.map((item) => `${item.id}: no description; add it to ${GAPS_FILE} or write one`),
 	]
 }
+
+/** Item descriptions spec §5, the ratchet: an id that joins the gaps list (on this branch's list,
+ *  not on main's) must not be on main's shipped-ids.txt, or a shipped item would be losing its
+ *  description. A joining item that replaces a shipped id that was off main's list fails too, so
+ *  retiring a described item and adding its twin without one can't get past. Unlike
+ *  ciShippedErrors, empty main text does not skip: the workflow passes GAPS_FILE_ADDED for the
+ *  one PR that adds the file, and the caller skips on that flag alone. */
+export function ciGapsErrors(
+	mainGaps: string,
+	headGaps: string,
+	mainShipped: string,
+	headSeed: readonly { id: string; replaces?: string[] }[]
+): string[] {
+	const onMainList = new Set(parseShipped(mainGaps, GAPS_FILE).ids)
+	const shipped = new Set(parseShipped(mainShipped).ids)
+	const replaces = new Map(headSeed.map((item) => [item.id, item.replaces ?? []]))
+	return parseShipped(headGaps, GAPS_FILE)
+		.ids.filter((id) => !onMainList.has(id))
+		.flatMap((id) => {
+			if (shipped.has(id))
+				return [
+					`${id}: shipped with a description, so it can't join ${GAPS_FILE}; keep its description`,
+				]
+			return (replaces.get(id) ?? [])
+				.filter((old) => shipped.has(old) && !onMainList.has(old))
+				.map(
+					(old) =>
+						`${id}: replaces ${old}, which shipped off ${GAPS_FILE}; write a description for ${id} (this also fires when ${old} was retired without one)`
+				)
+		})
+}
