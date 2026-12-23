@@ -1,76 +1,87 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { FILL_FIRST, FILL_STEP, useFill } from "./useFill"
+import { scrollNear, stubIntersection, watchedMargins } from "../../test/intersection"
+import { FILL_AHEAD, FILL_FIRST, FILL_STEP, useFill } from "./useFill"
 
 beforeEach(() => {
-	vi.useFakeTimers()
+	stubIntersection()
 })
 
 afterEach(() => {
+	vi.unstubAllGlobals()
 	vi.useRealTimers()
 })
 
-/** Runs one scheduled slice and the render it causes. */
-const nextSlice = () => act(() => vi.advanceTimersToNextTimer())
+/** The hook with its sentinel in place, as the tracker renders it after the last card. */
+function fill(total: number, view = "all") {
+	const hook = renderHook(({ total, view }) => useFill(total, view), {
+		initialProps: { total, view },
+	})
+	act(() => hook.result.current.sentinel(document.createElement("div")))
+	return hook
+}
 
 describe("useFill", () => {
-	it("renders the first screen at once, then one slice per idle turn until every card is in", () => {
-		const total = FILL_FIRST + FILL_STEP + 5
-		const { result } = renderHook(() => useFill(total, true))
-		expect(result.current).toMatchObject({ limit: FILL_FIRST, full: false })
-		nextSlice()
-		expect(result.current).toMatchObject({ limit: FILL_FIRST + FILL_STEP, full: false })
-		nextSlice()
-		expect(result.current.full).toBe(true)
-		expect(result.current.limit).toBeGreaterThanOrEqual(total)
+	it("renders the first screen, then one step each time the end of the list comes within reach", () => {
+		const { result } = fill(FILL_FIRST + FILL_STEP + 5)
+		expect(result.current.limit).toBe(FILL_FIRST)
+		expect(watchedMargins()).toEqual([FILL_AHEAD])
+		scrollNear()
+		expect(result.current.limit).toBe(FILL_FIRST + FILL_STEP)
+		scrollNear()
+		expect(result.current.limit).toBe(FILL_FIRST + 2 * FILL_STEP)
+		// Every card is in: nothing is watched any more.
+		expect(watchedMargins()).toEqual([])
 	})
 
-	it("is full at once when the list fits the first screen", () => {
-		const { result } = renderHook(() => useFill(3, true))
-		expect(result.current.full).toBe(true)
+	it("never renders more on its own while the reader stays at the top", () => {
+		vi.useFakeTimers()
+		const { result } = fill(FILL_FIRST * 10)
+		act(() => vi.runAllTimers())
+		expect(result.current.limit).toBe(FILL_FIRST)
 	})
 
-	it("is not full while a chunk is still on its way, even when every card so far is in", () => {
-		const { result } = renderHook(() => useFill(3, false))
-		expect(result.current.full).toBe(false)
+	it("watches nothing when the list fits the first screen", () => {
+		const { result } = fill(3)
+		expect(result.current.limit).toBe(FILL_FIRST)
+		expect(watchedMargins()).toEqual([])
 	})
 
-	// A search typed during the fill and cleared again must not render the rest in one long task.
-	it("goes on in slices when the list narrows and widens again", () => {
-		const { result, rerender } = renderHook(({ total }) => useFill(total, true), {
-			initialProps: { total: FILL_FIRST * 10 },
-		})
-		rerender({ total: 3 })
-		expect(result.current).toMatchObject({ limit: FILL_FIRST, full: true })
-		rerender({ total: FILL_FIRST * 10 })
-		expect(result.current).toMatchObject({ limit: FILL_FIRST, full: false })
-		nextSlice()
+	// A tile tap on a list scrolled far would otherwise render a thousand cards in one task.
+	it("starts again at the first screen when the view changes", () => {
+		const { result, rerender } = fill(FILL_FIRST * 10)
+		scrollNear()
+		scrollNear()
+		expect(result.current.limit).toBe(FILL_FIRST + 2 * FILL_STEP)
+		rerender({ total: FILL_FIRST * 10, view: "vehicles" })
+		expect(result.current.limit).toBe(FILL_FIRST)
+		// New cards from a chunk that lands are the same view: the limit stays.
+		scrollNear()
+		rerender({ total: FILL_FIRST * 12, view: "vehicles" })
 		expect(result.current.limit).toBe(FILL_FIRST + FILL_STEP)
 	})
 
-	it("renders every card at once when asked to", () => {
-		const { result } = renderHook(() => useFill(FILL_FIRST * 10, true))
-		act(() => result.current.all())
-		expect(result.current).toMatchObject({ limit: Number.POSITIVE_INFINITY, full: true })
-		expect(vi.getTimerCount()).toBe(0)
+	it("renders through to a card deep in the list when asked, and never less", () => {
+		const { result } = fill(FILL_FIRST * 10)
+		act(() => result.current.reach(300))
+		expect(result.current.limit).toBe(300)
+		act(() => result.current.reach(10))
+		expect(result.current.limit).toBe(300)
+		scrollNear()
+		expect(result.current.limit).toBe(300 + FILL_STEP)
 	})
 
-	it("keeps filling as later chunks add cards before the list has settled", () => {
-		const { result, rerender } = renderHook(({ total, settled }) => useFill(total, settled), {
-			initialProps: { total: 3, settled: false },
-		})
-		act(() => vi.runAllTimers())
-		expect(result.current.limit).toBe(FILL_FIRST)
-		rerender({ total: FILL_FIRST + 1, settled: true })
-		expect(result.current).toMatchObject({ limit: FILL_FIRST, full: false })
-		nextSlice()
-		expect(result.current.full).toBe(true)
+	it("renders every card in a browser without IntersectionObserver", () => {
+		vi.stubGlobal("IntersectionObserver", undefined)
+		const { result } = renderHook(() => useFill(FILL_FIRST * 10, "all"))
+		expect(result.current.limit).toBe(Number.POSITIVE_INFINITY)
 	})
 
-	it("stops scheduling when it unmounts", () => {
-		const { unmount } = renderHook(() => useFill(FILL_FIRST * 3, true))
+	it("stops watching when it unmounts", () => {
+		const { unmount } = fill(FILL_FIRST * 3)
+		expect(watchedMargins()).toHaveLength(1)
 		unmount()
-		expect(vi.getTimerCount()).toBe(0)
+		expect(watchedMargins()).toEqual([])
 	})
 })

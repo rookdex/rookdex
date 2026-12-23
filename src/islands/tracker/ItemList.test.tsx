@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import { translator } from "../../i18n"
 import type { TrackItem } from "../../model/trackItems"
-import { ItemList } from "./ItemList"
+import { cardsThrough, ItemList, listCards } from "./ItemList"
 
 const { t } = translator("en")
 const card = (n: number): TrackItem => ({
@@ -53,6 +53,38 @@ function list(limit: number, extra: TrackItem[] = []) {
 	)
 }
 
+/** A list with no chips and no cut, for checking the order cards render in. */
+function listProps(
+	items: TrackItem[],
+	order: string[],
+	groupMeta: Map<string, { sets: { id: string }[] }>
+) {
+	return {
+		items,
+		records: {},
+		disabled: false,
+		categoryLabel: (id: string) => id,
+		groupLabel: (id: string) => id,
+		categoryCounts: {},
+		groupCounts: {},
+		groupMeta,
+		setCounts: {},
+		query: "",
+		setLabel: (id: string) => id,
+		onToggle: vi.fn(),
+		order,
+		chips: new Map<string, string[]>(),
+		groups: [],
+		onToggleGroup: vi.fn(),
+		setChips: new Map(),
+		sets: [],
+		onToggleSet: vi.fn(),
+		dexHref: "/en/dex/",
+		limit: Number.POSITIVE_INFINITY,
+		t,
+	}
+}
+
 describe("ItemList cut at the fill limit", () => {
 	it("renders the cards before the cut only", () => {
 		list(2)
@@ -82,6 +114,48 @@ describe("ItemList cut at the fill limit", () => {
 		list(0)
 		expect(screen.queryByRole("heading", { level: 2, name: "collections" })).toBeNull()
 		expect(screen.getByRole("heading", { level: 2, name: "animals" })).toBeTruthy()
+	})
+})
+
+describe("listCards and cardsThrough (tracker scale)", () => {
+	const typed = (n: number, set?: string): TrackItem => ({ ...card(n), set })
+	const meta = new Map([
+		["collections/collectible-cards", { sets: [{ id: "flamingos" }, { id: "gators" }] }],
+	])
+	// Out of list order on purpose: a gator, a loose card, a flamingo, a retired card, then a bird.
+	const items = [
+		typed(1, "gators"),
+		typed(2),
+		typed(3, "flamingos"),
+		{ ...card(4), retired: true },
+		bird,
+	]
+	const flat = (order: string[]) =>
+		listCards(items, order, meta).flatMap(({ groups }) =>
+			groups.flatMap(({ sections }) => sections.flatMap((s) => s.items.map((i) => i.id)))
+		)
+
+	it("puts the cards in the list's order: categories by `order`, loose cards first, then each set", () => {
+		expect(flat(["animals", "collections"])).toEqual([
+			"wildlife/pelican",
+			"collections/card-2",
+			"collections/card-3",
+			"collections/card-1",
+		])
+	})
+
+	it("matches the order the list renders", () => {
+		render(<ItemList {...listProps(items, ["animals", "collections"], meta)} />)
+		const rendered = screen.getAllByRole("checkbox").map((box) => box.id.slice("item-".length))
+		expect(rendered).toEqual(flat(["animals", "collections"]))
+	})
+
+	it("counts the cards up to and including a card, or 0 for one the list does not show", () => {
+		const cards = listCards(items, ["animals", "collections"], meta)
+		expect(cardsThrough(cards, "wildlife/pelican")).toBe(1)
+		expect(cardsThrough(cards, "collections/card-1")).toBe(4)
+		expect(cardsThrough(cards, "collections/card-4")).toBe(0)
+		expect(cardsThrough(listCards(items, ["collections"], meta), "wildlife/pelican")).toBe(0)
 	})
 })
 

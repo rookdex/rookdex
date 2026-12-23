@@ -110,6 +110,7 @@ describe("Tap rules (filters spec §2)", () => {
 			query: "",
 			scroll: 0,
 			several: true,
+			cards: 1,
 		})
 		first.unmount()
 		window.history.replaceState(null, "", "/en/tracker/")
@@ -131,7 +132,7 @@ describe("Type chips (filters spec §3)", () => {
 		expect(param("set")).toBe("collections/collectible-cards/gators")
 		press(/^gators,/)
 		expect(names()).toHaveLength(3)
-		expect(status()).toHaveTextContent("Showing Collections: Collectible Cards")
+		expect(status()).toHaveTextContent("Showing Collections: collectible-cards")
 	})
 
 	it("changing the category clears its groups and types", async () => {

@@ -2,44 +2,66 @@ import { useCallback, useEffect, useState } from "react"
 
 /** Cards in the first render: more than the widest, tallest screen shows at once. */
 export const FILL_FIRST = 48
-/** Cards per later slice: small enough that one slice stays under a 50 ms task on a slow phone. */
+/** Cards added each time the reader nears the end: small enough to stay one short task on a slow phone. */
 export const FILL_STEP = 48
+/** The next cards render while the end of the list is still a screen below the viewport. */
+export const FILL_AHEAD = "0px 0px 100% 0px"
 
-/** Runs `work` when the browser is idle, or on the next turn where it has no idle callback (Safari). */
-function whenIdle(work: () => void): () => void {
-	if (typeof requestIdleCallback === "function") {
-		// The timeout keeps the fill going on a page that is never idle for long.
-		const id = requestIdleCallback(work, { timeout: 200 })
-		return () => cancelIdleCallback(id)
-	}
-	const id = setTimeout(work, 0)
-	return () => clearTimeout(id)
+export interface Fill {
+	/** How many cards the list renders, in list order. */
+	limit: number
+	/** For the element after the last card. Once it comes within a screen of the viewport, more render. */
+	sentinel: (element: Element | null) => void
+	/** Renders at least `count` cards in the next render: a spot deep in the list (a saved scroll,
+	 *  a #item- hash, a Last found jump). Wrapped in flushSync where the card must be in at once. */
+	reach: (count: number) => void
 }
 
+const canObserve = () => typeof IntersectionObserver === "function"
+
 /**
- * How many cards the list renders. Rendering every card in one go was one long task that kept a
- * phone from answering taps, so the first screen renders at once and the rest follow in slices
- * while the browser is idle. Every card is in the DOM about a second after load, so the browser's
- * find, screen readers and every jump still reach all of them.
+ * How many cards the list renders (tracker scale). Rendering every card on load, even in idle
+ * slices, kept a phone busy for seconds once the seed passed 2,000 items, and put the tracker under
+ * its Lighthouse floor. Now the first screen renders at once and the rest follow as the reader
+ * scrolls toward them: an IntersectionObserver watches an element after the last card, and each
+ * time it comes within a screen of the viewport, one more step renders. Nothing here reads the
+ * layout; the observer reports after the browser has laid the page out.
  *
- * `total` is the cards the list shows now; `settled` is true once no chunk is on its way. `full`
- * is true once every shown card is rendered and the list has settled. The limit only grows, one
- * slice at a time, so a search typed during the fill and cleared again goes on in slices rather
- * than rendering the rest in one task. `all` renders every card in the next render, for a spot
- * deep in the list: a saved scroll, a #item- hash, or a jump the reader asked for (wrapped in
- * flushSync there, so the card is in when it returns).
+ * `total` is the cards the list shows now. `view` names what the list shows (tiles, chips, types,
+ * search and Hide found): a new view is a new list, so it starts again at the first screen, and a
+ * tile tap never renders a thousand cards because the last view was scrolled far.
+ *
+ * A browser without IntersectionObserver renders every card, as the tracker did before.
  */
-export function useFill(
-	total: number,
-	settled: boolean
-): { limit: number; full: boolean; all: () => void } {
-	const [limit, setLimit] = useState(FILL_FIRST)
-	const all = useCallback(() => setLimit(Number.POSITIVE_INFINITY), [])
-	const done = limit >= total
-	// Runs again after each slice (a new limit), so the next slice is scheduled once this one is in.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `limit` is the trigger for the next slice
+export function useFill(total: number, view: string): Fill {
+	const [state, setState] = useState({ view, limit: FILL_FIRST })
+	let { limit } = state
+	if (state.view !== view) {
+		// Set while rendering, React's pattern for state that follows props, so no frame renders the
+		// new view with the old limit.
+		limit = FILL_FIRST
+		setState({ view, limit })
+	}
+	const [sentinel, setSentinel] = useState<Element | null>(null)
+	const more = limit < total
+	// Observed afresh after each step (a new limit): an observer reports once on observe(), so a
+	// sentinel still within reach after a step reports again and the next step follows.
 	useEffect(() => {
-		if (!done) return whenIdle(() => setLimit((n) => n + FILL_STEP))
-	}, [limit, done])
-	return { limit, full: done && settled, all }
+		if (!more || !sentinel || !canObserve()) return
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return
+				observer.disconnect()
+				setState((old) => (old.limit === limit ? { ...old, limit: limit + FILL_STEP } : old))
+			},
+			{ rootMargin: FILL_AHEAD }
+		)
+		observer.observe(sentinel)
+		return () => observer.disconnect()
+	}, [more, sentinel, limit])
+	const reach = useCallback(
+		(count: number) => setState((old) => (count > old.limit ? { ...old, limit: count } : old)),
+		[]
+	)
+	return { limit: canObserve() ? limit : Number.POSITIVE_INFINITY, sentinel: setSentinel, reach }
 }

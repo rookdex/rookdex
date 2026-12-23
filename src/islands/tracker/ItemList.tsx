@@ -2,11 +2,18 @@ import { memo, useCallback, useLayoutEffect, useRef, useState } from "react"
 import type { Translate } from "../../i18n"
 import { barFill } from "../../model/percent"
 import { itemReportUrl } from "../../model/report"
-import { type Listed, listedNote, type SetMeta, setKey, setSections } from "../../model/sets"
+import {
+	type Listed,
+	listedNote,
+	type SetMeta,
+	type SetSection,
+	setKey,
+	setSections,
+} from "../../model/sets"
 import { type Count, groupKey, type Records } from "../../model/stats"
 import { dexStatus } from "../../model/status"
 import type { SetRow } from "../../model/tracker"
-import { categoryIds, groupItems, type TrackItem } from "../../model/trackItems"
+import { groupItems, type TrackItem } from "../../model/trackItems"
 import { NAME_SLOT, Named } from "../Named"
 import { ChipRow } from "./ChipRow"
 import { BookIcon, ChevronIcon, categoryIcon, FlagIcon } from "./icons"
@@ -14,6 +21,58 @@ import { useCut } from "./useCut"
 import { usePanel } from "./usePanel"
 
 const none: Count = { done: 0, total: 0 }
+
+/** One category's cards as the list renders them: its groups in item order, each cut into the
+ *  run outside any set and then its sets (`setSections`). */
+export interface CategoryCards {
+	category: string
+	groups: { group: string; sections: SetSection<TrackItem>[] }[]
+}
+
+/**
+ * The shown cards in the order the list renders them, by category in `order`. Retired items are
+ * left out. The list renders from it, and every jump that renders through to a card counts with
+ * it (`cardsThrough`), so both agree on where a card sits.
+ */
+export function listCards(
+	items: readonly TrackItem[],
+	order: readonly string[],
+	groupMeta: ReadonlyMap<string, { sets: SetMeta[] }>
+): CategoryCards[] {
+	const byCategory = new Map<string, TrackItem[]>()
+	for (const item of items) {
+		if (item.retired) continue
+		const list = byCategory.get(item.category)
+		if (list) list.push(item)
+		else byCategory.set(item.category, [item])
+	}
+	return order.flatMap((category) => {
+		const list = byCategory.get(category)
+		if (!list) return []
+		const groups = [...groupItems(list)].map(([group, groupList]) => ({
+			group,
+			sections: setSections(groupList, groupMeta.get(groupKey(category, group))?.sets ?? []),
+		}))
+		return [{ category, groups }]
+	})
+}
+
+/** How many cards the list renders up to and including the card for `id`, or 0 when the list
+ *  does not show it. */
+export function cardsThrough(cards: readonly CategoryCards[], id: string): number {
+	let count = 0
+	for (const { groups } of cards) {
+		for (const { sections } of groups) {
+			for (const { items } of sections) {
+				for (const item of items) {
+					count++
+					if (item.id === id) return count
+				}
+			}
+		}
+	}
+	return 0
+}
 
 interface Props {
 	items: TrackItem[]
@@ -49,7 +108,7 @@ interface Props {
 	dexHref: string
 	/** "en" on a page that is not English: seed text stays English. */
 	itemLang?: "en"
-	/** How many cards to render, in list order (`useFill`); the rest follow in later renders. */
+	/** How many cards to render, in list order (`useFill`); the rest follow as the reader scrolls. */
 	limit: number
 	t: Translate
 }
@@ -81,7 +140,7 @@ export function ItemList({
 	t,
 }: Props) {
 	// The tracker passes new functions on every render. The rows get stable ones that call the
-	// latest, so a tick or a new slice re-renders only the rows whose own props changed. A row
+	// latest, so a tick or a new step re-renders only the rows whose own props changed. A row
 	// re-renders for its own props alone, so it assumes `t` is fixed for the page (one locale).
 	const latest = useRef({ onToggle, t })
 	useLayoutEffect(() => {
@@ -122,25 +181,24 @@ export function ItemList({
 	const listedText = (note: Listed | null) =>
 		note && <p className="item-listed">{t("tracker.listed", note)}</p>
 
-	const live = items.filter((item) => !item.retired)
-	const withCards = new Set(categoryIds(live))
+	const cards = new Map(listCards(items, order, groupMeta).map((c) => [c.category, c.groups]))
 	const typeRows = (category: string) =>
 		[...setChips.values()].filter((row) => row.category === category)
 	// A category with a chip or type row keeps its title and rows when no card is left (R17), so a
 	// press never unmounts the chip that has focus.
 	const hasRow = (id: string) => chips.has(id) || typeRows(id).length > 0
-	const sections = order.filter((id) => withCards.has(id) || hasRow(id))
+	const sections = order.filter((id) => cards.has(id) || hasRow(id))
 	if (sections.length === 0) return <p className="item-empty">{t("tracker.empty")}</p>
 
 	const countText = (count: Count = none) =>
 		t("tracker.count", { done: count.done, total: count.total })
 
 	// Cards still to render in this pass. The list is cut after the `limit`th card, and a category
-	// or group with no card before the cut waits for a later slice, heading and all. A category with
-	// a chip or type row always renders its title and rows, cards or not, so a chip press during the fill
-	// never unmounts the chip that has focus (R17); only its cards wait. Such a row past the cut
-	// moves down as earlier cards fill in. The maps below run in list order, so each call takes the
-	// next cards.
+	// or group with no card before the cut waits until the reader scrolls near it, heading and all.
+	// A category with a chip or type row always renders its title and rows, cards or not, so a chip
+	// press never unmounts the chip that has focus (R17); only its cards wait. Such a row past the
+	// cut moves down as earlier cards render. The maps below run in list order, so each call takes
+	// the next cards.
 	let left = limit
 	const take = (list: TrackItem[]) => {
 		const kept = list.slice(0, Math.max(left, 0))
@@ -192,81 +250,79 @@ export function ItemList({
 								t={t}
 							/>
 						))}
-						{withCards.has(category) && left > 0 && (
+						{cards.has(category) && left > 0 && (
 							<div className="item-groups">
-								{[...groupItems(live.filter((item) => item.category === category))].map(
-									([group, groupList]) => {
-										const meta = groupMeta.get(groupKey(category, group))
-										const groupCount = groupCounts[groupKey(category, group)]
-										const parts = setSections(groupList, meta?.sets ?? []).flatMap((section) => {
-											const kept = take(section.items)
-											return kept.length > 0 ? [{ ...section, items: kept }] : []
-										})
-										if (parts.length === 0) return null
-										return (
-											<section
-												key={group}
-												className="item-group"
-												aria-labelledby={`group-${category}/${group}`}
-											>
-												<div className="group-head">
-													{/* A slash is valid in an HTML id and cannot appear in a slug, so no two ids collide. */}
-													<h3 id={`group-${category}/${group}`}>{groupLabel(group)}</h3>
-													<span className="group-count">{countText(groupCount)}</span>
-													{listedText(listedNote(groupCount?.total ?? 0, meta?.total))}
-												</div>
-												{parts.map((section) => {
-													const rows = (
-														<ul key={section.set ? undefined : "loose"}>
-															{section.items.map((item) => (
-																<ItemRow
-																	key={item.id}
-																	item={item}
-																	done={records[item.id]?.done ?? false}
-																	disabled={disabled}
-																	groupName={groupLabel(group)}
-																	onToggle={rowToggle}
-																	dexHref={dexHref}
-																	itemLang={itemLang}
-																	t={rowT}
-																/>
-															))}
-														</ul>
-													)
-													if (!section.set) return rows
-													const key = setKey(category, group, section.set.id)
-													const count = setCounts[key] ?? none
-													return (
-														<details
-															key={key}
-															id={`set-${key}`}
-															className="item-set"
-															open={!closed.has(key)}
-															onToggle={(event) => onSetToggle(key, event.currentTarget.open)}
-														>
-															<summary>
-																<h4>{setLabel(section.set.id)}</h4>
-																{/* A set whose items are all uncounted (Ultimate items for a profile with
+								{(cards.get(category) ?? []).map(({ group, sections: groupSections }) => {
+									const meta = groupMeta.get(groupKey(category, group))
+									const groupCount = groupCounts[groupKey(category, group)]
+									const parts = groupSections.flatMap((section) => {
+										const kept = take(section.items)
+										return kept.length > 0 ? [{ ...section, items: kept }] : []
+									})
+									if (parts.length === 0) return null
+									return (
+										<section
+											key={group}
+											className="item-group"
+											aria-labelledby={`group-${category}/${group}`}
+										>
+											<div className="group-head">
+												{/* A slash is valid in an HTML id and cannot appear in a slug, so no two ids collide. */}
+												<h3 id={`group-${category}/${group}`}>{groupLabel(group)}</h3>
+												<span className="group-count">{countText(groupCount)}</span>
+												{listedText(listedNote(groupCount?.total ?? 0, meta?.total))}
+											</div>
+											{parts.map((section) => {
+												const rows = (
+													<ul key={section.set ? undefined : "loose"}>
+														{section.items.map((item) => (
+															<ItemRow
+																key={item.id}
+																item={item}
+																done={records[item.id]?.done ?? false}
+																disabled={disabled}
+																groupName={groupLabel(group)}
+																onToggle={rowToggle}
+																dexHref={dexHref}
+																itemLang={itemLang}
+																t={rowT}
+															/>
+														))}
+													</ul>
+												)
+												if (!section.set) return rows
+												const key = setKey(category, group, section.set.id)
+												const count = setCounts[key] ?? none
+												return (
+													<details
+														key={key}
+														id={`set-${key}`}
+														className="item-set"
+														open={!closed.has(key)}
+														onToggle={(event) => onSetToggle(key, event.currentTarget.open)}
+													>
+														<summary>
+															<h4>{setLabel(section.set.id)}</h4>
+															{/* A set whose items are all uncounted (Ultimate items for a profile with
 																    no choice) has nothing to count. */}
-																{count.total > 0 && (
-																	<>
-																		<span className="set-count">{countText(count)}</span>
-																		<span className="set-bar" aria-hidden="true">
-																			<span className="set-fill" style={barFill(count)} />
-																		</span>
-																	</>
-																)}
-																<ChevronIcon />
-															</summary>
-															{listedText(listedNote(count.total, section.set.total))}
-															{rows}
-														</details>
-													)
-												})}
-											</section>
-										)
-									}
-								)}
+															{count.total > 0 && (
+																<>
+																	<span className="set-count">{countText(count)}</span>
+																	<span className="set-bar" aria-hidden="true">
+																		<span className="set-fill" style={barFill(count)} />
+																	</span>
+																</>
+															)}
+															<ChevronIcon />
+														</summary>
+														{listedText(listedNote(count.total, section.set.total))}
+														{rows}
+													</details>
+												)
+											})}
+										</section>
+									)
+								})}
 							</div>
 						)}
 					</section>
@@ -291,7 +347,7 @@ interface RowProps {
  * The icon-lead card (tracker refresh spec §5.1). The label's ::after covers the card, so a tap
  * anywhere toggles the one real checkbox; the footer icons sit above that layer. When the clamp
  * cuts the description, a chevron in the footer opens the full text in a panel over the card.
- * Memoized: a tick or a new slice re-renders only the cards whose own props changed.
+ * Memoized: a tick or a new step re-renders only the cards whose own props changed.
  */
 const ItemRow = memo(function ItemRow({
 	item,

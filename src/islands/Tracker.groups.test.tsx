@@ -228,6 +228,7 @@ describe("Remembered filters (leave the tracker and come back)", () => {
 			query: "bike",
 			scroll: 0,
 			several: false,
+			cards: 1,
 		})
 	})
 
