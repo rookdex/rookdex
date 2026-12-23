@@ -161,6 +161,22 @@ describe("hosts and deploy (SEO spec §4.5, §4.6)", () => {
 		expect(majors.length).toBeGreaterThanOrEqual(6)
 		expect(new Set(majors).size).toBe(1)
 	})
+
+	it("feeds main's gaps list to the shipped-ids check, and only an added file skips the ratchet", () => {
+		const workflow = read(".github/workflows/ci.yml").replace(/\r\n/g, "\n")
+		const job = workflow.slice(workflow.indexOf("\n  shipped-ids:\n"))
+		expect(job).toContain(
+			'git show origin/main:src/seed/missing-descriptions.txt > "$RUNNER_TEMP/main-gaps.txt"'
+		)
+		// biome-ignore lint/suspicious/noTemplateCurlyInString: a literal GitHub Actions expression
+		expect(job).toContain("MAIN_GAPS: ${{ runner.temp }}/main-gaps.txt")
+		// The flag is set in one place: the branch where this PR adds the file.
+		const added = job.slice(job.indexOf("grep -qxF src/seed/missing-descriptions.txt"))
+		expect(added.split("\n          else\n")[0]).toContain(
+			'echo "GAPS_FILE_ADDED=1" >> "$GITHUB_ENV"'
+		)
+		expect(job.match(/GAPS_FILE_ADDED=1/g)).toHaveLength(1)
+	})
 })
 
 // Dependabot's cooldown has no semver keys for these ecosystems (docs:

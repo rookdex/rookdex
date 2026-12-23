@@ -65,14 +65,19 @@ function byName(a: SeedItem, b: SeedItem): number {
 	return collator.compare(sortKey(a.name), sortKey(b.name))
 }
 
-export function parseShipped(text: string): { ids: string[]; errors: string[] } {
+/** A list of ids, one per line: shipped-ids.txt and missing-descriptions.txt share the format.
+ *  `#` lines and blank lines are skipped; `trim` also drops a byte order mark. */
+export function parseShipped(
+	text: string,
+	file = "shipped-ids.txt"
+): { ids: string[]; errors: string[] } {
 	const ids: string[] = []
 	const errors: string[] = []
 	for (const raw of text.split(/\r?\n/)) {
 		const line = raw.trim()
 		if (line === "" || line.startsWith("#")) continue
 		if (idSchema.safeParse(line).success) ids.push(line)
-		else errors.push(`shipped-ids.txt: "${line}" is not an id`)
+		else errors.push(`${file}: "${line}" is not an id`)
 	}
 	return { ids, errors }
 }
@@ -545,4 +550,66 @@ export function ciShippedErrors(
 ): string[] {
 	if (mainText.trim() === "") return []
 	return shippedIdErrors(parseShipped(mainText).ids, parseShipped(headText).ids, seed)
+}
+
+export const GAPS_FILE = "missing-descriptions.txt"
+
+/** Item descriptions spec §4: the gaps list names exactly the live items without a description,
+ *  once each, sorted by code point. Writing a description forces its id off in the same PR. */
+export function gapsListErrors(
+	text: string,
+	items: readonly { id: string; retired?: boolean; description?: string }[]
+): string[] {
+	const { ids, errors } = parseShipped(text, GAPS_FILE)
+	const byId = new Map(items.map((item) => [item.id, item]))
+	const listed = new Set(ids)
+	return [
+		...errors,
+		...duplicates(ids).map((id) => `${GAPS_FILE}: ${id} is listed twice`),
+		...ids.flatMap((id, i) =>
+			i > 0 && ids[i - 1] > id ? [`${GAPS_FILE}: ${id} is out of order; keep the list sorted`] : []
+		),
+		...ids.flatMap((id) => {
+			const item = byId.get(id)
+			if (item === undefined) return [`${GAPS_FILE}: ${id} is not a seed item`]
+			if (item.retired) return [`${GAPS_FILE}: ${id} is retired; take it off`]
+			if (item.description !== undefined)
+				return [`${GAPS_FILE}: ${id} has a description now; take it off`]
+			return []
+		}),
+		...items
+			.filter((item) => !item.retired && item.description === undefined && !listed.has(item.id))
+			.map((item) => `${item.id}: no description; add it to ${GAPS_FILE} or write one`),
+	]
+}
+
+/** Item descriptions spec §5, the ratchet: an id that joins the gaps list (on this branch's list,
+ *  not on main's) must not be on main's shipped-ids.txt, or a shipped item would be losing its
+ *  description. A joining item that replaces a shipped id that was off main's list fails too, so
+ *  retiring a described item and adding its twin without one can't get past. Unlike
+ *  ciShippedErrors, empty main text does not skip: the workflow passes GAPS_FILE_ADDED for the
+ *  one PR that adds the file, and the caller skips on that flag alone. */
+export function ciGapsErrors(
+	mainGaps: string,
+	headGaps: string,
+	mainShipped: string,
+	headSeed: readonly { id: string; replaces?: string[] }[]
+): string[] {
+	const onMainList = new Set(parseShipped(mainGaps, GAPS_FILE).ids)
+	const shipped = new Set(parseShipped(mainShipped).ids)
+	const replaces = new Map(headSeed.map((item) => [item.id, item.replaces ?? []]))
+	return parseShipped(headGaps, GAPS_FILE)
+		.ids.filter((id) => !onMainList.has(id))
+		.flatMap((id) => {
+			if (shipped.has(id))
+				return [
+					`${id}: shipped off ${GAPS_FILE}, so it can't join it; keep its description (or write one, if it was retired without one)`,
+				]
+			return (replaces.get(id) ?? [])
+				.filter((old) => shipped.has(old) && !onMainList.has(old))
+				.map(
+					(old) =>
+						`${id}: replaces ${old}, which shipped off ${GAPS_FILE}; write a description for ${id} (this also fires when ${old} was retired without one)`
+				)
+		})
 }

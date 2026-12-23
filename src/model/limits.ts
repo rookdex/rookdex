@@ -5,6 +5,7 @@
 export const TEXT = {
 	name: 80,
 	description: 300,
+	sourceNote: 300,
 	summary: 300,
 	sourceTitle: 120,
 	note: 500,

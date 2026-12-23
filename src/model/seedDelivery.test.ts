@@ -188,6 +188,36 @@ describe("buildIndex (spec §10 index shape)", () => {
 	})
 })
 
+describe("source notes stay off the tracker (item descriptions spec §3)", () => {
+	it("leaves sourceNote out of the chunks and the index", () => {
+		const noted = [
+			item({
+				id: "robberies/corner-store",
+				category: "robberies",
+				group: "convenience-stores",
+				name: "Corner Store",
+				description: "A corner store by the docks.",
+				sourceNote: "Only one guide names this store so far.",
+			}),
+		]
+		const chunks = buildChunks(noted)
+		expect(chunks[0].body).toContain("A corner store by the docks.")
+		expect(chunks[0].body).not.toContain("sourceNote")
+		expect(chunks[0].body).not.toContain("Only one guide")
+		const index = buildIndex(
+			{
+				categories: [{ id: "robberies" }],
+				groups: [
+					{ category: "robberies", id: "convenience-stores", order: 1, sets: [], counts: true },
+				],
+				items: noted,
+			},
+			chunks
+		)
+		expect(JSON.stringify(index)).not.toContain("Only one guide")
+	})
+})
+
 describe("the shipped seed's delivery", () => {
 	it("lists every item in the index in the seed's display order", () => {
 		expect(indexItems(seedIndex).map((i) => i.id)).toEqual(seedItems.map((i) => i.id))

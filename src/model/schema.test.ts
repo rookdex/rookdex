@@ -79,6 +79,15 @@ describe("itemInputSchema", () => {
 		expect(itemInputSchema.safeParse({ ...item, name: "x".repeat(81) }).success).toBe(false)
 		expect(itemInputSchema.safeParse({ ...item, description: "x".repeat(301) }).success).toBe(false)
 	})
+	it("takes a plain source note up to 300 characters (item descriptions spec §3)", () => {
+		const note = (sourceNote: string) => itemInputSchema.safeParse({ ...item, sourceNote }).success
+		expect(note("Only one guide names this store so far.")).toBe(true)
+		expect(note("x".repeat(300))).toBe(true)
+		expect(note("x".repeat(301))).toBe(false)
+		expect(note("See https://example.com for the list.")).toBe(false)
+		expect(note("A <b>bold</b> note.")).toBe(false)
+		expect(note("   ")).toBe(false)
+	})
 	it("takes a game source, but never one with a url", () => {
 		const game = { kind: "game", screen: ["Progress", "Animals", "Birds"] }
 		expect(itemInputSchema.safeParse({ ...item, sources: [game] }).success).toBe(true)

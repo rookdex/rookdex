@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { locales } from "../i18n/locales"
 import en from "../locales/en.json"
 import nb from "../locales/nb.json"
+import gapsText from "../seed/missing-descriptions.txt?raw"
 import type { Allowlist } from "./schema"
 import {
 	allowlist,
@@ -15,7 +16,7 @@ import {
 	validateFacts,
 	validateRumours,
 } from "./seed"
-import { type SeedGroup, sortKey } from "./seedBuild"
+import { gapsListErrors, type SeedGroup, sortKey } from "./seedBuild"
 import { retiredKey } from "./seedDelivery"
 
 const list: Allowlist = {
@@ -27,7 +28,7 @@ const official = { url: "https://www.rockstargames.com/VI", title: "GTA VI site"
 const trailer = { url: "https://www.youtube.com/@RockstarGames/videos", title: "Trailer 1" }
 const press = { url: "https://nordic.ign.com/gta-6/1", title: "IGN on wildlife" }
 
-describe("src/seed/ holds only what the build reads", () => {
+describe("src/seed/ holds only the seed files and the two id lists", () => {
 	it("has no stray file, such as an old seed file kept in a merge", async () => {
 		const { readdirSync } = await import("node:fs")
 		const names = readdirSync(new URL("../seed/", import.meta.url)).sort()
@@ -35,6 +36,7 @@ describe("src/seed/ holds only what the build reads", () => {
 			"categories",
 			"categories.json",
 			"facts.json",
+			"missing-descriptions.txt",
 			"rumours.json",
 			"shipped-ids.txt",
 		])
@@ -159,6 +161,9 @@ describe("shipped seed", () => {
 		expect(Array.isArray(rumours)).toBe(true)
 		expect(facts.length).toBeGreaterThan(0)
 		expect(allowlist.blocklist).toBeDefined()
+	})
+	it("lists exactly the live items still waiting for a description (item descriptions spec §4)", () => {
+		expect(gapsListErrors(gapsText, seedItems)).toEqual([])
 	})
 	it("finds the four renamed vehicles by their old names (#149)", () => {
 		const byAlias = (alias: string) => seedItems.find((i) => i.aliases?.includes(alias))?.name

@@ -103,6 +103,13 @@ const meta = [itemType(t, item), seedLabel(t, "group", item.group)]
 	<div class="card-foot">
 		<CardRow class="card-sources" label={t("dex.sources", { count: item.sources.length })}>
 			<BookIcon slot="icon" />
+			{
+				item.sourceNote && (
+					<div class="source-note" data-nosnippet>
+						<p lang={itemLang}>{item.sourceNote}</p>
+					</div>
+				)
+			}
 			<SourceList sources={item.sources} locale={locale} lang={itemLang} />
 		</CardRow>
 		{/* One line on purpose: Astro keeps the whitespace between lines, and the name
@@ -158,6 +165,16 @@ const meta = [itemType(t, item), seedLabel(t, "group", item.group)]
 		color: var(--text-muted);
 		font-size: 0.875rem;
 		line-height: 1.5;
+	}
+
+	/* Item descriptions spec §6: what the sources agree on, above the list. Muted body text at the
+	   footer's 13 px (inherited), with no label of its own. It may break inside a long word, so a
+	   300-character note fits a 320 px card at 200 % text. */
+	.source-note p {
+		margin: 0 0 var(--space-1);
+		color: var(--text-muted);
+		line-height: 1.5;
+		overflow-wrap: anywhere;
 	}
 
 	/* The footer is the size container for the tick link's placement (spec §5.2). A hairline from
