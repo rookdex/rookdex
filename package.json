@@ -50,7 +50,7 @@
 		"wrangler": "4.177.0"
 	},
 	"overrides": {
-		"svgo": {
+		"svgo@^4": {
 			"css-select": "^7.0.0",
 			"css-what": "^8.1.0"
 		}
