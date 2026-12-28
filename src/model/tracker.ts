@@ -684,7 +684,7 @@ export function createTracker(deps: TrackerDeps): Tracker {
 
 	function ready(): Store {
 		if (closed) throw new Error("Store closed by another tab")
-		if (!store) throw new Error("Tracker not initialised")
+		if (!store) throw new Error("Tracker not initialized")
 		return store
 	}
 

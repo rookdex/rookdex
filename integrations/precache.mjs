@@ -70,7 +70,7 @@ export function fillWorker(template, version, urls) {
 /**
  * The HTML with every `[data-build-stamp]` element emptied. A stamp marks something that changes
  * on every build without a real change (the countdown's server-rendered time, the commit link).
- * Only the hash input is normalised; the page written to dist/ keeps its content.
+ * Only the hash input is normalized; the page written to dist/ keeps its content.
  */
 export function withoutBuildStamps(html) {
 	const dom = new JSDOM(html)
