@@ -162,7 +162,7 @@ const browser = spawn(browserPath, [
 ])
 let socket
 
-/** PNG colour type from the IHDR chunk: 2 is RGB, 6 is RGBA. Play takes no alpha. */
+/** PNG color type from the IHDR chunk: 2 is RGB, 6 is RGBA. Play takes no alpha. */
 const pngColourType = (buffer) => buffer[25]
 
 try {

@@ -14,7 +14,7 @@ const browserPath =
 const base = process.argv[2] ?? "https://rookdex.app"
 const here = fileURLToPath(new URL(".", import.meta.url))
 
-// Ticks a fixed spread of items so the progress bars show colour and the shot is repeatable.
+// Ticks a fixed spread of items so the progress bars show color and the shot is repeatable.
 const tickIndexes = [0, 1, 3, 4, 6, 8, 10, 12, 15]
 // The tracker goes first: its ticks are what the dashboard on the hub shot then shows.
 const shots = [
