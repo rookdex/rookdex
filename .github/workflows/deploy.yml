@@ -5,7 +5,8 @@ on:
     branches: [main]
     paths-ignore: ["docs/**", "README.md"]
   # By hand: gh workflow run deploy.yml -R rookdex/rookdex --ref main
-  # Bad deploy: npx wrangler rollback (or Cloudflare > Workers > rookdex > Deployments), then
+  # Bad deploy: npm ci && npx wrangler rollback (.npmrc blocks npx from downloading wrangler), or
+  # Cloudflare > Workers > rookdex > Deployments, then
   # revert on main: the next deploy, the January rebuild below included, puts main back live.
   workflow_dispatch:
   # The year in News dates and the footer is set at build time, so a rebuild early on 1 January
