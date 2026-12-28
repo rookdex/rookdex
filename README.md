@@ -39,6 +39,8 @@ npm install
 npm run dev
 ```
 
+Installs stop on a package whose install script nobody has reviewed (`.npmrc`). To add one, run `npm install --ignore-scripts <package>`, read its script, then run `npm deny-scripts <package>`. If it needs the script, run `npm approve-scripts <package>` and `npm rebuild <package>` instead.
+
 `npm run build` writes the site to `dist/`, and `npm run preview` serves that folder the way Cloudflare does. `npm test` runs the unit tests, `npm run test:smoke` runs the Playwright smoke tests against `dist/` (run `npm run build` first, and `npx playwright install chromium` after each Playwright update), and `npm run check` type-checks. `npm run check:links` loads every external link in the seed and the built pages and reads the page behind it, so a retired page that still answers 200 counts as dead (run `npm run build` first). Add part of a URL to check only the links that contain it. Pull requests from branches in this repo get a comment that links to their preview build. Merging to `main` deploys to https://rookdex.app through Cloudflare Workers static assets. Design specs and plans live in `docs/superpowers/`.
 
 <details>
