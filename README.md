@@ -39,20 +39,7 @@ npm install
 npm run dev
 ```
 
-Installs stop on a package whose install script nobody has reviewed (`.npmrc`). To add one, run `npm install --ignore-scripts <package>`, read its script, then run `npm deny-scripts <package>`. If it needs the script, run `npm approve-scripts <package>` and `npm rebuild <package>` instead.
-
-`npm run build` writes the site to `dist/`, and `npm run preview` serves that folder the way Cloudflare does. `npm test` runs the unit tests, `npm run test:smoke` runs the Playwright smoke tests against `dist/` (run `npm run build` first, and `npx playwright install chromium` after each Playwright update), and `npm run check` type-checks. `npm run check:links` loads every external link in the seed and the built pages and reads the page behind it, so a retired page that still answers 200 counts as dead (run `npm run build` first). Add part of a URL to check only the links that contain it. Pull requests from branches in this repo get a comment that links to their preview build. Merging to `main` deploys to https://rookdex.app through Cloudflare Workers static assets. Design specs and plans live in `docs/superpowers/`.
-
-<details>
-<summary>Brand files, README art and how to rebuild them</summary>
-
-Colors and type are tokens in `src/styles/tokens.css`. Components read tokens and never write a color of their own. The mark is `public/icon.svg` (the app icon) and `src/components/Mark.astro` (in-page, token-colored). The social banner is rendered from `docs/brand/og.html` to `public/og.png`. The brand spec is `docs/superpowers/specs/2026-09-21-rookdex-brand-design.md`.
-
-To rebuild the icons, run `npm run icons` for the PWA set and `npm run icons:favicon` for the favicon, which is generated separately from `assets/favicon-source.svg`. It is the same mark without the palm, which is noise at 16 px. `npm run icons:android` renders the monochrome mark (`assets/icon-monochrome.svg`, the mark as one flat shape) and the three app shortcut icons (`assets/shortcut-*.svg`). To rebuild the banner, run `node docs/brand/serve.mjs`, open `http://localhost:4400/docs/brand/og.html` and call `render()` in the browser console. It posts the canvas back to the server, which writes `public/og.png`. The Play feature graphic is rendered from `docs/brand/feature.html` to `docs/android/feature-graphic.jpg` the same way.
-
-The README art lives in `docs/readme/`. To refresh the screenshot after a UI change, run `node docs/readme/capture.mjs`. It screenshots https://rookdex.app on a phone and a desktop viewport with headless Brave, places the shots into `docs/readme/screens.html` and writes `docs/readme/screens.png`. Set `BROWSER_PATH` to use another Chromium browser, or pass a base URL to capture a local preview. `docs/readme/launch.png` is composed from two Play screenshots instead, and `docs/readme/launch.html` says how to rebuild it.
-
-</details>
+Tests, the build, deployment and how to rebuild the art: [docs/development.md](docs/development.md)
 
 ## <img src="docs/readme/thanks.svg" width="22" height="22" alt=""> Thanks
 
