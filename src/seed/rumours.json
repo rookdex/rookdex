@@ -82,5 +82,22 @@
 				"title": "GTA 6 surpasses $5 billion in revenue, analyst says"
 			}
 		]
+	},
+	{
+		"id": "rumours/sixm-trademark",
+		"name": "Take-Two Trademarks SixM, a Possible Roleplay Platform",
+		"claim_key": "sixm-trademark",
+		"summary": "Take-Two filed trademarks for the name SixM in the UK on 21 December and in the US on 23 December, for software that runs online games and hosts servers. The name echoes FiveM, the GTA 5 roleplay platform Rockstar bought in 2023. Rockstar has not said what SixM is or tied it to GTA 6.",
+		"added": "2026-12-28",
+		"sources": [
+			{
+				"url": "https://rockstarintel.com/rockstar-trademarks-gta-vi-online-launcher-sixm/",
+				"title": "Rockstar Trademarks GTA VI Online Launcher 'SixM'"
+			},
+			{
+				"url": "https://www.gamesradar.com/games/grand-theft-auto/rockstar-games-and-take-two-raise-hopes-for-gta-6-onlines-roleplay-servers-after-trademarking-sixm/",
+				"title": "Rockstar Games and Take-Two raise hopes for GTA 6 Online's roleplay servers after trademarking \"SixM\""
+			}
+		]
 	}
 ]
