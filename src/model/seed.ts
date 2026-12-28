@@ -52,7 +52,7 @@ export function validateRumours(
 		errors.push(...tiered.errors)
 		if (tiered.errors.length > 0) continue
 		if (!tiered.sources.some((s) => s.tier === "press")) {
-			errors.push(`${input.id}: rumour needs a press source`)
+			errors.push(`${input.id}: rumor needs a press source`)
 			continue
 		}
 		rumours.push({ ...input, sources: tiered.sources })

@@ -163,7 +163,7 @@ describe("categoriesFileSchema", () => {
 })
 
 describe("rumourInputSchema", () => {
-	it("accepts a rumour and rejects a status field", () => {
+	it("accepts a rumor and rejects a status field", () => {
 		const rumour = {
 			id: "rumours/stock-market",
 			name: "Stock market",

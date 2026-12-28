@@ -4,7 +4,7 @@ import { daysAgo } from "../../model/days"
 import type { NewsItem } from "./NewsTile"
 
 interface Props {
-	/** The newest facts and rumours, mixed, as the desktop news tile gets them. */
+	/** The newest facts and rumors, mixed, as the desktop news tile gets them. */
 	news: NewsItem[]
 	/** The device's calendar day, `YYYY-MM-DD`. */
 	today: string

@@ -49,7 +49,7 @@ describe("precacheUrls", () => {
 		])
 	})
 
-	it("precaches the tracker and rumours pages like any other page", () => {
+	it("precaches the tracker and rumors pages like any other page", () => {
 		expect(precacheUrls(["en/tracker/index.html", "nb/tracker/rumours/index.html"])).toEqual([
 			"/en/tracker/",
 			"/nb/tracker/rumours/",

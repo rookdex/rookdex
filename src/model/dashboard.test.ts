@@ -226,7 +226,7 @@ function rumour(id: string, added: string): Rumour {
 }
 
 describe("latestNews", () => {
-	it("merges facts and rumours newest first", () => {
+	it("merges facts and rumors newest first", () => {
 		const news = latestNews(
 			[fact("facts/a", "2026-10-01"), fact("facts/b", "2026-10-20")],
 			[rumour("rumours/c", "2026-10-10"), rumour("rumours/d", "2026-10-25")],

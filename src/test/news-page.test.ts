@@ -4,7 +4,7 @@ import { facts, rumours } from "../model/seed"
 import News from "../pages/[locale]/news.astro"
 import { renderDoc } from "./render"
 
-// The shipped rumours share one date, so they can't show whether the page sorts. These are stored
+// The shipped rumors share one date, so they can't show whether the page sorts. These are stored
 // oldest first, with a same-day pair, so only a newest-first sort (ties by id) gives the order below.
 vi.mock("../model/seed", async (importOriginal) => {
 	const press = {
@@ -63,7 +63,7 @@ describe("News page (spec §8)", () => {
 		vi.useRealTimers()
 	})
 
-	it("is the News tab, with Confirmed above Rumours", async () => {
+	it("is the News tab, with Confirmed above Rumors", async () => {
 		const doc = await renderDoc(News, { params: { locale: "en" } })
 		expect(doc.querySelector("h1")?.textContent).toBe("News")
 		expect([...doc.querySelectorAll("main h2")].map((h) => h.textContent)).toEqual([
@@ -117,7 +117,7 @@ describe("News page (spec §8)", () => {
 		expect(doc.querySelectorAll("aside .news-panel")).toHaveLength(2)
 	})
 
-	it("lists each rumour under an h3, newest first (dashboard spec §6.3)", async () => {
+	it("lists each rumor under an h3, newest first (dashboard spec §6.3)", async () => {
 		const doc = await renderDoc(News, { params: { locale: "nb" } })
 		const names = [...doc.querySelectorAll('[aria-labelledby="rumours"] h3')].map(
 			(h) => h.textContent
@@ -143,7 +143,7 @@ describe("News page (spec §8)", () => {
 		expect(doc.querySelector(".fact-list .summary")?.textContent).toBe("Et faktum.")
 	})
 
-	it("keeps the not-confirmed line under Rumours, away from the facts", async () => {
+	it("keeps the not-confirmed line under Rumors, away from the facts", async () => {
 		const doc = await renderDoc(News, { params: { locale: "en" } })
 		const intro = doc.querySelector('[aria-labelledby="rumours"] .section-intro')
 		expect(intro?.textContent).toMatch(/not confirmed by Rockstar/)
@@ -203,7 +203,7 @@ describe("News page (spec §8)", () => {
 		)
 	})
 
-	it("links each rumour's report out in a new tab", async () => {
+	it("links each rumor's report out in a new tab", async () => {
 		const doc = await renderDoc(News, { params: { locale: "en" } })
 		const links = [...doc.querySelectorAll('[aria-labelledby="rumours"] .meta a')]
 		expect(links).toHaveLength(rumours.length)
@@ -300,7 +300,7 @@ describe("News page (spec §8)", () => {
 		}
 	})
 
-	it("puts Confirmed, Rumours and the aside in one grid on the wide page", async () => {
+	it("puts Confirmed, Rumors and the aside in one grid on the wide page", async () => {
 		const doc = await renderDoc(News, { params: { locale: "en" } })
 		const grid = doc.querySelector(".news-grid")
 		const parts = ["news-confirmed", "news-rumours", "news-aside"]

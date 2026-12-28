@@ -109,9 +109,9 @@ describe("Category toggles", () => {
 		expect(screen.getByRole("button", { name: "All, 1 of 3" })).toBeInTheDocument()
 	})
 
-	it("has no Rumours link now that News is a tab", async () => {
+	it("has no Rumors link now that News is a tab", async () => {
 		await ready()
-		expect(screen.queryByRole("link", { name: "Rumours" })).toBeNull()
+		expect(screen.queryByRole("link", { name: "Rumors" })).toBeNull()
 	})
 })
 
