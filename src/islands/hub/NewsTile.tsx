@@ -22,7 +22,7 @@ interface Props {
 }
 
 /**
- * The newest Confirmed facts and rumours, mixed (desktop dashboard spec §4.6). Relative dates are
+ * The newest Confirmed facts and rumors, mixed (desktop dashboard spec §4.6). Relative dates are
  * written after mount for the same reason as in Latest.tsx: the server builds on another clock.
  */
 export function NewsTile({ news, today, locale, newsHref, t }: Props) {

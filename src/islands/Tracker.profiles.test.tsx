@@ -52,7 +52,7 @@ describe("profiles in the island", () => {
 			expect(within(dialog).getByRole("alert")).toHaveTextContent("Give the profile a name")
 		)
 		expect(screen.getByRole("heading", { name: "Rename Player 1" })).toBeInTheDocument()
-		// The error belongs to the dialog: cancelling clears it and the root alert never showed it.
+		// The error belongs to the dialog: canceling clears it and the root alert never showed it.
 		fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }))
 		await waitFor(() =>
 			expect(screen.queryByRole("heading", { name: "Rename Player 1" })).not.toBeInTheDocument()

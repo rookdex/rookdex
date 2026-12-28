@@ -25,7 +25,7 @@ export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale }, props: {} }))
 }
 
-// The News tab (spec §8). Confirmed facts sit above the rumours. Both are hand-curated until the
+// The News tab (spec §8). Confirmed facts sit above the rumors. Both are hand-curated until the
 // phase 1c facts feed takes over.
 const { locale } = Astro.params
 if (!isLocale(locale)) throw new Error(`Unknown locale: ${locale}`)
@@ -350,7 +350,7 @@ const guides = guideSlugs(guideEntries)
 	}
 
 	/* Layout per screen size (News redesign spec §2). One column below 1024 px; news and panels
-	   side by side from 1024 px; Confirmed, Rumours and panels in three columns from 1600 px. */
+	   side by side from 1024 px; Confirmed, Rumors and panels in three columns from 1600 px. */
 
 	/* --space-4 between the boxes, as between the dashboard tiles. */
 	.news-grid {
@@ -377,7 +377,7 @@ const guides = guideSlugs(guideEntries)
 
 	/* Not sticky: both panels are short, and a sticky column overlaps the footer at 200 % text.
 	   The jump tile and its hairline go, because the panels are in view. Extra height from the aside goes to
-	   the Rumours row, so Confirmed and Rumours never drift apart. */
+	   the Rumors row, so Confirmed and Rumors never drift apart. */
 	@media (min-width: 1024px) {
 		.news-jump {
 			display: none;
@@ -434,7 +434,7 @@ const guides = guideSlugs(guideEntries)
 			grid-area: rumours;
 		}
 
-		/* Stacked under Confirmed, Rumours keeps the --space-4 the grid gap gave it. */
+		/* Stacked under Confirmed, Rumors keeps the --space-4 the grid gap gave it. */
 		.news-confirmed + .news-rumours {
 			margin-top: var(--space-4);
 		}
@@ -460,7 +460,7 @@ const guides = guideSlugs(guideEntries)
 			margin-top: 0;
 		}
 
-		/* No facts: Rumours takes the first slot and the page keeps two columns, so no column
+		/* No facts: Rumors takes the first slot and the page keeps two columns, so no column
 		   stands empty. */
 		.news-grid.no-facts {
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

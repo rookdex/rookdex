@@ -90,7 +90,7 @@ describe("validateRumours", () => {
 	it("needs one press source", () => {
 		expect(validateRumours([rumour], list).errors).toEqual([])
 		expect(validateRumours([{ ...rumour, sources: [official] }], list).errors).toEqual([
-			"rumours/stock-market: rumour needs a press source",
+			"rumours/stock-market: rumor needs a press source",
 		])
 	})
 
@@ -335,7 +335,7 @@ describe("shipped seed", () => {
 		expect(wyman).toHaveLength(5)
 		expect(wyman.every((i) => i.edition === "ultimate")).toBe(true)
 	})
-	it("keeps brand tokens out of item, rumour and fact ids (whole segment only)", () => {
+	it("keeps brand tokens out of item, rumor and fact ids (whole segment only)", () => {
 		const banned = ["gta", "gta6", "gtavi", "rockstar", "leonida", "vice"]
 		for (const { id } of [...seedItems, ...rumours, ...facts]) {
 			for (const segment of id.split(/[/-]/)) {

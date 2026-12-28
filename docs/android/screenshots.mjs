@@ -163,7 +163,7 @@ const browser = spawn(browserPath, [
 let socket
 
 /** PNG color type from the IHDR chunk: 2 is RGB, 6 is RGBA. Play takes no alpha. */
-const pngColourType = (buffer) => buffer[25]
+const pngColorType = (buffer) => buffer[25]
 
 try {
 	const socketUrl = await withTimeout(
@@ -300,8 +300,8 @@ try {
 			const width = png.readUInt32BE(16)
 			const height = png.readUInt32BE(20)
 			const file = `${locale}-${name}.png`
-			if (width !== 1080 || height !== 1920 || pngColourType(png) !== 2) {
-				throw new Error(`${file} is ${width}x${height}, colour type ${pngColourType(png)}`)
+			if (width !== 1080 || height !== 1920 || pngColorType(png) !== 2) {
+				throw new Error(`${file} is ${width}x${height}, color type ${pngColorType(png)}`)
 			}
 			writeFileSync(join(out, file), png)
 			console.log(`${file} 1080x1920 RGB, scrolled ${scroll.top} px (${scroll.anchor})`)
@@ -355,7 +355,7 @@ function pickScroll(framings) {
 	// visible border or background (the language button, the footer pill); a plain link is covered
 	// by its text. Every drawn top or bottom edge counts too, so an edge never sits in a
 	// sliver of card border or right against a row divider.
-	const transparent = (colour) => colour === "transparent" || /(,|\/)\s*0\)$/.test(colour)
+	const transparent = (color) => color === "transparent" || /(,|\/)\s*0\)$/.test(color)
 	for (const el of document.body.querySelectorAll("*")) {
 		if (tabbar.contains(el) || !shown(el)) continue
 		const rect = el.getBoundingClientRect()

@@ -103,7 +103,7 @@ export interface NewsEntry {
 	name: string | Fact["name"]
 }
 
-/** Facts by `announced` and rumours by `added`, newest first. Same day: Confirmed first, then id. */
+/** Facts by `announced` and rumors by `added`, newest first. Same day: Confirmed first, then id. */
 export function latestNews(facts: Fact[], rumours: Rumour[], limit: number): NewsEntry[] {
 	const entries: NewsEntry[] = [
 		...facts.map((f) => ({

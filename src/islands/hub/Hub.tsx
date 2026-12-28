@@ -36,7 +36,7 @@ interface Props {
 	newsHref: string
 	/** Every category at 0 found, from the seed at build time (desktop spec §6.1). */
 	categories: CategoryRow[]
-	/** The newest facts and rumours, mixed, names in the page's language. */
+	/** The newest facts and rumors, mixed, names in the page's language. */
 	news: NewsItem[]
 	/** MAP_LINK.url. */
 	mapLink: string
