@@ -64,22 +64,22 @@
 	},
 	{
 		"id": "rumours/launch-weekend-sales",
-		"name": "60 Million Sold in Three Weeks, Says Estimate",
+		"name": "65 Million Sold by Late December, Says Estimate",
 		"claim_key": "launch-weekend-sales-estimate",
-		"summary": "Analytics firm Alinea estimates that about 60 million copies sold in the first three weeks, up from 44.9 million by the end of launch weekend. It also puts revenue above $5 billion, 76% of it from PS5. Rockstar and Take-Two have only shared sales up to launch day.",
+		"summary": "Analytics firm Alinea estimates that about 65.4 million copies had sold by 28 December, up from 60 million after three weeks. Christmas week alone added 2.5 million. It puts total revenue at $5.7 billion. Rockstar and Take-Two have only shared sales up to launch day.",
 		"added": "2026-11-27",
 		"sources": [
 			{
+				"url": "https://rockstarintel.com/gta-vi-had-a-ridiculous-christmas-and-heres-how-many-copies-it-sold/",
+				"title": "GTA VI Had a Ridiculous Christmas And Here's How Many Copies It Sold"
+			},
+			{
+				"url": "https://www.eurogamer.net/gta-6-sales-estimate-65-million-alinea",
+				"title": "GTA 6 has sold over 65 million copies, according to new analyst estimates"
+			},
+			{
 				"url": "https://rockstarintel.com/gta-vi-has-sold-60-million-copies-and-is-driving-ps5-sales/",
 				"title": "GTA VI Has Sold 60 Million Copies And Is Driving PS5 Sales"
-			},
-			{
-				"url": "https://rockstarintel.com/updated-gta-vi-sales-count-is-staggering-45-million-sold-during-launch-weekend/",
-				"title": "Updated GTA VI Sales Count Is Staggering, 45 Million Sold During Launch Weekend"
-			},
-			{
-				"url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-surpasses-usd5-billion-in-revenue-analyst-says-with-nearly-80-percent-of-rockstars-earnings-coming-from-ps5-alone-as-xbox-sales-steadily-decrease/",
-				"title": "GTA 6 surpasses $5 billion in revenue, analyst says"
 			}
 		]
 	},
