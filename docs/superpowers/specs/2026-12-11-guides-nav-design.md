@@ -75,7 +75,7 @@ It is the first of two specs. The second covers guide lists you can tick, starti
 
 - **The phone bar keeps its 3 + 2 wrap.** Below `--tabbar-wrap` (18rem, `global.css`) it wraps to three items over two, and `--tabbar-h` is built around that. At 200 % text, a 320 px phone already gets the 3 + 2 layout. Labels never shrink below the user's text size (WCAG 1.4.4).
 - The 18rem value was measured with the old labels. Re-measure `--tabbar-wrap` and `--tabbar-h` with the five new labels in both languages («Guider», «Meny»), and adjust only if they no longer fit.
-- **The 768 px row:** all seven items on one line in both languages at 768 px, nothing past the right edge.
+- **The 768 px row:** all seven items on one line in both languages at 768 px, nothing past the right edge. *(Amended 01.01.2027: this holds at normal text size. Enlarged text may wrap the row to a second line, because one line at 200 % text made the whole page scroll sideways (#249).)*
 - **Story and Multiplayer make nine.** Re-measure the row at 768 px when they join. If nine no longer fit, their spec decides between a tighter row and the Menu coming back from 768 px.
 - All items in a row share one height and one label baseline at every width, except a chip whose label wraps (§ 5).
 

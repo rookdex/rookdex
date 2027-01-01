@@ -3939,7 +3939,6 @@ html:has(.search-row) {
 	}
 
 	.tabbar > ul {
-		flex-wrap: nowrap;
 		gap: var(--space-1);
 	}
 
@@ -3947,7 +3946,7 @@ html:has(.search-row) {
 		flex: initial;
 	}
 
-	/* All seven pages in one row and no Menu (spec §2.1, §2.2). */
+	/* All seven pages and no Menu (spec §2.1, §2.2): one row, or two when enlarged text needs it (§2.4). */
 	.tabbar > ul > .tab-wide {
 		display: flex;
 	}
