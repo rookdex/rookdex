@@ -36,6 +36,16 @@ beforeEach(() => {
 
 const ready = () => renderReady(<Tracker locale="en" />)
 
+// The page's title-row slot comes before the island, as on /tracker/, so the profile button is
+// portaled above the search field, the hint and the reminder, where it is on the site.
+async function readyWithTitleSlot() {
+	const slot = document.createElement("div")
+	slot.id = "tracker-profile"
+	document.body.append(slot)
+	onTestFinished(() => slot.remove())
+	await ready()
+}
+
 function pickFile(container: HTMLElement, contents: string, name = "rookdex-dad.json") {
 	const input = container.querySelector<HTMLInputElement>('input[type="file"]')
 	if (!input) throw new Error("no file input")
@@ -423,6 +433,90 @@ describe("backup reminder", () => {
 		fireEvent.click(box)
 		await waitFor(() => expect(JSON.parse(localStorage.getItem(BACKUP_KEY) ?? "").ticks).toBe(3))
 	})
+
+	// Where focus goes when the reminder leaves. Its buttons hand focus to the profile menu button
+	// only when focus was in the reminder or already lost to the page.
+	async function reminderShown() {
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: null, ticks: 30 }))
+		await holdTicks(30)
+		await readyWithTitleSlot()
+		return {
+			backUp: await screen.findByRole("button", { name: "Back up now" }),
+			notNow: screen.getByRole("button", { name: "Not now" }),
+			box: screen.getByRole("checkbox", { name: "American alligator" }),
+			menu: screen.getByRole("button", { name: "Profile: Player 1" }),
+		}
+	}
+
+	const reminderGone = () =>
+		waitFor(() => expect(screen.queryByRole("button", { name: "Not now" })).toBeNull())
+
+	it("moves focus from Not now to the profile menu button", async () => {
+		const { notNow, menu } = await reminderShown()
+		notNow.focus()
+		fireEvent.click(notNow)
+		await reminderGone()
+		expect(document.activeElement).toBe(menu)
+	})
+
+	it("Not now leaves focus on another control where it is", async () => {
+		const { notNow, box } = await reminderShown()
+		box.focus()
+		fireEvent.click(notNow)
+		await reminderGone()
+		expect(document.activeElement).toBe(box)
+	})
+
+	it("Not now takes a lost focus to the menu button without scrolling (Safari)", async () => {
+		const { notNow, menu } = await reminderShown()
+		const focus = vi.spyOn(menu, "focus")
+		expect(document.activeElement).toBe(document.body)
+		fireEvent.click(notNow)
+		await reminderGone()
+		expect(document.activeElement).toBe(menu)
+		expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+	})
+
+	it("moves focus from Back up now to the profile menu button", async () => {
+		const click = stubDownload()
+		const { backUp, menu } = await reminderShown()
+		backUp.focus()
+		fireEvent.click(backUp)
+		await reminderGone()
+		expect(document.activeElement).toBe(menu)
+		click.mockRestore()
+	})
+
+	it("Back up now leaves focus on a control reached while the file was made", async () => {
+		const click = stubDownload()
+		const { backUp, box } = await reminderShown()
+		backUp.focus()
+		fireEvent.click(backUp)
+		box.focus()
+		await reminderGone()
+		expect(document.activeElement).toBe(box)
+		click.mockRestore()
+	})
+
+	it("Back up now takes a lost focus to the menu button without scrolling (Safari)", async () => {
+		const click = stubDownload()
+		const { backUp, menu } = await reminderShown()
+		const focus = vi.spyOn(menu, "focus")
+		fireEvent.click(backUp)
+		await reminderGone()
+		expect(document.activeElement).toBe(menu)
+		expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+		click.mockRestore()
+	})
+
+	// Nobody pressed a button in it, so a focus on <body> is not one the reminder lost.
+	it("leaves focus on <body> when the reminder goes away by itself", async () => {
+		await reminderShown()
+		localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: "2026-11-20T10:00:00.000Z", ticks: 0 }))
+		document.dispatchEvent(new Event("visibilitychange"))
+		await reminderGone()
+		expect(document.activeElement).toBe(document.body)
+	})
 })
 
 describe("persistence hint", () => {
@@ -437,16 +531,6 @@ describe("persistence hint", () => {
 		expect(document.querySelector(".hint")).toBeNull()
 		expect(localStorage.getItem(HINT_KEY)).toBe("1")
 	})
-
-	// The page's title-row slot comes before the island, as on /tracker/, so the profile button is
-	// portaled above the search field and the hint, where it is on the site.
-	async function readyWithTitleSlot() {
-		const slot = document.createElement("div")
-		slot.id = "tracker-profile"
-		document.body.append(slot)
-		onTestFinished(() => slot.remove())
-		await ready()
-	}
 
 	it("moves focus to the profile menu button when Got it leaves with the hint", async () => {
 		stubPersist(false)
