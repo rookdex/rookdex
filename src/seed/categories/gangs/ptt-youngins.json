@@ -18,14 +18,16 @@
 			"id": "gangs/southside-trap-house",
 			"name": "Southside Trap House",
 			"status": "confirmed",
-			"description": "In Southside, Vice City. Only one guide names this operation so far.",
+			"description": "In Southside, Vice City.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/kamar-devon-community-center",
 			"name": "Kamar Devon Community Center",
 			"status": "confirmed",
-			"description": "In Southside, Vice City. Only one guide names this operation so far.",
+			"description": "In Southside, Vice City.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{

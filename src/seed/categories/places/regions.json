@@ -23,7 +23,8 @@
 			"id": "places/port-gellhorn",
 			"name": "Port Gellhorn",
 			"status": "confirmed",
-			"description": "A coastal region of Leonida named by Rockstar, one of the six named regions beyond Vice City.",
+			"description": "A coastal region of Leonida, one of the six named regions beyond Vice City.",
+			"sourceNote": "Named by Rockstar.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",
@@ -39,7 +40,8 @@
 			"id": "places/ambrosia",
 			"name": "Ambrosia",
 			"status": "confirmed",
-			"description": "A rural, industrial region of Leonida named by Rockstar, one of the six named regions beyond Vice City.",
+			"description": "A rural, industrial region of Leonida, one of the six named regions beyond Vice City.",
+			"sourceNote": "Named by Rockstar.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",

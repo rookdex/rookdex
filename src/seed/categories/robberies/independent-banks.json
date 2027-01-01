@@ -22,14 +22,16 @@
 			"id": "robberies/gibson-brothers-bank",
 			"name": "Gibson Brothers Bank",
 			"status": "confirmed",
-			"description": "In Capri, Mariana County. Only one guide names this bank so far.",
+			"description": "In Capri, Mariana County.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
 			"id": "robberies/druthers-state-bank",
 			"name": "Druthers State Bank",
 			"status": "confirmed",
-			"description": "In Waning Sands, Leonard County. Only one guide names this bank so far.",
+			"description": "In Waning Sands, Leonard County.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		}
 	]

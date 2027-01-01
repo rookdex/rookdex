@@ -78,7 +78,7 @@
 			"set": "hunting",
 			"name": "Rattlesnake Venom and an Armadillo Shell",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -95,7 +95,7 @@
 			"set": "hunting",
 			"name": "Black Fur and Predator Glands",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -112,7 +112,7 @@
 			"set": "hunting",
 			"name": "Crocodile Meat and Cottonmouth Glands",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -129,7 +129,7 @@
 			"set": "hunting",
 			"name": "White Fur and Feathers",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -146,7 +146,7 @@
 			"set": "hunting",
 			"name": "Boar Meat and Bear Meat",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -163,7 +163,7 @@
 			"set": "hunting",
 			"name": "Turtle Shells and Iguana Genes",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -180,7 +180,7 @@
 			"set": "hunting",
 			"name": "Musk Glands and Gator Skin",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -197,7 +197,7 @@
 			"set": "hunting",
 			"name": "Iguana Glands and Turtle Meat",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -214,7 +214,7 @@
 			"set": "hunting",
 			"name": "Rare Pelts and Rarer Glands",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -231,7 +231,7 @@
 			"set": "hunting",
 			"name": "Snapmatic Panther",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -248,7 +248,7 @@
 			"set": "hunting",
 			"name": "Snapmatic Coyote",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -265,7 +265,7 @@
 			"set": "hunting",
 			"name": "Snapmatic White Fox",
 			"status": "confirmed",
-			"description": "Only one guide names this deck so far.",
+			"sourceNote": "Only one guide names this deck so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/",
@@ -314,7 +314,7 @@
 			"set": "mini-golf",
 			"name": "Dino Golf Challenge",
 			"status": "confirmed",
-			"description": "Only one guide names this course so far.",
+			"sourceNote": "Only one guide names this course so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
@@ -331,7 +331,8 @@
 			"set": "golf",
 			"name": "Leaf Links Golf Challenge",
 			"status": "confirmed",
-			"description": "A full-size golf course, not on the 100 % list. Only one guide uses this name so far.",
+			"description": "A full-size golf course, not on the 100 % list.",
+			"sourceNote": "Only one guide uses this name so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
@@ -349,7 +350,8 @@
 			"set": "golf",
 			"name": "Mount Hailes Golf Challenge",
 			"status": "confirmed",
-			"description": "A full-size golf course, not on the 100 % list. Only one guide uses this name so far.",
+			"description": "A full-size golf course, not on the 100 % list.",
+			"sourceNote": "Only one guide uses this name so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-golf-course-locations/",
@@ -1984,7 +1986,8 @@
 			"set": "pool",
 			"name": "Skeeter's",
 			"status": "confirmed",
-			"description": "A pool opponent at Skeeter's in Hamlet, Vice-Dale County. Only one guide places an opponent here so far.",
+			"description": "A pool opponent at Skeeter's in Hamlet, Vice-Dale County.",
+			"sourceNote": "Only one guide places an opponent here so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
@@ -2001,7 +2004,8 @@
 			"set": "pool",
 			"name": "Zotico's",
 			"status": "confirmed",
-			"description": "A pool opponent at Zotico's in Balsero, Vice City. Only one guide places an opponent here so far.",
+			"description": "A pool opponent at Zotico's in Balsero, Vice City.",
+			"sourceNote": "Only one guide places an opponent here so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
@@ -2018,7 +2022,8 @@
 			"set": "pool",
 			"name": "The Thirsty Wolf",
 			"status": "confirmed",
-			"description": "A pool opponent at The Thirsty Wolf in Belville, Leonard County. Only one guide places an opponent here so far.",
+			"description": "A pool opponent at The Thirsty Wolf in Belville, Leonard County.",
+			"sourceNote": "Only one guide places an opponent here so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
@@ -2035,7 +2040,8 @@
 			"set": "pool",
 			"name": "Jacob's Tavern",
 			"status": "confirmed",
-			"description": "A pool opponent at Jacob's Tavern in Millport, Lummox County. Only one guide places an opponent here so far.",
+			"description": "A pool opponent at Jacob's Tavern in Millport, Lummox County.",
+			"sourceNote": "Only one guide places an opponent here so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
@@ -2052,7 +2058,8 @@
 			"set": "pool",
 			"name": "Delights Cabaret",
 			"status": "confirmed",
-			"description": "A pool opponent at Delights Cabaret in Port Gellhorn, Kelly County. Only one guide places an opponent here so far.",
+			"description": "A pool opponent at Delights Cabaret in Port Gellhorn, Kelly County.",
+			"sourceNote": "Only one guide places an opponent here so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
@@ -2069,7 +2076,8 @@
 			"set": "pool",
 			"name": "Kowaachobee Cafe & Bar",
 			"status": "confirmed",
-			"description": "A pool opponent at Kowaachobee Cafe & Bar in Buckskin Swamp, Kelly County. Only one guide places an opponent here so far.",
+			"description": "A pool opponent at Kowaachobee Cafe & Bar in Buckskin Swamp, Kelly County.",
+			"sourceNote": "Only one guide places an opponent here so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",

@@ -18,7 +18,7 @@
 			"id": "gangs/m7-compound",
 			"name": "M7 Compound",
 			"status": "confirmed",
-			"description": "Only one guide names this operation so far.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{

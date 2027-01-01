@@ -1388,7 +1388,7 @@
 			"set": "stunt-jumps",
 			"name": "The Hog House",
 			"status": "confirmed",
-			"description": "Only one guide names this jump so far.",
+			"sourceNote": "Only one guide names this jump so far.",
 			"sources": [
 				{
 					"url": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",

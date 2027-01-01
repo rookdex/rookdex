@@ -31,7 +31,8 @@
 			"set": "small-banks",
 			"name": "Shorefront - Watson Bay",
 			"status": "confirmed",
-			"description": "In Watson Bay, Mariana County. Only one guide names this bank so far.",
+			"description": "In Watson Bay, Mariana County.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -39,7 +40,7 @@
 			"set": "small-banks",
 			"name": "Shorefront - Downtown",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -60,7 +61,7 @@
 			"set": "small-banks",
 			"name": "Shorefront - Ocean Beach (small)",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -68,7 +69,8 @@
 			"set": "small-banks",
 			"name": "Shorefront - Ambrosia",
 			"status": "confirmed",
-			"description": "In Ambrosia, Kelly County. Only one guide names this bank so far.",
+			"description": "In Ambrosia, Kelly County.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -76,7 +78,7 @@
 			"set": "vault-banks",
 			"name": "Shorefront - Ocean Beach (vault)",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		}
 	]

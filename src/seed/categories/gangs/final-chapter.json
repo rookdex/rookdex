@@ -18,28 +18,28 @@
 			"id": "gangs/farm-fix-meth-lab",
 			"name": "Farm Fix Meth Lab",
 			"status": "confirmed",
-			"description": "Only one guide names this operation so far.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/biker-hideout",
 			"name": "Biker Hideout",
 			"status": "confirmed",
-			"description": "Only one guide names this operation so far.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/hog-stars-garage",
 			"name": "Hog Stars Garage",
 			"status": "confirmed",
-			"description": "Only one guide names this operation so far.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		},
 		{
 			"id": "gangs/irons-building-supply",
 			"name": "Irons Building Supply",
 			"status": "confirmed",
-			"description": "Only one guide names this operation so far.",
+			"sourceNote": "Only one guide names this operation so far.",
 			"sources": []
 		}
 	]

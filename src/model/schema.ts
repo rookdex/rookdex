@@ -72,6 +72,9 @@ export const itemInputSchema = z.strictObject({
 	status: z.enum(["confirmed", "expected"]),
 	precedent: text(TEXT.name).optional(),
 	description: text(TEXT.description).optional(),
+	/** What the sources do or don't agree on (item descriptions spec §3). Shown only inside the
+	 *  Dex card's folded Sources row, never on a card face or in the tracker. */
+	sourceNote: text(TEXT.sourceNote).optional(),
 	/** May be empty only when the group header has sources (seedBuild checks it). */
 	sources: z.array(itemSourceInputSchema),
 	retired: z.boolean().optional(),

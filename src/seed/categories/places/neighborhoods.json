@@ -7,7 +7,8 @@
 			"id": "places/ocean-beach",
 			"name": "Ocean Beach",
 			"status": "confirmed",
-			"description": "A Vice City neighborhood of pastel art deco hotels and bright white sands. Rockstar calls it world-famous in the Vintage Vice City Pack text.",
+			"description": "A Vice City neighborhood of pastel art deco hotels and bright white sands.",
+			"sourceNote": "Rockstar calls it world-famous in the Vintage Vice City Pack text.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",
@@ -23,7 +24,8 @@
 			"id": "places/little-cuba",
 			"name": "Little Cuba",
 			"status": "confirmed",
-			"description": "A Vice City neighborhood known for its bustling bakeries, named by Rockstar on its Vice City postcard.",
+			"description": "A Vice City neighborhood known for its bustling bakeries.",
+			"sourceNote": "Named by Rockstar on its Vice City postcard.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",
@@ -55,7 +57,8 @@
 			"id": "places/washington-beach",
 			"name": "Washington Beach",
 			"status": "confirmed",
-			"description": "A beach area where the Ultimate Edition's Shitzu Squalo boat is docked, named by Rockstar.",
+			"description": "A beach area where the Ultimate Edition's Shitzu Squalo boat is docked.",
+			"sourceNote": "Named by Rockstar.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",
@@ -67,7 +70,8 @@
 			"id": "places/southside",
 			"name": "Southside Vice City",
 			"status": "confirmed",
-			"description": "Part of Vice City named by Rockstar as home turf of the PTT Youngin$, one of its loudest gangs.",
+			"description": "Part of Vice City, home turf of the PTT Youngin$, one of its loudest gangs.",
+			"sourceNote": "Named by Rockstar as the PTT Youngin$' home turf.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/editions",

@@ -52,7 +52,7 @@
 			"set": "vicedale-county",
 			"name": "Pollo Diablo - Hamlet",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -60,7 +60,7 @@
 			"set": "vicedale-county",
 			"name": "Chacey's - Southside",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -68,7 +68,7 @@
 			"set": "vicedale-county",
 			"name": "Peewees - Southside",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -88,7 +88,7 @@
 			"set": "vicedale-county",
 			"name": "Marbles - Salton",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -96,7 +96,7 @@
 			"set": "vicedale-county",
 			"name": "Pollo Diablo - VCIA",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -104,7 +104,7 @@
 			"set": "vicedale-county",
 			"name": "Chacey's - Salton",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -112,7 +112,7 @@
 			"set": "vicedale-county",
 			"name": "Marbles - West Vice-Dale County",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -120,7 +120,7 @@
 			"set": "vicedale-county",
 			"name": "Peewees - Rockridge",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -128,7 +128,7 @@
 			"set": "vicedale-county",
 			"name": "Burger Shot - Ocean Beach",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -136,7 +136,7 @@
 			"set": "vicedale-county",
 			"name": "Pollo Diablo - Ocean Beach",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -144,7 +144,7 @@
 			"set": "leonard-county",
 			"name": "Taco Bomb - Belville",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -152,7 +152,7 @@
 			"set": "leonard-county",
 			"name": "Peewees - Belville",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -160,7 +160,7 @@
 			"set": "leonard-county",
 			"name": "Taco Bomb - Waning Sands",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -168,7 +168,7 @@
 			"set": "leonard-county",
 			"name": "Pollo Diablo - Waning Sands",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -176,7 +176,7 @@
 			"set": "kelly-county",
 			"name": "Taco Bomb - Gellhorn",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -184,7 +184,7 @@
 			"set": "kelly-county",
 			"name": "Marbles - Ambrosia",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -192,7 +192,7 @@
 			"set": "kelly-county",
 			"name": "Hank's Waffles",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -200,7 +200,7 @@
 			"set": "lummox-county",
 			"name": "Taco Bomb - West Kalaga",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -208,7 +208,7 @@
 			"set": "lummox-county",
 			"name": "Pollo Diablo - Millport",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		}
 	]

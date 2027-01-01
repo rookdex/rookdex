@@ -31,7 +31,8 @@
 			"set": "small-banks",
 			"name": "Lombank - Peacock Bay",
 			"status": "confirmed",
-			"description": "On Gloriana Key, Vice-Dale County. Only one guide names this bank so far.",
+			"description": "On Gloriana Key, Vice-Dale County.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -39,7 +40,7 @@
 			"set": "small-banks",
 			"name": "Lombank - Bayside",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -47,7 +48,7 @@
 			"set": "small-banks",
 			"name": "Lombank - Ocean Beach (small)",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -55,7 +56,7 @@
 			"set": "vault-banks",
 			"name": "Lombank - Downtown",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -63,7 +64,7 @@
 			"set": "vault-banks",
 			"name": "Lombank - Ocean Beach (vault 1)",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		},
 		{
@@ -71,7 +72,7 @@
 			"set": "vault-banks",
 			"name": "Lombank - Ocean Beach (vault 2)",
 			"status": "confirmed",
-			"description": "Only one guide names this bank so far.",
+			"sourceNote": "Only one guide names this bank so far.",
 			"sources": []
 		}
 	]

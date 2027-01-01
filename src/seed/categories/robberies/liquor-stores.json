@@ -34,7 +34,7 @@
 			"set": "mariana-county",
 			"name": "One Stop Liquor - Key Lento",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -60,7 +60,7 @@
 			"set": "vicedale-county",
 			"name": "Discount Liquors",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -68,7 +68,7 @@
 			"set": "vicedale-county",
 			"name": "Uncle Jack's Liquor - Tequesta",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -76,7 +76,7 @@
 			"set": "vicedale-county",
 			"name": "Liquor Store",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -84,7 +84,7 @@
 			"set": "vicedale-county",
 			"name": "Palmis Liquor",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -92,7 +92,7 @@
 			"set": "vicedale-county",
 			"name": "Dutch Courage",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -100,7 +100,7 @@
 			"set": "vicedale-county",
 			"name": "Uncle Jack's Liquor - Bayside",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -108,7 +108,7 @@
 			"set": "vicedale-county",
 			"name": "Zak's Liquor",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -116,7 +116,7 @@
 			"set": "vicedale-county",
 			"name": "One Stop Liquor - Ocean Beach",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -124,7 +124,7 @@
 			"set": "vicedale-county",
 			"name": "Corked Wine Bank",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -132,7 +132,7 @@
 			"set": "vicedale-county",
 			"name": "Ocean Beach Liquor",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -140,7 +140,7 @@
 			"set": "kelly-county",
 			"name": "Uncle Jack's Liquor - Port Gellhorn",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		},
 		{
@@ -148,7 +148,7 @@
 			"set": "kelly-county",
 			"name": "Ambrosia Liquors",
 			"status": "confirmed",
-			"description": "Only one guide names this store so far.",
+			"sourceNote": "Only one guide names this store so far.",
 			"sources": []
 		}
 	]

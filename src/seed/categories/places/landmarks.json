@@ -7,7 +7,8 @@
 			"id": "places/state-penitentiary",
 			"name": "Leonida Penitentiary",
 			"status": "confirmed",
-			"description": "The state prison where Lucia was locked up for fighting to protect her family, named in her official Vice City character bio.",
+			"description": "The state prison where Lucia was locked up for fighting to protect her family.",
+			"sourceNote": "Named in Lucia's official Vice City character bio.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/vice-city",
@@ -39,7 +40,8 @@
 			"id": "places/tisha-wocka-flea-market",
 			"name": "Tisha-Wocka Flea Market",
 			"status": "confirmed",
-			"description": "A Vice City flea market known for its bootleg brands, named by Rockstar on its Vice City postcard.",
+			"description": "A Vice City flea market known for its bootleg brands.",
+			"sourceNote": "Named by Rockstar on its Vice City postcard.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",

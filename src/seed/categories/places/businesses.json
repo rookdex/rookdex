@@ -7,7 +7,8 @@
 			"id": "places/only-raw-records",
 			"name": "Only Raw Records",
 			"status": "confirmed",
-			"description": "The record label Dre'Quan Priest runs with Boobie's backing, home to rap duo Real Dimez, named on the official Vice City page.",
+			"description": "The record label Dre'Quan Priest runs with Boobie's backing, home to rap duo Real Dimez.",
+			"sourceNote": "Named on the official Vice City page.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/vice-city",
@@ -19,7 +20,8 @@
 			"id": "places/allied-crystal-sugar-refinery",
 			"name": "Allied Crystal Sugar Refinery",
 			"status": "confirmed",
-			"description": "The sugar refinery that provides the jobs in Ambrosia, named on Rockstar's Ambrosia postcard.",
+			"description": "The sugar refinery that provides the jobs in Ambrosia.",
+			"sourceNote": "Named on Rockstar's Ambrosia postcard.",
 			"sources": [
 				{
 					"url": "https://www.rockstargames.com/VI/only-in-leonida",
