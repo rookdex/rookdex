@@ -598,7 +598,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	function save(result: { filename: string; json: string }) {
 		downloadJson(result.filename, result.json)
 		recordBackup(new Date())
-		setNudge(null)
+		showNudge(null)
 	}
 
 	// A one-profile export is a backup only when it is the only profile: with more, the others
@@ -656,8 +656,27 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		return () => document.removeEventListener("visibilitychange", onVisible)
 	}, [tracker])
 
-	// The reminder as it is now, or gone. Focus inside it moves to the profile menu button first,
-	// as the reminder's own buttons do, so it never falls back to <body>.
+	// A notice's button leaves with the notice. Focus in the notice, or already lost to the page (a
+	// click in Safari does not focus a button), moves to the profile menu button in the title row,
+	// the home of Export. Focus on another control stays there. A lost focus came from a pointer,
+	// which shows no focus ring, so that move does not scroll the page up to the title row.
+	// An action that waits before the notice leaves passes `lostAtPress`: a focus lost during the
+	// wait means the user clicked elsewhere on the page, so it stays too.
+	function focusMenuFrom(notice: HTMLElement | null, lostAtPress = focusLost()) {
+		const lost = lostAtPress && focusLost()
+		if (lost || notice?.contains(document.activeElement)) {
+			menuButton.current?.focus({ preventScroll: lost })
+		}
+	}
+
+	function focusLost(): boolean {
+		const focused = document.activeElement
+		return !focused || focused === document.body || focused === document.documentElement
+	}
+
+	// The reminder as it is now, or gone. Focus inside it moves to the profile menu button first, so
+	// it never falls back to <body>. Nobody pressed its buttons here, so a focus already on <body>
+	// is where the page had it, and stays.
 	const nudgeBox = useRef<HTMLParagraphElement>(null)
 	function showNudge(log: BackupLog | null) {
 		if (!log && nudgeBox.current?.contains(document.activeElement)) menuButton.current?.focus()
@@ -668,20 +687,19 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		return t(log.at ? "tracker.backupNudge" : "tracker.backupNudgeFirst", { count: log.ticks })
 	}
 
-	// The reminder's buttons leave with it, so focus moves to the profile menu button in the title
-	// row, the home of Export, instead of falling back to <body>.
 	async function backUpAll() {
+		const lostAtPress = focusLost()
 		const result = await tracker.exportAll()
 		if (!result) return
+		focusMenuFrom(nudgeBox.current, lostAtPress)
 		save(result)
-		menuButton.current?.focus()
 		live.say(t("tracker.backupSaved", { file: result.filename }))
 	}
 
 	function snoozeBackup() {
+		focusMenuFrom(nudgeBox.current)
 		snoozeBackupReminder()
 		setNudge(null)
-		menuButton.current?.focus()
 		live.say(t("tracker.backupSnoozed", { count: BACKUP_REMINDER_TICKS }))
 	}
 
@@ -726,17 +744,9 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 		if (file) await tracker.readImport(file)
 	}
 
-	// Got it leaves with the hint. Focus on it, or already lost to the page (a click in Safari does
-	// not focus a button), moves to the profile menu button in the title row, the backup reminder's
-	// target too. Focus on another control stays there. A lost focus came from a pointer, which
-	// shows no focus ring, so that move does not scroll the page up to the title row.
 	const hintBox = useRef<HTMLParagraphElement>(null)
 	function dismissHint() {
-		const focused = document.activeElement
-		const lost = !focused || focused === document.body || focused === document.documentElement
-		if (lost || hintBox.current?.contains(focused)) {
-			menuButton.current?.focus({ preventScroll: lost })
-		}
+		focusMenuFrom(hintBox.current)
 		writeFlag(HINT_KEY)
 		tracker.dismissPersistHint()
 		// Dismissed before it was said: never said. Said already: gone from the status line too, so
