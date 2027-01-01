@@ -509,6 +509,29 @@ describe("backup reminder", () => {
 		click.mockRestore()
 	})
 
+	// In Chrome the press focuses the button, and a click on plain text then moves focus to <body>.
+	it("Back up now leaves focus on <body> when the user clicked away while the file was made", async () => {
+		const click = stubDownload()
+		const { backUp } = await reminderShown()
+		backUp.focus()
+		fireEvent.click(backUp)
+		backUp.blur()
+		await reminderGone()
+		expect(document.activeElement).toBe(document.body)
+		click.mockRestore()
+	})
+
+	it("moves focus out of the reminder when Export in the profile menu makes the backup", async () => {
+		const click = stubDownload()
+		const { notNow, menu } = await reminderShown()
+		fireEvent.click(menu)
+		fireEvent.click(await screen.findByRole("menuitem", { name: "Export" }))
+		notNow.focus()
+		await reminderGone()
+		expect(document.activeElement).toBe(menu)
+		click.mockRestore()
+	})
+
 	// Nobody pressed a button in it, so a focus on <body> is not one the reminder lost.
 	it("leaves focus on <body> when the reminder goes away by itself", async () => {
 		await reminderShown()

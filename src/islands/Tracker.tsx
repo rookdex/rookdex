@@ -598,7 +598,7 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	function save(result: { filename: string; json: string }) {
 		downloadJson(result.filename, result.json)
 		recordBackup(new Date())
-		setNudge(null)
+		showNudge(null)
 	}
 
 	// A one-profile export is a backup only when it is the only profile: with more, the others
@@ -660,10 +660,18 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	// click in Safari does not focus a button), moves to the profile menu button in the title row,
 	// the home of Export. Focus on another control stays there. A lost focus came from a pointer,
 	// which shows no focus ring, so that move does not scroll the page up to the title row.
-	function focusMenuFrom(notice: HTMLElement | null) {
+	// An action that waits before the notice leaves passes `lostAtPress`: a focus lost during the
+	// wait means the user clicked elsewhere on the page, so it stays too.
+	function focusMenuFrom(notice: HTMLElement | null, lostAtPress = focusLost()) {
+		const lost = lostAtPress && focusLost()
+		if (lost || notice?.contains(document.activeElement)) {
+			menuButton.current?.focus({ preventScroll: lost })
+		}
+	}
+
+	function focusLost(): boolean {
 		const focused = document.activeElement
-		const lost = !focused || focused === document.body || focused === document.documentElement
-		if (lost || notice?.contains(focused)) menuButton.current?.focus({ preventScroll: lost })
+		return !focused || focused === document.body || focused === document.documentElement
 	}
 
 	// The reminder as it is now, or gone. Focus inside it moves to the profile menu button first, so
@@ -680,10 +688,10 @@ function TrackerView({ locale, index, results, moved }: ViewProps) {
 	}
 
 	async function backUpAll() {
+		const lostAtPress = focusLost()
 		const result = await tracker.exportAll()
 		if (!result) return
-		// Read now, not at the press: the user may have moved on while the file was made.
-		focusMenuFrom(nudgeBox.current)
+		focusMenuFrom(nudgeBox.current, lostAtPress)
 		save(result)
 		live.say(t("tracker.backupSaved", { file: result.filename }))
 	}
